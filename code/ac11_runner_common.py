@@ -1066,16 +1066,29 @@ def verify_release_lock(lock_path, preregistration_path, manifest_path,
 
 
 # ---------------------------------------------------------------------------
-# Diagnostic-only seed policy — FAIL-CLOSED, no allocation created by RC4.
+# Diagnostic-only seed policy — owner-approved allocation (RC4).
 #
 # Diagnostic execution MUST NOT consume confirmatory series seeds
 # (confirm_A=555774268, confirm_B=2026112704) and MUST NOT silently fall back
-# to the dev seed (2026112701) or any consumed/prohibited seed. No dedicated
-# diagnostic seed allocation has been approved by the owner. Therefore every
-# diagnostic entrypoint is fail-closed: it raises SystemExit BEFORE any data is
-# generated. Creating a diagnostic seed allocation without separate owner
-# authorization is explicitly out of scope (preregistration §7 / §11.4).
+# to the dev seed (2026112701) or any consumed/prohibited seed.
+#
+# A single owner-approved diagnostic seed allocation may exist at
+# 05_SEEDS_AND_MANIFESTS/AC11_DIAGNOSTIC_SEED_ALLOCATION.json. When present
+# and valid, diagnostic-only (Variant A) execution is authorized for exactly
+# one run using the allocation's seed. When absent or invalid, every diagnostic
+# entrypoint is fail-closed: it raises SystemExit BEFORE any data is generated.
 # ---------------------------------------------------------------------------
+
+import json as _json
+
+DIAGNOSTIC_ALLOCATION_FILENAME = "AC11_DIAGNOSTIC_SEED_ALLOCATION.json"
+
+
+def diagnostic_allocation_path():
+    """Absolute path to the diagnostic seed allocation file."""
+    return os.path.join(_project_root(), "05_SEEDS_AND_MANIFESTS",
+                        DIAGNOSTIC_ALLOCATION_FILENAME)
+
 
 _DIAGNOSTIC_FORBIDDEN_SEEDS = frozenset({
     555774268,   # confirmatory Series A
@@ -1085,17 +1098,108 @@ _DIAGNOSTIC_FORBIDDEN_SEEDS = frozenset({
 })
 
 
-def block_diagnostic_no_allocation():
-    """Unconditionally block diagnostic execution (fail-closed).
+def _collect_forbidden_from_allocation(allocation):
+    """Collect all forbidden seed values from an allocation dict."""
+    forbidden = set(_DIAGNOSTIC_FORBIDDEN_SEEDS)
+    alloc_forbidden = allocation.get("forbidden_seeds", {})
+    if isinstance(alloc_forbidden, dict):
+        for key, val in alloc_forbidden.items():
+            if isinstance(val, list):
+                forbidden.update(int(v) for v in val)
+            else:
+                try:
+                    forbidden.add(int(val))
+                except (TypeError, ValueError):
+                    pass
+    return forbidden
 
-    No diagnostic seed allocation is approved. Raises SystemExit before any
-    data generation; neither confirmatory seeds nor the dev seed may be used.
+
+def load_diagnostic_allocation():
+    """Load and validate the diagnostic seed allocation (fail-closed).
+
+    Returns the allocation dict on success. Raises SystemExit if the
+    allocation is missing, unreadable, invalid JSON, missing required
+    fields, or the seed is in the forbidden set.
     """
-    raise SystemExit(
-        "DIAGNOSTIC BLOCK (fail-closed): no owner-approved diagnostic seed "
-        "allocation exists. Diagnostic-only execution is unavailable; "
-        "confirmatory/dev seeds must not be repurposed."
-    )
+    alloc_path = diagnostic_allocation_path()
+    try:
+        with open(alloc_path, "r", encoding="utf-8") as f:
+            allocation = _json.load(f)
+    except FileNotFoundError:
+        raise SystemExit(
+            "DIAGNOSTIC BLOCK (fail-closed): diagnostic seed allocation "
+            f"missing: {alloc_path}. Diagnostic-only execution requires "
+            "an owner-approved allocation."
+        )
+    except Exception as e:
+        raise SystemExit(
+            f"DIAGNOSTIC BLOCK (fail-closed): cannot read diagnostic "
+            f"allocation: {e}"
+        )
+
+    if not isinstance(allocation, dict):
+        raise SystemExit(
+            "DIAGNOSTIC BLOCK (fail-closed): diagnostic allocation is not "
+            "a JSON object."
+        )
+
+    seed = allocation.get("seed")
+    if seed is None:
+        raise SystemExit(
+            "DIAGNOSTIC BLOCK (fail-closed): allocation missing 'seed' field."
+        )
+    try:
+        seed = int(seed)
+    except (TypeError, ValueError):
+        raise SystemExit(
+            f"DIAGNOSTIC BLOCK (fail-closed): allocation seed is not an "
+            f"integer: {seed!r}"
+        )
+
+    forbidden = _collect_forbidden_from_allocation(allocation)
+    if seed in forbidden:
+        raise SystemExit(
+            f"DIAGNOSTIC BLOCK (fail-closed): allocation seed {seed} is in "
+            "the forbidden set — must not reuse confirmatory/dev/consumed "
+            "seeds."
+        )
+
+    if not allocation.get("single_use", False):
+        raise SystemExit(
+            "DIAGNOSTIC BLOCK (fail-closed): allocation not marked "
+            "single_use."
+        )
+    if not allocation.get("diagnostic_only_no_claim_bearing", False):
+        raise SystemExit(
+            "DIAGNOSTIC BLOCK (fail-closed): allocation not marked "
+            "diagnostic-only no claim bearing."
+        )
+    if not allocation.get("confirmatory_use_prohibited", False):
+        raise SystemExit(
+            "DIAGNOSTIC BLOCK (fail-closed): allocation does not prohibit "
+            "confirmatory use."
+        )
+
+    return allocation
+
+
+def block_diagnostic_no_allocation():
+    """Load the diagnostic seed allocation and return its seed (fail-closed).
+
+    No longer unconditionally blocks: if a valid owner-approved allocation
+    exists, returns its seed for diagnostic-only execution. If the allocation
+    is missing or invalid, raises SystemExit before any data generation.
+
+    Returns
+    -------
+    int : the validated diagnostic base seed.
+
+    Raises
+    ------
+    SystemExit : if allocation is missing, invalid, or seed is forbidden.
+    """
+    allocation = load_diagnostic_allocation()
+    return int(allocation["seed"])
 
 
 # ---------------------------------------------------------------------------

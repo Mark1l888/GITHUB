@@ -71,7 +71,10 @@ from ac11_runner_common import (  # noqa: E402
     load_real_experiment_gate, load_real_hypothesis_registry,
     get_runtime_provenance, verify_runtime_provenance_against_manifest,
     verify_release_lock, build_full_compute_list,
-    block_diagnostic_no_allocation,
+    # Diagnostic-only seed allocation (fail-closed): load validated
+    # allocation, return seed for diagnostic-only execution.
+    block_diagnostic_no_allocation, load_diagnostic_allocation,
+    diagnostic_allocation_path,
     PREREGISTRATION_FILENAME, RELEASE_LOCK_FILENAME,
 )
 import dgp_ac  # noqa: E402
@@ -1180,14 +1183,17 @@ def run_confirmation(series, size_valid_map, all_methods):
     return all_results, run_status
 
 
-def run_diagnostic(series, size_valid_map, base_seed):
+def run_diagnostic(series, size_valid_map, base_seed=None):
     """Run diagnostic-only (Variant A) computation for one series.
 
-    FAIL-CLOSED: no owner-approved diagnostic seed allocation exists, so this
-    entrypoint blocks BEFORE any data generation. The supplied ``base_seed`` is
-    deliberately ignored as an authorization source: it must never be a
+    FAIL-CLOSED: the diagnostic base seed is loaded from the owner-approved
+    diagnostic seed allocation (05_SEEDS_AND_MANIFESTS/
+    AC11_DIAGNOSTIC_SEED_ALLOCATION.json). If the allocation is missing,
+    unreadable, invalid or its seed is in the forbidden set, load fails with
+    SystemExit BEFORE any data generation. The supplied ``base_seed`` argument
+    is deliberately ignored as an authorization source: it must never be a
     confirmatory seed (555774268 / 2026112704), the dev seed (2026112701) or a
-    consumed/prohibited seed. No new seed allocation is created by RC4.
+    consumed/prohibited seed.
 
     Produces per-cell covered/total, exact Clopper–Pearson intervals and
     MC band screening flags. There is NO method-level or family-level PASS,
@@ -1197,7 +1203,10 @@ def run_diagnostic(series, size_valid_map, base_seed):
 
     STATISTICAL_VALIDATION_APPROVED is impossible under Variant A by design.
     """
-    block_diagnostic_no_allocation()
+    allocation = load_diagnostic_allocation()
+    diag_seed = int(allocation["seed"])
+    print(f"Diagnostic seed allocation: {allocation['allocation_id']} "
+          f"(seed={diag_seed}, source={allocation['rng_method']})")
     cfg = dict(CONFIG)
     cfg["execution_mode"] = "diagnostic"
 
@@ -1223,7 +1232,7 @@ def run_diagnostic(series, size_valid_map, base_seed):
     completed_keys = set()
     failed_keys = set()
 
-    print(f"\n=== Diagnostic {series} (seed={base_seed}, Variant A) ===")
+    print(f"\n=== Diagnostic {series} (seed={diag_seed}, Variant A) ===")
     print(f"Diagnostic cells: {len(compute_list)}")
     print(f"Clopper–Pearson confidence level: {cp_confidence_level}")
     print(f"Run ID: {run_id}")
@@ -1235,7 +1244,7 @@ def run_diagnostic(series, size_valid_map, base_seed):
         task_key = (dgp_id, kind, beta1_true, method)
 
         y, X, beta1_true_final, dgp_seed = generate_confirmatory_data(
-            dgp_id, kind, beta1_true, base_seed)
+            dgp_id, kind, beta1_true, diag_seed)
 
         if y is None:
             # AC-P9 descriptive — skipped, not a failure.
@@ -1272,7 +1281,7 @@ def run_diagnostic(series, size_valid_map, base_seed):
                 "beta1_values": [],
                 "n_rep": CONFIG["n_rep"],
                 "n": CONFIG["n"],
-                "seed": base_seed,
+                "seed": diag_seed,
                 "dgp_seeds": {},
                 "methods": {},
             }
@@ -1304,7 +1313,10 @@ def run_diagnostic(series, size_valid_map, base_seed):
         "execution_mode": "diagnostic",
         "variant": "A",
         "code_version": CONFIG["code_version"],
-        "base_seed": base_seed,
+        "base_seed": diag_seed,
+        "seed_allocation_id": allocation["allocation_id"],
+        "seed_allocation_sha256": __import__("hashlib").sha256(
+            open(diagnostic_allocation_path(), "rb").read()).hexdigest(),
         "cp_confidence_level": cp_confidence_level,
         "n_rep": CONFIG["n_rep"],
         "n": CONFIG["n"],
@@ -1708,10 +1720,13 @@ def main():
     execution_mode = CONFIG.get("execution_mode", "confirmatory")
 
     if execution_mode == "diagnostic":
-        # Diagnostic-only (Variant A) is FAIL-CLOSED: no owner-approved
-        # diagnostic seed allocation exists. Block here, before any compute,
-        # without consuming confirmatory/dev seeds and without inventing one.
-        block_diagnostic_no_allocation()
+        # Diagnostic-only (Variant A): load the owner-approved seed allocation
+        # (fail-closed if missing/invalid). The allocation seed is used for all
+        # diagnostic cells; confirmatory/dev/consumed seeds are never consumed.
+        diag_allocation = load_diagnostic_allocation()
+        diag_base_seed = int(diag_allocation["seed"])
+        print(f"Diagnostic seed allocation: {diag_allocation['allocation_id']} "
+              f"(seed={diag_base_seed})")
         # Status: DIAGNOSTIC_RUN_COMPLETED per series when complete.
         # STATISTICAL_VALIDATION_APPROVED is impossible under Variant A.
         overall_ok = True

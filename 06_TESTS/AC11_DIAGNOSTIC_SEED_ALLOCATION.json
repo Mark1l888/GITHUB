@@ -1,0 +1,32 @@
+{
+  "allocation_id": "AC-11-CI-DIAGNOSTIC-ALLOC-1",
+  "allocation_version": "v1.4.1-rc4",
+  "purpose": "AC-11 Variant A Diagnostic-only — single controlled run",
+  "hypothesis_id": "AC-11-CI-DIAGNOSTIC",
+  "hypothesis_status": "EXPLORATORY",
+  "seed": 5449285038804078282,
+  "seed_bit_width": 64,
+  "seed_encoding": "unsigned integer",
+  "rng_method": "secrets.randbelow(2^64) via os.urandom (Python secrets module)",
+  "rng_source": "OS cryptographic randomness",
+  "utc_timestamp": "2026-11-30T00:00:00Z",
+  "code_version": "v1.4.1-rc4",
+  "protocol_version": "v1.4.1-RC4-DRAFT",
+  "execution_mode": "diagnostic_variant_A",
+  "single_use": true,
+  "confirmatory_use_prohibited": true,
+  "forbidden_seeds": {
+    "confirm_A": 555774268,
+    "confirm_B": 2026112704,
+    "dev": 2026112701,
+    "cal": 2026112702,
+    "consumed_prohibited": 2026112703,
+    "revoked_diagnostic": 8483678777900582303
+  },
+  "seed_collision_check": "none — 5449285038804078282 distinct from all forbidden seeds",
+  "read_only_for_runner": true,
+  "fail_closed_on_missing": true,
+  "fail_closed_on_mismatch": true,
+  "diagnostic_only_no_claim_bearing": true,
+  "never_upgradeable_to_confirmatory": true
+}

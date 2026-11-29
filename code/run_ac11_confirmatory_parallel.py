@@ -52,6 +52,8 @@ from ac11_runner_common import (  # noqa: E402
     # Diagnostic-only (Variant A) schema / status helpers.
     confirmatory_cell_to_diagnostic, DIAGNOSTIC_RUN_COMPLETED,
     diagnostic_output_cannot_be_claim_bearing,
+    # Diagnostic-only seed allocation (fail-closed).
+    load_diagnostic_allocation, diagnostic_allocation_path,
     # Governance (fail-closed, read-only): Research Status, STOP, owner
     # authorization, preregistration identity, Experiment Gate / Registry
     # loading, and runtime provenance vs the pinned manifest.
@@ -1845,13 +1847,15 @@ def run_serial(series, size_valid_map, base_seed, output_dir_root, dev_mode=Fals
     return all_results, run_status
 
 
-def run_diagnostic_serial(series, size_valid_map, base_seed, output_dir_root):
+def run_diagnostic_serial(series, size_valid_map, base_seed=None, output_dir_root=None):
     """Run diagnostic-only (Variant A) serial computation for one series.
 
-    BLOCKED (fail-closed) until the owner separately approves and registers a
-    diagnostic-only seed allocation. Diagnostic execution MUST NOT consume
-    confirmatory series seeds (CONFIG["seeds"][confirm_A|confirm_B]). No such
-    allocation exists yet, so the diagnostic path is unavailable.
+    FAIL-CLOSED: the diagnostic base seed is loaded from the owner-approved
+    diagnostic seed allocation. If missing/invalid/forbidden, load fails with
+    SystemExit before any data generation. The supplied ``base_seed`` argument
+    is deliberately ignored as an authorization source: diagnostic execution
+    MUST NOT consume confirmatory series seeds (CONFIG["seeds"][confirm_A|
+    confirm_B]) or the dev seed.
 
     Produces per-cell covered/total, exact Clopper–Pearson intervals and
     MC band screening flags. No method-level / family-level PASS. Status is
@@ -1860,15 +1864,13 @@ def run_diagnostic_serial(series, size_valid_map, base_seed, output_dir_root):
 
     STATISTICAL_VALIDATION_APPROVED is impossible under Variant A by design.
     """
-    raise SystemExit(
-        "DIAGNOSTIC BLOCK (fail-closed): diagnostic-only (Variant A) execution "
-        "is unavailable until the owner separately approves and registers a "
-        "diagnostic-only seed allocation. Diagnostic runs must NOT consume "
-        f"confirmatory series seeds "
-        f"(confirm_A={CONFIG['seeds']['confirm_A']}, "
-        f"confirm_B={CONFIG['seeds']['confirm_B']}) and must NOT fall back to "
-        "the dev seed."
-    )
+    allocation = load_diagnostic_allocation()
+    diag_seed = int(allocation["seed"])
+    print(f"Diagnostic seed allocation: {allocation['allocation_id']} "
+          f"(seed={diag_seed}, source={allocation['rng_method']})")
+    if output_dir_root is None:
+        output_dir_root = CONFIG["output_dir"]
+    cfg = dict(CONFIG)
     cfg["execution_mode"] = "diagnostic"
 
     cp_confidence_level = float(CONFIG["diagnostic_confidence_level"])
@@ -1893,7 +1895,7 @@ def run_diagnostic_serial(series, size_valid_map, base_seed, output_dir_root):
     completed_keys = set()
     failed_keys = set()
 
-    print(f"\n=== Diagnostic {series} (seed={base_seed}, Variant A, serial) ===")
+    print(f"\n=== Diagnostic {series} (seed={diag_seed}, Variant A, serial) ===")
     print(f"Diagnostic cells: {len(compute_list)}")
     print(f"Clopper–Pearson confidence level: {cp_confidence_level}")
     print(f"Run ID: {run_id}")
@@ -1905,7 +1907,7 @@ def run_diagnostic_serial(series, size_valid_map, base_seed, output_dir_root):
         task_key = task_identity(dgp_id, kind, beta1_true, method)
 
         y, X, beta1_true_final, dgp_seed = generate_confirmatory_data(
-            dgp_id, kind, beta1_true, base_seed)
+            dgp_id, kind, beta1_true, diag_seed)
 
         if y is None:
             # AC-P9 descriptive — skipped, not a failure.
@@ -1940,7 +1942,7 @@ def run_diagnostic_serial(series, size_valid_map, base_seed, output_dir_root):
                 "beta1_values": [],
                 "n_rep": CONFIG["n_rep"],
                 "n": CONFIG["n"],
-                "seed": base_seed,
+                "seed": diag_seed,
                 "dgp_seeds": {},
                 "methods": {},
             }
@@ -1971,7 +1973,10 @@ def run_diagnostic_serial(series, size_valid_map, base_seed, output_dir_root):
         "execution_mode": "diagnostic",
         "variant": "A",
         "code_version": CONFIG["code_version"],
-        "base_seed": base_seed,
+        "base_seed": diag_seed,
+        "seed_allocation_id": allocation["allocation_id"],
+        "seed_allocation_sha256": __import__("hashlib").sha256(
+            open(diagnostic_allocation_path(), "rb").read()).hexdigest(),
         "cp_confidence_level": cp_confidence_level,
         "n_rep": CONFIG["n_rep"],
         "n": CONFIG["n"],
