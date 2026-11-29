@@ -1895,16 +1895,62 @@ def run_diagnostic_serial(series, size_valid_map, base_seed=None, output_dir_roo
     completed_keys = set()
     failed_keys = set()
 
+    # --- Fail-closed provenance envelope (computed ONCE) ---
+    source_hash = source_content_hash_manifest()
+    prereg_hash = source_content_hash_preregistration()
+    task_manifest_hash = hashlib.sha256(
+        json.dumps(sorted([task_key_str(k) for k in expected_keys]),
+                   sort_keys=True).encode("utf-8")).hexdigest()
+    configuration_hash = hashlib.sha256(
+        json.dumps(cfg, sort_keys=True, default=str).encode("utf-8")).hexdigest()
+    schema_version = CONFIG.get("schema_version", CONFIG["code_version"])
+
     print(f"\n=== Diagnostic {series} (seed={diag_seed}, Variant A, serial) ===")
     print(f"Diagnostic cells: {len(compute_list)}")
     print(f"Clopper–Pearson confidence level: {cp_confidence_level}")
     print(f"Run ID: {run_id}")
     print(f"Output dir (isolated): {output_dir}")
+    print(f"Checkpoint: {paths['resume_checkpoint']}")
 
     start_time = time.time()
 
+    # --- Resume support: fail-closed validation (D-5, prereg §13) ---
+    checkpoint_path = paths["resume_checkpoint"]
+    if os.path.exists(checkpoint_path):
+        try:
+            checkpoint_data = load_json(checkpoint_path)
+            validate_resume_compatibility(
+                checkpoint_data, cfg, diag_seed, series,
+                current_exec_mode="diagnostic",
+                current_series_seed=diag_seed,
+                current_task_manifest_hash=task_manifest_hash,
+                context=f"diagnostic {series} resume",
+                source_content_hash_manifest=source_content_hash_manifest,
+                source_content_hash_preregistration=source_content_hash_preregistration,
+            )
+            stored_dgps = checkpoint_data.get("dgps", checkpoint_data)
+            all_results = stored_dgps
+            for d_id, d_data in stored_dgps.items():
+                kind_s = d_data.get("kind", "unknown")
+                for m_key in (d_data.get("methods", {}) or {}):
+                    b = parse_beta1_from_method_key(m_key)
+                    if b is None:
+                        continue
+                    m_name = m_key.split("::")[0] if "::" in m_key else m_key
+                    completed_keys.add(task_identity(d_id, kind_s, b, m_name))
+            print(f"  Resume: loaded checkpoint with {len(completed_keys)} "
+                  f"completed computations")
+        except Exception as e:
+            print(f"  Resume REJECTED ({e}); starting fresh")
+            all_results = {}
+            completed_keys = set()
+
     for i, (dgp_id, kind, beta1_true, method) in enumerate(compute_list):
         task_key = task_identity(dgp_id, kind, beta1_true, method)
+        if task_key in completed_keys:
+            print(f"  [{i+1:3d}/{len(compute_list)}] {dgp_id:10s} {method:45s} "
+                  f"SKIP (already completed, resume)")
+            continue
 
         y, X, beta1_true_final, dgp_seed = generate_confirmatory_data(
             dgp_id, kind, beta1_true, diag_seed)
@@ -1954,11 +2000,34 @@ def run_diagnostic_serial(series, size_valid_map, base_seed=None, output_dir_roo
         d_entry["methods"][f"{method}::beta1={beta1_true}"] = diag_cells
         completed_keys.add(task_key)
 
+        # --- Checkpoint after each computation (prereg §13, no double-count) ---
+        checkpoint_envelope = {
+            "schema_version": schema_version,
+            "code_version": CONFIG["code_version"],
+            "base_seed": diag_seed,
+            "series": series,
+            "series_seed": diag_seed,
+            "execution_mode": "diagnostic",
+            "source_content_hash": source_hash,
+            "prereg_hash": prereg_hash,
+            "task_manifest_hash": task_manifest_hash,
+            "configuration_hash": configuration_hash,
+            "config": cfg,
+            "completed_tasks": [list(k) for k in sorted(completed_keys)],
+            "dgps": all_results,
+            "heartbeat": now_iso(),
+            "completed_count": len(completed_keys),
+            "expected_count": len(expected_keys),
+        }
+        save_json(checkpoint_envelope, checkpoint_path)
+
         n_cells = len(diag_cells)
         n_in_band = sum(1 for c in diag_cells.values() if c["mc_in_band"])
         cov95 = diag_cells.get("95%", {}).get("coverage", float("nan"))
+        elapsed = time.time() - start_time
         print(f"  [{i+1:3d}/{len(compute_list)}] {dgp_id:10s} {method:45s} "
-              f"cov95={cov95:.4f} ({n_in_band}/{n_cells} in-band) diagnostic")
+              f"cov95={cov95:.4f} ({n_in_band}/{n_cells} in-band) "
+              f"diagnostic [{elapsed:.0f}s elapsed]")
 
     elapsed_total = time.time() - start_time
 
