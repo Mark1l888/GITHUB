@@ -166,9 +166,96 @@ No CI method achieves valid coverage on AC-N12 at n=300. All methods classified 
 
 ## 6. Method × DGP × Estimand × Confidence Level Matrix (FIXED)
 
-Negative controls (β₁=0): CI coverage computed per §4 matrix on size-valid DGPs with constant β₁ (except AC-P9 descriptive). AC-N12/AC-P10: no coverage per Reading B. **Positive-control size-validity inheritance**: AC-P1…P8 and AC-P10 are structurally identical to their null counterparts (AC-N1…N8, AC-N12 respectively) with **only β₁ changed**; because the studentized-pivot CI construction is equivariant to a constant β₁ shift, size-validity at β₁=0 carries to β₁>0 for these cells (see §4 review). AC-P9 (regime-switching β₁(t)) is a different structure and does NOT inherit size-validity — it requires separate justification and is descriptive only.
+### 6.1 Explicit DGP mapping (positive controls → null counterparts)
 
-Method family requirement: HAC AND bootstrap AND wild-bootstrap must each have ≥1 passing method×DGP combination. Subsampling family: CANNOT BE MET at n=300 (documented blocker).
+The positive-control DGPs are generated from the same structural DGP as their
+null counterpart with only β₁ changed (verified in `dgp_ac.py`):
+
+| Positive control | Null counterpart | DGP function relationship | Inherits size-validity? |
+|------------------|------------------|---------------------------|--------------------------|
+| AC-P1 | AC-N1 | `dgp_AC_P1_iid` → `dgp_AC_N1_iid` | Yes |
+| AC-P2 | AC-N2 | `dgp_AC_P2_ar1_errors` → `dgp_AC_N2_ar1_errors` | Yes |
+| AC-P3 | AC-N3 | `dgp_AC_P3_persistent_x` → `dgp_AC_N3_persistent_x` | Yes |
+| AC-P4 | AC-N4 | `dgp_AC_P4_hetero_time` → `dgp_AC_N4_hetero_time` | Yes |
+| AC-P5 | AC-N5 | `dgp_AC_P5_x_dependent_variance` → `dgp_AC_N5_x_dependent_variance` | Yes |
+| AC-P6 | AC-N8 | `dgp_AC_P6_heavy_tails` → `dgp_AC_N8_heavy_tails` | Yes |
+| AC-P7 | AC-N9 | `dgp_AC_P7_structural_break` → `dgp_AC_N9_structural_break` | Yes |
+| AC-P8 | AC-N10 | `dgp_AC_P8_overlapping` → `dgp_AC_N10_overlapping` | Yes |
+| AC-P9 | — (standalone) | `dgp_AC_P9_regime_effect` (regime-switching β₁(t)) | **No** — different structure |
+| AC-P10 | AC-N12 | `dgp_AC_P10_combination` → `dgp_AC_N12_combination` | Yes (but N12 is SIZE_INVALID) |
+
+**Restriction:** AC-P9 does NOT inherit size-validity. AC-P9 is regime-switching
+(β₁(t) = β_weak for t ≤ n/2, β_strong for t > n/2), a different DGP structure
+from its negative control (there is no AC-N9 counterpart with regime switching;
+AC-N9 is a structural-break DGP). AC-P9 is descriptive only and is excluded
+from coverage acceptance (Reading B, §4 / §18).
+
+AC-N12 and AC-P10: no CI coverage computed per Reading B (§4). All methods are
+SIZE_INVALID or METHOD_INAPPLICABLE on AC-N12 / AC-P10.
+
+### 6.2 Translation-equivariance argument (P1–P8, P10)
+
+For each positive control AC-Pj that is structurally identical to its null
+counterpart AC-Ni with only β₁ changed (P1→N1, P2→N2, P3→N3, P4→N4, P5→N5,
+P6→N8, P7→N9, P8→N10, P10→N12), the studentized-pivot CI construction is
+equivariant to a constant shift in β₁:
+
+Let the OLS slope estimator be β̂₁ = β₁ + (XᵀX)⁻¹Xᵀε / (x_cᵀx_c) and let its
+bootstrap/wild/bootstrap/subsampling/HAC analogue reproduce the same sampling
+distribution shifted by the true β₁. The studentized pivot is
+
+    T = (β̂₁ − β₁) / se(β̂₁)
+
+Under the null (β₁ = 0) and under the alternative (β₁ = β₁* > 0), the
+distribution of T is identical because:
+
+    β̂₁(β₁*) − β₁* = β̂₁(0) − 0
+
+when the same innovations ε and the same regressor X are used, since β₁ enters
+the DGP additively (y = β₀ + β₁·x + ε) and the studentization divides by the
+estimated standard error, which is invariant to a constant shift in the mean of
+y. The CI is constructed as
+
+    CI = [β̂₁ − q_{1−α/2}(T*)·se(β̂₁), β̂₁ − q_{α/2}(T*)·se(β̂₁)]
+
+and contains β₁* iff T ∈ [q_{α/2}(T*), q_{1−α/2}(T*)]. Since the distribution
+of T is invariant to the constant shift β₁ → β₁*, the coverage probability
+
+    P(β₁* ∈ CI | β₁ = β₁*) = P(0 ∈ CI | β₁ = 0)
+
+is identical. Therefore size-validity (Type I error within [0.0457, 0.0543] at
+β₁ = 0) carries to β₁ > 0 for these cells.
+
+**Assumptions:**
+1. The DGP is linear in β₁ with additive error: y = β₀ + β₁·x + ε. The
+   coefficient β₁ enters only through the conditional mean, not through the
+   error distribution or the regressor distribution.
+2. The studentized pivot uses the same standard-error estimator under null and
+   alternative (SE depends on residuals, which are shift-invariant).
+3. The bootstrap/resampling scheme is conditional on the observed X and
+   resamples centered residuals, so the bootstrap distribution of the pivot is
+   invariant to a constant β₁ shift.
+4. The same random innovations ε are used for the null and alternative
+   comparisons (coupled design), so the shift cancels exactly in the pivot.
+5. HAC methods: the spectral density estimator is shift-invariant (depends on
+   residuals only); the critical value is from the t-distribution with fixed df.
+
+**Important caveat:** Type I error validity at β₁ = 0 by itself does NOT prove
+CI coverage under the alternative. The equivariance argument above is what
+justifies inheritance — not Type I error alone. Type I error controls the
+rejection frequency of H₀: β₁ = 0; CI coverage controls P(CI contains β₁).
+These are different estimands. The inheritance claim rests on the
+studentized-pivot equivariance (Assumptions 1–5), not on Type I error alone.
+
+AC-P9 is excluded from this argument because its β₁(t) is time-varying
+(regime-switching), violating Assumption 1 (constant β₁). AC-P9 is descriptive
+only.
+
+### 6.3 Method family requirement
+
+Method family requirement: HAC AND bootstrap AND wild-bootstrap must each have
+≥1 passing method×DGP combination. Subsampling family: CANNOT BE MET at n=300
+(documented blocker).
 
 ---
 

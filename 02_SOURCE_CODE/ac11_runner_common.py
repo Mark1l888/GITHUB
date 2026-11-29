@@ -930,6 +930,170 @@ def verify_release_lock(lock_path, preregistration_path, manifest_path,
 
 
 # ---------------------------------------------------------------------------
+# Diagnostic-only (Variant A) — result schema and status behavior
+# ---------------------------------------------------------------------------
+
+# Statuses under Variant A (Diagnostic-only). These are mutually exclusive
+# with confirmatory statuses and can NEVER be upgraded to a claim-bearing
+# status within this codebase.
+DIAGNOSTIC_RUN_COMPLETED = "DIAGNOSTIC_RUN_COMPLETED"
+STATISTICAL_VALIDATION_APPROVED = "STATISTICAL_VALIDATION_APPROVED"
+
+# Under Variant A, STATISTICAL_VALIDATION_APPROVED is impossible by design:
+# it is not emitted, not settable, and not reachable from diagnostic output.
+# Variant B (claim-bearing) is the only mode that could ever activate it, and
+# only after prospective approval of δ, family F and family-wise inference.
+
+# Fixed confidence level for per-cell Clopper–Pearson intervals under Variant A.
+# Explicit, not inferred from results. Documented in the preregistration DRAFT §10.
+DIAGNOSTIC_CP_CONFIDENCE_LEVEL = 0.95
+
+
+def diagnostic_cell_result(dgp_id, method_name, conf_level, covered, total,
+                           true_beta, nominal, mc_in_band, mc_lo, mc_hi,
+                           cp_lo, cp_hi, cp_confidence_level,
+                           execution_mode="diagnostic", variant="A"):
+    """Build a single diagnostic result cell (Variant A schema).
+
+    Schema (unambiguous — distinct from confirmatory PASS/PARTIAL/FAIL):
+
+        {
+          "dgp_id": str,
+          "method": str,
+          "conf_level": float,          # nominal coverage level (0.90/0.95/0.99)
+          "covered": int,               # replications whose CI contained true beta
+          "total": int,                 # total replications (n_rep, includes invalid)
+          "coverage": float,            # covered / total
+          "true_beta": float,
+          "nominal": float,             # nominal coverage (same as conf_level)
+          "mc_in_band": bool,           # MC band screening flag ONLY (Variant A)
+          "mc_ci_lo": float,            # fixed MC CI lower bound (screening)
+          "mc_ci_hi": float,            # fixed MC CI upper bound (screening)
+          "cp_lo": float,               # exact Clopper–Pearson lower bound
+          "cp_hi": float,               # exact Clopper–Pearson upper bound
+          "cp_confidence_level": float, # explicit confidence level (fixed: 0.95)
+          "execution_mode": str,        # "diagnostic"
+          "variant": str,               # "A" (diagnostic-only)
+          "status": str,                # DIAGNOSTIC_RUN_COMPLETED (when all cells complete)
+        }
+
+    Notes:
+      - There is NO "pass_mc_ci" field and NO method-level / family-level PASS
+        under Variant A. `mc_in_band` is an in-band/out-of-band screening flag
+        only — never an equivalence claim, never a validity statement.
+      - `coverage = covered / total` where total includes invalid CIs
+        (invalid counted as non-covered, preregistration §8 / DEFECT-006).
+      - Invalid CIs (NaN/Inf bounds, lo > hi) count as non-covered.
+    """
+    coverage = float(covered) / float(total) if total > 0 else float("nan")
+    return {
+        "dgp_id": str(dgp_id),
+        "method": str(method_name),
+        "conf_level": float(conf_level),
+        "covered": int(covered),
+        "total": int(total),
+        "coverage": float(coverage),
+        "true_beta": float(true_beta),
+        "nominal": float(nominal),
+        "mc_in_band": bool(mc_in_band),
+        "mc_ci_lo": float(mc_lo),
+        "mc_ci_hi": float(mc_hi),
+        "cp_lo": float(cp_lo),
+        "cp_hi": float(cp_hi),
+        "cp_confidence_level": float(cp_confidence_level),
+        "execution_mode": str(execution_mode),
+        "variant": str(variant),
+        "status": DIAGNOSTIC_RUN_COMPLETED,
+    }
+
+
+def diagnostic_status_is_complete(status):
+    """True only if the status is DIAGNOSTIC_RUN_COMPLETED.
+
+    STATISTICAL_VALIDATION_APPROVED can never be returned by this function
+    under Variant A — it is not a diagnostic status.
+    """
+    return status == DIAGNOSTIC_RUN_COMPLETED
+
+
+def diagnostic_output_cannot_be_claim_bearing(payload):
+    """Assert that a diagnostic payload contains no claim-bearing fields.
+
+    Returns (ok: bool, detail: str). Fail-closed: any presence of
+    pass_mc_ci at method/family level, any "PASS" status, any
+    STATISTICAL_VALIDATION_APPROVED, or any equivalence/validity claim
+    causes ok=False.
+    """
+    if payload is None:
+        return False, "diagnostic payload is None"
+    if isinstance(payload, dict):
+        if payload.get("status") == STATISTICAL_VALIDATION_APPROVED:
+            return False, "diagnostic payload carries STATISTICAL_VALIDATION_APPROVED — forbidden under Variant A"
+        if payload.get("status") == "PASS":
+            return False, "diagnostic payload carries method-level PASS — forbidden under Variant A"
+        if payload.get("family_status") == "PASS":
+            return False, "diagnostic payload carries family-level PASS — forbidden under Variant A"
+        if "pass_mc_ci" in payload:
+            return False, "diagnostic payload carries pass_mc_ci — forbidden under Variant A"
+        if "equivalence_claim" in payload or "validity_claim" in payload:
+            return False, "diagnostic payload carries equivalence/validity claim — forbidden under Variant A"
+        # Recurse into cells.
+        for key, value in payload.items():
+            if isinstance(value, dict):
+                ok, detail = diagnostic_output_cannot_be_claim_bearing(value)
+                if not ok:
+                    return False, f"cell {key}: {detail}"
+            elif isinstance(value, list):
+                for item in value:
+                    if isinstance(item, dict):
+                        ok, detail = diagnostic_output_cannot_be_claim_bearing(item)
+                        if not ok:
+                            return False, f"list item: {detail}"
+    return True, "diagnostic payload contains no claim-bearing fields (Variant A compliant)"
+
+
+def confirmatory_cell_to_diagnostic(cell, dgp_id, method_name, conf_level,
+                                    cp_confidence_level, n_rep, true_beta):
+    """Convert a confirmatory CI cell to a Variant A diagnostic cell.
+
+    The confirmatory cell (from compute_ci_coverage_for_dgp_method) carries
+    covered/valid/coverage/pass_mc_ci. The diagnostic cell drops pass_mc_ci
+    and adds: total (= n_rep), mc_in_band screening flag, exact
+    Clopper–Pearson interval at the fixed confidence level.
+
+    There is NO pass_mc_ci and NO PASS in the diagnostic cell.
+    """
+    import stats_ac_ci  # local import to avoid hard dependency at module load
+    covered = int(cell["covered"])
+    total = int(n_rep)
+    nominal = float(conf_level)
+    coverage = float(cell["coverage"])
+    mc_in_band, mc_lo, mc_hi = stats_ac_ci.mc_band_screening_flag(
+        coverage, nominal, n_rep)
+    cp_lo, cp_hi = stats_ac_ci.clopper_pearson_interval(
+        covered, total, cp_confidence_level)
+    return {
+        "dgp_id": str(dgp_id),
+        "method": str(method_name),
+        "conf_level": float(conf_level),
+        "covered": covered,
+        "total": total,
+        "coverage": float(coverage),
+        "true_beta": float(true_beta),
+        "nominal": nominal,
+        "mc_in_band": bool(mc_in_band),
+        "mc_ci_lo": float(mc_lo),
+        "mc_ci_hi": float(mc_hi),
+        "cp_lo": float(cp_lo),
+        "cp_hi": float(cp_hi),
+        "cp_confidence_level": float(cp_confidence_level),
+        "execution_mode": "diagnostic",
+        "variant": "A",
+        "status": DIAGNOSTIC_RUN_COMPLETED,
+    }
+
+
+# ---------------------------------------------------------------------------
 # Experiment Gate retrieval (read-only, authoritative)
 # ---------------------------------------------------------------------------
 

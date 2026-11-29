@@ -29,7 +29,7 @@ if CODE_DIR not in sys.path:
     sys.path.insert(0, CODE_DIR)
 
 GATE_DIR = os.path.abspath(
-    os.path.join(CODE_DIR, "..", "..", "..",
+    os.path.join(CODE_DIR, "..", "..",
                  "research_platform", "experiment_engine")
 )
 if GATE_DIR not in sys.path:

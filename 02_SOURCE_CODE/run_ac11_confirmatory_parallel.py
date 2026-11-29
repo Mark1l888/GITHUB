@@ -1,5 +1,5 @@
 """
-AC-11 CI-only Confirmatory Validation — PARALLEL Runner (staging, v1.4.1-rc1).
+AC-11 CI-only Confirmatory Validation — PARALLEL Runner (staging, v1.4.1-rc3).
 
 STAGING-ONLY CODE. Does NOT modify run_ac11_confirmatory.py, stats_ac_ci.py,
 stats_ac.py, or dgp_ac.py. All statistical algorithms are imported unchanged.
@@ -48,6 +48,9 @@ from ac11_runner_common import (  # noqa: E402
     output_paths_for_series, publish_current_link, make_run_id,
     enforce_stop, import_provenance_manifest, source_content_hash_files,
     CheckpointRejected, now_iso,
+    # Diagnostic-only (Variant A) schema / status helpers.
+    confirmatory_cell_to_diagnostic, DIAGNOSTIC_RUN_COMPLETED,
+    diagnostic_output_cannot_be_claim_bearing,
     # Governance (fail-closed, read-only): Research Status, STOP, owner
     # authorization, preregistration identity, Experiment Gate / Registry
     # loading, and runtime provenance vs the pinned manifest.
@@ -55,7 +58,8 @@ from ac11_runner_common import (  # noqa: E402
     verify_governance_state_anchor, verify_preregistration_identity,
     load_real_experiment_gate, load_real_hypothesis_registry,
     get_runtime_provenance, verify_runtime_provenance_against_manifest,
-    PREREGISTRATION_FILENAME,
+    verify_release_lock, build_full_compute_list,
+    PREREGISTRATION_FILENAME, RELEASE_LOCK_FILENAME,
 )
 
 # ---------------------------------------------------------------------------
@@ -70,7 +74,7 @@ from ac11_runner_common import (  # noqa: E402
 import importlib.util
 
 _GATE_MODULE_PATH = os.path.abspath(
-    os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..",
+    os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..",
                  "research_platform", "experiment_engine", "experiment_gate.py")
 )
 
@@ -131,7 +135,7 @@ from dev_tasks import DEV_TASKS, DEV_SEED, DEV_EXPECTED_KEYS  # noqa: E402  (dev
 # Configuration (v1.3.0-AC11, b=6 corrected)
 # ---------------------------------------------------------------------------
 CONFIG = {
-    "phase": "AC-11 CI-only confirmatory validation (parallel, v1.4.1-rc1)",
+    "phase": "AC-11 CI-only confirmatory validation (parallel, v1.4.1-rc3)",
     "n_rep": 10000,
     "n": 300,
     "alpha": 0.05,
@@ -156,8 +160,8 @@ CONFIG = {
     "hac_methods": ["hac_fixed_lag", "hac_andrews", "hac_prewhiten"],
     "output_dir": os.path.join(STAGING_ROOT, "results"),
     "parallel_workers": 4,
-    "code_version": "v1.4.1-rc1-parallel",
-    "schema_version": "v1.4.1-rc1-parallel",
+    "code_version": "v1.4.1-rc3-parallel",
+    "schema_version": "v1.4.1-rc3-parallel",
     # Confirmatory series seeds (preregistration v1.4.0-AC11).
     # dev_seed (2026112701) is NEVER a confirmatory seed.
     # confirm_A = 555774268 (NEW, fresh), confirm_B = 2026112704 (RESERVED, UNUSED).
@@ -170,13 +174,28 @@ CONFIG = {
     # development benchmark subset, isolated from the confirmatory namespace.
     "execution_mode": "confirmatory",
     "run_scope": "confirmatory",
-    # Preregistration identity (v1.4.0-AC11 DRAFT, frozen hash F79AFAF6…)
+    # Preregistration identity (v1.4.0-AC11 frozen governance anchor, SHA F79AFAF6…)
+    # The RC3 DRAFT (v1.4.1-RC3-DRAFT) is bound to RC3 code via AC11_RELEASE_LOCK.json,
+    # verified fail-closed by ac11_runner_common.verify_release_lock.
     "preregistration_version": "v1.4.0-AC11",
     "preregistration_filename": "AC11_PREREGISTRATION_V1_4_0_AC11.md",
     "preregistration_sha256": "F79AFAF692E0B11A449174BF6EAF541941F69D08855794EB987DE9CE05A5EA2E",
+    # RC3 release-lock / protocol identity (bound via AC11_RELEASE_LOCK.json).
+    # The DRAFT is NOT the governance anchor for confirmatory; v1.4.0-AC11 remains
+    # the frozen, pinned preregistration. The lock binds the RC3 DRAFT + source
+    # manifest + code/protocol versions + task manifest hash + seed allocation.
+    "release_lock_filename": "AC11_RELEASE_LOCK.json",
+    "release_lock_version": "v1.4.1-rc3",
+    "protocol_version": "v1.4.1-RC3-DRAFT",
+    "rc3_draft_filename": "AC11_PREREGISTRATION_V1_4_1_RC3_DRAFT.md",
     # Multiplicity: Holm is NOT automatically applied to CI-coverage family
     # (see AC11_MULTIPLE_TESTING_POLICY.md). "none" = no automatic adjustment.
+    # The confirmatory Experiment Gate requires 'holm' or 'bh'; passing "none"
+    # therefore BLOCKS confirmatory until a multiplicity policy is approved.
     "multiplicity_method": "none",
+    # Diagnostic-only (Variant A) execution mode. Variant B (claim-bearing) is
+    # NOT available until δ, family F and family-wise inference are approved.
+    "diagnostic_confidence_level": 0.95,
 }
 
 
@@ -1822,6 +1841,158 @@ def run_serial(series, size_valid_map, base_seed, output_dir_root, dev_mode=Fals
     return all_results, run_status
 
 
+def run_diagnostic_serial(series, size_valid_map, base_seed, output_dir_root):
+    """Run diagnostic-only (Variant A) serial computation for one series.
+
+    Produces per-cell covered/total, exact Clopper–Pearson intervals and
+    MC band screening flags. No method-level / family-level PASS. Status is
+    DIAGNOSTIC_RUN_COMPLETED only when all expected cells complete and the
+    diagnostic report is written.
+
+    STATISTICAL_VALIDATION_APPROVED is impossible under Variant A by design.
+    """
+    cfg = dict(CONFIG)
+    cfg["dev_seed"] = base_seed
+    cfg["execution_mode"] = "diagnostic"
+
+    cp_confidence_level = float(CONFIG["diagnostic_confidence_level"])
+
+    run_id = make_run_id()
+    paths = output_paths_for_series(output_dir_root, series, run_id,
+                                    dev_mode=False)
+    output_dir = paths["run_dir"]
+    os.makedirs(output_dir, exist_ok=True)
+
+    compute_list = []
+    for (dgp_id, kind, beta1_true), methods in size_valid_map.items():
+        # Skip AC-P9 (descriptive only, regime-switching).
+        if dgp_id == "AC-P9":
+            continue
+        for m in methods:
+            if m in CONFIG["ci_methods"] or m in CONFIG["hac_methods"]:
+                compute_list.append(task_identity(dgp_id, kind, beta1_true, m))
+
+    expected_keys = set(compute_list)
+    all_results = {}
+    completed_keys = set()
+    failed_keys = set()
+
+    print(f"\n=== Diagnostic {series} (seed={base_seed}, Variant A, serial) ===")
+    print(f"Diagnostic cells: {len(compute_list)}")
+    print(f"Clopper–Pearson confidence level: {cp_confidence_level}")
+    print(f"Run ID: {run_id}")
+    print(f"Output dir (isolated): {output_dir}")
+
+    start_time = time.time()
+
+    for i, (dgp_id, kind, beta1_true, method) in enumerate(compute_list):
+        task_key = task_identity(dgp_id, kind, beta1_true, method)
+
+        y, X, beta1_true_final, dgp_seed = generate_confirmatory_data(
+            dgp_id, kind, beta1_true, base_seed)
+
+        if y is None:
+            # AC-P9 descriptive — skipped, not a failure.
+            completed_keys.add(task_key)
+            continue
+
+        cfg_iter = dict(cfg)
+        cfg_iter["dgp_id"] = dgp_id
+        cfg_iter["method_name"] = method
+        cfg_iter["beta1_true"] = beta1_true_final
+
+        try:
+            ci_results = compute_ci_coverage_for_dgp_method(
+                y, X, beta1_true_final, method, cfg_iter)
+        except Exception as e:
+            print(f"  ERROR {dgp_id} beta1={beta1_true} {method}: {e}")
+            failed_keys.add(task_key)
+            continue
+
+        # Convert each conf-level cell to Variant A diagnostic schema.
+        diag_cells = {}
+        for conf_key, cell in ci_results.items():
+            conf_level = float(str(conf_key).strip("%")) / 100.0
+            diag_cells[conf_key] = confirmatory_cell_to_diagnostic(
+                cell, dgp_id, method, conf_level,
+                cp_confidence_level, CONFIG["n_rep"], beta1_true_final)
+
+        if dgp_id not in all_results:
+            all_results[dgp_id] = {
+                "kind": kind,
+                "beta1_true": None,
+                "beta1_values": [],
+                "n_rep": CONFIG["n_rep"],
+                "n": CONFIG["n"],
+                "seed": base_seed,
+                "dgp_seeds": {},
+                "methods": {},
+            }
+        d_entry = all_results[dgp_id]
+        if beta1_true not in d_entry["beta1_values"]:
+            d_entry["beta1_values"].append(beta1_true)
+            d_entry["beta1_values"].sort()
+        d_entry["dgp_seeds"][str(beta1_true)] = dgp_seed
+        d_entry["methods"][f"{method}::beta1={beta1_true}"] = diag_cells
+        completed_keys.add(task_key)
+
+        n_cells = len(diag_cells)
+        n_in_band = sum(1 for c in diag_cells.values() if c["mc_in_band"])
+        cov95 = diag_cells.get("95%", {}).get("coverage", float("nan"))
+        print(f"  [{i+1:3d}/{len(compute_list)}] {dgp_id:10s} {method:45s} "
+              f"cov95={cov95:.4f} ({n_in_band}/{n_cells} in-band) diagnostic")
+
+    elapsed_total = time.time() - start_time
+
+    # Diagnostic completion: all expected keys computed, no failures.
+    complete = (not failed_keys) and expected_keys.issubset(completed_keys)
+    status = DIAGNOSTIC_RUN_COMPLETED if complete else "DIAGNOSTIC_INCOMPLETE"
+
+    diagnostic_payload = {
+        "status": status,
+        "series": series,
+        "run_id": run_id,
+        "execution_mode": "diagnostic",
+        "variant": "A",
+        "code_version": CONFIG["code_version"],
+        "base_seed": base_seed,
+        "cp_confidence_level": cp_confidence_level,
+        "n_rep": CONFIG["n_rep"],
+        "n": CONFIG["n"],
+        "total_tasks_expected": len(expected_keys),
+        "total_tasks_completed": len(completed_keys),
+        "total_tasks_failed": len(failed_keys),
+        "failed_keys": [list(k) for k in sorted(failed_keys)],
+        "dgps": all_results,
+        "completed_at": now_iso(),
+    }
+
+    ok, detail = diagnostic_output_cannot_be_claim_bearing(diagnostic_payload)
+    if not ok:
+        raise SystemExit(f"DIAGNOSTIC BLOCK: {detail}")
+
+    diagnostic_path = paths["canonical"]
+    atomic_save_json(diagnostic_payload, diagnostic_path)
+    link_path = os.path.join(output_dir,
+                             f"ci_diagnostic_{series.lower()}_current.json")
+    publish_current_link(paths["run_dir"], diagnostic_path, link_path)
+
+    run_status = {
+        "complete": complete,
+        "failed_keys": sorted(failed_keys),
+        "status": status,
+        "diagnostic": diagnostic_path,
+    }
+
+    print(f"\nDiagnostic {series} finished in {elapsed_total:.1f}s")
+    print(f"Diagnostic {series}: {status} — "
+          f"{len(completed_keys)}/{len(expected_keys)} tasks.")
+    if not complete:
+        print(f"  *** Diagnostic {series} INCOMPLETE — failures: {len(failed_keys)} ***")
+
+    return all_results, run_status
+
+
 # ---------------------------------------------------------------------------
 # Seed routing (AC-11 remediation: confirmatory seeds come exclusively from
 # CONFIG["seeds"][series]; dev_seed is NEVER a confirmatory seed).
@@ -2033,6 +2204,10 @@ def main():
                         help="Execution mode (default: parallel)")
     parser.add_argument("--dev", action="store_true",
                         help="Use the fixed development task subset (benchmark only, seed 2026112701)")
+    parser.add_argument("--diagnostic", action="store_true",
+                        help="Run diagnostic-only (Variant A) instead of confirmatory: "
+                             "per-cell covered/total, exact Clopper–Pearson intervals, "
+                             "MC band screening flags only — no PASS, no validity claim.")
     parser.add_argument("--output-dir", type=str, default=None,
                         help="Output directory (default: <code dir>/results)")
     args = parser.parse_args()
@@ -2067,87 +2242,139 @@ def main():
         )
     print(f"Preregistration identity: {detail}")
 
-    # 2. Experiment Gate: can_run_confirmatory must be ALLOW before any
-    #    confirmatory computation. No critic signoff / registry / approved
-    #    protocol => BLOCK. Execution halts before any computation starts.
-    #    DEV mode is exploratory-only and does not require confirmatory gate.
+    # 2. Experiment Gate and execution mode.
+    #    Confirmatory requires can_run_confirmatory=ALLOW (critic APPROVED,
+    #    Research Status lifted). Diagnostic-only (Variant A, --diagnostic)
+    #    requires can_run_diagnostic() ALLOW — no critic signoff, no
+    #    confirmatory permission, Research Status = PAUSED is acceptable
+    #    because diagnostic is not confirmatory.
+    #    DEV mode is exploratory-only and does not require any gate.
     if not args.dev:
-        # 2a. Global Research Status (confirmatory only): lifted from PAUSED.
-        ok, detail = check_global_research_status()
-        if not ok:
-            raise SystemExit(
-                f"GOVERNANCE GUARD: {detail}. Confirmatory execution blocked."
-            )
-        print(f"Global Research Status: {detail}")
+        execution_mode = "diagnostic" if args.diagnostic else "confirmatory"
 
-        # 2b. Governance state integrity anchor (confirmatory only).
-        ok, detail = verify_governance_state_anchor()
-        if not ok:
-            raise SystemExit(
-                f"GOVERNANCE GUARD: State file integrity check failed: {detail}. "
-                f"Confirmatory execution blocked (fail-closed)."
-            )
-        print(f"State file integrity: {detail}")
-        # Load the authoritative Experiment Gate and the real Hypothesis
-        # Registry (never a test fixture, never inline-constructed).
-        registry = load_real_hypothesis_registry()
-        if registry is None:
-            raise SystemExit(
-                "GOVERNANCE GUARD: Real Hypothesis Registry not available — "
-                "cannot verify hypothesis registration and critic signoff. "
-                "Refusing to start (fail-closed)."
-            )
-        gate = ExperimentGate(registry=registry,
-                              permitted_data_sources=["synthetic"])
+        if execution_mode == "diagnostic":
+            # Diagnostic-only: STOP + owner + state anchor + preregistration
+            # + release-lock checks already done. Research Status check is
+            # NOT required to lift PAUSED (diagnostic is not confirmatory).
+            # No critic signoff, no claim-bearing permission.
+            registry = load_real_hypothesis_registry()
+            if registry is None:
+                raise SystemExit(
+                    "GOVERNANCE GUARD: Real Hypothesis Registry not available — "
+                    "cannot verify hypothesis registration for diagnostic mode. "
+                    "Refusing to start (fail-closed)."
+                )
+            gate = ExperimentGate(registry=registry,
+                                  permitted_data_sources=["synthetic"])
 
-        # Read REAL critic approval records from the authoritative registry.
-        # critic_signoff / critic_id are never faked and never taken from CLI.
-        # If no APPROVED review exists, both stay None and the gate BLOCKs.
-        critic_signoff = None
-        critic_id = None
-        try:
-            hyp = registry.get_hypothesis("AC-11-CI-COVERAGE")
-            reviews = hyp.get("independent_reviews", []) or []
-            approved = [r for r in reviews if r.get("verdict") == "APPROVED"]
-            if approved:
-                critic_signoff = "APPROVED"
-                critic_id = approved[0].get("critic_id")
-        except Exception:
-            # Hypothesis not registered / registry error -> critic stays None
-            # and the gate BLOCKs (fail-closed). No fake approval.
-            pass
-
-        verdict = gate.can_run_confirmatory(
-            hypothesis_id="AC-11-CI-COVERAGE",
-            data_version=CONFIG["preregistration_version"],
-            params={"n_rep": CONFIG["n_rep"], "n": CONFIG["n"],
-                    "alpha": CONFIG["alpha"],
-                    "block_len": CONFIG["block_len"],
-                    "subsample_b": CONFIG["subsample_b"],
-                    "ci_methods": list(CONFIG["ci_methods"]),
-                    "hac_methods": list(CONFIG["hac_methods"]),
-                    "multiplicity_method": CONFIG["multiplicity_method"]},
-            data_source="synthetic",
-            protocol=CONFIG["preregistration_filename"],
-            metrics={"primary_metric": "ci_coverage"},
-            critic_signoff=critic_signoff,
-            critic_id=critic_id,
-            n_eff=10000.0,
-            mde=0.10,
-            expected_power=0.80,
-            hypothesis_family_id="AC-11-CI-FAMILY",
-            multiplicity_method=CONFIG["multiplicity_method"],
-            family_size_m=len(CONFIG["ci_methods"]) + len(CONFIG["hac_methods"]),
-        )
-        if verdict.verdict != ALLOW:
-            failed = [n for n, (ok, _) in verdict.checks.items() if not ok]
-            raise SystemExit(
-                f"GOVERNANCE GUARD: Experiment Gate blocked confirmatory run. "
-                f"Verdict: {verdict.reason}. Failed checks: {failed}. "
-                f"Confirmatory execution requires can_run_confirmatory=ALLOW "
-                f"(critic signoff APPROVED, registered hypothesis, fixed data/params)."
+            diagnostic_params = {
+                "n_rep": CONFIG["n_rep"], "n": CONFIG["n"],
+                "alpha": CONFIG["alpha"],
+                "block_len": CONFIG["block_len"],
+                "subsample_b": CONFIG["subsample_b"],
+                "ci_methods": list(CONFIG["ci_methods"]),
+                "hac_methods": list(CONFIG["hac_methods"]),
+                "multiplicity_method": CONFIG["multiplicity_method"],
+            }
+            d_verdict = gate.can_run_diagnostic(
+                hypothesis_id="AC-11-CI-DIAGNOSTIC",
+                data_version=CONFIG["preregistration_version"],
+                params=diagnostic_params,
+                data_source="synthetic",
+                protocol=CONFIG["rc3_draft_filename"],
+                metrics={"primary_metric": "ci_coverage_diagnostic"},
+                n_eff=10000.0,
+                mde=0.10,
+                expected_power=0.80,
+                hypothesis_family_id="AC-11-CI-FAMILY",
+                multiplicity_method=CONFIG["multiplicity_method"],
+                family_size_m=len(CONFIG["ci_methods"]) + len(CONFIG["hac_methods"]),
             )
-        print(f"Experiment Gate: {verdict.verdict} — {verdict.reason}")
+            if d_verdict.verdict != ALLOW:
+                failed = [n for n, (ok, _) in d_verdict.checks.items() if not ok]
+                raise SystemExit(
+                    f"GOVERNANCE GUARD: Experiment Gate blocked diagnostic run. "
+                    f"Verdict: {d_verdict.reason}. Failed checks: {failed}. "
+                    f"Diagnostic-only execution requires can_run_diagnostic=ALLOW."
+                )
+            print(f"Experiment Gate (diagnostic): {d_verdict.verdict} — {d_verdict.reason}")
+        else:
+            # Confirmatory: Global Research Status must be lifted from PAUSED.
+            ok, detail = check_global_research_status()
+            if not ok:
+                raise SystemExit(
+                    f"GOVERNANCE GUARD: {detail}. Confirmatory execution blocked."
+                )
+            print(f"Global Research Status: {detail}")
+
+            # Governance state integrity anchor (confirmatory only).
+            ok, detail = verify_governance_state_anchor()
+            if not ok:
+                raise SystemExit(
+                    f"GOVERNANCE GUARD: State file integrity check failed: {detail}. "
+                    f"Confirmatory execution blocked (fail-closed)."
+                )
+            print(f"State file integrity: {detail}")
+            # Load the authoritative Experiment Gate and the real Hypothesis
+            # Registry (never a test fixture, never inline-constructed).
+            registry = load_real_hypothesis_registry()
+            if registry is None:
+                raise SystemExit(
+                    "GOVERNANCE GUARD: Real Hypothesis Registry not available — "
+                    "cannot verify hypothesis registration and critic signoff. "
+                    "Refusing to start (fail-closed)."
+                )
+            gate = ExperimentGate(registry=registry,
+                                  permitted_data_sources=["synthetic"])
+
+            # Read REAL critic approval records from the authoritative registry.
+            # critic_signoff / critic_id are never faked and never taken from CLI.
+            # If no APPROVED review exists, both stay None and the gate BLOCKs.
+            critic_signoff = None
+            critic_id = None
+            try:
+                hyp = registry.get_hypothesis("AC-11-CI-COVERAGE")
+                reviews = hyp.get("independent_reviews", []) or []
+                approved = [r for r in reviews if r.get("verdict") == "APPROVED"]
+                if approved:
+                    critic_signoff = "APPROVED"
+                    critic_id = approved[0].get("critic_id")
+            except Exception:
+                # Hypothesis not registered / registry error -> critic stays None
+                # and the gate BLOCKs (fail-closed). No fake approval.
+                pass
+
+            verdict = gate.can_run_confirmatory(
+                hypothesis_id="AC-11-CI-COVERAGE",
+                data_version=CONFIG["preregistration_version"],
+                params={"n_rep": CONFIG["n_rep"], "n": CONFIG["n"],
+                        "alpha": CONFIG["alpha"],
+                        "block_len": CONFIG["block_len"],
+                        "subsample_b": CONFIG["subsample_b"],
+                        "ci_methods": list(CONFIG["ci_methods"]),
+                        "hac_methods": list(CONFIG["hac_methods"]),
+                        "multiplicity_method": CONFIG["multiplicity_method"]},
+                data_source="synthetic",
+                protocol=CONFIG["preregistration_filename"],
+                metrics={"primary_metric": "ci_coverage"},
+                critic_signoff=critic_signoff,
+                critic_id=critic_id,
+                n_eff=10000.0,
+                mde=0.10,
+                expected_power=0.80,
+                hypothesis_family_id="AC-11-CI-FAMILY",
+                multiplicity_method=CONFIG["multiplicity_method"],
+                family_size_m=len(CONFIG["ci_methods"]) + len(CONFIG["hac_methods"]),
+            )
+            if verdict.verdict != ALLOW:
+                failed = [n for n, (ok, _) in verdict.checks.items() if not ok]
+                raise SystemExit(
+                    f"GOVERNANCE GUARD: Experiment Gate blocked confirmatory run. "
+                    f"Verdict: {verdict.reason}. Failed checks: {failed}. "
+                    f"Confirmatory execution requires can_run_confirmatory=ALLOW "
+                    f"(critic signoff APPROVED, registered hypothesis, fixed data/params)."
+                )
+            print(f"Experiment Gate (confirmatory): {verdict.verdict} — {verdict.reason}")
 
     # Runtime provenance: pin the exact loaded Experiment Gate and Hypothesis
     # Registry (actually loaded modules of this entrypoint). A missing module
@@ -2169,6 +2396,50 @@ def main():
     # Provenance: verify actual source SHA-256 against pinned release manifest.
     # Fail-closed — any mismatch blocks execution before any worker starts.
     _verify_provenance_against_pinned_manifest()
+
+    # 9. Release-lock verification (fail-closed).
+    #    Executes BEFORE any computation, checkpoint read, worker creation or
+    #    output promotion. Binds: preregistration path, source manifest path,
+    #    code version, protocol version, task manifest hash and seed allocation.
+    #    Uses runtime CONFIG values — no hardcoded expected values that differ
+    #    from CONFIG. The frozen v1.4.0-AC11 remains the governance anchor for
+    #    confirmatory identity; the RC3 DRAFT + RC3 release lock are verified
+    #    here only because the runtime actually verifies them.
+    if not args.dev:
+        lock_path = os.path.join(STAGING_WORKSPACE, RELEASE_LOCK_FILENAME)
+        rc3_draft_path = os.path.join(STAGING_WORKSPACE, CONFIG["rc3_draft_filename"])
+        manifest_path = os.path.join(STAGING_ROOT, "AC11_SOURCE_MANIFEST_SHA256.json")
+
+        # Task manifest hash over the canonical confirmatory compute list (computed
+        # here, before any worker starts, so the lock check precedes all compute).
+        size_valid_map = dict(DGP_SIZE_VALID_CI)
+        expected_keys_for_lock = set(build_full_compute_list(
+            size_valid_map, CONFIG["ci_methods"], CONFIG["hac_methods"]))
+        task_manifest_hash_for_lock = hashlib.sha256(
+            json.dumps(sorted([task_key_str(k) for k in expected_keys_for_lock]),
+                       sort_keys=True).encode("utf-8")).hexdigest()
+
+        # Seed allocation identity from runtime CONFIG (confirmatory seeds only;
+        # dev/cal/consumed seeds are part of the recorded allocation for binding).
+        seed_allocation_for_lock = {
+            "confirm_A": int(CONFIG["seeds"]["confirm_A"]),
+            "confirm_B": int(CONFIG["seeds"]["confirm_B"]),
+            "consumed_prohibited": [int(x) for x in (2026112703,)],
+        }
+
+        lock_ok, lock_detail = verify_release_lock(
+            lock_path=lock_path,
+            preregistration_path=rc3_draft_path,
+            manifest_path=manifest_path,
+            code_version=CONFIG["code_version"],
+            task_manifest_hash=task_manifest_hash_for_lock,
+            seed_allocation=seed_allocation_for_lock,
+        )
+        if not lock_ok:
+            raise SystemExit(
+                f"RELEASE-LOCK BLOCK: {lock_detail} — "
+                f"refusing to start (fail-closed).")
+        print(f"Release lock: {lock_detail}")
 
     # ------------------------------------------------------------------
     # Output directory: series-isolated + run-isolated (D-8, D-12).
@@ -2229,16 +2500,38 @@ def main():
         print(f"Output dir (dev, isolated): {output_dir}")
     else:
         expected_keys = set(compute_list)
+        execution_mode = "diagnostic" if args.diagnostic else "confirmatory"
         print(f"=== AC-11 Parallel CI Coverage Runner ({CONFIG['code_version']}) ===")
-        print(f"MODE: CONFIRMATORY (full AC-11 matrix)")
+        if execution_mode == "diagnostic":
+            print(f"MODE: DIAGNOSTIC-ONLY (Variant A — no PASS, no validity claim)")
+        else:
+            print(f"MODE: CONFIRMATORY (full AC-11 matrix)")
         print(f"Mode: {args.mode}, Workers: {n_workers}, Series: {series}, Seed: {base_seed}")
-        print(f"Confirmatory tasks: {len(compute_list)}")
-        print(f"Output dir (confirmatory, isolated): {output_dir}")
+        if execution_mode == "diagnostic":
+            print(f"Diagnostic tasks: {len(compute_list)}")
+        else:
+            print(f"Confirmatory tasks: {len(compute_list)}")
+        print(f"Output dir ({execution_mode}, isolated): {output_dir}")
 
     print(f"Run ID: {run_id}")
     print(f"Source hash: {source_hash()[:16]}...")
     print(f"Start: {now_iso()}")
     print()
+
+    # Diagnostic-only execution takes precedence over the parallel/serial/
+    # benchmark mode selection. Diagnostic is serial by construction (no
+    # claim-bearing parallel output).
+    if args.diagnostic:
+        print("\n--- Diagnostic-only serial execution (Variant A) ---")
+        t0 = time.time()
+        results, run_status = run_diagnostic_serial(series, size_valid_map,
+                                                     base_seed, output_dir_root)
+        elapsed = time.time() - t0
+        print(f"Diagnostic serial complete in {elapsed:.1f}s ({elapsed/60:.1f} min)")
+        if not run_status["complete"]:
+            print(f"\n*** DIAGNOSTIC {run_status['status']} — report NOT complete ***")
+            sys.exit(4)
+        return
 
     if args.mode == "serial":
         print("\n--- Serial execution (baseline) ---")

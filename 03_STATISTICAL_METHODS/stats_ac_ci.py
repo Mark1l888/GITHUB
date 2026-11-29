@@ -240,6 +240,82 @@ def _coverage_pass(coverage, nominal, n_rep):
 
 
 # ---------------------------------------------------------------------------
+# Exact (Clopper–Pearson) binomial confidence interval — Diagnostic-only
+# ---------------------------------------------------------------------------
+
+def clopper_pearson_interval(x: int, n: int, confidence: float = 0.95):
+    """Exact (Clopper–Pearson) two-sided confidence interval for a binomial proportion.
+
+    Computes the exact binomial (Clopper–Pearson) CI for p = x / n using the
+    beta-distribution quantile relationship:
+
+        lower = Beta(alpha/2; x, n - x + 1)   (0 if x == 0)
+        upper = Beta(1 - alpha/2; x + 1, n - x) (1 if x == n)
+
+    where alpha = 1 - confidence. This is exact (no normal approximation) and
+    is appropriate for per-cell coverage proportions in diagnostic-only mode.
+
+    Parameters
+    ----------
+    x : int
+        Number of successes (covered replications).
+    n : int
+        Total number of trials (total replications).
+    confidence : float
+        Confidence level for the interval. Must be in (0, 1).
+        The AC-11 diagnostic mode fixes this at 0.95 (95%).
+
+    Returns
+    -------
+    (lo, hi) : tuple[float, float]
+        Exact Clopper–Pearson confidence interval bounds for p = x / n.
+
+    Raises
+    ------
+    ValueError
+        If x or n are invalid, or confidence is not in (0, 1).
+    """
+    if not isinstance(x, (int, np.integer)) or not isinstance(n, (int, np.integer)):
+        raise ValueError("clopper_pearson_interval: x and n must be integers")
+    if x < 0 or n <= 0 or x > n:
+        raise ValueError(
+            f"clopper_pearson_interval: invalid x={x}, n={n} (require 0 <= x <= n, n > 0)")
+    if not (0.0 < float(confidence) < 1.0):
+        raise ValueError(
+            f"clopper_pearson_interval: confidence must be in (0, 1), got {confidence!r}")
+
+    alpha = 1.0 - float(confidence)
+
+    if x == 0:
+        lo = 0.0
+    else:
+        lo = float(_stats.beta.ppf(alpha / 2.0, x, n - x + 1))
+    if x == n:
+        hi = 1.0
+    else:
+        hi = float(_stats.beta.ppf(1.0 - alpha / 2.0, x + 1, n - x))
+
+    # Guard against tiny floating-point excursions outside [0, 1].
+    lo = max(0.0, min(1.0, lo))
+    hi = max(0.0, min(1.0, hi))
+    return lo, hi
+
+
+def mc_band_screening_flag(coverage: float, nominal: float, n_rep: int):
+    """Monte-Carlo in-band / out-of-band screening flag (diagnostic only).
+
+    Returns (in_band: bool, mc_lo: float, mc_hi: float). The band is the
+    fixed preregistration MC CI around nominal at n_rep replications
+    (DEFECT-005: fixed n_rep, not n_valid). Under Variant A (diagnostic-only)
+    this is a screening flag ONLY — never a PASS, never an equivalence claim,
+    never a validity statement.
+    """
+    mc_lo, mc_hi, _ = _mc_ci_coverage(nominal, n_rep)
+    in_band = bool(mc_lo <= coverage <= mc_hi)
+    return in_band, float(mc_lo), float(mc_hi)
+
+
+# ---------------------------------------------------------------------------
 # Core bootstrap slope computation helper
 # ---------------------------------------------------------------------------
 

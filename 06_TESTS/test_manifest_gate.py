@@ -26,6 +26,27 @@ def check(name, condition, detail=""):
 # DEFECT-015: SHA-256 manifest consistency
 # ===========================================================================
 
+def _resolve_manifest_file(fname):
+    """Resolve the actual file path for a manifest entry.
+
+    Staging modules live under CODE_DIR. External runtime modules (Experiment
+    Gate, Hypothesis Registry) are loaded from research_platform by file path,
+    so their manifest keys are path-relative (e.g.
+    "experiment_engine/experiment_gate.py") and must be resolved against
+    research_platform, not CODE_DIR.
+    """
+    fp_staging = os.path.join(CODE_DIR, fname)
+    if os.path.exists(fp_staging):
+        return fp_staging
+    # External module: resolve under research_platform/experiment_engine.
+    RP_ROOT = os.path.abspath(
+        os.path.join(CODE_DIR, "..", "..", "research_platform"))
+    fp_rp = os.path.join(RP_ROOT, fname)
+    if os.path.exists(fp_rp):
+        return fp_rp
+    return None
+
+
 def test_manifest_matches_actual_files():
     """SHA256_MANIFEST.json must match the actual content of each source file."""
     manifest_path = os.path.join(CODE_DIR, "SHA256_MANIFEST.json")
@@ -37,8 +58,8 @@ def test_manifest_matches_actual_files():
     manifest_hash = manifest.pop("_manifest_hash", None)
 
     for fname, recorded_hash in manifest.items():
-        fp = os.path.join(CODE_DIR, fname)
-        assert os.path.exists(fp), f"Manifest lists {fname} but file missing"
+        fp = _resolve_manifest_file(fname)
+        assert fp is not None, f"Manifest lists {fname} but file missing"
         with open(fp, "rb") as fh:
             actual = hashlib.sha256(fh.read()).hexdigest()
         check(f"DEFECT-015: {fname} hash matches manifest",
@@ -148,7 +169,7 @@ def test_experiment_gate_imported_in_runners():
 def test_experiment_gate_module_loadable():
     """ExperimentGate module file must exist and be loadable by file path."""
     gate_path = os.path.abspath(
-        os.path.join(CODE_DIR, "..", "..", "..",
+        os.path.join(CODE_DIR, "..", "..",
                      "research_platform", "experiment_engine", "experiment_gate.py")
     )
     available = os.path.exists(gate_path)
@@ -173,7 +194,7 @@ def test_experiment_gate_blocks_without_approval():
     """ExperimentGate.can_run_confirmatory must BLOCK when critic_signoff is
     not APPROVED (no self-approval allowed)."""
     gate_path = os.path.abspath(
-        os.path.join(CODE_DIR, "..", "..", "..",
+        os.path.join(CODE_DIR, "..", "..",
                      "research_platform", "experiment_engine", "experiment_gate.py")
     )
     if not os.path.exists(gate_path):
