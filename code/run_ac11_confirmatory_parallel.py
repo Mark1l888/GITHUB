@@ -2472,13 +2472,16 @@ def main():
     dev_mode = args.dev
     size_valid_map = dict(DGP_SIZE_VALID_CI)
 
-    # Seed routing: confirmatory series seeds come exclusively from
-    # CONFIG["seeds"][series]; dev_seed is NEVER a confirmatory seed.
-    # --seed in confirmatory is accepted only if it exactly matches the
-    # approved series seed, otherwise execution is blocked before any worker
-    # starts.
+    # Seed routing:
+    #   - dev: CONFIG['dev_seed'] only.
+    #   - diagnostic (Variant A): NEVER read CONFIG['seeds'][series] or dev_seed;
+    #     the validated diagnostic allocation supplies the base seed inside
+    #     run_diagnostic_serial. base_seed is intentionally left None here.
+    #   - confirmatory: CONFIG['seeds'][series] only; --seed must match exactly.
     if dev_mode:
         base_seed = resolve_dev_base_seed(args.seed, CONFIG)
+    elif execution_mode == "diagnostic":
+        base_seed = None  # diagnostic seed comes exclusively from the allocation
     else:
         base_seed = resolve_confirmatory_base_seed(series, args.seed, CONFIG)
 
