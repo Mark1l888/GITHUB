@@ -91,15 +91,27 @@ def dgp_AC_N1_iid(n, R, beta1=0.0, beta0=0.0, sigma=1.0, seed=None):
 
 
 def dgp_AC_N2_ar1_errors(n, R, beta1=0.0, beta0=0.0, rho=0.5, sigma=1.0, seed=None):
-    """AC-N2: AR(1) errors, rho=0.5.
+    """AC-N2: AR(1) errors, rho=0.5, stationary unit unconditional variance.
+
+    Model: eps_t = rho*eps_{t-1} + sigma*sqrt(1-rho^2)*z_t, z_t ~ N(0,1).
+    For a stationary AR(1) with innovation SD sigma*sqrt(1-rho^2), the
+    unconditional (stationary) SD of eps_t is exactly sigma:
+
+        Var(eps) = sd_innov^2 / (1 - rho^2)
+                 = sigma^2 * (1 - rho^2) / (1 - rho^2)
+                 = sigma^2.
+
+    Hence the stationary initial draw eps_0 must have SD sigma (NOT
+    sigma / sqrt(1-rho^2), which would over-disperse the initial condition
+    by a factor 1/sqrt(1-rho^2) and break the claimed stationary model).
+
     x ~ iid N(0,1); eps ~ AR(1) rho, stationary unit unconditional variance.
-    eps_t = rho*eps_{t-1} + sigma*sqrt(1-rho^2)*z_t.
     """
     rng = _make_rng(seed)
     x = rng.standard_normal((R, n))
     sd_innov = sigma * np.sqrt(max(1e-12, 1.0 - rho ** 2))
     innov_e = rng.standard_normal((R, n))
-    init = rng.standard_normal(R) * sigma / np.sqrt(max(1e-12, 1.0 - rho ** 2))
+    init = rng.standard_normal(R) * sigma
     eps = _ar1_vectorized(n, R, rho, innov_e * sd_innov, init)
     y = beta0 + beta1 * x + eps
     return y, _make_X(n, R, x)

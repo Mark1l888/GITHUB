@@ -1,4 +1,4 @@
-"""
+﻿"""
 Focused tests for the separate Diagnostic-only authorization path
 (ExperimentGate.can_run_diagnostic).
 
@@ -17,13 +17,20 @@ import os
 import tempfile
 
 CODE_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "code"))
-GATE_DIR = os.path.abspath(
-    os.path.join(CODE_DIR, "..", "..",
-                 "research_platform", "experiment_engine"))
 if CODE_DIR not in sys.path:
     sys.path.insert(0, CODE_DIR)
+
+# Unified HYBRID root resolution (RC4 path-remediation): resolve research_platform
+# via ac11_runner_common.hybrid_root() instead of a hardcoded number of ".."
+# transitions. Works identically in GITHUB and RC staging layouts.
+import ac11_runner_common  # noqa: E402
+HYBRID_ROOT = ac11_runner_common.hybrid_root()
+GATE_DIR = os.path.dirname(ac11_runner_common.gate_path())
+REGISTRY_DIR = os.path.dirname(ac11_runner_common.registry_path())
 if GATE_DIR not in sys.path:
     sys.path.insert(0, GATE_DIR)
+if REGISTRY_DIR not in sys.path:
+    sys.path.insert(0, REGISTRY_DIR)
 
 from experiment_gate import ExperimentGate, ALLOW, BLOCK  # noqa: E402
 from hypothesis_registry import HypothesisRegistry  # noqa: E402
@@ -84,7 +91,7 @@ def test_diagnostic_registered_allows():
                     "block_len": 11, "subsample_b": 6,
                     "multiplicity_method": "none"},
             data_source="synthetic",
-            protocol="AC11_PREREGISTRATION_V1_4_1_RC3_DRAFT.md",
+            protocol="AC11_PREREGISTRATION_V1_4_1_RC4_DRAFT.md",
             metrics={"primary_metric": "ci_coverage_diagnostic"},
         )
         check("Diagnostic: registered protocol -> ALLOW",
@@ -107,7 +114,7 @@ def test_diagnostic_missing_registry_blocks():
         data_version="v1.4.0-AC11",
         params={"n_rep": 10000},
         data_source="synthetic",
-        protocol="AC11_PREREGISTRATION_V1_4_1_RC3_DRAFT.md",
+        protocol="AC11_PREREGISTRATION_V1_4_1_RC4_DRAFT.md",
         metrics={"primary_metric": "ci_coverage_diagnostic"},
     )
     check("Diagnostic: missing registry -> BLOCK",
@@ -129,7 +136,7 @@ def test_diagnostic_unregistered_hypothesis_blocks():
             data_version="v1.4.0-AC11",
             params={"n_rep": 10000},
             data_source="synthetic",
-            protocol="AC11_PREREGISTRATION_V1_4_1_RC3_DRAFT.md",
+            protocol="AC11_PREREGISTRATION_V1_4_1_RC4_DRAFT.md",
             metrics={"primary_metric": "ci_coverage_diagnostic"},
         )
         check("Diagnostic: unregistered hypothesis -> BLOCK",
@@ -151,7 +158,7 @@ def test_diagnostic_non_synthetic_source_blocks():
             data_version="v1.4.0-AC11",
             params={"n_rep": 10000},
             data_source="holdout",  # not permitted, also holdout
-            protocol="AC11_PREREGISTRATION_V1_4_1_RC3_DRAFT.md",
+            protocol="AC11_PREREGISTRATION_V1_4_1_RC4_DRAFT.md",
             metrics={"primary_metric": "ci_coverage_diagnostic"},
         )
         check("Diagnostic: non-synthetic source -> BLOCK",
@@ -173,7 +180,7 @@ def test_diagnostic_empty_params_blocks():
             data_version="v1.4.0-AC11",
             params={},  # empty
             data_source="synthetic",
-            protocol="AC11_PREREGISTRATION_V1_4_1_RC3_DRAFT.md",
+            protocol="AC11_PREREGISTRATION_V1_4_1_RC4_DRAFT.md",
             metrics={"primary_metric": "ci_coverage_diagnostic"},
         )
         check("Diagnostic: empty params -> BLOCK",
@@ -197,7 +204,7 @@ def test_diagnostic_allow_no_confirmatory_permission():
                     "block_len": 11, "subsample_b": 6,
                     "multiplicity_method": "none"},
             data_source="synthetic",
-            protocol="AC11_PREREGISTRATION_V1_4_1_RC3_DRAFT.md",
+            protocol="AC11_PREREGISTRATION_V1_4_1_RC4_DRAFT.md",
             metrics={"primary_metric": "ci_coverage_diagnostic"},
         )
         check("Diagnostic: ALLOW verdict", d_verdict.verdict == ALLOW,

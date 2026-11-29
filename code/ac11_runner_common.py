@@ -38,6 +38,145 @@ from pathlib import Path
 import numpy as np
 
 # ---------------------------------------------------------------------------
+# Unified HYBRID root resolution (RC4 path-remediation).
+#
+# Two directory layouts must be supported with ONE resolved absolute path:
+#   * GITHUB:          <root>/GITHUB/code/ac11_runner_common.py
+#   * RC staging:      <root>/research_staging/AC11_AUTONOMOUS_RELEASE_v1.4.1-rcX/code/ac11_runner_common.py
+# In both cases research_platform, user_data and other shared HYBRID resources
+# live directly under <root> (here <root> == D:\ft_userdata).
+#
+# Resolution order:
+#   1. Explicit HYBRID_ROOT environment variable (validated against markers).
+#   2. Walk up from this module's code directory; the first ancestor that
+#      contains research_platform/experiment_engine/experiment_gate.py is the
+#      root. Must be unambiguous; otherwise fail-closed.
+# The resolved root is used for Experiment Gate, Hypothesis Registry, STOP
+# file and governance state — never a hardcoded number of ".." transitions.
+# ---------------------------------------------------------------------------
+
+def _code_dir():
+    return os.path.dirname(os.path.abspath(__file__))
+
+
+def _project_root():
+    """Project root (parent of the code dir): preregistration, release lock
+    and source manifest live here. One level up from code for BOTH layouts."""
+    return os.path.dirname(_code_dir())
+
+
+def _is_ancestor(ancestor, child):
+    ancestor = os.path.abspath(ancestor)
+    child = os.path.abspath(child)
+    return child == ancestor or child.startswith(ancestor + os.sep)
+
+
+def resolve_hybrid_root():
+    """Resolve the HYBRID root directory.
+
+    Fail-closed: explicit HYBRID_ROOT must contain the gate marker; auto
+    discovery requires exactly one unambiguous ancestor containing
+    research_platform/experiment_engine/experiment_gate.py; the root must be
+    an ancestor of the code directory.
+    """
+    env_root = os.environ.get("HYBRID_ROOT")
+
+    if env_root:
+        root = os.path.abspath(env_root)
+        gate_marker = os.path.join(root, "research_platform", "experiment_engine", "experiment_gate.py")
+        if not os.path.exists(gate_marker):
+            raise SystemExit(
+                "HYBRID_ROOT path resolution fail-closed: "
+                f"HYBRID_ROOT={env_root!r} resolved to {root}, but the required "
+                f"gate marker is missing: {gate_marker}"
+            )
+        code_dir = _code_dir()
+        if not _is_ancestor(root, code_dir):
+            raise SystemExit(
+                "HYBRID_ROOT path resolution fail-closed: "
+                f"HYBRID_ROOT={root!r} is not an ancestor of the code dir "
+                f"{code_dir!r}"
+            )
+        return root
+
+    # Auto-discovery: walk up from the code directory collecting ancestors.
+    candidates = []
+    d = _code_dir()
+    seen = set()
+    while True:
+        if d not in seen:
+            candidates.append(d)
+            seen.add(d)
+        parent = os.path.dirname(d)
+        if parent == d:
+            break
+        d = parent
+
+    matches = []
+    for root in candidates:
+        gate_marker = os.path.join(root, "research_platform", "experiment_engine", "experiment_gate.py")
+        if os.path.exists(gate_marker):
+            matches.append(root)
+
+    if len(matches) == 0:
+        raise SystemExit(
+            "HYBRID root path resolution fail-closed: no ancestor of the code "
+            f"directory {_code_dir()!r} contains the required gate marker "
+            "research_platform/experiment_engine/experiment_gate.py"
+        )
+    if len(matches) > 1:
+        raise SystemExit(
+            "HYBRID root path resolution fail-closed: ambiguous root — "
+            f"multiple candidates contain the gate marker: {matches}"
+        )
+
+    root = matches[0]
+    if not _is_ancestor(root, _code_dir()):
+        raise SystemExit(
+            "HYBRID root path resolution fail-closed: resolved root "
+            f"{root!r} is not an ancestor of the code dir {_code_dir()!r}"
+        )
+    return root
+
+
+_HYBRID_ROOT_CACHE = None
+
+
+def hybrid_root():
+    """Cached resolved HYBRID root (fail-closed at first resolution)."""
+    global _HYBRID_ROOT_CACHE
+    if _HYBRID_ROOT_CACHE is None:
+        _HYBRID_ROOT_CACHE = resolve_hybrid_root()
+    return _HYBRID_ROOT_CACHE
+
+
+def reset_hybrid_root_cache():
+    """For tests only: clear the cached root so re-resolution is forced."""
+    global _HYBRID_ROOT_CACHE
+    _HYBRID_ROOT_CACHE = None
+
+
+def gate_path():
+    """Absolute path to the authoritative Experiment Gate module."""
+    return os.path.join(hybrid_root(), "research_platform", "experiment_engine", "experiment_gate.py")
+
+
+def registry_path():
+    """Absolute path to the authoritative Hypothesis Registry module."""
+    return os.path.join(hybrid_root(), "research_platform", "experiment_engine", "hypothesis_registry.py")
+
+
+def stop_path():
+    """Absolute path to the autonomous STOP file."""
+    return os.path.join(hybrid_root(), "user_data", "autonomous_stop.txt")
+
+
+def governance_state_path():
+    """Absolute path to the exploratory_only state file."""
+    return os.path.join(hybrid_root(), "user_data", "exploratory_only_state.json")
+
+
+# ---------------------------------------------------------------------------
 # Preregistration identity (pinned, frozen v1.4.0-AC11).
 #
 # The frozen, approved preregistration is v1.4.0-AC11
@@ -75,8 +214,8 @@ PREREGISTRATION_PINNED_SHA256 = (
 # verify_release_lock() below — fail-closed: any mismatch BLOCKS.
 # ---------------------------------------------------------------------------
 RELEASE_LOCK_FILENAME = "AC11_RELEASE_LOCK.json"
-RELEASE_LOCK_VERSION = "v1.4.1-rc3"
-RELEASE_LOCK_PROTOCOL = "v1.4.1-RC3-DRAFT"
+RELEASE_LOCK_VERSION = "v1.4.1-rc4"
+RELEASE_LOCK_PROTOCOL = "v1.4.1-RC4-DRAFT"
 
 # ---------------------------------------------------------------------------
 # Authoritative governance state (read-only, fail-closed).
@@ -87,10 +226,7 @@ RELEASE_LOCK_PROTOCOL = "v1.4.1-RC3-DRAFT"
 # Fail-closed: if the state file is absent, unreadable, invalid JSON, or
 # contradictory, execution is BLOCKED.
 # ---------------------------------------------------------------------------
-GOVERNANCE_STATE_PATH = os.path.abspath(
-    os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..",
-                 "user_data", "exploratory_only_state.json")
-)
+GOVERNANCE_STATE_PATH = governance_state_path()
 GOVERNANCE_STATE_ANCHOR_PATH = GOVERNANCE_STATE_PATH + ".sha256"
 
 # ---------------------------------------------------------------------------
@@ -930,6 +1066,39 @@ def verify_release_lock(lock_path, preregistration_path, manifest_path,
 
 
 # ---------------------------------------------------------------------------
+# Diagnostic-only seed policy — FAIL-CLOSED, no allocation created by RC4.
+#
+# Diagnostic execution MUST NOT consume confirmatory series seeds
+# (confirm_A=555774268, confirm_B=2026112704) and MUST NOT silently fall back
+# to the dev seed (2026112701) or any consumed/prohibited seed. No dedicated
+# diagnostic seed allocation has been approved by the owner. Therefore every
+# diagnostic entrypoint is fail-closed: it raises SystemExit BEFORE any data is
+# generated. Creating a diagnostic seed allocation without separate owner
+# authorization is explicitly out of scope (preregistration §7 / §11.4).
+# ---------------------------------------------------------------------------
+
+_DIAGNOSTIC_FORBIDDEN_SEEDS = frozenset({
+    555774268,   # confirmatory Series A
+    2026112704,  # confirmatory Series B
+    2026112701,  # dev/calibration — never diagnostic
+    2026112703,  # consumed/prohibited
+})
+
+
+def block_diagnostic_no_allocation():
+    """Unconditionally block diagnostic execution (fail-closed).
+
+    No diagnostic seed allocation is approved. Raises SystemExit before any
+    data generation; neither confirmatory seeds nor the dev seed may be used.
+    """
+    raise SystemExit(
+        "DIAGNOSTIC BLOCK (fail-closed): no owner-approved diagnostic seed "
+        "allocation exists. Diagnostic-only execution is unavailable; "
+        "confirmatory/dev seeds must not be repurposed."
+    )
+
+
+# ---------------------------------------------------------------------------
 # Diagnostic-only (Variant A) — result schema and status behavior
 # ---------------------------------------------------------------------------
 
@@ -1106,15 +1275,12 @@ def load_real_experiment_gate():
 
     The gate module is NEVER constructed inline or from a test fixture.
     """
-    gate_path = os.path.abspath(
-        os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..",
-                     "research_platform", "experiment_engine", "experiment_gate.py")
-    )
-    if not os.path.exists(gate_path):
-        return None, f"gate module not found at {gate_path}"
+    gp = gate_path()
+    if not os.path.exists(gp):
+        return None, f"gate module not found at {gp}"
     try:
         import importlib.util
-        spec = importlib.util.spec_from_file_location("ac11_experiment_gate", gate_path)
+        spec = importlib.util.spec_from_file_location("ac11_experiment_gate", gp)
         mod = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(mod)
         return mod.ExperimentGate, True
@@ -1129,13 +1295,9 @@ def load_real_hypothesis_registry():
     Does NOT create a fake/test registry.
     """
     registry_paths = [
+        registry_path(),
         os.path.abspath(
-            os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..",
-                         "research_platform", "experiment_engine", "hypothesis_registry.py")
-        ),
-        os.path.abspath(
-            os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..",
-                         "research_hyp", "registry.py")
+            os.path.join(_project_root(), "research_hyp", "registry.py")
         ),
     ]
     for rp in registry_paths:
@@ -1169,39 +1331,28 @@ def get_runtime_provenance():
 
     provenance = {}
 
-    # Experiment Gate
-    gate_path = os.path.abspath(
-        os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..",
-                     "research_platform", "experiment_engine", "experiment_gate.py")
-    )
-    if os.path.exists(gate_path):
-        with open(gate_path, "rb") as f:
+    # Experiment Gate (single canonical path via unified root)
+    gp = gate_path()
+    if os.path.exists(gp):
+        with open(gp, "rb") as f:
             provenance["experiment_gate"] = {
-                "file": gate_path,
+                "file": gp,
                 "sha256": hashlib.sha256(f.read()).hexdigest()
             }
     else:
-        provenance["experiment_gate"] = {"file": gate_path, "sha256": None, "missing": True}
+        provenance["experiment_gate"] = {"file": gp, "sha256": None, "missing": True}
 
     # Hypothesis Registry (try both locations)
-    registry_path = None
-    for rp in [
-        os.path.abspath(
-            os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..",
-                         "research_platform", "experiment_engine", "hypothesis_registry.py")
-        ),
-        os.path.abspath(
-            os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..",
-                         "research_hyp", "registry.py")
-        ),
-    ]:
+    found_registry = None
+    for rp in [registry_path(),
+               os.path.abspath(os.path.join(_project_root(), "research_hyp", "registry.py"))]:
         if os.path.exists(rp):
-            registry_path = rp
+            found_registry = rp
             break
-    if registry_path:
-        with open(registry_path, "rb") as f:
+    if found_registry:
+        with open(found_registry, "rb") as f:
             provenance["hypothesis_registry"] = {
-                "file": registry_path,
+                "file": found_registry,
                 "sha256": hashlib.sha256(f.read()).hexdigest()
             }
     else:
@@ -1284,8 +1435,11 @@ def verify_runtime_provenance_against_manifest():
                 f"PROVENANCE BLOCK: module {mod_name} has no real file: {mod_file!r}"
             )
         actual_sha = hashlib.sha256(open(mod_file, "rb").read()).hexdigest()
-        # Try module name as key first, then absolute path
+        # Try bare module name, then filename key (make_manifest.py writes
+        # "dgp_ac.py" style keys), then absolute path as a legacy fallback.
         pinned_key = mod_name
+        if pinned_key not in pinned:
+            pinned_key = mod_name + ".py"
         if pinned_key not in pinned:
             path_key = os.path.abspath(mod_file)
             if path_key in pinned:
@@ -1304,12 +1458,9 @@ def verify_runtime_provenance_against_manifest():
     # Verify Experiment Gate module if present in manifest
     gate_key = "experiment_engine/experiment_gate.py"
     if gate_key in pinned:
-        gate_path = os.path.abspath(
-            os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..",
-                         "research_platform", "experiment_engine", "experiment_gate.py")
-        )
-        if os.path.exists(gate_path):
-            gate_sha = hashlib.sha256(open(gate_path, "rb").read()).hexdigest()
+        gp = gate_path()
+        if os.path.exists(gp):
+            gate_sha = hashlib.sha256(open(gp, "rb").read()).hexdigest()
             if str(pinned[gate_key]).lower() != str(gate_sha).lower():
                 raise SystemExit(
                     f"PROVENANCE BLOCK: SHA-256 mismatch for Experiment Gate: "

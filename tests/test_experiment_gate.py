@@ -22,12 +22,15 @@ CODE_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "code")
 if CODE_DIR not in sys.path:
     sys.path.insert(0, CODE_DIR)
 
-GATE_DIR = os.path.abspath(
-    os.path.join(CODE_DIR, "..", "..",
-                 "research_platform", "experiment_engine")
-)
+# Unified HYBRID root resolution (RC4 path-remediation).
+import ac11_runner_common  # noqa: E402
+HYBRID_ROOT = ac11_runner_common.hybrid_root()
+GATE_DIR = os.path.dirname(ac11_runner_common.gate_path())
+REGISTRY_DIR = os.path.dirname(ac11_runner_common.registry_path())
 if GATE_DIR not in sys.path:
     sys.path.insert(0, GATE_DIR)
+if REGISTRY_DIR not in sys.path:
+    sys.path.insert(0, REGISTRY_DIR)
 
 from experiment_gate import ExperimentGate, ALLOW, BLOCK  # noqa: E402
 from hypothesis_registry import HypothesisRegistry  # noqa: E402

@@ -1,4 +1,4 @@
-"""
+﻿"""
 Focused tests for the separate Diagnostic-only authorization path
 (ExperimentGate.can_run_diagnostic).
 
@@ -84,7 +84,7 @@ def test_diagnostic_registered_allows():
                     "block_len": 11, "subsample_b": 6,
                     "multiplicity_method": "none"},
             data_source="synthetic",
-            protocol="AC11_PREREGISTRATION_V1_4_1_RC3_DRAFT.md",
+            protocol="AC11_PREREGISTRATION_V1_4_1_RC4_DRAFT.md",
             metrics={"primary_metric": "ci_coverage_diagnostic"},
         )
         check("Diagnostic: registered protocol -> ALLOW",
@@ -107,7 +107,7 @@ def test_diagnostic_missing_registry_blocks():
         data_version="v1.4.0-AC11",
         params={"n_rep": 10000},
         data_source="synthetic",
-        protocol="AC11_PREREGISTRATION_V1_4_1_RC3_DRAFT.md",
+        protocol="AC11_PREREGISTRATION_V1_4_1_RC4_DRAFT.md",
         metrics={"primary_metric": "ci_coverage_diagnostic"},
     )
     check("Diagnostic: missing registry -> BLOCK",
@@ -129,7 +129,7 @@ def test_diagnostic_unregistered_hypothesis_blocks():
             data_version="v1.4.0-AC11",
             params={"n_rep": 10000},
             data_source="synthetic",
-            protocol="AC11_PREREGISTRATION_V1_4_1_RC3_DRAFT.md",
+            protocol="AC11_PREREGISTRATION_V1_4_1_RC4_DRAFT.md",
             metrics={"primary_metric": "ci_coverage_diagnostic"},
         )
         check("Diagnostic: unregistered hypothesis -> BLOCK",
@@ -151,7 +151,7 @@ def test_diagnostic_non_synthetic_source_blocks():
             data_version="v1.4.0-AC11",
             params={"n_rep": 10000},
             data_source="holdout",  # not permitted, also holdout
-            protocol="AC11_PREREGISTRATION_V1_4_1_RC3_DRAFT.md",
+            protocol="AC11_PREREGISTRATION_V1_4_1_RC4_DRAFT.md",
             metrics={"primary_metric": "ci_coverage_diagnostic"},
         )
         check("Diagnostic: non-synthetic source -> BLOCK",
@@ -173,7 +173,7 @@ def test_diagnostic_empty_params_blocks():
             data_version="v1.4.0-AC11",
             params={},  # empty
             data_source="synthetic",
-            protocol="AC11_PREREGISTRATION_V1_4_1_RC3_DRAFT.md",
+            protocol="AC11_PREREGISTRATION_V1_4_1_RC4_DRAFT.md",
             metrics={"primary_metric": "ci_coverage_diagnostic"},
         )
         check("Diagnostic: empty params -> BLOCK",
@@ -197,7 +197,7 @@ def test_diagnostic_allow_no_confirmatory_permission():
                     "block_len": 11, "subsample_b": 6,
                     "multiplicity_method": "none"},
             data_source="synthetic",
-            protocol="AC11_PREREGISTRATION_V1_4_1_RC3_DRAFT.md",
+            protocol="AC11_PREREGISTRATION_V1_4_1_RC4_DRAFT.md",
             metrics={"primary_metric": "ci_coverage_diagnostic"},
         )
         check("Diagnostic: ALLOW verdict", d_verdict.verdict == ALLOW,

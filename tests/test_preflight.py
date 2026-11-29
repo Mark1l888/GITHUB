@@ -28,12 +28,15 @@ CODE_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "code")
 if CODE_DIR not in sys.path:
     sys.path.insert(0, CODE_DIR)
 
-GATE_DIR = os.path.abspath(
-    os.path.join(CODE_DIR, "..", "..",
-                 "research_platform", "experiment_engine")
-)
+# Unified HYBRID root resolution (RC4 path-remediation).
+import ac11_runner_common  # noqa: E402
+HYBRID_ROOT = ac11_runner_common.hybrid_root()
+GATE_DIR = os.path.dirname(ac11_runner_common.gate_path())
+REGISTRY_DIR = os.path.dirname(ac11_runner_common.registry_path())
 if GATE_DIR not in sys.path:
     sys.path.insert(0, GATE_DIR)
+if REGISTRY_DIR not in sys.path:
+    sys.path.insert(0, REGISTRY_DIR)
 
 import run_ac11_confirmatory_parallel as M  # noqa: E402
 import run_ac11_confirmatory as S  # noqa: E402
@@ -60,8 +63,13 @@ def test_global_research_status_guard():
         src_path = os.path.join(CODE_DIR, mod.__file__.split(os.sep)[-1])
         with open(src_path, "r") as f:
             src = f.read()
-        check(f"1.{label} STOP-file guard present",
-              "enforce_stop" in src and "autonomous_stop.txt" in src)
+        # RC4: STOP path is resolved through the unified HYBRID root via
+        # stop_path() (defined in ac11_runner_common), not hardcoded. Accept
+        # either the legacy literal or the unified-root resolver — both bind
+        # to the same authoritative STOP file.
+        stop_guard = ("enforce_stop" in src and
+                      ("autonomous_stop.txt" in src or "stop_path()" in src))
+        check(f"1.{label} STOP-file guard present", stop_guard)
         check(f"1b.{label} Experiment Gate check present",
               "can_run_confirmatory" in src and "ExperimentGate" in src)
 

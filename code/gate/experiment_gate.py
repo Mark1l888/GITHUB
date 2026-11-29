@@ -728,6 +728,186 @@ class ExperimentGate:
         )
 
     # ------------------------------------------------------------------ #
+    # Diagnostic-only gate (Variant A)
+    # ------------------------------------------------------------------ #
+    def can_run_diagnostic(
+        self,
+        *,
+        hypothesis_id: str,
+        data_version: str,
+        params: dict,
+        data_source: str,
+        protocol: str,
+        metrics: Optional[dict] = None,
+        # Diagnostic-only execution deliberately does NOT require critic
+        # signoff and does NOT grant any confirmatory or claim-bearing
+        # permission. Output state can never become
+        # STATISTICAL_VALIDATION_APPROVED.
+        critic_signoff: Optional[str] = None,  # not required, not checked
+        # Phase A pre-experiment statistical feasibility (advisory only for
+        # diagnostic mode; validated when provided, advisory when omitted).
+        n_eff: Optional[float] = None,
+        mde: Optional[float] = None,
+        expected_power: Optional[float] = None,
+        hypothesis_family_id: Optional[str] = None,
+        multiplicity_method: Optional[str] = None,
+        family_size_m: Optional[int] = None,
+    ) -> GateVerdict:
+        """
+        Evaluate whether a Diagnostic-only (Variant A) run may proceed.
+
+        Returns GateVerdict(ALLOW, ...) only if ALL of:
+          1. hypothesis is registered (diagnostic protocol registered)
+          2. hypothesis status permits exploratory/diagnostic execution
+          3. data_version is fixed and matches the registered data version
+          4. params are fixed (supplied and non-empty)
+          5. metrics are defined (primary metric present)
+          6. protocol is provided (non-empty)
+          7. data_source is permitted and is NOT holdout data (synthetic only)
+
+        Explicitly NOT required / NOT checked:
+          - Independent critic signoff (diagnostic does not require approval)
+          - can_run_confirmatory-style multiplicity (holm/bh) enforcement
+          - Research Status lifted from PAUSED (diagnostic is not confirmatory;
+            PAUSED is acceptable for diagnostic-only)
+
+        The returned verdict, when ALLOW, authorizes diagnostic-only execution
+        only. It conveys NO confirmatory permission, NO claim-bearing
+        permission, and the output state can never become
+        STATISTICAL_VALIDATION_APPROVED. The confirmatory gate
+        (can_run_confirmatory) is untouched and NOT weakened by this method.
+        """
+        checks: dict[str, tuple[bool, str]] = {}
+        context: dict = {
+            "hypothesis_id": hypothesis_id,
+            "data_source": data_source,
+            "mode": "diagnostic_variant_A",
+        }
+
+        # 1. Registered hypothesis (diagnostic protocol must be registered).
+        hyp = None
+        if self.registry is not None:
+            try:
+                hyp = self.registry.get_hypothesis(hypothesis_id)
+                checks["hypothesis_registered"] = (
+                    True, f"{hypothesis_id} registered (v{hyp.get('version')})")
+            except Exception as e:
+                checks["hypothesis_registered"] = (False, f"not registered: {e}")
+        else:
+            checks["hypothesis_registered"] = (False, "no registry configured")
+
+        # 2. Status permits diagnostic (exploratory statuses are sufficient;
+        #    diagnostic is not confirmatory, so confirmatory-only statuses are
+        #    not required — but the hypothesis must be registered and active).
+        status_ok = False
+        if hyp is not None:
+            status = hyp.get("status", "")
+            status_ok = status in EXPLORATORY_STATUSES
+            checks["status_permits_diagnostic"] = (
+                status_ok,
+                f"status={status!r} (need one of {sorted(EXPLORATORY_STATUSES)})",
+            )
+        else:
+            checks["status_permits_diagnostic"] = (False, "no hypothesis")
+
+        # 3. Fixed data version matches registered.
+        version_ok = False
+        if hyp is not None:
+            registered_version = hyp.get("data_version", "")
+            version_ok = bool(data_version) and data_version == registered_version
+            checks["data_version_fixed_and_matched"] = (
+                version_ok,
+                f"provided={data_version!r} registered={registered_version!r}",
+            )
+        else:
+            checks["data_version_fixed_and_matched"] = (False, "no hypothesis")
+
+        # 4. Fixed params (supplied and non-empty).
+        params_ok = bool(params) and len(params) > 0
+        checks["params_fixed_and_recorded"] = (
+            params_ok,
+            f"params={params!r} (non-empty required)",
+        )
+
+        # 5. Metrics defined (primary metric present).
+        metrics_ok = bool(metrics) and bool(metrics.get("primary_metric"))
+        checks["metrics_defined"] = (
+            metrics_ok,
+            f"primary_metric={metrics.get('primary_metric') if metrics else None!r}",
+        )
+
+        # 6. Approved/provided protocol (non-empty).
+        protocol_ok = bool(protocol) and protocol.strip() != ""
+        checks["protocol_provided"] = (
+            protocol_ok,
+            f"protocol={protocol!r}",
+        )
+
+        # 7. Permitted data source and never holdout data (synthetic only).
+        source_permitted = data_source in self.permitted_data_sources
+        is_holdout = self.holdout_guard.is_holdout(data_source)
+        source_ok = source_permitted and (not is_holdout)
+        checks["data_source_permitted_not_holdout"] = (
+            source_ok,
+            f"source={data_source!r} permitted={source_permitted} is_holdout={is_holdout}",
+        )
+
+        # Phase A statistical-feasibility fields are advisory (not mandatory)
+        # for diagnostic-only execution. Validated when provided.
+        phase_a_checks: dict[str, tuple[bool, str]] = {}
+        for field_name, value in (
+            ("n_eff_specified", n_eff),
+            ("mde_specified", mde),
+            ("expected_power_specified", expected_power),
+            ("hypothesis_family_id_specified", hypothesis_family_id),
+            ("multiplicity_method_specified", multiplicity_method),
+            ("family_size_m_specified", family_size_m),
+        ):
+            if value is None:
+                phase_a_checks[field_name] = (
+                    True, f"{field_name} not specified (advisory for diagnostic-only)")
+            else:
+                if field_name == "n_eff_specified":
+                    ok = isinstance(value, (int, float)) and value > 0
+                    phase_a_checks[field_name] = (ok, f"n_eff={value} (must be > 0)")
+                elif field_name == "mde_specified":
+                    ok = isinstance(value, (int, float)) and value > 0
+                    phase_a_checks[field_name] = (ok, f"mde={value} (must be > 0)")
+                elif field_name == "expected_power_specified":
+                    ok = isinstance(value, (int, float)) and 0.0 <= value <= 1.0
+                    phase_a_checks[field_name] = (ok, f"expected_power={value} (must be in [0, 1])")
+                elif field_name == "hypothesis_family_id_specified":
+                    ok = isinstance(value, str) and value.strip() != ""
+                    phase_a_checks[field_name] = (ok, f"hypothesis_family_id={value!r} (non-empty)")
+                elif field_name == "multiplicity_method_specified":
+                    ok = str(value).lower() in ("holm", "bh", "none")
+                    phase_a_checks[field_name] = (
+                        ok, f"multiplicity_method={value!r} (diagnostic accepts none/holm/bh)")
+                elif field_name == "family_size_m_specified":
+                    ok = isinstance(value, int) and value >= 1
+                    phase_a_checks[field_name] = (ok, f"family_size_m={value} (must be >= 1)")
+        checks.update(phase_a_checks)
+
+        # Diagnostic ALLOW does NOT issue a gate token (no confirmatory
+        # execution is authorized) and does NOT record critic signoff.
+        all_pass = all(v[0] for v in checks.values())
+        if all_pass:
+            return GateVerdict(
+                ALLOW,
+                "All diagnostic-only (Variant A) preconditions satisfied. "
+                "Diagnostic-only execution authorized — no confirmatory or "
+                "claim-bearing permission. Output cannot become "
+                "STATISTICAL_VALIDATION_APPROVED.",
+                checks,
+            )
+        failed = [name for name, (ok, _) in checks.items() if not ok]
+        return GateVerdict(
+            BLOCK,
+            f"Diagnostic-only run blocked: failed checks -> {', '.join(failed)}",
+            checks,
+        )
+
+    # ------------------------------------------------------------------ #
     # Exploratory gate
     # ------------------------------------------------------------------ #
     def can_run_exploratory(

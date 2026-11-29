@@ -1,4 +1,4 @@
-"""
+﻿"""
 Focused tests for AC-11 release-lock integration (verify_release_lock).
 
 Verifies fail-closed behavior:
@@ -47,12 +47,12 @@ def _sha256_file(fp):
 
 # Paths to the real RC3 files.
 LOCK_PATH = os.path.join(WS_ROOT, "AC11_RELEASE_LOCK.json")
-PREREG_PATH = os.path.join(WS_ROOT, "AC11_PREREGISTRATION_V1_4_1_RC3_DRAFT.md")
+PREREG_PATH = os.path.join(WS_ROOT, "AC11_PREREGISTRATION_V1_4_1_RC4_DRAFT.md")
 MANIFEST_PATH = os.path.join(CODE_DIR, "AC11_SOURCE_MANIFEST_SHA256.json")
 
 # Runtime values (from CONFIG, not hardcoded).
-CODE_VERSION = "v1.4.1-rc3"
-PROTOCOL_VERSION = "v1.4.1-RC3-DRAFT"
+CODE_VERSION = "v1.4.1-rc4"
+PROTOCOL_VERSION = "v1.4.1-RC4-DRAFT"
 SEED_ALLOCATION = {
     "confirm_A": 555774268,
     "confirm_B": 2026112704,
@@ -79,7 +79,7 @@ TASK_MANIFEST_HASH = _compute_task_manifest_hash()
 # ------------------------------------------------------------------
 
 def test_correct_release_passes():
-    """Unmodified RC3 release: verify_release_lock returns (True, ...)."""
+    """Unmodified RC4 release: verify_release_lock returns (True, ...)."""
     ok, detail = verify_release_lock(
         lock_path=LOCK_PATH,
         preregistration_path=PREREG_PATH,

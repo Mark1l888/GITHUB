@@ -1,30 +1,50 @@
-AC-11 Preregistration SHA-256 Fixation (v1.4.1-RC3-DRAFT + release lock)
-=========================================================================
+AC-11 Preregistration SHA-256 Fixation (v1.4.1-RC4-DRAFT + release lock)
+========================================================================
 Project: HYBRID 3.0 — Phase AC-11 CI Confirmatory Validation
-Workspace: D:\ft_userdata\research_staging\AC11_AUTONOMOUS_RELEASE_v1.4.1-rc3\
-Date fixed: 2026-11-29 (UTC)
+Workspace: D:\ft_userdata\research_staging\AC11_AUTONOMOUS_RELEASE_v1.4.1-rc4\
+Date fixed: 2026-11-30 (UTC)
 Mode: EXPLORATORY_ONLY; Research Status = PAUSED; stop files = STOP
 
 This sidecar records the SHA-256 of the preregistration DRAFT and of the
 release lock, EXTERNALLY to both documents. Neither document contains the
 other's hash (no self-hash, no cyclic dependency).
 
-SHA-256 of AC11_PREREGISTRATION_V1_4_1_RC3_DRAFT.md:
-  01b9982a14c3c47b2c5c35c085a0fa39d14eac617631c4bde484d78d07587c48
+SHA-256 of AC11_PREREGISTRATION_V1_4_1_RC4_DRAFT.md:
+  663be96803f52735908090f679566c925a9d8e05c5ec4899dc343c08179fa50b
 
 SHA-256 of AC11_RELEASE_LOCK.json (acyclic integrity anchor):
-  05a3ebbeb14d74d5ab0e1bf1376c1c3484ee969eb90660a5bdf8f221ae93520b
+  af58aa336711236c2217af3ab3ef28203ad4cd14de62c0753bd0e5b18de2509f
 
 Release lock binds: preregistration SHA-256; full source manifest hash
-(_manifest_hash = ee77ae1ec538405cf7b872ab5e64123ba4e5031077cfd523eeff20f3df4caf7f);
-code version (v1.4.1-rc3); protocol version (v1.4.1-RC3-DRAFT);
-task manifest hash (37ac882e13b560541702f59674bafc776795293e5055cda2ce7f3d4763889033;
-278 tasks); seed allocation identity (confirm_A = 555774268; confirm_B =
-2026112704; 2026112703 consumed/prohibited).
+(_manifest_hash = ba9b164195c4a5a8bd7dde55898cfd7bc1900e69c3a6711258eb8978d51d5cb8);
+code version (v1.4.1-rc4); protocol version (v1.4.1-RC4-DRAFT);
+task manifest hash (959504f0ab7ef8e92c7272f752d7507a44df21076e620b43f1bd1634e9f6e340;
+275 tasks — recomputed from the real DGP_SIZE_VALID_CI matrix after removing
+P6 subsampling; RC3 value 278 is historical); seed allocation identity
+(confirm_A = 555774268; confirm_B = 2026112704; 2026112703 consumed/prohibited;
+dev = 2026112701; cal = 2026112702 — no new allocation in RC4).
+Diagnostic-only (Variant A) has NO approved seed allocation and is fail-closed
+before data generation; no diagnostic seed allocation file exists.
 
 The v1.4.0-AC11 preregistration remains FROZEN and unchanged:
   SHA-256 F79AFAF692E0B11A449174BF6EAF541941F69D08855794EB987DE9CE05A5EA2E
   (not reused by this DRAFT).
+
+HISTORICAL (RC3 — superseded, for changelog traceability only, NOT current):
+  RC3 DRAFT SHA-256: 01b9982a14c3c47b2c5c35c085a0fa39d14eac617631c4bde484d78d07587c48
+  RC3 release lock SHA-256: 05a3ebbeb14d74d5ab0e1bf1376c1c3484ee969eb90660a5bdf8f221ae93520b
+  RC3 release lock SHA-256 (alternate historical): b73e32a... (superseded)
+  RC3 _manifest_hash values: e86c052e35cf85eba42896e3cf97ba4567f38a86622c7b89e8f7083784ceca2b;
+    ee77ae1ec538405cf7b872ab5e64123ba4e5031077cfd523eeff20f3df4caf7f;
+    b7cb6203 (historical interim)
+  RC3 task_count: 278; task_manifest_hash: 37ac882e13b560541702f59674bafc776795293e5055cda2ce7f3d4763889033
+  All RC3 hashes above are superseded by the RC4 values in this sidecar and
+  MUST NOT be treated as current.
+
+Also historical (superseded RC4 intermediate hashes, NOT current):
+  RC4 draft SHA 05bd4db9... and 71cd366f... (an earlier lock), manifest hash
+  26e5c0f5... / 9e454ad6..., lock SHA 71cd366f... — all superseded by the
+  final RC4 values recorded above.
 
 Fixation rule: these hashes are recorded BEFORE any confirmatory calculation.
 Any subsequent change to the preregistration or the source manifest requires a
@@ -33,6 +53,8 @@ The lock is verified fail-closed by ac11_runner_common.verify_release_lock.
 
 Governance (unchanged, fail-closed): Research Status = PAUSED;
 can_run_confirmatory ≠ ALLOW; critic approval = PENDING; stop files = STOP.
+Diagnostic-only (Variant A) has no claim-bearing permission and no approved
+diagnostic seed allocation; it is fail-closed until an owner decision.
 
 Proof of timestamp: no external trusted timestamp obtained for this DRAFT
 (see §15). Status = NOT OBTAINED. No AC11_TIMESTAMP_PROOF.md fabricated.

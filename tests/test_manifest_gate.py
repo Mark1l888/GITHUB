@@ -12,6 +12,10 @@ CODE_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "code")
 if CODE_DIR not in sys.path:
     sys.path.insert(0, CODE_DIR)
 
+# Unified HYBRID root resolution (RC4 path-remediation).
+import ac11_runner_common  # noqa: E402
+HYBRID_ROOT = ac11_runner_common.hybrid_root()
+
 FAILURES = []
 
 
@@ -34,14 +38,16 @@ def _resolve_manifest_file(fname):
     so their manifest keys are path-relative (e.g.
     "experiment_engine/experiment_gate.py") and must be resolved against
     research_platform, not CODE_DIR.
+
+    Uses the unified HYBRID root (hybrid_root()) so the same resolution works
+    in GITHUB and RC staging layouts.
     """
     fp_staging = os.path.join(CODE_DIR, fname)
     if os.path.exists(fp_staging):
         return fp_staging
-    # External module: resolve under research_platform/experiment_engine.
-    RP_ROOT = os.path.abspath(
-        os.path.join(CODE_DIR, "..", "..", "research_platform"))
-    fp_rp = os.path.join(RP_ROOT, fname)
+    # External module: resolve under research_platform/experiment_engine via
+    # the unified HYBRID root, not a hardcoded number of ".." transitions.
+    fp_rp = os.path.join(HYBRID_ROOT, "research_platform", fname)
     if os.path.exists(fp_rp):
         return fp_rp
     return None
@@ -168,10 +174,7 @@ def test_experiment_gate_imported_in_runners():
 
 def test_experiment_gate_module_loadable():
     """ExperimentGate module file must exist and be loadable by file path."""
-    gate_path = os.path.abspath(
-        os.path.join(CODE_DIR, "..", "..",
-                     "research_platform", "experiment_engine", "experiment_gate.py")
-    )
+    gate_path = ac11_runner_common.gate_path()
     available = os.path.exists(gate_path)
     check("DEFECT-007: Experiment Gate module file exists",
           available, f"(path={gate_path})")
@@ -193,10 +196,7 @@ def test_experiment_gate_module_loadable():
 def test_experiment_gate_blocks_without_approval():
     """ExperimentGate.can_run_confirmatory must BLOCK when critic_signoff is
     not APPROVED (no self-approval allowed)."""
-    gate_path = os.path.abspath(
-        os.path.join(CODE_DIR, "..", "..",
-                     "research_platform", "experiment_engine", "experiment_gate.py")
-    )
+    gate_path = ac11_runner_common.gate_path()
     if not os.path.exists(gate_path):
         check("DEFECT-007: Gate blocks without approval", False,
               "(gate module file missing)")

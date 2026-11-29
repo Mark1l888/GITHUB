@@ -1,4 +1,4 @@
-"""
+﻿"""
 Tests for runtime provenance verification (v1.4.1-rc1).
 
 Verifies:
@@ -194,7 +194,7 @@ def test_release_lock_verifies_ok():
     import ac11_runner_common as C
     ws = os.path.abspath(os.path.join(CODE_DIR, ".."))
     lock_path = os.path.join(ws, "AC11_RELEASE_LOCK.json")
-    preg_path = os.path.join(ws, "AC11_PREREGISTRATION_V1_4_1_RC3_DRAFT.md")
+    preg_path = os.path.join(ws, "AC11_PREREGISTRATION_V1_4_1_RC4_DRAFT.md")
     man_path = os.path.join(CODE_DIR, "AC11_SOURCE_MANIFEST_SHA256.json")
     if not os.path.exists(lock_path):
         check("9b. Release lock verifies OK", False, "(lock missing)")
@@ -207,7 +207,7 @@ def test_release_lock_verifies_ok():
     seeds = {"confirm_A": 555774268, "confirm_B": 2026112704,
              "consumed_prohibited": [2026112703], "dev": 2026112701, "cal": 2026112702}
     ok, detail = C.verify_release_lock(lock_path, preg_path, man_path,
-                                       code_version="v1.4.1-rc3",
+                                       code_version="v1.4.1-rc4",
                                        task_manifest_hash=tmh,
                                        seed_allocation=seeds)
     check("9b. Release lock verifies OK", ok, f"(detail={detail})")
@@ -219,7 +219,7 @@ def test_release_lock_blocks_prereg_change():
     import shutil, json
     ws = os.path.abspath(os.path.join(CODE_DIR, ".."))
     lock_path = os.path.join(ws, "AC11_RELEASE_LOCK.json")
-    preg_path = os.path.join(ws, "AC11_PREREGISTRATION_V1_4_1_RC3_DRAFT.md")
+    preg_path = os.path.join(ws, "AC11_PREREGISTRATION_V1_4_1_RC4_DRAFT.md")
     man_path = os.path.join(CODE_DIR, "AC11_SOURCE_MANIFEST_SHA256.json")
     if not os.path.exists(lock_path):
         check("9c. Release lock blocks prereg change", False, "(lock missing)")
@@ -238,7 +238,7 @@ def test_release_lock_blocks_prereg_change():
         d["preregistration"]["sha256"] = "0" * 64
         json.dump(d, open(tmp, "w", encoding="utf-8"))
         ok, detail = C.verify_release_lock(tmp, preg_path, man_path,
-                                           code_version="v1.4.1-rc3",
+                                           code_version="v1.4.1-rc4",
                                            task_manifest_hash=tmh,
                                            seed_allocation=seeds)
         check("9c. Release lock blocks prereg SHA change", (not ok),

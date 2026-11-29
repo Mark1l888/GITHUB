@@ -1,5 +1,5 @@
-"""
-AC-11 CI-only Confirmatory Validation — PARALLEL Runner (staging, v1.4.1-rc3).
+﻿"""
+AC-11 CI-only Confirmatory Validation — PARALLEL Runner (staging, v1.4.1-rc4).
 
 STAGING-ONLY CODE. Does NOT modify run_ac11_confirmatory.py, stats_ac_ci.py,
 stats_ac.py, or dgp_ac.py. All statistical algorithms are imported unchanged.
@@ -48,6 +48,7 @@ from ac11_runner_common import (  # noqa: E402
     output_paths_for_series, publish_current_link, make_run_id,
     enforce_stop, import_provenance_manifest, source_content_hash_files,
     CheckpointRejected, now_iso,
+    hybrid_root, gate_path, stop_path, _code_dir, _project_root,
     # Diagnostic-only (Variant A) schema / status helpers.
     confirmatory_cell_to_diagnostic, DIAGNOSTIC_RUN_COMPLETED,
     diagnostic_output_cannot_be_claim_bearing,
@@ -73,10 +74,10 @@ from ac11_runner_common import (  # noqa: E402
 # ---------------------------------------------------------------------------
 import importlib.util
 
-_GATE_MODULE_PATH = os.path.abspath(
-    os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..",
-                 "research_platform", "experiment_engine", "experiment_gate.py")
-)
+# Canonical Experiment Gate path via unified HYBRID root (same path used by
+# ac11_runner_common loaders, provenance and manifest verification — never a
+# hardcoded number of ".." transitions).
+_GATE_MODULE_PATH = gate_path()
 
 try:
     if os.path.exists(_GATE_MODULE_PATH):
@@ -118,13 +119,16 @@ AC2025_CODE = r"D:\ft_userdata\research_staging\HYBRID_AUTONOMOUS_AC_TO_AD_AE_20
 
 # sys.path order: STAGING CODE_DIR takes precedence over AC2025_CODE so that
 # staging sources are never unexpectedly shadowed by the original workspace
-# (D-11 / ND-P1-4). AC2025_CODE remains on the path only for modules not
-# present in the staging tree (e.g. stats_ac.py). CODE_DIR is inserted LAST
-# at position 0 so it ends up FIRST in sys.path.
+# (D-11 / ND-P1-4). CODE_DIR is FORCED to position 0 even when it is already
+# present on sys.path (e.g. when the script is launched from the code dir):
+# relying on `if CODE_DIR not in sys.path` left AC2025_CODE at position 0 and
+# caused dgp_ac to be imported from the stale 20261125 workspace while the
+# provenance manifest pinned the staging copy (RC4 provenance defect).
 if AC2025_CODE not in sys.path:
     sys.path.insert(0, AC2025_CODE)
-if CODE_DIR not in sys.path:
-    sys.path.insert(0, CODE_DIR)
+# Remove any existing CODE_DIR entry (by absolute path) then force it FIRST.
+sys.path[:] = [p for p in sys.path if os.path.abspath(p) != CODE_DIR]
+sys.path.insert(0, CODE_DIR)
 
 import dgp_ac  # noqa: E402  (staging DGP specs; takes precedence over AC2025 copy)
 import stats_ac_ci  # noqa: E402  (staging CI functions, unchanged)
@@ -160,8 +164,8 @@ CONFIG = {
     "hac_methods": ["hac_fixed_lag", "hac_andrews", "hac_prewhiten"],
     "output_dir": os.path.join(STAGING_ROOT, "results"),
     "parallel_workers": 4,
-    "code_version": "v1.4.1-rc3-parallel",
-    "schema_version": "v1.4.1-rc3-parallel",
+    "code_version": "v1.4.1-rc4-parallel",
+    "schema_version": "v1.4.1-rc4-parallel",
     # Confirmatory series seeds (preregistration v1.4.0-AC11).
     # dev_seed (2026112701) is NEVER a confirmatory seed.
     # confirm_A = 555774268 (NEW, fresh), confirm_B = 2026112704 (RESERVED, UNUSED).
@@ -175,19 +179,19 @@ CONFIG = {
     "execution_mode": "confirmatory",
     "run_scope": "confirmatory",
     # Preregistration identity (v1.4.0-AC11 frozen governance anchor, SHA F79AFAF6…)
-    # The RC3 DRAFT (v1.4.1-RC3-DRAFT) is bound to RC3 code via AC11_RELEASE_LOCK.json,
+    # The RC4 draft (v1.4.1-RC3-DRAFT) is bound to RC4 code via AC11_RELEASE_LOCK.json,
     # verified fail-closed by ac11_runner_common.verify_release_lock.
     "preregistration_version": "v1.4.0-AC11",
     "preregistration_filename": "AC11_PREREGISTRATION_V1_4_0_AC11.md",
     "preregistration_sha256": "F79AFAF692E0B11A449174BF6EAF541941F69D08855794EB987DE9CE05A5EA2E",
-    # RC3 release-lock / protocol identity (bound via AC11_RELEASE_LOCK.json).
+    # RC4 release-lock / protocol identity (bound via AC11_RELEASE_LOCK.json).
     # The DRAFT is NOT the governance anchor for confirmatory; v1.4.0-AC11 remains
-    # the frozen, pinned preregistration. The lock binds the RC3 DRAFT + source
+    # the frozen, pinned preregistration. The lock binds the RC4 draft + source
     # manifest + code/protocol versions + task manifest hash + seed allocation.
     "release_lock_filename": "AC11_RELEASE_LOCK.json",
-    "release_lock_version": "v1.4.1-rc3",
-    "protocol_version": "v1.4.1-RC3-DRAFT",
-    "rc3_draft_filename": "AC11_PREREGISTRATION_V1_4_1_RC3_DRAFT.md",
+    "release_lock_version": "v1.4.1-rc4",
+    "protocol_version": "v1.4.1-RC4-DRAFT",
+    "rc4_draft_filename": "AC11_PREREGISTRATION_V1_4_1_RC4_DRAFT.md",
     # Multiplicity: Holm is NOT automatically applied to CI-coverage family
     # (see AC11_MULTIPLE_TESTING_POLICY.md). "none" = no automatic adjustment.
     # The confirmatory Experiment Gate requires 'holm' or 'bh'; passing "none"
@@ -695,13 +699,15 @@ DGP_SIZE_VALID_CI = {
         "subsampling_studentized",
         "hac_fixed_lag", "hac_andrews",
     ],
+    # AC-P6 maps to null DGP AC-N8 (heavy-tailed). AC-N8's size-valid list
+    # does NOT include subsampling_studentized, so the positive control AC-P6
+    # must NOT inherit it either. Eligible methods == AC-N8 size-valid set.
     ("AC-P6", "positive", 0.10): [
         "wild_bootstrap_studentized_rademacher", "wild_bootstrap_studentized_mammen",
         "dependent_wild_bootstrap_studentized_rademacher",
         "dependent_wild_bootstrap_studentized_mammen",
         "block_wild_bootstrap_studentized_rademacher",
         "block_wild_bootstrap_studentized_mammen",
-        "subsampling_studentized",
         "hac_fixed_lag", "hac_andrews",
     ],
     ("AC-P6", "positive", 0.20): [
@@ -710,7 +716,6 @@ DGP_SIZE_VALID_CI = {
         "dependent_wild_bootstrap_studentized_mammen",
         "block_wild_bootstrap_studentized_rademacher",
         "block_wild_bootstrap_studentized_mammen",
-        "subsampling_studentized",
         "hac_fixed_lag", "hac_andrews",
     ],
     ("AC-P6", "positive", 0.40): [
@@ -719,7 +724,6 @@ DGP_SIZE_VALID_CI = {
         "dependent_wild_bootstrap_studentized_mammen",
         "block_wild_bootstrap_studentized_rademacher",
         "block_wild_bootstrap_studentized_mammen",
-        "subsampling_studentized",
         "hac_fixed_lag", "hac_andrews",
     ],
     ("AC-P7", "positive", 0.10): [
@@ -1844,6 +1848,11 @@ def run_serial(series, size_valid_map, base_seed, output_dir_root, dev_mode=Fals
 def run_diagnostic_serial(series, size_valid_map, base_seed, output_dir_root):
     """Run diagnostic-only (Variant A) serial computation for one series.
 
+    BLOCKED (fail-closed) until the owner separately approves and registers a
+    diagnostic-only seed allocation. Diagnostic execution MUST NOT consume
+    confirmatory series seeds (CONFIG["seeds"][confirm_A|confirm_B]). No such
+    allocation exists yet, so the diagnostic path is unavailable.
+
     Produces per-cell covered/total, exact Clopper–Pearson intervals and
     MC band screening flags. No method-level / family-level PASS. Status is
     DIAGNOSTIC_RUN_COMPLETED only when all expected cells complete and the
@@ -1851,8 +1860,15 @@ def run_diagnostic_serial(series, size_valid_map, base_seed, output_dir_root):
 
     STATISTICAL_VALIDATION_APPROVED is impossible under Variant A by design.
     """
-    cfg = dict(CONFIG)
-    cfg["dev_seed"] = base_seed
+    raise SystemExit(
+        "DIAGNOSTIC BLOCK (fail-closed): diagnostic-only (Variant A) execution "
+        "is unavailable until the owner separately approves and registers a "
+        "diagnostic-only seed allocation. Diagnostic runs must NOT consume "
+        f"confirmatory series seeds "
+        f"(confirm_A={CONFIG['seeds']['confirm_A']}, "
+        f"confirm_B={CONFIG['seeds']['confirm_B']}) and must NOT fall back to "
+        "the dev seed."
+    )
     cfg["execution_mode"] = "diagnostic"
 
     cp_confidence_level = float(CONFIG["diagnostic_confidence_level"])
@@ -2174,14 +2190,6 @@ def _verify_provenance_against_pinned_manifest():
     return actual
 
 
-def _file_content_hash(fp):
-    """SHA-256 of file contents only (path-independent)."""
-    h = hashlib.sha256()
-    with open(fp, "rb") as f:
-        h.update(f.read())
-    return h.hexdigest()
-
-
 # ---------------------------------------------------------------------------
 # Main
 # ---------------------------------------------------------------------------
@@ -2215,12 +2223,10 @@ def main():
     # ------------------------------------------------------------------
     # STOP-file guard (D-12): exact comparison, unreadable -> halt,
     # never fail-open. Tested only on isolated copies; the real
-    # user_data/autonomous_stop.txt is never modified.
+    # user_data/autonomous_stop.txt is never modified. Path via unified
+    # HYBRID root (same for GITHUB and RC staging layouts).
     # ------------------------------------------------------------------
-    STOP_FILE = os.path.abspath(
-        os.path.join(STAGING_ROOT, "..", "..", "..", "user_data",
-                     "autonomous_stop.txt")
-    )
+    STOP_FILE = stop_path()
     enforce_stop(STOP_FILE, context="AC-11 parallel runner")
 
     # Owner authorization applies to any experimental execution (dev included).
@@ -2281,7 +2287,7 @@ def main():
                 data_version=CONFIG["preregistration_version"],
                 params=diagnostic_params,
                 data_source="synthetic",
-                protocol=CONFIG["rc3_draft_filename"],
+                protocol=CONFIG["rc4_draft_filename"],
                 metrics={"primary_metric": "ci_coverage_diagnostic"},
                 n_eff=10000.0,
                 mde=0.10,
@@ -2393,9 +2399,16 @@ def main():
     print(f"Runtime provenance: Experiment Gate={prov['experiment_gate']['sha256'][:16]}..., "
           f"Hypothesis Registry={prov['hypothesis_registry']['sha256'][:16]}...")
 
-    # Provenance: verify actual source SHA-256 against pinned release manifest.
-    # Fail-closed — any mismatch blocks execution before any worker starts.
-    _verify_provenance_against_pinned_manifest()
+    # Provenance: verify actual source SHA-256 against pinned release manifest
+    # via the SHARED fail-closed check (identical function to the serial
+    # runner — one code path, one gate path, one manifest). run_ac11_confirmatory
+    # is imported lazily here; by the time main() runs the circular import
+    # between the two entrypoints is already resolved.
+    try:
+        __import__("run_ac11_confirmatory")
+    except Exception:
+        pass
+    verify_runtime_provenance_against_manifest()
 
     # 9. Release-lock verification (fail-closed).
     #    Executes BEFORE any computation, checkpoint read, worker creation or
@@ -2403,11 +2416,11 @@ def main():
     #    code version, protocol version, task manifest hash and seed allocation.
     #    Uses runtime CONFIG values — no hardcoded expected values that differ
     #    from CONFIG. The frozen v1.4.0-AC11 remains the governance anchor for
-    #    confirmatory identity; the RC3 DRAFT + RC3 release lock are verified
+    #    confirmatory identity; the RC4 draft + RC3 release lock are verified
     #    here only because the runtime actually verifies them.
     if not args.dev:
         lock_path = os.path.join(STAGING_WORKSPACE, RELEASE_LOCK_FILENAME)
-        rc3_draft_path = os.path.join(STAGING_WORKSPACE, CONFIG["rc3_draft_filename"])
+        rc4_draft_path = os.path.join(STAGING_WORKSPACE, CONFIG["rc4_draft_filename"])
         manifest_path = os.path.join(STAGING_ROOT, "AC11_SOURCE_MANIFEST_SHA256.json")
 
         # Task manifest hash over the canonical confirmatory compute list (computed
@@ -2429,7 +2442,7 @@ def main():
 
         lock_ok, lock_detail = verify_release_lock(
             lock_path=lock_path,
-            preregistration_path=rc3_draft_path,
+            preregistration_path=rc4_draft_path,
             manifest_path=manifest_path,
             code_version=CONFIG["code_version"],
             task_manifest_hash=task_manifest_hash_for_lock,
