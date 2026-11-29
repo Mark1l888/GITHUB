@@ -166,8 +166,8 @@ CONFIG = {
     "hac_methods": ["hac_fixed_lag", "hac_andrews", "hac_prewhiten"],
     "output_dir": os.path.join(STAGING_ROOT, "results"),
     "parallel_workers": 4,
-    "code_version": "v1.4.1-rc4-parallel",
-    "schema_version": "v1.4.1-rc4-parallel",
+    "code_version": "v1.4.1-rc4",
+    "schema_version": "v1.4.1-rc4",
     # Confirmatory series seeds (preregistration v1.4.0-AC11).
     # dev_seed (2026112701) is NEVER a confirmatory seed.
     # confirm_A = 555774268 (NEW, fresh), confirm_B = 2026112704 (RESERVED, UNUSED).
