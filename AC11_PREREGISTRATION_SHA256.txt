@@ -13,10 +13,10 @@ SHA-256 of AC11_PREREGISTRATION_V1_4_1_RC4_DRAFT.md:
   663be96803f52735908090f679566c925a9d8e05c5ec4899dc343c08179fa50b
 
 SHA-256 of AC11_RELEASE_LOCK.json (acyclic integrity anchor):
-  3bec22be1b5b85e2f5480c8b091840fe86c5503bd63a4fcb353667ca48572cfb
+  238e96501379f29bd19b5dee7cf83d6809414d5b1efbf4c4484f2ac3ecd6a547
 
 Release lock binds: preregistration SHA-256; full source manifest hash
-(_manifest_hash = 91d6074ef099baeb453cb267d6911a695a3d3e68172d156a821e1b93ed8d2feb);
+(_manifest_hash = 484e9e673a2462870e91371119d56897cb85adce34ea340cc64ea1819171e61c);
 code version (v1.4.1-rc4); protocol version (v1.4.1-RC4-DRAFT);
 task manifest hash (959504f0ab7ef8e92c7272f752d7507a44df21076e620b43f1bd1634e9f6e340;
 275 tasks — recomputed from the real DGP_SIZE_VALID_CI matrix after removing

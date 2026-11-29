@@ -1412,7 +1412,11 @@ def load_real_hypothesis_registry():
                 mod = importlib.util.module_from_spec(spec)
                 spec.loader.exec_module(mod)
                 if hasattr(mod, "HypothesisRegistry"):
-                    return mod.HypothesisRegistry()
+                    # HypothesisRegistry requires the hypotheses store path.
+                    # It lives next to the registry module (research_platform/
+                    # experiment_engine/hypotheses.jsonl).
+                    hyp_store = os.path.join(os.path.dirname(rp), "hypotheses.jsonl")
+                    return mod.HypothesisRegistry(hyp_store)
             except Exception:
                 continue
     return None
