@@ -44,8 +44,8 @@ assertion. See `08_enforcement_tests/`.
 **C. Exact-version plugin compatibility verified — COMPLETE.**
 `@opencode/plugin@2.2.5` installed pinned in an isolated directory with lockfile
 and integrity hash; version-pinned plugin loaded inside the actual v2.2.5 host;
-setup and all hooks registered. SDK type comparison in `06_version_pinned/`
-(with independent subagent report `SDK_VERSION_DIFF.md` where present).
+setup and all hooks registered. Independent SDK type/adapter comparison against
+2.4.3 is in `06_version_pinned/SDK_VERSION_DIFF.md`.
 
 **D. Live runtime hooks verified — COMPLETE (with documented limits).**
 Real isolated server (`serve --port 29001`), real model turn, real tool execution
@@ -80,6 +80,20 @@ children remaining unaffected — listed as a limitation.
 
 **No.** All runtime work used an isolated temp profile outside `D:\ft_userdata`
 with `OPENCODE_CONFIG_DIR` override only.
+
+## Multi-agent work (policy A–G)
+
+Per the HYBRID 3.0 multi-agent policy, one independent background subagent was
+used for the SDK type/adapter comparison (a genuinely independent, bounded task):
+
+| Agent | Purpose | Session ID | Result |
+|---|---|---|---|
+| `general` (background) | Independent `@opencode/plugin` 2.2.5 vs 2.4.3 type/adapter audit, read-only | `ses_dd35e5131ffemsKXO3AnCiutwF` | `SDK_VERSION_DIFF.md`: no loop-enforcement capability gated behind 2.4.3; 2.2.5 supports permission-deny and tool-cancel at SDK level |
+
+Coordinator performed the live runtime, enforcement tests, publication, and final
+synthesis. No subagent modified production config or committed changes. The
+subagent's audit is type/adapter-level only; runtime behavior was established
+separately by the coordinator's live-server evidence in `07_live_runtime/`.
 
 ## Remaining limitations
 
