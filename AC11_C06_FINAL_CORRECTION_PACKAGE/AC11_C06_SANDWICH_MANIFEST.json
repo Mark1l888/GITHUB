@@ -1,0 +1,98 @@
+{
+  "manifest_id": "AC11_C06_SANDWICH_DEVELOPMENT_CORRECTION",
+  "project": "HYBRID 3.0 AC-11",
+  "component": "C06 sandwich covariance",
+  "task": "Development correction and deterministic verification",
+  "date": "2026-11-30",
+  "mode": "EXPLORATORY_ONLY",
+  "research_status": "PAUSED",
+  "verdict": "DEVELOPMENT_CORRECTION_VERIFIED",
+  "files": [
+    {
+      "path": "AC11_C06_SANDWICH_DEVELOPMENT_CORRECTION.md",
+      "role": "Development correction document (derivation, formulas, implementation changes, test results, variant impact)",
+      "type": "deliverable",
+      "sha256": "75836078FA8B1E87A23F26CB93A5A6D423D4C4EB5690C048E705F59FE4456295",
+      "size_bytes": 16778
+    },
+    {
+      "path": "AC11_C06_HISTORICAL_EVIDENCE_IMPACT.md",
+      "role": "Historical evidence impact register (inventory, classification, unresolved questions, limitations)",
+      "type": "deliverable",
+      "sha256": "0229D2171D7BD8147D719A3865531CC38CEFA66AB9DD35EF80189A1724AACD52",
+      "size_bytes": 15285
+    },
+    {
+      "path": "ac11_c06_dev_correction/test_sandwich_correction.py",
+      "role": "Deterministic test suite (99 checks, 3 fixtures, all 12 required test types)",
+      "type": "deliverable",
+      "sha256": "5A3BFB8B44AC7B4F129D96CBCE4261B0444A3B2FBACA22C6C7CDA496411BD7F3",
+      "size_bytes": 28365
+    },
+    {
+      "path": "ac11_c06_dev_correction/test_output.txt",
+      "role": "Captured test suite output (all 99 checks PASS)",
+      "type": "deliverable",
+      "sha256": "4AF090FF340BDFC2BD57B8A9B9BF1E0EE0CAC54E23E6DE11957778772279475C",
+      "size_bytes": 32976
+    },
+    {
+      "path": "ac11_c06_dev_correction/c06_feasible_variants_dev.py",
+      "role": "Corrected development implementation (isolated copy of frozen source with sandwich fixes)",
+      "type": "changed_development_file",
+      "sha256": "8FACD651CBAB3E1A991A99BD086C1F0B2BBBAA782D10A77ACF12E7487BF57B4A",
+      "size_bytes": 43751
+    },
+    {
+      "path": "ac11_c06_dev_correction/check_syntax.py",
+      "role": "Syntax check helper (temporary)",
+      "type": "development_support",
+      "sha256": "BD99385653DE3B3156ECBB4177AC9ABFD3BFFE698E80F4C08188880C6FDF31C4",
+      "size_bytes": 162
+    },
+    {
+      "path": "ac11_c06_dev_correction/run_check.ps1",
+      "role": "PowerShell runner helper (temporary)",
+      "type": "development_support",
+      "sha256": "A11307885132F90048F40F52776F5B671FB3122D519D85230B4526DE420D271F",
+      "size_bytes": 101
+    },
+    {
+      "path": "research_staging/PHASE17_FEASIBLE_GLS_AND_TOOLKIT_REPAIR/code/c06_feasible_variants.py",
+      "role": "Frozen production source (NOT modified — reference only)",
+      "type": "frozen_reference",
+      "sha256": "2E0052193C99241F58C45A0C02FD7D5555E9E820CD946EEC54050F9202F598C3",
+      "size_bytes": 41626
+    },
+    {
+      "path": "ac11_sandwich_microtest.py",
+      "role": "Independent verification microtest (NOT modified — reference only)",
+      "type": "frozen_reference",
+      "sha256": "5CAC894945369AAC856373D352BEFD26B007C50EF9EE9995C0F6E46B20C132D8",
+      "size_bytes": 14537
+    },
+    {
+      "path": "research_staging/PHASE19_C06B_FINAL_QUALIFICATION/code/c06b_independent_reproduction.py",
+      "role": "Independent reproduction code (NOT modified — reference only)",
+      "type": "frozen_reference",
+      "sha256": "7FF02F1BC76F06A668A3535BE7614AC21085BBC724DFABE8E8867F2BC83AF1C8",
+      "size_bytes": 22701
+    }
+  ],
+  "test_summary": {
+    "total_checks": 99,
+    "passed": 99,
+    "failed": 0,
+    "defect_confirmed_checks": 18,
+    "fixtures": ["base (n=8)", "correlated (n=10)", "HAC (n=12)"],
+    "test_types_covered": [1,2,3,4,5,6,7,8,9,10,11,12]
+  },
+  "governance": {
+    "frozen_production_modified": false,
+    "monte_carlo_run": false,
+    "validation_ab_run": false,
+    "new_seeds_generated": false,
+    "governance_changed": false,
+    "confirmatory_executed": false
+  }
+}
