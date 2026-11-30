@@ -23,6 +23,7 @@ Each test names the development function it exercises and the defect it
 detects.  The old (pre-correction) HAC formula is reproduced in the test
 only to demonstrate the regression (it fails the corrected checks).
 """
+import json
 import sys
 from pathlib import Path
 
@@ -633,13 +634,26 @@ def test_fail_closed_negative_variance(fix):
 # ============================================================================
 def test_all_five_variants_end_to_end():
     """Each of the five variants executes its complete pipeline on fixed
-    synthetic arrays and reaches result assembly + metric computation.
+    synthetic arrays and reaches FULL result assembly via assemble_result.
+
+    For each variant:
+      1. Execute the runner on deterministic fixed input.
+      2. Validate returned beta (R,) and SE (R,).
+      3. Execute metric computation (compute_core_metrics).
+      4. Construct the OLS reference result structure.
+      5. Invoke assemble_result with valid deterministic inputs.
+      6. Verify the complete output schema and JSON serialization.
+      7. Verify no shape mismatch or missing field.
+
+    C06_ORACLE is the LEGACY_REFERENCE_NOT_CORRECTED comparator; it still
+    executes end-to-end but is NOT counted as a corrected sandwich variant.
 
     Development functions exercised:
       run_c06_oracle, run_c06_simple_feasible, run_c06_a, run_c06_b, run_c06_c,
-      run_c06_feasible_core, compute_core_metrics, assemble_result.
+      run_c06_feasible_core, run_ols_reference, compute_core_metrics,
+      assemble_result.
     Failure detected: any variant that crashes, returns incoherent (R,)
-    shapes, or fails to produce metrics.
+    shapes, or fails to assemble a complete, serializable result.
     """
     print("\n" + "=" * 78)
     print("TEST 11 — End-to-end: all five complete C06 pipelines (fixed fixtures)")
@@ -659,6 +673,16 @@ def test_all_five_variants_end_to_end():
     beta_true = np.array([0.5, 0.0])
     y = np.einsum("rnk,k->rn", X, beta_true) + u
 
+    seed = 123456789
+    runtime = 0.0
+
+    variant_names = {
+        "C06_ORACLE": "Oracle C06: sigma_t = 0.5+0.5|x_t| (oracle), df=5 fixed, White SE",
+        "C06_SIMPLE": "Simple feasible C06: rolling |resid| (w=11), df=5 fixed, White SE",
+        "C06_A": "C06-A: fully estimated parametric (log-linear) scale, df est. (MoM), White SE",
+        "C06_B": "C06-B: flexible observable scale (features + forward sel. + BIC), df est., White SE",
+        "C06_C": "C06-C: adaptive variance (Lasso + BIC), df est., HAC/Newey-West SE (L=7)",
+    }
     runners = [
         ("C06_ORACLE",   DEV.run_c06_oracle,   dict(df_t=5.0)),
         ("C06_SIMPLE",   DEV.run_c06_simple_feasible, dict(df_t=5.0, window=11)),
@@ -666,23 +690,260 @@ def test_all_five_variants_end_to_end():
         ("C06_B",        DEV.run_c06_b,        {}),
         ("C06_C",        DEV.run_c06_c,        {}),
     ]
+
+    expected_keys = {
+        "candidate_id", "method", "seed", "base_seed", "dgp_tag", "method_tag",
+        "n_rep", "n", "k", "df", "true_beta",
+        "se_emp_sd_ratio", "t_sd", "type_i_error",
+        "coverage_90", "coverage_95", "coverage_99",
+        "mc_ci_90_lo", "mc_ci_90_hi", "mc_ci_95_lo", "mc_ci_95_hi",
+        "mc_ci_99_lo", "mc_ci_99_hi",
+        "mc_ci_pass_90", "mc_ci_pass_95", "mc_ci_pass_99",
+        "failure_measure", "convergence_rate", "n_valid", "n_total",
+        "df_estimate_mean", "df_estimate_sd", "df_true", "gamma_mean",
+        "runtime_seconds", "ols_reference", "all_criteria_pass",
+    }
+
     all_ok = True
     for cid, runner, kw in runners:
+        method_name = variant_names[cid]
+        oracle_legacy = (cid == "C06_ORACLE")
+
+        # 1. Execute the runner on deterministic fixed input.
         res = runner(y, X, **kw)
+        # 2. Validate returned beta and SE.
         beta_ok = res["beta"].shape == (R,)
         se_ok = res["se"].shape == (R,)
         finite_ok = bool(np.all(np.isfinite(res["beta"])) and np.all(np.isfinite(res["se"])))
         pos_ok = bool(np.all(res["se"] > 0))
-        # Reach metric computation.
+        # OLS reference result structure.
+        ols_res = DEV.run_ols_reference(y, X)
+        # 3. Execute metric computation.
         m = DEV.compute_core_metrics(res["beta"], res["se"], DEV.DF_STAT, R)
         metrics_ok = set(m.keys()) >= {"se_emp_sd_ratio", "t_sd", "type_i_error", "coverage_95"}
-        variant_ok = beta_ok and se_ok and finite_ok and pos_ok and metrics_ok
+
+        # 4-5. Construct the required result structure and invoke assemble_result.
+        assembled_ok = False
+        assembled = None
+        try:
+            assembled = DEV.assemble_result(
+                cid, method_name, seed, y, X, res, ols_res, runtime,
+            )
+            assembled_ok = True
+        except Exception as e:  # pragma: no cover - report and continue
+            print(f"  {cid}: assemble_result raised: {e}", flush=True)
+
+        # 6. Verify complete output schema and JSON serialization.
+        schema_ok = False
+        serialization_ok = False
+        if assembled is not None:
+            schema_ok = expected_keys.issubset(set(assembled.keys()))
+            try:
+                json.dumps(assembled, default=str)
+                serialization_ok = True
+            except (TypeError, ValueError):
+                serialization_ok = False
+
+        # 7. No shape mismatch or missing field.
+        variant_ok = (beta_ok and se_ok and finite_ok and pos_ok and metrics_ok
+                      and assembled_ok and schema_ok and serialization_ok)
         all_ok = all_ok and variant_ok
-        check(f"{cid}: complete pipeline, beta (R,), se (R,), metrics", variant_ok, True)
+        check(f"{cid}: beta (R,), se (R,), finite, positive SE",
+              beta_ok and se_ok and finite_ok and pos_ok, True)
+        check(f"{cid}: compute_core_metrics produces metrics", metrics_ok, True)
+        check(f"{cid}: assemble_result invoked", assembled_ok, True)
+        check(f"{cid}: assembled output schema complete", schema_ok, True)
+        check(f"{cid}: assembled output JSON-serializable", serialization_ok, True)
         print(f"  {cid}: beta {res['beta'].shape} se {res['se'].shape} "
-              f"se_mean={float(np.mean(res['se'])):.6f} n_valid={res['n_valid']}")
-    check_true("All five variants complete end-to-end", all_ok)
+              f"se_mean={float(np.mean(res['se'])):.6f} n_valid={res['n_valid']} "
+              f"assembled={assembled_ok} schema={schema_ok} serialized={serialization_ok} "
+              f"[{'LEGACY_REFERENCE_NOT_CORRECTED' if oracle_legacy else 'corrected'}]")
+
+    check_true("All five variants complete end-to-end with assemble_result", all_ok)
     return all_ok
+
+
+# ============================================================================
+# TEST 12 — scale_flexible_bic: intercept recovery (mathematically correct intercept)
+# ============================================================================
+def test_scale_flexible_bic_intercept_recovery():
+    """scale_flexible_bic estimates a GENUINE, FREE intercept.
+
+    Design:
+      - nonzero target mean (target = log(u^2) has a non-zero mean),
+      - a constant feature (column 0 of the feature matrix),
+      - nonconstant predictors (x varies in sign and magnitude),
+      - known coefficients: target = 1.0 + 2.0*|x| exactly (no noise).
+
+    The corrected implementation keeps the intercept as a raw column of ones
+    (identified) and standardizes only non-constant features, so the fitted
+    log-variance has a FREE mean equal to the target mean (NOT forced to zero).
+
+    Checks:
+      - fitted log(sigma^2) recovers the target (intercept + |x| selected),
+      - mean(fitted log-variance) == mean(target) != 0 (intercept is free),
+      - the intercept coefficient gamma[:, 0] is identified (not forced to make
+        the fitted mean zero as in the defective standardized-constant design).
+    """
+    print("\n" + "=" * 78)
+    print("TEST 12 — scale_flexible_bic intercept recovery (free intercept)")
+    print("=" * 78)
+    x = np.array([-3.0, -1.0, 0.5, 2.0, 4.0])          # varies in sign/magnitude
+    gamma0_true, gamma1_true = 1.0, 2.0
+    target = gamma0_true + gamma1_true * np.abs(x)     # log(u^2), nonzero mean
+    u = np.exp(0.5 * target)                            # log(u^2) = target exactly
+    u = u[None, :]                                      # (1, n)
+    x = x[None, :]                                      # (1, n)
+
+    sigma, gamma = DEV.scale_flexible_bic(u, x)
+    fitted = np.log(np.maximum(sigma ** 2, 1e-12))[0]
+
+    # Intercept + |x| should recover the target exactly (BIC picks the smallest
+    # model with SSR ~ 0).
+    check("fitted log(sigma^2) recovers known target", fitted, target, tol=1e-6)
+    # Free intercept: fitted mean equals target mean (not forced to zero).
+    target_mean = float(np.mean(target))
+    fitted_mean = float(np.mean(fitted))
+    check_true("target mean is non-zero", abs(target_mean) > 1e-9)
+    check("fitted mean == target mean (free intercept, not forced to 0)",
+          fitted_mean, target_mean, tol=1e-6)
+    # Intercept coefficient on the const column is identified (free parameter).
+    check_true("intercept coefficient gamma[:,0] is identified",
+               bool(np.abs(float(gamma[0, 0])) > 1e-6))
+    print(f"  target      = {np.array2string(target, precision=6)}")
+    print(f"  fitted      = {np.array2string(fitted, precision=6)}")
+    print(f"  target_mean = {target_mean:.8f}  fitted_mean = {fitted_mean:.8f}")
+    print(f"  gamma[:,0] (intercept) = {np.array2string(gamma[0], precision=6)}")
+    return fitted, target
+
+
+# ============================================================================
+# TEST 13 — scale_flexible_bic: predictor-scale invariance
+# ============================================================================
+def test_scale_flexible_bic_predictor_scale_invariance():
+    """scale_flexible_bic is invariant to rescaling the predictor x.
+
+    Because non-constant features are standardized per replication, multiplying
+    x by a non-zero constant c must NOT change the fitted scale sigma.
+
+    Design:
+      - nonzero target mean, constant feature, nonconstant predictors,
+        known coefficients.
+      - Run with x and with c*x (c = 3.0 and c = 0.25).
+      - Verify fitted log(sigma^2) identical across scales.
+    """
+    print("\n" + "=" * 78)
+    print("TEST 13 — scale_flexible_bic predictor-scale invariance")
+    print("=" * 78)
+    x = np.array([-3.0, -1.0, 0.5, 2.0, 4.0])
+    target = 1.0 + 2.0 * np.abs(x)
+    u = np.exp(0.5 * target)[None, :]   # (1, n)
+
+    sigma_ref, _ = DEV.scale_flexible_bic(u, x[None, :])
+    fitted_ref = np.log(np.maximum(sigma_ref ** 2, 1e-12))[0]
+
+    for c in (3.0, 0.25, -2.0):
+        sigma_c, _ = DEV.scale_flexible_bic(u, (c * x)[None, :])
+        fitted_c = np.log(np.maximum(sigma_c ** 2, 1e-12))[0]
+        check(f"scale invariance: c={c} fitted == reference fitted",
+              fitted_c, fitted_ref, tol=1e-9)
+        print(f"  c={c}: max abs diff vs ref = {float(np.max(np.abs(fitted_c - fitted_ref))):.3e}")
+    return fitted_ref
+
+
+# ============================================================================
+# TEST 14 — scale_flexible_bic: independent replication (no cross-replication pooling)
+# ============================================================================
+def test_scale_flexible_bic_independent_replication():
+    """Replication A's selected features and coefficients must NOT depend on
+    replication B's data (no cross-replication pooling over axis=0).
+
+    Design:
+      1. Run replication A alone -> selected features & coefficients.
+      2. Run A together with B -> A's results must be identical to (1).
+      3. Change only B's data -> A's results must still be identical.
+
+    The corrected implementation computes feature entry order and forward
+    selection independently per replication, so changing B cannot affect A.
+    """
+    print("\n" + "=" * 78)
+    print("TEST 14 — scale_flexible_bic independent replication (no pooling)")
+    print("=" * 78)
+
+    # Replication A: nonzero target mean, constant feature, nonconstant predictors.
+    x_A = np.array([-3.0, -1.0, 0.5, 2.0, 4.0])
+    target_A = 1.0 + 2.0 * np.abs(x_A)
+    u_A = np.exp(0.5 * target_A)[None, :]   # (1, n_A)
+
+    # Replication B: different data, different scale, SAME length as A (5).
+    x_B = np.array([0.2, 1.1, 2.5, 4.0, 6.2])
+    target_B = 0.5 + 1.5 * np.abs(x_B) + 0.3 * x_B ** 2
+    u_B = np.exp(0.5 * target_B)[None, :]   # (1, n_B)
+
+    # 1. Run A alone.
+    sigma_A_alone, gamma_A_alone = DEV.scale_flexible_bic(u_A, x_A[None, :])
+
+    # 2. Run A together with B (stacked).
+    x_both = np.vstack([x_A[None, :], x_B[None, :]])
+    u_both = np.vstack([u_A, u_B])
+    sigma_A_both, gamma_A_both = DEV.scale_flexible_bic(u_both, x_both)
+
+    # A's results must be identical whether run alone or with B.
+    check("A alone sigma == A with B sigma", sigma_A_alone[0], sigma_A_both[0], tol=1e-12)
+    check("A alone gamma == A with B gamma", gamma_A_alone[0], gamma_A_both[0], tol=1e-12)
+
+    # 3. Change only B's data -> A must be unchanged.
+    x_B2 = np.array([10.0, 20.0, 30.0, 40.0, 50.0])  # completely different B, same length
+    target_B2 = 5.0 - 0.1 * x_B2 + 0.05 * x_B2 ** 2
+    u_B2 = np.exp(0.5 * target_B2)[None, :]
+    x_both2 = np.vstack([x_A[None, :], x_B2[None, :]])
+    u_both2 = np.vstack([u_A, u_B2])
+    sigma_A_both2, gamma_A_both2 = DEV.scale_flexible_bic(u_both2, x_both2)
+
+    check("A alone sigma == A with modified B sigma", sigma_A_alone[0], sigma_A_both2[0], tol=1e-12)
+    check("A alone gamma == A with modified B gamma", gamma_A_alone[0], gamma_A_both2[0], tol=1e-12)
+
+    # Selected non-intercept features (gamma[:, j] != 0 for j>=1) identical.
+    sel_alone = np.where(np.abs(gamma_A_alone[0, 1:]) > 1e-8)[0] + 1
+    sel_both = np.where(np.abs(gamma_A_both[0, 1:]) > 1e-8)[0] + 1
+    sel_both2 = np.where(np.abs(gamma_A_both2[0, 1:]) > 1e-8)[0] + 1
+    check_true("selected non-intercept features identical (alone vs with B)",
+               np.array_equal(sel_alone, sel_both))
+    check_true("selected non-intercept features identical (alone vs modified B)",
+               np.array_equal(sel_alone, sel_both2))
+
+    print(f"  A alone sigma   = {np.array2string(sigma_A_alone[0], precision=6)}")
+    print(f"  A with B sigma  = {np.array2string(sigma_A_both[0], precision=6)}")
+    print(f"  A with B' sigma = {np.array2string(sigma_A_both2[0], precision=6)}")
+    print(f"  selected features (1-based, excl. intercept): alone={sel_alone.tolist()} "
+          f"withB={sel_both.tolist()} withB2={sel_both2.tolist()}")
+    return sigma_A_alone[0], sigma_A_both[0], sigma_A_both2[0]
+
+
+# ============================================================================
+# TEST 15 — C06-ORACLE is a LEGACY_REFERENCE_NOT_CORRECTED comparator
+# ============================================================================
+def test_c06_oracle_legacy_not_corrected():
+    """C06-ORACLE is explicitly classified as a historical comparator, not a
+    corrected sandwich variant.
+
+    Checks:
+      - C06_ORACLE_STATUS == "LEGACY_REFERENCE_NOT_CORRECTED".
+      - C06_ORACLE is excluded from CORRECTED_SANDWICH_VARIANTS.
+      - The corrected variants (C06_SIMPLE/C06_A/C06_B/C06_C) are in the
+        corrected list.
+    """
+    print("\n" + "=" * 78)
+    print("TEST 15 — C06-ORACLE legacy classification")
+    print("=" * 78)
+    check_true('C06_ORACLE_STATUS == "LEGACY_REFERENCE_NOT_CORRECTED"',
+               DEV.C06_ORACLE_STATUS == "LEGACY_REFERENCE_NOT_CORRECTED")
+    check("C06_ORACLE excluded from corrected sandwich variants",
+          "C06_ORACLE" not in DEV.CORRECTED_SANDWICH_VARIANTS, True)
+    for cid in ("C06_SIMPLE", "C06_A", "C06_B", "C06_C"):
+        check(f"{cid} included in corrected sandwich variants",
+              cid in DEV.CORRECTED_SANDWICH_VARIANTS, True)
+    return DEV.C06_ORACLE_STATUS
 
 
 # ============================================================================
@@ -692,10 +953,11 @@ if __name__ == "__main__":
     print("=" * 78)
     print("AC11 C06 Sandwich — Independent Deterministic Test Suite")
     print("=" * 78)
-    print(f"Development module: {DEV.__file__}")
+    # Report the development module by name only (package-relative), never a
+    # machine-specific absolute path (see defect #5: absolute-path removal).
+    print(f"Development module: {Path(DEV.__file__).name}")
     print(f"Tolerance: {TOL}")
     print("No absolute paths. No Monte Carlo. No new seeds.")
-
     fix = FIXTURE_BASE
     test_old_hac_formula_defective(fix)
     test_corrected_matches_reference(fix, lag=2)
@@ -718,6 +980,28 @@ if __name__ == "__main__":
     test_fail_closed_negative_variance(fix)
 
     test_all_five_variants_end_to_end()
+
+    test_scale_flexible_bic_intercept_recovery()
+    test_scale_flexible_bic_predictor_scale_invariance()
+    test_scale_flexible_bic_independent_replication()
+    test_c06_oracle_legacy_not_corrected()
+
+    # Summary
+    print("\n" + "=" * 78)
+    print("SUMMARY")
+    print("=" * 78)
+    total = PASS_COUNT + FAIL_COUNT
+    print(f"Total checks:       {total}")
+    print(f"Passed:             {PASS_COUNT}")
+    print(f"  (defect confirmed: {DEFECT_CONFIRMED})")
+    print(f"Failed:             {FAIL_COUNT}")
+    if FAILURES:
+        print("\nFailures:")
+        for name in FAILURES:
+            print(f"  - {name}")
+    overall = "ALL TESTS PASSED" if FAIL_COUNT == 0 else "SOME TESTS FAILED"
+    print(f"\nOVERALL: {overall}")
+    sys.exit(1 if FAIL_COUNT > 0 else 0)
 
     # Summary
     print("\n" + "=" * 78)

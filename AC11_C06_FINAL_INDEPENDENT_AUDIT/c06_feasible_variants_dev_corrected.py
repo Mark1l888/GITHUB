@@ -88,6 +88,22 @@ METHOD_TAGS = {
 }
 
 # ---------------------------------------------------------------------------
+# C06-ORACLE classification (approach A: historical comparator)
+# ---------------------------------------------------------------------------
+# C06-ORACLE is the Phase-15 reference estimator. It uses the historical
+# Phase-15 formulation (scalar slope score in the meat, IRLS X'WX bread) and
+# is NOT the corrected conditional sandwich (full score s_t = (df+1)*u*x*/D
+# with Jacobian bread A = -sum d s_t/d beta') used by C06-A/C06-B/C06-C.
+#
+# It is kept as an explicit LEGACY_REFERENCE_NOT_CORRECTED comparator and is
+# EXCLUDED from the count of corrected sandwich variants. Tests must distinguish
+# historical reference behaviour (oracle) from corrected estimator behaviour.
+# See AC11_C06_NUISANCE_PARAMETER_ANALYSIS.md and the test suite for the
+# distinction.
+C06_ORACLE_STATUS = "LEGACY_REFERENCE_NOT_CORRECTED"
+CORRECTED_SANDWICH_VARIANTS = ["C06_SIMPLE", "C06_A", "C06_B", "C06_C"]
+
+# ---------------------------------------------------------------------------
 # Numerical validation thresholds (justified)
 # ---------------------------------------------------------------------------
 # Variance tolerance: relative to the scale of the diagonal.  Tiny negative
@@ -541,54 +557,100 @@ def scale_flexible_bic(u, x_level):
     entry ordered by marginal correlation with log(u^2), choosing the number of
     terms that minimises BIC = n*log(SSR/n) + p*log(n).  Purely data-driven —
     the known DGP form (|x|) is never imposed or selected by name.
+
+    INTERCEPT TREATMENT (mathematically correct):
+      - The constant feature (column 0) is the intercept. It is kept as a raw
+        column of ones and is NOT standardized, so it is a genuinely identified,
+        free intercept coefficient (gamma[:, 0]).
+      - Only non-constant features are standardized (per replication, over the
+        time axis).
+      - The unstandardized intercept is recovered as
+            raw_inter = gamma[:, 0] - sum_j raw_coef_j * feat_mean_j
+        so the fitted log-variance has a free mean (it is NOT forced to zero).
+
+    INDEPENDENT REPLICATION (no cross-replication pooling):
+      - Feature entry order is determined by marginal |correlation| with
+        log(u^2) computed SEPARATELY for each replication.
+      - Forward selection and BIC subset choice are performed independently
+        per replication. Changing replication B's data cannot affect
+        replication A's selected features or coefficients.
     """
     R, n_star = u.shape
-    z = _scale_feature_matrix(x_level)  # (R, n, p)
+    z = _scale_feature_matrix(x_level)  # (R, n, p); column 0 = constant 1 (intercept)
     p = z.shape[2]
     target = np.log(np.maximum(u ** 2, 1e-12))  # (R, n)
 
-    z_mean = z.mean(axis=1, keepdims=True)
-    z_std = z.std(axis=1, keepdims=True)
-    z_std = np.maximum(z_std, 1e-12)
-    z_sc = (z - z_mean) / z_std
+    const_col = z[:, :, 0:1]          # (R, n, 1) raw column of ones -> free intercept
+    features = z[:, :, 1:]            # (R, n, p-1) non-constant features
+    n_feat = features.shape[2]
 
-    t_c = target - target.mean(axis=1, keepdims=True)
-    t_ss = np.sqrt(np.maximum(np.sum(t_c ** 2, axis=1), 1e-12))
-    order = list(range(1, p))
-    corrs = []
-    for j in order:
-        zc = z_sc[:, :, j] - z_sc[:, :, j].mean(axis=1, keepdims=True)
-        denom = np.sqrt(np.maximum(np.sum(zc ** 2, axis=1), 1e-12)) * t_ss
-        corrs.append(np.abs(np.sum(zc * t_c, axis=1) / np.maximum(denom, 1e-12)))
-    corrs = np.stack(corrs, axis=1)  # (R, p-1)
-    order = [j for _, j in sorted(zip(corrs.mean(axis=0), order), reverse=True)]
+    # Standardize non-constant features ONLY (per replication, over time axis).
+    feat_mean = features.mean(axis=1, keepdims=True)   # (R, 1, p-1)
+    feat_std = features.std(axis=1, keepdims=True)     # (R, 1, p-1)
+    feat_std = np.maximum(feat_std, 1e-12)
+    features_sc = (features - feat_mean) / feat_std    # (R, n, p-1)
 
+    # Design matrix: [raw intercept (ones) | standardized non-constant features].
+    # The intercept column is a column of ones (identified), not a zero column.
+    z_sc = np.concatenate([const_col, features_sc], axis=2)  # (R, n, p)
+
+    t_c = target - target.mean(axis=1, keepdims=True)   # (R, n)
+    t_ss = np.sqrt(np.maximum(np.sum(t_c ** 2, axis=1), 1e-12))  # (R,)
+
+    # Per-replication feature entry order by marginal |correlation| with target.
+    # Computed independently for each replication: NO pooling over the
+    # replication dimension (axis=0).  Changing replication B's data cannot
+    # alter replication A's order.
+    all_feature_idx = list(range(1, p))
+    order_per_rep = []
+    for r in range(R):
+        corrs = []
+        for j in all_feature_idx:
+            zc = z_sc[r, :, j] - z_sc[r, :, j].mean()
+            denom = np.sqrt(np.maximum(np.sum(zc ** 2), 1e-12)) * t_ss[r]
+            corrs.append(float(np.abs(np.sum(zc * t_c[r, :]) / max(denom, 1e-12))))
+        order_r = [j for _, j in sorted(zip(corrs, all_feature_idx), reverse=True)]
+        order_per_rep.append(order_r)
+
+    # Per-replication forward selection with BIC.
+    # Each replication starts with the intercept (index 0) and adds features in
+    # its own order; the subset size minimising BIC is chosen independently.
     gamma = np.zeros((R, p))
-    selected = [0]
+    best_gamma = np.zeros((R, p))
+    selected_per_rep = [[0] for _ in range(R)]  # intercept always included
     best_bic = np.full(R, np.inf)
-    best_gamma = gamma.copy()
-    max_step = len(order)
+    max_step = n_feat
     for step in range(1, max_step + 1):
-        cand = order[step - 1]
-        trial = selected + [cand]
-        zt = z_sc[:, :, trial]  # (R, n, step)
-        ztz = np.einsum("rni,rnj->rij", zt, zt)
-        zty = np.einsum("rni,rn->ri", zt, target)
-        try:
-            ztz_inv = np.linalg.inv(ztz)
-        except LinAlgError:
-            ztz_inv = np.linalg.pinv(ztz)
-        g = np.einsum("rij,rj->ri", ztz_inv, zty)
-        fit = np.einsum("rni,ri->rn", zt, g)
-        ssr = np.sum((target - fit) ** 2, axis=1)
-        bic = n_star * np.log(np.maximum(ssr, 1e-12) / n_star) + step * math.log(n_star)
-        mask = bic < best_bic
-        best_bic = np.where(mask, bic, best_bic)
-        best_gamma[:, trial] = np.where(mask[:, None], g, best_gamma[:, trial])
-        selected = trial
-    gamma = best_gamma  # (R, p) on standardised features
-    raw_coef = gamma[:, 1:] / z_std[:, 0, 1:]  # (R, p-1) on original features
-    raw_inter = gamma[:, 0] - np.sum(raw_coef * z_mean[:, 0, 1:], axis=1)
+        for r in range(R):
+            order_r = order_per_rep[r]
+            if step - 1 >= len(order_r):
+                continue
+            cand = order_r[step - 1]
+            trial = selected_per_rep[r] + [cand]
+            zt = z_sc[r][:, trial]              # (n, step): index row r, then columns trial
+            ztz = zt.T @ zt
+            zty = zt.T @ target[r, :]           # (step,)
+            try:
+                ztz_inv = np.linalg.inv(ztz)
+            except LinAlgError:
+                ztz_inv = np.linalg.pinv(ztz)
+            g = ztz_inv @ zty                   # (step,) includes free intercept
+            fit = zt @ g
+            ssr = float(np.sum((target[r, :] - fit) ** 2))
+            bic = n_star * math.log(max(ssr, 1e-12) / n_star) + len(trial) * math.log(n_star)
+            if bic < best_bic[r]:
+                best_bic[r] = bic
+                best_gamma[r, trial] = g        # refit on the full trial set
+            selected_per_rep[r] = trial         # selection set always grows
+
+    gamma = best_gamma  # (R, p) on [const | standardized features]; gamma[:, 0] = free intercept
+
+    # Unstandardize to the original (unstandardized) feature scale.
+    # gamma[:, j] (j>=1) is the coefficient on standardized feature j-1.
+    raw_coef = gamma[:, 1:] / feat_std[:, 0, :]  # (R, p-1) on original features
+    # raw_inter = gamma[:, 0] - sum_j raw_coef_j * feat_mean_j
+    #             (free intercept on the original, unstandardized scale)
+    raw_inter = gamma[:, 0] - np.sum(raw_coef * feat_mean[:, 0, :], axis=1)
     z_raw = z  # (R, n, p) original (const first)
     log_sigma2 = raw_inter[:, None] + np.einsum("rnp,rp->rn", z_raw[:, :, 1:], raw_coef)
     sigma = np.exp(0.5 * log_sigma2)
@@ -724,7 +786,18 @@ def run_c06_feasible_core(y_star, X_star, x_level, scale_func, df_t_fixed=None,
 # Individual variant runners
 # ---------------------------------------------------------------------------
 def run_c06_oracle(y, X, df_t=5.0):
-    """Reference: oracle sigma_t + df fixed. Reproduces Phase 15 C06 exactly."""
+    """Reference: oracle sigma_t + df fixed. Reproduces Phase 15 C06 exactly.
+
+    STATUS: LEGACY_REFERENCE_NOT_CORRECTED (C06_ORACLE_STATUS).
+
+    This is the historical Phase-15 comparator. It uses the Phase-15 formulation
+    (scalar slope score in the meat, IRLS X'WX bread) and is NOT the corrected
+    conditional sandwich (full score s_t = (df+1)*u*x*/D with Jacobian bread
+    A = -sum d s_t/d beta') used by the corrected feasible variants
+    (C06-A/C06-B/C06-C).  It is kept separate and EXCLUDED from the count of
+    corrected sandwich variants.  Tests must distinguish historical reference
+    behaviour (oracle) from corrected estimator behaviour.
+    """
     _, _, resid = _ols(y, X)
     rho_hat = estimate_ar1_from_residuals(resid)
     y_star, X_star, x_level = quasi_difference(y, X, rho_hat)

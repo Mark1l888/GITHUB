@@ -13,14 +13,25 @@ Date: 2026-11-30
 | `c06_feasible_variants_frozen_original.py` | Frozen production source (reference, byte-identical, UNCHANGED) |
 | `dgp_ac.py` | Frozen DGP reference (reference, UNCHANGED) |
 | `ac11_sandwich_microtest.py` | Independent verification microtest (reference, UNCHANGED) |
-| `test_sandwich_correction.py` | Deterministic test suite (83 checks, all pass) |
-| `test_output.txt` | Captured test-suite output |
+| `test_sandwich_correction.py` | Deterministic test suite (122 checks, all pass) |
+| `test_output.txt` | Captured test-suite output (clean-directory run, no absolute paths) |
 | `AC11_C06_MATHEMATICAL_DERIVATIONS.md` | Re-derivation and reassessment of all math ingredients |
 | `AC11_C06_DEVELOPMENT_DIFF.md` | Full diff: frozen -> development (incl. unified diff) |
 | `AC11_C06_PROVENANCE_REPORT.md` | Manifest, hash inventory, archive verification |
+| `AC11_C06_NUISANCE_PARAMETER_ANALYSIS.md` | Complete nuisance-parameter estimation procedure analysis |
+| `AC11_C06_SCALE_ESTIMATOR_AUDIT.md` | Scale estimator audit (intercept + cross-replication defects) |
+| `AC11_C06_HISTORICAL_EVIDENCE_IMPACT_FINAL.md` | Historical evidence impact register |
+| `AC11_C06_TEST_INDEPENDENCE_AUDIT.md` | Test quality / independence audit |
+| `AC11_C06_FROZEN_HASH_VERIFICATION.md` | Frozen-source hash verification report |
 | `AC11_C06_SANDWICH_MANIFEST.json` | Authoritative manifest (SHA-256 + size for every file) |
 | `run_tests.ps1` | PowerShell runner for the deterministic test suite |
 | `compute_hashes.ps1` | SHA-256 helper for package files |
+| `verify_published_files.ps1` | Published-file verification helper |
+| `compute_manifest_body_hash.py` | Manifest-body hash helper |
+| `_build_manifest.py` | Manifest + archive build helper |
+| `_publish.ps1` | GitHub publish helper |
+| `_sync.ps1` | GitHub sync helper |
+| `_final_extract_github.py` | GitHub directory extract helper |
 | `README.md` | This file |
 
 ## Reproduction (clean directory)
@@ -33,7 +44,7 @@ The test suite is fully deterministic, uses fixed fixtures (no RNG, no seeds,
 no Monte Carlo), and imports `dgp_ac.py` from the package directory
 (package-relative path — no absolute `D:\ft_userdata` paths).
 
-Expected result: ALL TESTS PASSED (83 checks, 0 failed).
+Expected result: ALL TESTS PASSED (122 checks, 0 failed).
 
 ## What was corrected (vs. the rejected previous package)
 
@@ -47,9 +58,31 @@ Expected result: ALL TESTS PASSED (83 checks, 0 failed).
    ill-conditioned bread.
 5. Independent HAC reference; tautological test replaced; old-formula
    regression test added.
-6. All five C06 pipelines exercised end-to-end.
-7. Package-relative paths; runnable from a clean extracted directory.
+6. All five C06 pipelines exercised end-to-end, with Test 11 now invoking
+   `assemble_result` and verifying the complete output schema and JSON
+   serialization.
+7. Package-relative paths; runnable from a clean extracted directory; test
+   output contains no machine-specific absolute paths.
 8. Manifest recomputed from actual bytes; package is self-contained.
+
+### scale_flexible_bic (C06-B) — two further defects corrected
+
+9. Intercept handling: the constant feature is kept as a raw column of ones
+   (identified free intercept); only non-constant features are standardized.
+   The fitted log-variance has a free mean (no longer forced to zero).
+10. Cross-replication feature selection: feature entry order and forward
+    selection are computed independently per replication (no pooling over the
+    replication axis), so changing replication B cannot affect replication A.
+
+## C06-ORACLE classification
+
+`run_c06_oracle` is the historical Phase-15 comparator (scalar slope score in
+the meat, IRLS `X'WX` bread). It is explicitly classified as
+`LEGACY_REFERENCE_NOT_CORRECTED` (`C06_ORACLE_STATUS`) and is EXCLUDED from
+the count of corrected sandwich variants (`CORRECTED_SANDWICH_VARIANTS` =
+`C06_SIMPLE`, `C06_A`, `C06_B`, `C06_C`). The corrected conditional sandwich
+(full score `s_t = (df+1)*u*x*/D` with Jacobian bread `A = -sum d s_t/d beta'`)
+is used by the feasible variants only.
 
 ## Claims (kept separate, never conflated)
 

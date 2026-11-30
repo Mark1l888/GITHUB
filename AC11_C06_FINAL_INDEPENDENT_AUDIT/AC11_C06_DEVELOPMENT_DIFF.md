@@ -15,20 +15,23 @@ in the isolated development copy.
 
 ## Summary of changes
 
-All ten identified defects are addressed in the development copy:
+All identified defects are addressed in the development copy:
 
 | # | Defect | Fix |
 |---|--------|-----|
 | 1 | HAC meat uses `2 * Gamma_l` | Replaced with `w_l * (Gamma_l + Gamma_l')` in `_hac_meat` |
 | 2 | Reference tests reproduce the wrong formula | Test-suite reference derives `Gamma_l + Gamma_l'` independently |
 | 3 | Output dimensions incompatible (`beta (R,)`, `se (R,k)`) | `_white_sandwich`/`_hac_sandwich` return full V (R,k,k); `run_c06_feasible_core` extracts slope SE -> `se_slope (R,)`, matching `beta_slope (R,)` |
-| 4 | Test suite does not execute all five pipelines | Test 11 executes C06_ORACLE, C06_SIMPLE, C06_A, C06_B, C06_C end-to-end on fixed fixtures |
+| 4 | Test 11 did not reach `assemble_result` | Test 11 now invokes `assemble_result`, verifies schema + serialization |
 | 5 | Tautological assertion `check(ratios, ratios)` | Replaced with explicit nonconstant-ratio condition (Test 5) |
 | 6 | HAC symmetry/PSD not actually tested | Tests 2, 4, 6 directly test HAC meat & covariance symmetry and PSD |
 | 7 | Negative covariance diagonals silently clipped to 1e-12 | `_validate_covariance` raises on materially negative diagonal; never clips |
 | 8 | Singular Bread silently falls back to pseudoinverse | `_validate_bread` raises LinAlgError/ValueError on singular/ill-conditioned bread; no pinv fallback in sandwich |
 | 9 | Test scripts depend on absolute `D:\ft_userdata` paths | Package-relative imports only; no absolute paths |
 | 10 | Manifest coverage/hashes inconsistent | New manifest computed from actual bytes; self-contained package |
+| 11 | `scale_flexible_bic` intercept removed by standardization | Constant feature kept as raw column of ones (free identified intercept); only non-constant features standardized; fitted log-variance has a free mean |
+| 12 | `scale_flexible_bic` cross-replication feature selection | Feature entry order and forward selection computed independently per replication (no pooling over axis=0); changing replication B cannot affect replication A |
+| 13 | C06-ORACLE silently treated as corrected | Explicitly classified `LEGACY_REFERENCE_NOT_CORRECTED`; excluded from corrected sandwich variant count |
 
 ---
 

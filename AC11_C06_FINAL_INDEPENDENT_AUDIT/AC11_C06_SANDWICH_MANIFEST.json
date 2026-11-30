@@ -13,8 +13,8 @@
   "files": [
     {
       "path": "c06_feasible_variants_dev_corrected.py",
-      "sha256": "F6B99E6E564AD2BE31A34B430482090E8B34CCAA809CB1899E1FE949AEA1BDED",
-      "size_bytes": 45982,
+      "sha256": "EB844D4575DED3C997441B680FD62EE56858ED58E8563B2A02A2D2654A7CF951",
+      "size_bytes": 50330,
       "role": "deliverable",
       "type": "changed_development_file"
     },
@@ -41,15 +41,15 @@
     },
     {
       "path": "test_sandwich_correction.py",
-      "sha256": "611E178BB54B2F08ECC10B619F6A55DB9A1C44056182CC421594761FA46AABC6",
-      "size_bytes": 31312,
+      "sha256": "C41DF517F7243532A64993202601DDD45E1183F58F956D667227CB328DC01904",
+      "size_bytes": 45168,
       "role": "deliverable",
       "type": "deliverable"
     },
     {
       "path": "test_output.txt",
-      "sha256": "7DF5A649F8477D585CFE5C03A104112D3E09F1F1E2D8ADF61BBB83619A8BDC64",
-      "size_bytes": 42896,
+      "sha256": "96E9F5A36DAA07BC00B92A99F48456019D52DA3B6CEFA3BCFA15708ECF4956AF",
+      "size_bytes": 56648,
       "role": "deliverable",
       "type": "deliverable"
     },
@@ -62,15 +62,15 @@
     },
     {
       "path": "AC11_C06_DEVELOPMENT_DIFF.md",
-      "sha256": "8C0217DDCC8059A47E84DFAB2F8A6426579FB7D8E07E64B6A4D77C7EC0866BB2",
-      "size_bytes": 36604,
+      "sha256": "42A3EC4B9F4100D6B2318DCFCF1798ABE8C7CFEE7C7C7C1BE759589F29C8B80D",
+      "size_bytes": 37177,
       "role": "deliverable",
       "type": "deliverable"
     },
     {
       "path": "README.md",
-      "sha256": "054B61F4D978B4A0006FE5639863B3B2A937179BB0555F6EE1CD7F8413C81E75",
-      "size_bytes": 3711,
+      "sha256": "189A05878FD3E7CF16FF12BB0DA81360E9B671B1649FB25AD04C6FFAC0FBB493",
+      "size_bytes": 5764,
       "role": "deliverable",
       "type": "deliverable"
     },
@@ -82,31 +82,94 @@
       "type": "deliverable"
     },
     {
+      "path": "AC11_C06_NUISANCE_PARAMETER_ANALYSIS.md",
+      "sha256": "EC676F2BF2C709FCC9F28832F74C260CBB72FC306260D023C9120FEA2A6EF780",
+      "size_bytes": 14923,
+      "role": "deliverable",
+      "type": "deliverable"
+    },
+    {
+      "path": "AC11_C06_SCALE_ESTIMATOR_AUDIT.md",
+      "sha256": "9B641DD95EF194056A45CA1A1718AEEA7258C0D8DFB6CBEAC6D53D99886D6404",
+      "size_bytes": 12620,
+      "role": "deliverable",
+      "type": "deliverable"
+    },
+    {
+      "path": "AC11_C06_HISTORICAL_EVIDENCE_IMPACT_FINAL.md",
+      "sha256": "0229D2171D7BD8147D719A3865531CC38CEFA66AB9DD35EF80189A1724AACD52",
+      "size_bytes": 15285,
+      "role": "deliverable",
+      "type": "deliverable"
+    },
+    {
+      "path": "AC11_C06_TEST_INDEPENDENCE_AUDIT.md",
+      "sha256": "14CBE08D792485343AAF6CFA3C06EC47245CDA76E48F656741783CBAAEFE6CC5",
+      "size_bytes": 14038,
+      "role": "deliverable",
+      "type": "deliverable"
+    },
+    {
+      "path": "AC11_C06_FROZEN_HASH_VERIFICATION.md",
+      "sha256": "6E05BD22F133CBC9ED1A64EBB92D3F09F6F869C76C4132AFA22DB736DF5018CB",
+      "size_bytes": 8541,
+      "role": "deliverable",
+      "type": "deliverable"
+    },
+    {
       "path": "run_tests.ps1",
       "sha256": "7E64BA09598EE8E5BE5C1AD4264BB4FCFD51C955343E7E9C9CBF13253AAF1643",
       "size_bytes": 594,
-      "role": "deliverable",
+      "role": "development_support",
       "type": "development_support"
     },
     {
       "path": "compute_hashes.ps1",
       "sha256": "F7BE2DBF178289A81213BCCDDFFCB98E92DFD16AA92D3DBC6E793B6776C3162A",
       "size_bytes": 1305,
-      "role": "deliverable",
+      "role": "development_support",
       "type": "development_support"
     },
     {
       "path": "verify_published_files.ps1",
       "sha256": "FB12D45A79FBE8CFAA444ED5AD7FF5A089A56A5F476425759470F6EF4460BD3B",
       "size_bytes": 5583,
-      "role": "deliverable",
+      "role": "development_support",
       "type": "development_support"
     },
     {
       "path": "compute_manifest_body_hash.py",
       "sha256": "E480F1D934A7101E04037754A270F4FD50DF45550D6CB233F88E4B44191F78B0",
       "size_bytes": 687,
-      "role": "deliverable",
+      "role": "development_support",
+      "type": "development_support"
+    },
+    {
+      "path": "_build_manifest.py",
+      "sha256": "968E01C542F7858FFA6A835642DD8F709A09AFF44D8C61BF1FCD78868F0B3E09",
+      "size_bytes": 5982,
+      "role": "development_support",
+      "type": "development_support"
+    },
+    {
+      "path": "_publish.ps1",
+      "sha256": "4934CB681448746AA0CE2BE1950E14FFAB541D857D13EB7B66596FB9912D1F64",
+      "size_bytes": 5728,
+      "role": "development_support",
+      "type": "development_support"
+    },
+    {
+      "path": "_sync.ps1",
+      "sha256": "99F594806C69F1A252124BF8965ED948232FBB4425B35E1EE4903FDB5B032514",
+      "size_bytes": 506,
+      "role": "development_support",
+      "type": "development_support"
+    },
+    {
+      "path": "_final_extract_github.py",
+      "sha256": "BD901F970F5099B5373FC093E57C41B9DFA69151BEB9883F2A9F9078329CF0C1",
+      "size_bytes": 406,
+      "role": "development_support",
       "type": "development_support"
     }
   ],
@@ -119,6 +182,6 @@
     "confirmatory_executed": false,
     "absolute_paths_removed": true
   },
-  "manifest_sha256": "55B6377DAA6ABD9240BF2F37EECE6270F6607D0A3981FCE3C99352FA1E269E03",
-  "package_sha256": "5A5BF4AE81EABC8BEF304082871FDB1BCE92BEEBA37DEBFBE5B66ACDF69C2132"
+  "manifest_sha256": "5CD372F475D92AD8779E2CF4FFDAF47E4B2AB24EFDAC6CC66D4A83EF962AC9BC",
+  "package_sha256": "AA9A31080DA7FDD260E25E3E57411914520CF2FDB3BD7D926DEF07F66EA92119"
 }
