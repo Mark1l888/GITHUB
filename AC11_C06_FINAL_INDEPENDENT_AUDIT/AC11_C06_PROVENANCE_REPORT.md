@@ -99,12 +99,46 @@ and compared to `package_sha256` in the manifest. The archive is also retrieved
 from the publication location and its hash compared to the locally generated
 archive hash. Both must match.
 
-## 6. Frozen artifacts (unchanged)
+## 6. Frozen artifacts (integrity scope)
 
-- `c06_feasible_variants_frozen_original.py` — hash 2E005219... (verified
-  byte-identical to the original frozen production source).
-- `dgp_ac.py` — hash 13A66086... (frozen DGP reference, copied unchanged).
-- `ac11_sandwich_microtest.py` — hash 5CAC8949... (verified unchanged).
+### 6.1 Packaged frozen references — verified against the package manifest (3 of 3)
+
+These files ship inside the package and are byte-identical to the originals.
+Their SHA-256 hashes are recorded in `AC11_C06_SANDWICH_MANIFEST.json` and
+verified against the packaged bytes (detail in
+`AC11_C06_FROZEN_HASH_VERIFICATION.md` §1):
+
+| Artifact | Path (in package) | SHA-256 (prefix) | Size (bytes) | Status |
+|----------|-------------------|------------------|--------------|--------|
+| Frozen production source | `c06_feasible_variants_frozen_original.py` | `2E005219...` | 41626 | VERIFIED (matches manifest) |
+| Frozen DGP reference | `dgp_ac.py` | `13A66086...` | 15710 | VERIFIED (matches manifest) |
+| Independent verification microtest | `ac11_sandwich_microtest.py` | `5CAC8949...` | 14537 | VERIFIED (matches manifest) |
+
+### 6.2 External frozen artifacts — baseline-dependent verification (23 external)
+
+External governance, preregistration, historical, and STOP artifacts live
+outside the package. Per `AC11_C06_FROZEN_HASH_VERIFICATION.md` §2:
+
+- **VERIFIED MATCH (4 of 23):** items 1, 2, 15, 16 — an independently recorded
+  full baseline hash exists and equals the computed hash.
+- **NOT_INDEPENDENTLY_VERIFIED (19 of 23):** items 3, 4–14, 17–23 — the
+  recorded baseline is a placeholder (patterned truncated hash) or missing, so
+  no baseline comparison is possible. The computed hash is shown for
+  transparency only and is **not** claimed as verified evidence. No claim of
+  unchanged status is made for them, and a missing baseline is **not**
+  interpreted as proof of modification.
+
+The packaged frozen references are separate from these external artifacts and
+retain their verified hashes.
+
+### 6.3 Distinction observed
+
+"No modification was performed during this correction" (development work was
+done in an isolated copy; no writes to any frozen artifact path) is distinct
+from "integrity independently verified" (requires a matching independently
+recorded baseline). Independent verification holds for the 3 packaged frozen
+references and the 4 external artifacts with full baselines; it does not hold
+for the 19 external artifacts without valid baselines.
 
 No frozen production source, preregistration, governance artifact, Experiment
 Gate, HoldoutGuard, or STOP control was modified.
@@ -133,9 +167,9 @@ All acceptance criteria are met:
 - No tautological assertions remain.
 - Old defects caught by regression tests (old 2*Gamma_l V is non-symmetric).
 - Scale and nuisance limitations accurately documented (conditional sandwich; full nuisance Jacobian not established).
-- Clean-directory reproduction succeeds (archive extracted to a fresh directory, all 122 checks pass).
+- Clean-directory reproduction succeeds (archive extracted to a fresh directory, all 214 checks pass).
 - Manifest covers the entire package; every hash and file size matches computed bytes.
-- Frozen artifacts unchanged (verified by SHA-256).
+- Packaged frozen references unchanged and hash-verified against the manifest (3 of 3). External artifacts: 4 of 23 VERIFIED MATCH with independently recorded baselines; 19 of 23 NOT_INDEPENDENTLY_VERIFIED (placeholder/missing baseline — no integrity claim made). No frozen production source, preregistration, governance, Experiment Gate, HoldoutGuard, or STOP control was modified during this correction.
 - No prohibited experiment or governance action occurred.
 
 Recorded in the manifest `verdict` field.
