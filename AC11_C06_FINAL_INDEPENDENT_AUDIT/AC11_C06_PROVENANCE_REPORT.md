@@ -109,7 +109,7 @@ All acceptance criteria are met:
 - No tautological assertions remain.
 - Old defects caught by regression tests (old 2*Gamma_l V is non-symmetric).
 - Scale and nuisance limitations accurately documented (conditional sandwich; full nuisance Jacobian not established).
-- Clean-directory reproduction succeeds (archive extracted to a fresh directory, all 83 checks pass).
+- Clean-directory reproduction succeeds (archive extracted to a fresh directory, all 122 checks pass).
 - Manifest covers the entire package; every hash and file size matches computed bytes.
 - Frozen artifacts unchanged (verified by SHA-256).
 - No prohibited experiment or governance action occurred.

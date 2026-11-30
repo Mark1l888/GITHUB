@@ -270,10 +270,12 @@ All checks use `check()` or `check_defect()` which:
 | D | HAC covariance | ✓ | `test_hac_meat`, `test_corrected_matches_reference` |
 | E | Pipeline integration | ✓ | `test_production_vs_dev_end_to_end`, `test_dev_tirls_shapes` |
 | F | Numerical stability | ✓ | `test_symmetry_and_pd`, `test_dev_tirls_shapes` |
-| G | Scale estimator | ✗ | NOT IN SCOPE (separate audit) |
+| G | Scale estimator | ✓ | `test_scale_flexible_bic_intercept_recovery`, `test_scale_flexible_bic_predictor_scale_invariance`, `test_scale_flexible_bic_independent_replication` |
 | H | Transformation properties | ✓ | `test_scale_transformation`, `test_parameterization_normalization` |
 
-**Note:** Test type G (Scale estimator) is explicitly documented as out of scope for the sandwich correction test suite. It is covered in the separate Scale Estimator Audit.
+**Note:** All required test types (A-H) are now covered. Scale estimation (G) is
+covered by tests 12-14 (intercept recovery, scale invariance, independent
+replication); it is also addressed in the separate Scale Estimator Audit.
 
 ---
 
@@ -281,14 +283,14 @@ All checks use `check()` or `check_defect()` which:
 
 | Metric | Value |
 |--------|-------|
-| Total checks | 99 |
-| Passed | 99 |
+| Total checks | 122 |
+| Passed | 122 |
 | Failed | 0 |
-| Defect confirmation checks | 11 (all PASS = defects confirmed) |
-| Fixtures | 3 |
+| Defect confirmation checks | 6 (all PASS = defects confirmed) |
+| Fixtures | 2 (BASE, HAC) |
 | Reference implementation lines | ~30 |
 | Production reconstruction lines | ~25 |
-| Test functions | 11 |
+| Test functions | 15 |
 
 ---
 
