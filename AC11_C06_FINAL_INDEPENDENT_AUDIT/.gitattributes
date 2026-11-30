@@ -1,0 +1,3 @@
+# Preserve exact bytes (no line-ending conversion) so published SHA-256
+# hashes match what independent auditors download from GitHub.
+* -text
