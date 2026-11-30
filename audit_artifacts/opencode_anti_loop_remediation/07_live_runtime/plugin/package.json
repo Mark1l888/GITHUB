@@ -1,0 +1,9 @@
+﻿{
+  "name": "opencode-anti-loop-diag",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "exports": { ".": "./index.js" },
+  "dependencies": { "@opencode/plugin": "2.2.5" },
+  "engines": { "node": ">=18" }
+}

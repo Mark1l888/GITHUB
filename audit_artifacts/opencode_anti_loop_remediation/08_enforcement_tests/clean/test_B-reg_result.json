@@ -1,0 +1,52 @@
+﻿{
+    "test":  "B-reg",
+    "name":  "Regression B: repeated tool error",
+    "pass":  true,
+    "exit_code":  0,
+    "start_ts":  "2026-11-30T16:25:50.6844254+03:00",
+    "end_ts":  "2026-11-30T16:25:55.6949568+03:00",
+    "assertions":  [
+                       {
+                           "expected":  3,
+                           "actual":  3,
+                           "desc":  "call3 retry_count=3"
+                       },
+                       {
+                           "expected":  true,
+                           "actual":  true,
+                           "desc":  "call3 suspected=true"
+                       },
+                       {
+                           "expected":  "LOOP_SUSPECTED",
+                           "actual":  "LOOP_SUSPECTED",
+                           "desc":  "call3 status=LOOP_SUSPECTED"
+                       },
+                       {
+                           "expected":  1,
+                           "actual":  1,
+                           "desc":  "recovery allowed=true attempt=1"
+                       },
+                       {
+                           "expected":  "LOOP_RECOVERY",
+                           "actual":  "LOOP_RECOVERY",
+                           "desc":  "alt_call status=LOOP_RECOVERY"
+                       },
+                       {
+                           "expected":  "BLOCKED_LOOP",
+                           "actual":  "BLOCKED_LOOP",
+                           "desc":  "blocked status=BLOCKED_LOOP"
+                       },
+                       {
+                           "expected":  "reg-b-task",
+                           "actual":  "reg-b-task",
+                           "desc":  "blocked_task=reg-b-task"
+                       },
+                       {
+                           "expected":  "test-b-task-2",
+                           "actual":  "test-b-task-2",
+                           "desc":  "next_task=test-b-task-2"
+                       }
+                   ],
+    "actual":  null,
+    "expected":  null
+}

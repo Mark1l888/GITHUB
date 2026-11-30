@@ -1,0 +1,22 @@
+﻿{
+    "test":  "13",
+    "name":  "Background worker state change",
+    "pass":  true,
+    "exit_code":  0,
+    "start_ts":  "2026-11-30T16:26:15.1580313+03:00",
+    "end_ts":  "2026-11-30T16:26:18.5302344+03:00",
+    "assertions":  [
+                       {
+                           "expected":  "NORMAL",
+                           "actual":  "NORMAL",
+                           "desc":  "loop_status=NORMAL"
+                       },
+                       {
+                           "expected":  "worker: phase-2-complete",
+                           "actual":  "worker: phase-2-complete",
+                           "desc":  "last marker=phase-2"
+                       }
+                   ],
+    "actual":  null,
+    "expected":  null
+}

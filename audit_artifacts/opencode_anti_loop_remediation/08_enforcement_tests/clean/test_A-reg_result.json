@@ -1,0 +1,47 @@
+﻿{
+    "test":  "A-reg",
+    "name":  "Regression A: repeated assistant response",
+    "pass":  true,
+    "exit_code":  0,
+    "start_ts":  "2026-11-30T16:25:50.6844254+03:00",
+    "end_ts":  "2026-11-30T16:25:55.4103395+03:00",
+    "assertions":  [
+                       {
+                           "expected":  2,
+                           "actual":  2,
+                           "desc":  "turn2 count=2"
+                       },
+                       {
+                           "expected":  true,
+                           "actual":  true,
+                           "desc":  "turn2 suspected=true"
+                       },
+                       {
+                           "expected":  "LOOP_SUSPECTED",
+                           "actual":  "LOOP_SUSPECTED",
+                           "desc":  "turn2 status=LOOP_SUSPECTED"
+                       },
+                       {
+                           "expected":  true,
+                           "actual":  true,
+                           "desc":  "recovery allowed=true"
+                       },
+                       {
+                           "expected":  1,
+                           "actual":  1,
+                           "desc":  "recovery attempt=1"
+                       },
+                       {
+                           "expected":  "LOOP_RESOLVED",
+                           "actual":  "LOOP_RESOLVED",
+                           "desc":  "after progress status=LOOP_RESOLVED"
+                       },
+                       {
+                           "expected":  true,
+                           "actual":  true,
+                           "desc":  "after progress resolved=true"
+                       }
+                   ],
+    "actual":  null,
+    "expected":  null
+}

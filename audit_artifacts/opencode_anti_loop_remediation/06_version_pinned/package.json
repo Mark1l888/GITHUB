@@ -1,0 +1,11 @@
+﻿{
+  "name": "opencode-anti-loop-poc-v225-pinned",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Version-pinned PoC: @opencode/plugin EXACTLY 2.2.5 to match installed OpenCode CLI v2.2.5 host",
+  "dependencies": {
+    "@opencode/plugin": "2.2.5"
+  },
+  "engines": { "node": ">=18" }
+}

@@ -1,0 +1,27 @@
+{"ts":"2026-11-30T13:24:02.641Z","testId":"AL-V225-LIVE-PHASE4A-20261130","event":"plugin.setup","seq":1,"cliVersion":"2.2.5","channel":"latest","locationHash":"h_fbcfcb3a351f","sdkId":"opencode-anti-loop-diag@1.0.0 / @opencode/plugin@2.2.5"}
+{"ts":"2026-11-30T13:24:02.642Z","testId":"AL-V225-LIVE-PHASE4A-20261130","event":"storage.set","seq":1,"keys":2,"ok":true}
+{"ts":"2026-11-30T13:24:02.643Z","testId":"AL-V225-LIVE-PHASE4A-20261130","event":"storage.get","seq":1,"ok":true,"valueType":"boolean"}
+{"ts":"2026-11-30T13:24:02.644Z","testId":"AL-V225-LIVE-PHASE4A-20261130","event":"storage.scan","seq":1,"ok":true,"entries":3}
+{"ts":"2026-11-30T13:24:02.645Z","testId":"AL-V225-LIVE-PHASE4A-20261130","event":"storage.restart_count","seq":1,"prior":1,"next":2}
+{"ts":"2026-11-30T13:24:02.646Z","testId":"AL-V225-LIVE-PHASE4A-20261130","event":"hook.registered","seq":1,"name":"session.prompt","ok":true}
+{"ts":"2026-11-30T13:24:02.646Z","testId":"AL-V225-LIVE-PHASE4A-20261130","event":"hook.registered","seq":2,"name":"session.experimental.idle","ok":true}
+{"ts":"2026-11-30T13:24:02.646Z","testId":"AL-V225-LIVE-PHASE4A-20261130","event":"hook.registered","seq":3,"name":"session.model.request","ok":true}
+{"ts":"2026-11-30T13:24:02.647Z","testId":"AL-V225-LIVE-PHASE4A-20261130","event":"hook.registered","seq":4,"name":"tool.execute.before","ok":true}
+{"ts":"2026-11-30T13:24:02.647Z","testId":"AL-V225-LIVE-PHASE4A-20261130","event":"hook.registered","seq":5,"name":"tool.execute.after","ok":true}
+{"ts":"2026-11-30T13:24:02.647Z","testId":"AL-V225-LIVE-PHASE4A-20261130","event":"hook.registered","seq":6,"name":"permission.evaluate","ok":true}
+{"ts":"2026-11-30T13:24:02.648Z","testId":"AL-V225-LIVE-PHASE4A-20261130","event":"event.subscribe.started","seq":1,"ok":true}
+{"ts":"2026-11-30T13:24:02.649Z","testId":"AL-V225-LIVE-PHASE4A-20261130","event":"control.poller.started","seq":1,"intervalMs":200}
+{"ts":"2026-11-30T13:24:02.649Z","testId":"AL-V225-LIVE-PHASE4A-20261130","event":"plugin.setup.complete","seq":1,"registeredHooks":6}
+{"ts":"2026-11-30T13:24:02.797Z","testId":"AL-V225-LIVE-PHASE4A-20261130","event":"event","seq":1,"type":"integration.updated","session":"none","count":1}
+{"ts":"2026-11-30T13:24:02.798Z","testId":"AL-V225-LIVE-PHASE4A-20261130","event":"event","seq":2,"type":"provider.updated","session":"none","count":2}
+{"ts":"2026-11-30T13:24:02.799Z","testId":"AL-V225-LIVE-PHASE4A-20261130","event":"event","seq":3,"type":"model.updated","session":"none","count":3}
+{"ts":"2026-11-30T13:24:02.799Z","testId":"AL-V225-LIVE-PHASE4A-20261130","event":"event","seq":4,"type":"agent.updated","session":"none","count":4}
+{"ts":"2026-11-30T13:24:02.799Z","testId":"AL-V225-LIVE-PHASE4A-20261130","event":"event","seq":5,"type":"command.updated","session":"none","count":5}
+{"ts":"2026-11-30T13:24:02.800Z","testId":"AL-V225-LIVE-PHASE4A-20261130","event":"event","seq":6,"type":"skill.updated","session":"none","count":6}
+{"ts":"2026-11-30T13:24:02.800Z","testId":"AL-V225-LIVE-PHASE4A-20261130","event":"event","seq":7,"type":"websearch.updated","session":"none","count":7}
+{"ts":"2026-11-30T13:24:02.801Z","testId":"AL-V225-LIVE-PHASE4A-20261130","event":"event","seq":8,"type":"reference.updated","session":"none","count":8}
+{"ts":"2026-11-30T13:24:02.801Z","testId":"AL-V225-LIVE-PHASE4A-20261130","event":"event","seq":9,"type":"plugin.updated","session":"none","count":9}
+{"ts":"2026-11-30T13:24:02.850Z","testId":"AL-V225-LIVE-PHASE4A-20261130","event":"control.received","seq":1,"cmd":"interrupt"}
+{"ts":"2026-11-30T13:24:02.851Z","testId":"AL-V225-LIVE-PHASE4A-20261130","event":"control.interrupt","seq":1,"target":"h_99b4a3708fbf","resume":false,"result":"returned"}
+{"ts":"2026-11-30T13:24:02.852Z","testId":"AL-V225-LIVE-PHASE4A-20261130","event":"control.completed","seq":1,"cmd":"interrupt","ok":true}
+{"ts":"2026-11-30T13:24:11.163Z","testId":"AL-V225-LIVE-PHASE4A-20261130","event":"event","seq":10,"type":"session.created","session":"h_de539266151c","count":10}

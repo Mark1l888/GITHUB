@@ -1,0 +1,32 @@
+﻿{
+    "test":  "10",
+    "name":  "Different subagent tasks independent progress",
+    "pass":  true,
+    "exit_code":  0,
+    "start_ts":  "2026-11-30T16:25:50.6844254+03:00",
+    "end_ts":  "2026-11-30T16:25:53.0878419+03:00",
+    "assertions":  [
+                       {
+                           "expected":  false,
+                           "actual":  false,
+                           "desc":  "h1 repeat=false"
+                       },
+                       {
+                           "expected":  false,
+                           "actual":  false,
+                           "desc":  "h2 repeat=false (independent task)"
+                       },
+                       {
+                           "expected":  "NORMAL",
+                           "actual":  "NORMAL",
+                           "desc":  "task1 status=NORMAL"
+                       },
+                       {
+                           "expected":  "NORMAL",
+                           "actual":  "NORMAL",
+                           "desc":  "task2 status=NORMAL"
+                       }
+                   ],
+    "actual":  null,
+    "expected":  null
+}

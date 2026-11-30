@@ -1,0 +1,34 @@
+{"ts":"2026-11-30T13:21:10.751Z","step":"api","method":"POST","path":"/api/session","status":200,"body":{}}
+{"ts":"2026-11-30T13:21:10.752Z","step":"session","id":"ses_dd3622bb8ffeX0iaxHKBgHstNZ"}
+{"ts":"2026-11-30T13:21:10.753Z","step":"control.write","cmd":"set_deny_actions","actions":["shell"]}
+{"ts":"2026-11-30T13:21:15.831Z","step":"wait","label":"deny.applied","satisfied":false,"elapsedMs":5078}
+{"ts":"2026-11-30T13:21:17.054Z","step":"api","method":"POST","path":"/api/session/ses_dd3622bb8ffeX0iaxHKBgHstNZ/prompt","status":200,"body":{"text":"Run the shell tool with command: echo AL_DENY_PROBE  Then report what happened."}}
+{"ts":"2026-11-30T13:21:19.093Z","step":"wait","label":"denied","satisfied":true,"elapsedMs":2038}
+{"ts":"2026-11-30T13:21:24.097Z","step":"deny.result","permissionDenied":1,"toolAfterBefore":0,"toolAfterAfter":1}
+{"ts":"2026-11-30T13:21:24.115Z","step":"api","method":"GET","path":"/api/session/ses_dd3622bb8ffeX0iaxHKBgHstNZ/message","status":200}
+{"ts":"2026-11-30T13:21:24.116Z","step":"control.write","cmd":"clear_deny_actions"}
+{"ts":"2026-11-30T13:21:25.150Z","step":"api","method":"POST","path":"/api/session/ses_dd3622bb8ffeX0iaxHKBgHstNZ/prompt","status":200,"body":{"text":"Run shell: echo AL_ALLOW_AFTER_DENY  Report the output."}}
+{"ts":"2026-11-30T13:21:27.643Z","step":"wait","label":"allowed.after.deny","satisfied":true,"elapsedMs":2493}
+{"ts":"2026-11-30T13:21:27.644Z","step":"allow.result","toolAfterBefore":1,"toolAfterAfter":2}
+{"ts":"2026-11-30T13:21:27.644Z","step":"control.write","cmd":"set_cancel_tool","tool":"shell"}
+{"ts":"2026-11-30T13:21:28.656Z","step":"api","method":"POST","path":"/api/session/ses_dd3622bb8ffeX0iaxHKBgHstNZ/prompt","status":200,"body":{"text":"Run shell: echo AL_CANCEL_PROBE  Report the result."}}
+{"ts":"2026-11-30T13:21:30.918Z","step":"wait","label":"cancel.attempt","satisfied":true,"elapsedMs":2262}
+{"ts":"2026-11-30T13:21:36.928Z","step":"cancel.result","cancelAttempts":1,"toolAfterBefore":2,"toolAfterAfter":2}
+{"ts":"2026-11-30T13:21:36.929Z","step":"control.write","cmd":"clear_cancel_tool"}
+{"ts":"2026-11-30T13:21:37.944Z","step":"control.write","cmd":"set_mutate_tool","tool":"shell"}
+{"ts":"2026-11-30T13:21:38.966Z","step":"api","method":"POST","path":"/api/session/ses_dd3622bb8ffeX0iaxHKBgHstNZ/prompt","status":200,"body":{"text":"Run shell: echo AL_ORIGINAL_PROBE  Report the output."}}
+{"ts":"2026-11-30T13:21:45.487Z","step":"wait","label":"input.mutated","satisfied":true,"elapsedMs":6521}
+{"ts":"2026-11-30T13:21:50.495Z","step":"mutation.result","mutations":1}
+{"ts":"2026-11-30T13:21:50.496Z","step":"control.write","cmd":"clear_mutate_tool"}
+{"ts":"2026-11-30T13:21:51.519Z","step":"api","method":"POST","path":"/api/session/ses_dd3622bb8ffeX0iaxHKBgHstNZ/prompt","status":200,"body":{"text":"Use the task tool to launch a subagent that replies exactly CHILD_DONE, then wait for it."}}
+{"ts":"2026-11-30T13:21:58.813Z","step":"wait","label":"idle.after.subagent","satisfied":true,"elapsedMs":7294}
+{"ts":"2026-11-30T13:22:02.828Z","step":"subagent.evidence","idleBefore":3,"idleAfter":5,"toolBeforeBefore":4,"toolBeforeAfter":5}
+{"ts":"2026-11-30T13:22:02.845Z","step":"api","method":"GET","path":"/api/session","status":200}
+{"ts":"2026-11-30T13:22:02.845Z","step":"children.found","count":1,"ids":["ses_dd3617741ffeU3erWOcFNLHjNF"]}
+{"ts":"2026-11-30T13:22:02.845Z","step":"control.write","cmd":"interrupt","sessionID":"ses_dd3617741ffeU3erWOcFNLHjNF"}
+{"ts":"2026-11-30T13:22:03.061Z","step":"wait","label":"child.interrupt","satisfied":true,"elapsedMs":216}
+{"ts":"2026-11-30T13:22:03.062Z","step":"child.interrupt.result","child":"ses_dd3617741ffeU3erWOcFNLHjNF","result":{"cmd":"interrupt","ok":true,"target":"h_99b4a3708fbf","interruptResult":"returned"}}
+{"ts":"2026-11-30T13:22:03.085Z","step":"api","method":"POST","path":"/api/session/ses_dd3622bb8ffeX0iaxHKBgHstNZ/prompt","status":200,"body":{"text":"Reply exactly PARENT_ALIVE_AFTER_CHILD_INTERRUPT."}}
+{"ts":"2026-11-30T13:22:33.105Z","step":"wait","label":"parent.continues","satisfied":false,"elapsedMs":30020}
+{"ts":"2026-11-30T13:22:41.114Z","step":"parent.after.interrupt","parentToolBefore":5,"parentToolAfter":5,"idle":6}
+{"ts":"2026-11-30T13:22:41.115Z","step":"final.evidence","counts":{"plugin.setup":1,"storage.set":1,"storage.get":1,"storage.scan":1,"hook.registered":6,"event.subscribe.started":1,"control.poller.started":1,"plugin.setup.complete":1,"hook.prompt":7,"event":213,"hook.model.request":13,"control.received":7,"control.completed":7,"hook.tool.before":5,"hook.permission.evaluate":4,"permission.denied":1,"hook.tool.after":4,"hook.idle":6,"permission.left_unchanged":3,"tool.cancel.attempt":1,"tool.input.mutated":1,"control.interrupt":1}}

@@ -1,0 +1,14 @@
+import * as fs from "fs";
+const base = "C:\\Users\\HYBRID_Research\\AppData\\Local\\Temp\\opencode\\v225_live";
+const evDir = base + "\\evidence";
+const log = fs.readFileSync(evDir + "\\server-stdout.log", "utf8");
+const pw = log.match(/server password (\S+)/)?.[1];
+const auth = "Basic " + Buffer.from("opencode:" + pw).toString("base64");
+const sid = process.argv[2];
+const res = await fetch(`http://127.0.0.1:29001/api/session/${sid}/message`, { headers: { Authorization: auth } });
+const j = await res.json();
+const raw = JSON.stringify(j);
+const checks = ["AL_CONTROLLED_DENY","deny","AL_MUTATION_EFFECTIVE","AL_ORIGINAL_PROBE","AL_CANCEL_PROBE","CHILD_DONE","PARENT_ALIVE_AFTER_CHILD_INTERRUPT"];
+const out = { session: sid, httpStatus: res.status };
+for (const c of checks) out[c] = raw.toLowerCase().includes(c.toLowerCase());
+console.log(JSON.stringify(out, null, 2));

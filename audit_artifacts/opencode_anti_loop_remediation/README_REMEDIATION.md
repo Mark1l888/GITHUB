@@ -11,8 +11,13 @@ Original audit artifacts preserved under `audit_artifacts/opencode_anti_loop/` (
    `Plugin.define()`, `session.hook("prompt")`, `session.hook("experimental.idle")`,
    `tool.hook("execute.before")`, `tool.hook("execute.after")`, `event.subscribe()`,
    `storage.set/get/scan`, `session.interrupt`, `session.prompt`.
-   Limitation: hooks are observational (callback returns void, cannot cancel tool calls);
-   `session.interrupt` interrupts the whole session, not a single tool call.
+   **Corrected by live v2.2.5 host tests (see `07_live_runtime/`):** the callback
+   return type is `void`, but enforcement is real — `ctx.permission.hook("evaluate")`
+   mutates `effect` to `deny` (tool completed as `error`, denial reason visible to
+   the agent), and throwing from `tool.hook("execute.before")` prevents the tool
+   call from executing. `session.interrupt({sessionID, resume:false})` was applied
+   to one child session while the parent continued. The earlier "observational
+   only / cannot cancel" statement is therefore superseded.
 
 2. **ERROR_RETRY_LIMIT declared but never implemented** — added `Record-Error` with
    `error_retry_count`, `last_error_type`, `at_limit`, and `ERROR_RETRY_LIMIT=3`.
@@ -86,7 +91,7 @@ Original audit artifacts preserved under `audit_artifacts/opencode_anti_loop/` (
 |---|---|
 | A. Plugin API of installed version verified | PASS (PoC) |
 | B. Real server plugin loads | PASS (PoC index.js registers hooks) |
-| C. Needed hooks actually fire | PASS (registration confirmed; hook invocation requires live session) |
+| C. Needed hooks actually fire | PASS (live server-backed session: 7 prompt, 13 model.request, 5 tool.before, 4 permission.evaluate, 6 idle, 213 events — `07_live_runtime/`) |
 | D. Detector detects claimed cycle types | PASS (20 tests) |
 | E. Recovery limited to one attempt per fingerprint | PASS |
 | F. New cycles after resolution re-detected | PASS (Test 8) |
@@ -95,19 +100,22 @@ Original audit artifacts preserved under `audit_artifacts/opencode_anti_loop/` (
 | I. STOP respected without exceptions | PASS (Test 14) |
 | J. Background tasks no false locks | PASS (Tests 11-13) |
 | K. Failed tests → non-zero exit | PASS (verified with injected bug) |
-| L. Real runtime integration tests | PARTIAL (direct API PoC; live-session hook firing not automated) |
+| L. Real runtime integration tests | PASS (isolated v2.2.5 server, real model + tools + child + interrupt; see `07_live_runtime/`). The old mock-based `poc-direct-api-result.json` had `all_checks=false` and is NOT evidence. |
 | M. No unauthorized HYBRID/AC-11 changes | PASS |
 | N. No false claim of full automation | PASS (documented limits) |
 
 ## Known limitations
 
-1. No automatic invocation of `loop-guard.ps1` by OpenCode — detector is called explicitly
-   per policy at continuation points. V2 hooks are observational; cannot intercept tool calls.
+1. No automatic invocation of `loop-guard.ps1` by OpenCode — the detector is still called
+   explicitly per policy at continuation points. Runtime hooks CAN observe and enforce
+   (permission deny, tool-cancel by throw, child interrupt), but integrating the detector
+   with those hooks is not yet installed in production.
 2. `session.interrupt` interrupts entire session (not granular tool-call cancellation).
 3. Transition to NEXT TASK after BLOCKED_LOOP is policy/procedural, not automated via a task
    queue. No claim of automatic task-queue integration is made.
-4. Live-session hook firing (C) confirmed via registration; end-to-end hook invocation during
-   a real OpenCode session requires a running server with API keys (out of scope for isolated PoC).
+4. Pre-existing explicit-deny short-circuit interaction and multi-child parallel isolation were
+   not separately instrumented. `experimental.idle` after interruption/failure is documented by
+   SDK types but was not a dedicated test. No production installation was performed.
 
 ## Commit
 
