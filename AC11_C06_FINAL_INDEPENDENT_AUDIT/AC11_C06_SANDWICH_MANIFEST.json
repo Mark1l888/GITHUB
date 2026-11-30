@@ -13,8 +13,8 @@
   "files": [
     {
       "path": "c06_feasible_variants_dev_corrected.py",
-      "sha256": "EB844D4575DED3C997441B680FD62EE56858ED58E8563B2A02A2D2654A7CF951",
-      "size_bytes": 50330,
+      "sha256": "9B8CCF0B054D848420E7ACEFA37A780C93E2173FA5D218FB8AA7BEE50892B760",
+      "size_bytes": 54475,
       "role": "deliverable",
       "type": "changed_development_file"
     },
@@ -41,57 +41,57 @@
     },
     {
       "path": "test_sandwich_correction.py",
-      "sha256": "C41DF517F7243532A64993202601DDD45E1183F58F956D667227CB328DC01904",
-      "size_bytes": 45168,
+      "sha256": "C192D76D1F2155770DB41D50CC2ADC5A767831ECE68B6F2B2047C21B97E4B4BC",
+      "size_bytes": 50080,
       "role": "deliverable",
       "type": "deliverable"
     },
     {
       "path": "test_output.txt",
-      "sha256": "96E9F5A36DAA07BC00B92A99F48456019D52DA3B6CEFA3BCFA15708ECF4956AF",
-      "size_bytes": 56648,
+      "sha256": "2F75289DF862210B598469D94FE76EE946F4E94A20AEE24AC87575084BD7D081",
+      "size_bytes": 79914,
       "role": "deliverable",
       "type": "deliverable"
     },
     {
       "path": "AC11_C06_MATHEMATICAL_DERIVATIONS.md",
-      "sha256": "3D6C821BAE0D6EB455559885FE70C5BC9600CFB9D18953625F50FA98223CF143",
-      "size_bytes": 6631,
+      "sha256": "9A83B20DD67C9A046F3F282823DDA9A09C81A378FD02CCCE3DF7759E5FED3B9A",
+      "size_bytes": 8329,
       "role": "deliverable",
       "type": "deliverable"
     },
     {
       "path": "AC11_C06_DEVELOPMENT_DIFF.md",
-      "sha256": "42A3EC4B9F4100D6B2318DCFCF1798ABE8C7CFEE7C7C7C1BE759589F29C8B80D",
-      "size_bytes": 37177,
+      "sha256": "A98225BDF21F1A1002B4FC4734632EEC149DB2DD1C489852C1715E9D8EB7DB1C",
+      "size_bytes": 37206,
       "role": "deliverable",
       "type": "deliverable"
     },
     {
       "path": "README.md",
-      "sha256": "189A05878FD3E7CF16FF12BB0DA81360E9B671B1649FB25AD04C6FFAC0FBB493",
+      "sha256": "965059CA04B04BED0F6F06D141C263E71E840BAE553AA39F0F123EC6DFD47B2F",
       "size_bytes": 5764,
       "role": "deliverable",
       "type": "deliverable"
     },
     {
       "path": "AC11_C06_PROVENANCE_REPORT.md",
-      "sha256": "57A6BA709561E8A4D1911F68D6D0727B9ECA4123C1DA0FBA7A3B287F99844D6D",
-      "size_bytes": 5623,
+      "sha256": "E357BBE70FFBC92B16106F2C66F5C1275C8AE3DEEFBDD62F630966B8761DEFDB",
+      "size_bytes": 7415,
       "role": "deliverable",
       "type": "deliverable"
     },
     {
       "path": "AC11_C06_NUISANCE_PARAMETER_ANALYSIS.md",
-      "sha256": "EC676F2BF2C709FCC9F28832F74C260CBB72FC306260D023C9120FEA2A6EF780",
-      "size_bytes": 14923,
+      "sha256": "8FEFED46CC5E3A00274F4E04C1E2CDBDF0BC7AB5B8E807FC67DB7B1A5D22334A",
+      "size_bytes": 15343,
       "role": "deliverable",
       "type": "deliverable"
     },
     {
       "path": "AC11_C06_SCALE_ESTIMATOR_AUDIT.md",
-      "sha256": "9B641DD95EF194056A45CA1A1718AEEA7258C0D8DFB6CBEAC6D53D99886D6404",
-      "size_bytes": 12620,
+      "sha256": "5F32D34C7CD8DF7248CF42C06E92A66240779A0A8BF9C7C38AD0C7747F5DD5EE",
+      "size_bytes": 10450,
       "role": "deliverable",
       "type": "deliverable"
     },
@@ -104,15 +104,15 @@
     },
     {
       "path": "AC11_C06_TEST_INDEPENDENCE_AUDIT.md",
-      "sha256": "0A8E30294617FBF24BE04FBA9E41043642EA0905C5EB8A6315DAA4302B52EFFF",
-      "size_bytes": 14226,
+      "sha256": "BA9724A302504C76DB8C558ACCC8AE36F4465C191366A904DDDD66F47A608B0E",
+      "size_bytes": 14238,
       "role": "deliverable",
       "type": "deliverable"
     },
     {
       "path": "AC11_C06_FROZEN_HASH_VERIFICATION.md",
-      "sha256": "6E05BD22F133CBC9ED1A64EBB92D3F09F6F869C76C4132AFA22DB736DF5018CB",
-      "size_bytes": 8541,
+      "sha256": "79BD87023F58F23B4C20D5693A01F53CE7897698211F8B62F2727E1B8C9C5A24",
+      "size_bytes": 13006,
       "role": "deliverable",
       "type": "deliverable"
     },
@@ -182,6 +182,6 @@
     "confirmatory_executed": false,
     "absolute_paths_removed": true
   },
-  "manifest_sha256": "3FC157DD1909A5376A4CD027E9EA4F45935BCA5AF8C4FB1E59C1113BA005A427",
-  "package_sha256": "90BA787095F0063A7620EB687F3DAE3DD37609EAA03202EDEC5AFA62E238FEB0"
+  "manifest_sha256": "B05B28F69BB950681B4ECD1094D13912D3AFD4FD31CADEC7DAEECA2D068355BA",
+  "package_sha256": "623107D722C92D03345CB2A26ECBD4AA2679CE03EC85017B777B9DEB966DCA8C"
 }

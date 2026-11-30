@@ -355,7 +355,7 @@ def _white_meat(score):
 
 
 def _hac_meat(score, lag):
-    """Exact symmetric Newey-West / HAC meat.
+    """Exact symmetric Newey-West / HAC meat with explicit lag validation.
 
     M_HAC = Gamma_0 + sum_{l=1}^{L} w_l (Gamma_l + Gamma_l'),
     Gamma_l = sum_t s_t s_{t-l}',   w_l = 1 - l/(L+1).
@@ -365,18 +365,35 @@ def _hac_meat(score, lag):
     symmetrisation).  Boundary observations: for lag l, only pairs (t, t-l)
     with both indices in range are included (standard Newey-West treatment).
 
+    Lag contract:
+      - lag = 0: valid (Gamma_0 only, i.e. the White meat).
+      - 1 <= lag <= n_star - 1: valid; exactly n_star - lag lagged pairs are
+        included for each lag l.  The boundary lag == n_star - 1 is allowed
+        and contributes exactly one lagged pair.
+      - lag < 0 or lag >= n_star: raises ValueError.  No complete lagged pair
+        exists for those lags, and the edge case is never silently skipped.
+
     Returns M shaped (R, k, k).
     """
     R, n_star, k = score.shape
+    lag = int(lag)
+    if lag < 0:
+        raise ValueError(
+            f"HAC lag must be non-negative; got {lag}."
+        )
+    if lag >= n_star:
+        raise ValueError(
+            f"HAC lag {lag} >= n_star {n_star}: no complete lagged pair "
+            f"(t, t-lag) exists; refusing to silently skip valid/invalid edge."
+        )
     meat = _white_meat(score)  # Gamma_0
-    if lag and lag >= 1 and n_star > lag + 1:
-        for l in range(1, lag + 1):
-            wl = 1.0 - l / (lag + 1)          # Newey-West Bartlett lag weight
-            s_lag = score[:, l:, :]            # s_t,   t = l .. n_star-1
-            s_lead = score[:, : n_star - l, :]  # s_{t-l}
-            Gamma_l = np.matmul(s_lag.transpose(0, 2, 1), s_lead)        # sum s_t s_{t-l}'
-            Gamma_l_T = np.matmul(s_lead.transpose(0, 2, 1), s_lag)      # sum s_{t-l} s_t'
-            meat = meat + wl * (Gamma_l + Gamma_l_T)  # symmetric by construction
+    for l in range(1, lag + 1):
+        wl = 1.0 - l / (lag + 1)          # Newey-West Bartlett lag weight
+        s_lag = score[:, l:, :]            # s_t,   t = l .. n_star-1
+        s_lead = score[:, : n_star - l, :]  # s_{t-l}
+        Gamma_l = np.matmul(s_lag.transpose(0, 2, 1), s_lead)        # sum s_t s_{t-l}'
+        Gamma_l_T = np.matmul(s_lead.transpose(0, 2, 1), s_lag)      # sum s_{t-l} s_t'
+        meat = meat + wl * (Gamma_l + Gamma_l_T)  # symmetric by construction
     return meat
 
 
@@ -954,8 +971,76 @@ def run_ols_reference(y, X):
 # Result assembly
 # ---------------------------------------------------------------------------
 def assemble_result(candidate_id, method_name, seed, y, X, res, ols_res,
-                    runtime, df_true=5.0):
-    metrics = compute_core_metrics(res["beta"], res["se"], DF_STAT, N_REP)
+                    runtime, df_true=5.0, n_rep=None, n=None, k=None,
+                    df_stat=None, true_beta=None, base_seed=None):
+    """Assemble the complete result record for one C06 variant.
+
+    n_rep, n and k are inferred from the actual input arrays y (R, n) and
+    X (R, n, k) whenever they are not explicitly supplied.  When explicitly
+    supplied, they must agree with the arrays; a mismatch raises ValueError
+    (fail-closed: fixture dimensions are never silently mixed with the
+    production globals N_REP, N, K).
+
+    df (t-critical degrees of freedom), true_beta, df_stat and base_seed
+    default to the preregistered production constants (DF_STAT, TRUE_BETA,
+    BASE_SEED) so normal production execution is unchanged; they may be
+    overridden for fixture runs.
+
+    Returns the assembled output dict with the complete schema.  Fails closed
+    (raises) if any assembled metadata field contradicts the supplied fixture
+    or the result arrays are incoherent.
+    """
+    y = np.asarray(y, dtype=float)
+    X = np.asarray(X, dtype=float)
+    R = int(y.shape[0])
+    n_in = int(y.shape[1])
+    k_in = int(X.shape[2])
+
+    n_rep_eff = R if n_rep is None else int(n_rep)
+    n_eff = n_in if n is None else int(n)
+    k_eff = k_in if k is None else int(k)
+    df_stat_eff = DF_STAT if df_stat is None else int(df_stat)
+    true_beta_eff = TRUE_BETA if true_beta is None else float(true_beta)
+    base_seed_eff = BASE_SEED if base_seed is None else int(base_seed)
+
+    # ------------------------------------------------------------------
+    # Fail-closed consistency assertions: assembled metadata must match the
+    # supplied fixture (y, X, res, ols_res), never the production globals
+    # unless the fixture genuinely has those dimensions.
+    # ------------------------------------------------------------------
+    if n_rep is not None and n_rep_eff != R:
+        raise ValueError(
+            f"assemble_result: n_rep={n_rep_eff} != y.shape[0]={R}."
+        )
+    if n is not None and n_eff != n_in:
+        raise ValueError(
+            f"assemble_result: n={n_eff} != y.shape[1]={n_in}."
+        )
+    if k is not None and k_eff != k_in:
+        raise ValueError(
+            f"assemble_result: k={k_eff} != X.shape[2]={k_in}."
+        )
+    if int(res["beta"].shape[0]) != R:
+        raise ValueError(
+            f"assemble_result: res beta has {res['beta'].shape[0]} replications "
+            f"but y has {R}."
+        )
+    if int(res["se"].shape[0]) != R:
+        raise ValueError(
+            f"assemble_result: res se has {res['se'].shape[0]} replications "
+            f"but y has {R}."
+        )
+    if ols_res["beta"].shape[0] != R or ols_res["se"].shape[0] != R:
+        raise ValueError(
+            "assemble_result: ols_res beta/se replication count does not match y."
+        )
+    if not (np.all(np.isfinite(res["beta"])) and np.all(np.isfinite(res["se"]))):
+        raise ValueError("assemble_result: res beta/se must be finite.")
+    if not bool(np.all(res["se"] > 0)):
+        raise ValueError("assemble_result: res se must be strictly positive.")
+
+    metrics = compute_core_metrics(res["beta"], res["se"], df_stat_eff,
+                                   n_rep_eff, true_beta=true_beta_eff)
     gamma = res["gamma"]
     gamma_mean = None
     if gamma is not None:
@@ -963,15 +1048,15 @@ def assemble_result(candidate_id, method_name, seed, y, X, res, ols_res,
     output = {
         "candidate_id": candidate_id,
         "method": method_name,
-        "seed": seed,
-        "base_seed": BASE_SEED,
+        "seed": int(seed),
+        "base_seed": base_seed_eff,
         "dgp_tag": DGP_TAG,
         "method_tag": METHOD_TAGS.get(candidate_id),
-        "n_rep": N_REP,
-        "n": N,
-        "k": K,
-        "df": DF_STAT,
-        "true_beta": TRUE_BETA,
+        "n_rep": n_rep_eff,
+        "n": n_eff,
+        "k": k_eff,
+        "df": df_stat_eff,
+        "true_beta": true_beta_eff,
         "se_emp_sd_ratio": metrics["se_emp_sd_ratio"],
         "t_sd": metrics["t_sd"],
         "type_i_error": metrics["type_i_error"],
@@ -990,17 +1075,25 @@ def assemble_result(candidate_id, method_name, seed, y, X, res, ols_res,
         "failure_measure": None,  # filled below
         "convergence_rate": res["convergence_rate"],
         "n_valid": res["n_valid"],
-        "n_total": N_REP,
+        "n_total": R,
         "df_estimate_mean": float(np.mean(res["df_est"])),
         "df_estimate_sd": float(np.std(res["df_est"], ddof=1)) if res["df_est"].size > 1 else float("nan"),
         "df_true": df_true,
         "gamma_mean": gamma_mean,
         "runtime_seconds": runtime,
         "ols_reference": {
-            "se_emp_sd_ratio": compute_core_metrics(ols_res["beta"], ols_res["se"], DF_STAT, N_REP)["se_emp_sd_ratio"],
-            "t_sd": compute_core_metrics(ols_res["beta"], ols_res["se"], DF_STAT, N_REP)["t_sd"],
-            "type_i_error": compute_core_metrics(ols_res["beta"], ols_res["se"], DF_STAT, N_REP)["type_i_error"],
-            "coverage_95": compute_core_metrics(ols_res["beta"], ols_res["se"], DF_STAT, N_REP)["coverage_95"],
+            "se_emp_sd_ratio": compute_core_metrics(
+                ols_res["beta"], ols_res["se"], df_stat_eff, n_rep_eff,
+                true_beta=true_beta_eff)["se_emp_sd_ratio"],
+            "t_sd": compute_core_metrics(
+                ols_res["beta"], ols_res["se"], df_stat_eff, n_rep_eff,
+                true_beta=true_beta_eff)["t_sd"],
+            "type_i_error": compute_core_metrics(
+                ols_res["beta"], ols_res["se"], df_stat_eff, n_rep_eff,
+                true_beta=true_beta_eff)["type_i_error"],
+            "coverage_95": compute_core_metrics(
+                ols_res["beta"], ols_res["se"], df_stat_eff, n_rep_eff,
+                true_beta=true_beta_eff)["coverage_95"],
         },
     }
     dev = [abs(metrics["type_i_error"] - 0.05)]

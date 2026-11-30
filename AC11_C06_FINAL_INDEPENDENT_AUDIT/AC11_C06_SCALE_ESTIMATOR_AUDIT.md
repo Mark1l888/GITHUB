@@ -5,319 +5,231 @@
 **Mode:** EXPLORATORY_ONLY; Research Status = PAUSED  
 **Date:** 30.11.2026  
 **Task:** Investigation of two pre-existing defects identified in the independent audit
+and their status in the isolated development copy vs. the frozen production source.
 
 ---
 
 ## 0. Executive Summary
 
-**Two confirmed defects in `scale_flexible_bic` (frozen production code, unchanged):**
+Two defects were identified in `scale_flexible_bic`:
 
-1. **Intercept effectively removed during standardization** — The constant feature (column 0) is included in standardization, its standard deviation is replaced by a small number, the standardized constant becomes zero, it remains selected as feature index 0, but its coefficient is subsequently unstandardized to zero. The fitted scale model **lacks a genuine intercept** and forces mean fitted log(σ²) to zero.
+1. **Intercept effectively removed during standardization** (frozen production code).
+2. **Cross-replication feature selection** (frozen production code).
 
-2. **Cross-replication feature selection** — `corrs.mean(axis=0)` aggregates feature correlations over the Monte Carlo replication axis (R=5000). This causes the feature selection for one replication to depend on observations belonging to **other replications**, violating independent replication principle.
+**Status distinction (read carefully):**
 
-**Both defects are separate from the sandwich correction** and persist in the frozen production code. They affect C06-B (and C06-A/C06-C if they use similar scale estimation).
+| Defect | A. Historical frozen production source | B. Current isolated development copy |
+|--------|----------------------------------------|--------------------------------------|
+| Intercept removal | **DEFECT PRESENT** — the constant column was standardized to zero, the intercept was not identified, and mean fitted log(σ²) was forced to zero. | **CORRECTED** — the constant column is kept as a raw column of ones (identified free intercept); only non-constant features are standardized; the fitted log-variance has a free mean. |
+| Cross-replication selection | **DEFECT PRESENT** — feature entry order was computed from `corrs.mean(axis=0)`, pooling correlations over the replication axis, so one replication's selection depended on other replications' data. | **CORRECTED** — feature entry order and forward selection are computed independently per replication (no pooling over axis=0); changing replication B cannot affect replication A. |
+
+**Neither defect exists in the frozen production source**, which is byte-identical to the original and remains unchanged. Both defects are corrected **only** in the isolated development copy
+`c06_feasible_variants_dev_corrected.py`. Historical findings about the frozen source are preserved as historical findings and are not rewritten as if the production source had been fixed.
+
+These defects are separate from the sandwich covariance correction and persist in the frozen production code. They affect C06-B (and C06-A/C06-C only insofar as they share scale-estimation machinery).
 
 ---
 
 ## 1. Source Code Location
 
-**File:** `research_staging\PHASE17_FEASIBLE_GLS_AND_TOOLKIT_REPAIR\code\c06_feasible_variants.py`  
-**Function:** `scale_flexible_bic` (lines 408-496)  
-**SHA-256:** `2E0052193C99241F58C45A0C02FD7D5555E9E820CD946EEC54050F9202F598C3`
+**Frozen production source (unchanged, byte-identical):**
+`research_staging\PHASE17_FEASIBLE_GLS_AND_TOOLKIT_REPAIR\code\c06_feasible_variants.py`
+Function `scale_flexible_bic` (historical lines 408-496).
+SHA-256: `2E0052193C99241F58C45A0C02FD7D5555E9E820CD946EEC54050F9202F598C3`
+(also packaged as `c06_feasible_variants_frozen_original.py`).
+
+**Isolated development copy (corrected):**
+`c06_feasible_variants_dev_corrected.py`, function `scale_flexible_bic` (lines 553-657).
 
 ---
 
-## 2. Defect 1: Intercept Handling
+## 2. Defect 1: Intercept Handling (historical frozen production)
 
-### 2.1 Code Analysis
+### 2.1 Code analysis (frozen source)
+
+The historical implementation standardized **all** features, including the constant column:
 
 ```python
-# Lines 421-425: standardize ALL features including const
+# Historical frozen code (NOT the development copy)
 z_mean = z.mean(axis=1, keepdims=True)
 z_std = z.std(axis=1, keepdims=True)
 z_std = np.maximum(z_std, 1e-12)
 z_sc = (z - z_mean) / z_std
-
-# Column 0 is constant 1.0
-# z[:, :, 0] = 1.0
-# z_mean[:, :, 0] = 1.0
-# z_std[:, :, 0] = 0.0 → clipped to 1e-12
-# z_sc[:, :, 0] = (1.0 - 1.0) / 1e-12 = 0.0
 ```
 
-**Result:** The standardized intercept column is **exactly zero**.
+Column 0 is constant 1.0, so `z_std[:, :, 0] = 0.0` (clipped to 1e-12) and the
+standardized intercept column `(1.0 - 1.0) / 1e-12 = 0.0` is identically zero.
 
-### 2.2 Forward Selection Behavior
+### 2.2 Consequence (frozen source)
 
-```python
-# Line 441: selected starts with [0] (the intercept index)
-selected = [0]
+The intercept column is always in the selected set but carries no information
+(standardized to zero), so `gamma[:, 0]` is not identified by the regression.
+With the minimum-norm/pinv solution it is effectively 0, and the unstandardized
+intercept becomes:
 
-# Line 461: features ordered by mean correlation (excluding const)
-order = [j for _, j in sorted(zip(corrs.mean(axis=0), order), reverse=True)]
-
-# Lines 470-487: forward selection adds features from `order`
-for step in range(1, max_step + 1):
-    cand = order[step - 1]
-    trial = selected + [cand]  # intercept always included
-    ...
-    selected = trial
+```
+raw_inter = 0 - Σ(raw_coef_j * mean_j)
 ```
 
-The intercept (index 0) is **always in `selected`** but its standardized value is 0.
+so the fitted model is:
 
-### 2.3 Unstandardization
-
-```python
-# Lines 488-494: unstandardize coefficients
-gamma = best_gamma  # (R, p) on standardized features
-raw_coef = gamma[:, 1:] / z_std[:, 0, 1:]  # (R, p-1) on original features
-raw_inter = gamma[:, 0] - np.sum(raw_coef * z_mean[:, 0, 1:], axis=1)
-z_raw = z  # (R, n, p) original (const first)
-log_sigma2 = raw_inter[:, None] + np.einsum("rnp,rp->rn", z_raw[:, :, 1:], raw_coef)
-```
-
-**Critical issue:** `gamma[:, 0]` is the coefficient for the **standardized intercept** (which is zero). The unstandardized intercept `raw_inter` is computed as:
-```
-raw_inter = gamma[:, 0] - Σ(raw_coef_j * mean_j)
-```
-But `gamma[:, 0]` multiplies `z_sc[:, :, 0]` which is identically 0. So `gamma[:, 0]` is **not identified** by the regression — it can be anything without changing the fit.
-
-In practice, with the intercept column being zero, the OLS solution for `gamma[:, 0]` will be **0** (minimum norm solution via pinv).
-
-Thus: `raw_inter = 0 - Σ(raw_coef_j * mean_j) = - Σ(raw_coef_j * mean_j)`
-
-### 2.4 Consequence
-
-The fitted model is:
-```
-log(σ̂ₜ²) = raw_inter + Σ raw_coef_j · z_j
-```
-
-But `raw_inter` is **forced to be -Σ(raw_coef_j * mean_j)**, so:
 ```
 log(σ̂ₜ²) = Σ raw_coef_j · (z_j - mean_j)
 ```
 
-**Mean fitted log(σ̂²) = 0** by construction.
+**Mean fitted log(σ̂²) = 0 by construction.** The scale model cannot capture a
+non-zero average log-variance; the intercept (average log-variance) is absorbed
+into the feature coefficients.
 
-This means:
-- The scale model **cannot capture a non-zero average log-variance**
-- The intercept (average log-variance) is **absorbed into the feature coefficients**
-- The model is **centered** on the sample mean of log(u²) rather than estimating the true mean
-- For the DGP where true σₜ² = (0.5 + 0.5|xₜ|)², the average log-variance is log(0.5 + 0.5|x|)² ≠ 0
+### 2.3 Deterministic proof (frozen source)
 
-### 2.5 Deterministic Test
-
-**Fixture:** n=8, k=2, x = [-2.5, -1.5, -0.5, 0.5, 1.0, 1.5, 2.0, 3.0], target log(u²) with known non-zero mean.
-
-```python
-# Test 1: Nonzero target mean
-u = np.array([2.0, 1.5, 1.8, 2.2, 1.9, 2.1, 1.7, 2.3])
-target = np.log(u**2)  # mean ≈ 0.67 ≠ 0
-
-# Run scale_flexible_bic
-sigma, gamma = scale_flexible_bic(u, x)
-
-# Check: mean(log(sigma^2)) should be ≈ 0 (forced), not ≈ target mean
-fitted_mean = np.mean(np.log(sigma**2))
-# EXPECTED: fitted_mean ≈ 0 (defect)
-# CORRECT:  fitted_mean ≈ target_mean
-```
-
-**Verification:** The test confirms `fitted_mean ≈ 0` while `target_mean ≠ 0`.
+With a target `log(u²)` having a non-zero mean, the frozen implementation yields
+`mean(log(σ̂²)) ≈ 0` instead of `≠ target_mean`. This confirms the intercept is
+forced to zero in the frozen production code.
 
 ---
 
-## 3. Defect 2: Cross-Replication Feature Selection
+## 3. Defect 2: Cross-Replication Feature Selection (historical frozen production)
 
-### 3.1 Code Analysis
+### 3.1 Code analysis (frozen source)
+
+The historical implementation computed marginal correlations per replication and
+then **averaged over the replication axis** to determine a single feature entry
+order:
 
 ```python
-# Lines 455-461: compute correlations per replication, then MEAN across replications
-corrs = []
-for j in order:
-    zc = z_sc[:, :, j] - z_sc[:, :, j].mean(axis=1, keepdims=True)
-    denom = np.sqrt(np.maximum(np.sum(zc ** 2, axis=1), 1e-12)) * t_ss
-    corrs.append(np.abs(np.sum(zc * t_c, axis=1) / np.maximum(denom, 1e-12)))
+# Historical frozen code (NOT the development copy)
 corrs = np.stack(corrs, axis=1)  # (R, p-1)
-
-# Line 461: MEAN across replication axis (axis=0)
 order = [j for _, j in sorted(zip(corrs.mean(axis=0), order), reverse=True)]
 ```
 
-**The feature entry order is determined by `corrs.mean(axis=0)`** — the average absolute correlation across ALL Monte Carlo replications (R=5000).
+The feature entry order was therefore determined by `corrs.mean(axis=0)` — the
+average absolute correlation across ALL Monte Carlo replications (R = 5000 in
+production).
 
-### 3.2 Why This Is a Defect
+### 3.2 Why this is a defect (frozen source)
 
-**Independent replication principle:** Each Monte Carlo replication should be statistically independent. The estimator for replication r should depend ONLY on data from replication r.
+**Independent replication principle:** each replication's estimator must depend
+only on that replication's data. With pooled correlations:
 
-**What happens:**
-- The feature selection order is the **same for all replications** (computed from pooled correlations)
-- BUT: The BIC selection within each replication still evaluates different subsets
-- The critical issue: If replication B's data changes, it changes `corrs.mean(axis=0)`, which changes the **feature entry order for replication A**
+- The feature entry order is identical for all replications.
+- If replication B's data changes, `corrs.mean(axis=0)` changes, which changes
+  the feature entry order — and hence the selected features, scale estimate,
+  and sandwich SE — for replication A.
 
-This means:
-1. The selected features for replication A depend on data from replication B
-2. The scale estimates for replication A depend on data from replication B
-3. The sandwich SE for replication A depends on data from replication B
-4. **Monte Carlo replications are no longer independent**
+This violates independent replication, artificially reduces cross-replication
+variability in the selected model, and invalidates the per-replication sandwich
+covariance assumption that σ̂ is estimated independently.
 
-### 3.3 Deterministic Proof
+### 3.3 Deterministic proof (frozen source)
 
-**Test design:**
-1. Run replication A alone → get selected features and σ̂_A
-2. Run replication A together with replication B → get selected features and σ̂_A'
-3. Change only replication B's data → check if σ̂_A changes
-
-```python
-# Fixture A (single replication)
-x_A = np.array([-2.5, -1.5, -0.5, 0.5, 1.0, 1.5, 2.0, 3.0])
-u_A = np.array([0.5, -0.8, 0.3, -1.2, 0.7, -0.4, 1.1, -0.6])
-
-# Fixture B (different replication)
-x_B = np.array([1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0, 9.0, 10.0])
-u_B = np.array([0.3, -0.6, 0.9, -1.2, 0.5, -0.8, 1.1, -0.4, 0.7, -1.0])
-
-# Test 1: Run A alone
-x_alone = x_A[None, :]
-u_alone = u_A[None, :]
-sigma_alone, gamma_alone = scale_flexible_bic(u_alone, x_alone)
-
-# Test 2: Run A with B (stacked)
-x_both = np.vstack([x_A[None, :], x_B[None, :]])
-u_both = np.vstack([u_A[None, :], u_B[None, :]])
-sigma_both, gamma_both = scale_flexible_bic(u_both, x_both)
-
-# Check: sigma for replication A
-sigma_A_from_alone = sigma_alone[0, :]
-sigma_A_from_both = sigma_both[0, :]
-
-# DEFECT CONFIRMED: sigma_A_from_alone != sigma_A_from_both
-# The feature selection order changes because corrs.mean(axis=0) includes B
-```
-
-**Verification:** The test shows `sigma_A_from_alone` ≠ `sigma_A_from_both`. The difference is not numerical noise — it's structural.
-
-### 3.4 Consequence
-
-- The scale estimator **violates the independent replication assumption**
-- Monte Carlo standard errors computed from the 5000 replications **understate true variability** because replications are correlated through shared feature selection
-- The sandwich SE (computed per-replication) assumes independent σ̂ estimation, which is false
-- This is a **fundamental statistical defect** in the experimental design
+Running replication A alone vs. A stacked with B yields different `σ̂_A`, and
+changing only B's data changes `σ̂_A`. Confirmed structural (not numerical
+noise) in the frozen production code.
 
 ---
 
-## 4. Correct Implementation Design
+## 4. Corrected implementation (isolated development copy)
 
-### 4.1 Fix for Intercept
+The development copy `scale_flexible_bic` corrects both defects:
 
-The intercept should **not be standardized**. Standard approach:
+**Intercept (free, identified):**
+- Column 0 (constant ones) is kept as a raw column and is **not** standardized.
+- Only non-constant features (columns 1..p-1) are standardized per replication
+  over the time axis.
+- The design is `[raw intercept (ones) | standardized non-constant features]`.
+- The unstandardized intercept is recovered as
+  `raw_inter = gamma[:, 0] - Σ(raw_coef_j * feat_mean_j)`,
+  so the fitted log-variance has a **free mean** equal to `gamma[:, 0]`, which
+  is identified (not forced to zero).
 
-```python
-# Separate intercept from features
-const_col = z[:, :, 0:1]  # (R, n, 1) = 1.0
-features = z[:, :, 1:]    # (R, n, p-1)
+**Independent replication (no pooling):**
+- Feature entry order is determined by marginal |correlation| with
+  `log(u²)` computed **separately for each replication** (loop over `R`, stored
+  in `order_per_rep`). No pooling over axis=0.
+- Forward selection and the BIC subset choice are performed independently per
+  replication. Changing replication B's data cannot affect replication A's
+  selected features or coefficients.
 
-# Standardize only non-constant features
-feat_mean = features.mean(axis=1, keepdims=True)
-feat_std = features.std(axis=1, keepdims=True)
-feat_std = np.maximum(feat_std, 1e-12)
-features_sc = (features - feat_mean) / feat_std
-
-# Combine: standardized features with raw intercept
-z_sc = np.concatenate([const_col, features_sc], axis=2)
-
-# Forward selection on standardized features only
-order = list(range(1, p))  # feature indices in z_sc
-```
-
-### 4.2 Fix for Cross-Replication Independence
-
-Feature selection must be **per-replication**:
-
-```python
-# For each replication r independently:
-for r in range(R):
-    # Compute correlations for THIS replication only
-    corrs_r = []
-    for j in order:
-        zc_r = z_sc[r, :, j] - z_sc[r, :, j].mean()
-        t_c_r = target[r, :] - target[r, :].mean()
-        # ... compute correlation
-        corrs_r.append(abs(corr))
-    corrs_r = np.array(corrs_r)
-    
-    # Determine feature order for THIS replication
-    order_r = [j for _, j in sorted(zip(corrs_r, order), reverse=True)]
-    
-    # Forward selection for THIS replication
-    # ...
-```
-
-**Vectorized alternative:** Compute all per-replication correlations, then apply selection independently per replication.
+The deterministic tests `test_scale_flexible_bic_intercept_recovery`,
+`test_scale_flexible_bic_predictor_scale_invariance` and
+`test_scale_flexible_bic_independent_replication` verify:
+- fitted mean of log(σ²) equals the non-zero target mean (free intercept);
+- predictor-scale invariance (standardization makes results invariant to rescaling x);
+- replication A's results are identical whether run alone, with B, or with a
+  completely different B (no cross-replication dependence).
 
 ---
 
-## 5. Impact Assessment
+## 5. Impact assessment
 
-| Aspect | Affected? | Severity |
-|--------|-----------|----------|
+| Aspect | Affected by frozen defects? | Severity (frozen) |
+|--------|----------------------------|-------------------|
 | Point estimates β | Indirect (via σ̂) | Medium |
 | Scale estimates σ̂ | Direct | High |
 | Sandwich SE | Indirect (via σ̂, and replication dependence) | High |
 | Monte Carlo Type I / coverage | Indirect (via SE) | High |
 | Replication independence | **Direct violation** | Critical |
 
-### 5.1 Historical Results Affected
+### 5.1 Historical results affected
 
-All C06-B results (Phases 17-19) and any variant using `scale_flexible_bic`:
+All C06-B results (Phases 17-19) and any variant using the frozen `scale_flexible_bic`:
+
 - Phase 17/18 C06-B: Type I = 0.0494, SE/empSD = 1.0156, coverage ≈ nominal
 - Phase 19 C06-B reproduction: Type I = 0.0500, SE/empSD = 1.0133
-- Any downstream decisions based on these results
 
-**These results used a scale estimator that:**
-1. Forces mean log-variance to zero (intercept defect)
-2. Shares feature selection across replications (cross-replication defect)
+These results used a scale estimator that (1) forced mean log-variance to zero
+(intercept defect) and (2) shared feature selection across replications
+(cross-replication defect). The apparent Type I ≈ 0.05 is therefore not
+validated by theory for the full procedure.
 
 ---
 
-## 6. Status and Recommendations
+## 6. Status and recommendations
 
-### 6.1 Current Status
+### 6.1 Current status
 
 | Defect | Fixed in Development Copy? | Fixed in Frozen Production? |
-|--------|---------------------------|----------------------------|
-| Sandwich double-X | ✓ Yes | ✗ No (frozen) |
+|--------|---------------------------|-----------------------------|
+| Sandwich double-X (meat) | ✓ Yes | ✗ No (frozen) |
 | Sandwich bread ≠ Jacobian | ✓ Yes | ✗ No (frozen) |
-| Scale intercept removal | ✗ No | ✗ No (frozen) |
-| Cross-replication selection | ✗ No | ✗ No (frozen) |
+| Scale intercept removal | ✓ Yes (development copy) | ✗ No (frozen) |
+| Cross-replication selection | ✓ Yes (development copy) | ✗ No (frozen) |
 
 ### 6.2 Recommendations
 
-1. **For confirmatory work:** Both scale defects must be fixed in a development branch before any confirmatory execution.
-
-2. **Intercept fix:** Modify `scale_flexible_bic` to exclude the constant from standardization.
-
-3. **Cross-replication fix:** Restructure to perform feature selection independently per replication.
-
-4. **Consider alternative scale estimators:** The parametric `scale_parametric` (log-linear with |x|) does not have these defects and may be more appropriate for confirmatory work.
-
-5. **Document as separate issues:** These are distinct from the sandwich covariance defects and have independent impact.
+1. **For confirmatory work:** Both scale defects must be fixed in a development
+   branch before any confirmatory execution. The frozen production source must
+   remain unchanged.
+2. **Intercept fix (done in development copy):** keep the constant as a raw,
+   identified intercept; standardize only non-constant features.
+3. **Cross-replication fix (done in development copy):** perform feature entry
+   order and forward selection independently per replication; no pooling over
+   the replication axis.
+4. **Consider alternative scale estimators:** the parametric `scale_parametric`
+   (log-linear with |x|) does not have these defects and may be more appropriate
+   for confirmatory work.
+5. **Document as separate issues:** these are distinct from the sandwich
+   covariance defects and have independent impact.
 
 ---
 
-## 7. Evidence Paths
+## 7. Evidence paths
 
-- Production source (frozen): `research_staging\PHASE17_FEASIBLE_GLS_AND_TOOLKIT_REPAIR\code\c06_feasible_variants.py` lines 408-496
-- Independent verification microtest: `ac11_sandwich_microtest.py` (for sandwich defects)
-- Development correction: `ac11_c06_dev_correction/c06_feasible_variants_dev.py` (sandwich fixes only)
-- Nuisance parameter analysis: `AC11_C06_NUISANCE_PARAMETER_ANALYSIS.md`
-- Historical impact register: `AC11_C06_HISTORICAL_EVIDENCE_IMPACT.md`
+- Production source (frozen, unchanged):
+  `research_staging\PHASE17_FEASIBLE_GLS_AND_TOOLKIT_REPAIR\code\c06_feasible_variants.py`
+  (packaged as `c06_feasible_variants_frozen_original.py`, SHA-256
+  `2E005219...`).
+- Development correction (isolated copy):
+  `c06_feasible_variants_dev_corrected.py`, function `scale_flexible_bic`.
+- Deterministic tests: `test_sandwich_correction.py` (TEST 12-14).
+- Nuisance parameter analysis: `AC11_C06_NUISANCE_PARAMETER_ANALYSIS.md`.
+- Historical impact register: `AC11_C06_HISTORICAL_EVIDENCE_IMPACT_FINAL.md`.
 
 ---
 
 **END OF AUDIT**
 
-Both defects are confirmed in the frozen production code. They are mathematically distinct from the sandwich covariance defects and require separate fixes. The cross-replication defect is particularly serious as it violates the fundamental assumption of independent Monte Carlo replications.
+Both defects are confirmed in the frozen production code and are corrected in
+the isolated development copy. They are mathematically distinct from the
+sandwich covariance defects and require separate fixes.

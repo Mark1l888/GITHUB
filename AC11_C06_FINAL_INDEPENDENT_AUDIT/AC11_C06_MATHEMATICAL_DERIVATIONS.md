@@ -140,23 +140,57 @@ SE by 1/c and leaves other SEs unchanged. Verified for slope and intercept.
 
 ## 6. Nuisance-parameter limitation (PRESERVED, not claimed resolved)
 
-The Jacobian A above is CONDITIONAL on the plug-in (fixed) scale sigma_t and
-df. The score is orthogonal to the (scale, df) scores for the symmetric
-Student-t model (both are even/odd functions of the residual), so the plug-in
-sandwich is first-order consistent for the asymptotic variance of beta even
-when scale and df are estimated (Newey & McFadden 1994 two-step QMLE).
+The Jacobian A above is CONDITIONAL on the plug-in (fixed) scale σₜ and df.
+Orthogonality must be stated precisely, because a nonzero pointwise
+cross-derivative is NOT by itself evidence of non-orthogonality.
 
-HOWEVER, the FULL nuisance-parameter Jacobian — derivatives of the score with
-respect to sigma and df, including:
-  - the iterative re-estimation of sigma_t and df,
-  - the data-driven subset selection by BIC in C06-B/C06-C,
-  - the Lasso penalty and lambda selection in C06-C,
-has NOT been established.
+For the symmetric Student-t log-likelihood (ηₜ = log σₜ²):
+
+    ℓₜ = C + (df/2)·ηₜ - ½(df+1)·log(Dₜ) + ½(df+1)·log df,
+    Dₜ = df·σₜ² + uₜ²,   uₜ = y*ₜ - x*'ₜβ
+
+The β-score is sₜ = (df+1)·uₜ·x*ₜ/Dₜ. The pointwise cross-derivatives are:
+
+    ∂sₜ/∂ηₜ = -(df+1)·df·σₜ²·uₜ·x*ₜ / Dₜ²
+    ∂sₜ/∂df  =  uₜ·x*ₜ·(uₜ² - σₜ²) / Dₜ²
+
+Both are ODD functions of uₜ (uₜ times an even function of uₜ; σₜ and x*ₜ are
+fixed conditional on X). Under the distributional assumptions required for
+odd/even symmetry — correct specification (β at the true value) and symmetric
+innovations uₜ | X ~ scaled-t(df) — the EXPECTED cross-information is zero:
+
+    E[∂sₜ/∂ηₜ | X] = 0,     E[∂sₜ/∂df | X] = 0
+
+so the population cross-information between the β-score and the (scale, df)
+scores is ZERO under the correctly specified symmetric Student-t model with
+fixed nuisance parameters. This is the Newey & McFadden (1994) two-step QMLE
+orthogonality: plugging in a √n-consistent nuisance estimate does not affect
+the first-order asymptotic variance of β̂.
+
+**This orthogonality result does NOT survive the actual data-driven estimation
+procedure:**
+
+- scale is estimated by BIC forward selection (discrete, non-smooth,
+  data-dependent model selection — standard smooth-estimator asymptotics do not
+  apply; post-selection assumptions are required);
+- df is estimated by method of moments from the same residuals entering the
+  β-score;
+- scale and df are re-estimated iteratively (scale → df → t-IRLS × 3), not in a
+  single two-step;
+- ρ enters the quasi-differencing transformation, and no orthogonality result
+  for ρ is established.
 
 Therefore the sandwich is a CONDITIONAL plug-in estimator. This is
-SOFTWARE-level correctness of the conditional sandwich, NOT a claim of FULL
-nuisance-parameter inferential validity. The limitation is preserved and
-documented; it is NOT concealed.
+SOFTWARE-level correctness of the conditional sandwich (verified by derivation +
+central finite differences + deterministic tests), NOT a claim of FULL
+nuisance-parameter inferential validity. The full nuisance-parameter Jacobian —
+derivatives w.r.t. σ and df including iterative re-estimation, BIC/Lasso subset
+selection in C06-B/C06-C, and the Lasso penalty/lambda selection in C06-C —
+has NOT been established. The limitation is preserved and documented; it is NOT
+concluded resolved.
+
+See `AC11_C06_NUISANCE_PARAMETER_ANALYSIS.md` for the complete, consistent
+nuisance-parameter analysis.
 
 ---
 
@@ -164,8 +198,8 @@ documented; it is NOT concealed.
 
 | Claim | Status |
 |---|---|
-| Mathematical correctness of the CONDITIONAL sandwich (fixed sigma, df) | Verified by derivation + FD + deterministic tests |
-| Software correctness of the implementation | Verified by deterministic test suite (83 checks, all pass) |
+| Mathematical correctness of the CONDITIONAL sandwich (fixed σ, df) | Verified by derivation + FD + deterministic tests |
+| Software correctness of the implementation | Verified by deterministic test suite (214 checks, all pass) |
 | Full nuisance-parameter inferential validity | NOT established — documented limitation |
 | Historical evidence validity | Not re-adjudicated here; frozen artifacts unchanged |
 | AC-11 governance status | Research Status PAUSED; no governance, gate, or holdout changes |

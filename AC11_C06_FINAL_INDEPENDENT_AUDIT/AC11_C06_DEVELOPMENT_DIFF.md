@@ -117,10 +117,11 @@ tests.
 ## Verification
 
 The corrected development copy is exercised by `test_sandwich_correction.py`
-(83 checks, all pass) covering: old-formula regression, independent reference
+(214 checks, all pass) covering: old-formula regression, independent reference
 agreement (every element), Jacobian central finite differences, HAC meat &
 covariance symmetry and PSD, White correctness, dimension coherence, fail-closed
-bread/covariance handling, and end-to-end execution of all five pipelines.
+bread/covariance handling, HAC lag boundary handling, and end-to-end execution
+of all five pipelines.
 
 ---
 

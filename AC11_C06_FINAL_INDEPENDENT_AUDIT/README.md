@@ -13,7 +13,7 @@ Date: 2026-11-30
 | `c06_feasible_variants_frozen_original.py` | Frozen production source (reference, byte-identical, UNCHANGED) |
 | `dgp_ac.py` | Frozen DGP reference (reference, UNCHANGED) |
 | `ac11_sandwich_microtest.py` | Independent verification microtest (reference, UNCHANGED) |
-| `test_sandwich_correction.py` | Deterministic test suite (122 checks, all pass) |
+| `test_sandwich_correction.py` | Deterministic test suite (214 checks, all pass) |
 | `test_output.txt` | Captured test-suite output (clean-directory run, no absolute paths) |
 | `AC11_C06_MATHEMATICAL_DERIVATIONS.md` | Re-derivation and reassessment of all math ingredients |
 | `AC11_C06_DEVELOPMENT_DIFF.md` | Full diff: frozen -> development (incl. unified diff) |
@@ -44,7 +44,7 @@ The test suite is fully deterministic, uses fixed fixtures (no RNG, no seeds,
 no Monte Carlo), and imports `dgp_ac.py` from the package directory
 (package-relative path — no absolute `D:\ft_userdata` paths).
 
-Expected result: ALL TESTS PASSED (122 checks, 0 failed).
+Expected result: ALL TESTS PASSED (214 checks, 0 failed).
 
 ## What was corrected (vs. the rejected previous package)
 

@@ -29,21 +29,42 @@ SHA-256 and size. The manifest itself is accounted for separately via the
 `manifest_file` field (it is not self-inventoried, to avoid a circular
 self-referential hash). The archive package hash (`package_sha256`) is the
 SHA-256 of the zip archive; the manifest hash (`manifest_sha256`) is the
-SHA-256 of the manifest file.
+SHA-256 of the **manifest body** — the manifest object with the
+`package_sha256` and `manifest_sha256` metadata fields omitted, serialized with
+`json.dumps(body, indent=2) + "\n"` (UTF-8). It is NOT the hash of the
+standalone manifest file (which additionally carries the two metadata fields).
 
-Manifest entries (see `AC11_C06_SANDWICH_MANIFEST.json`):
-- `c06_feasible_variants_dev_corrected.py` — corrected development implementation
-- `c06_feasible_variants_frozen_original.py` — frozen production source (unchanged)
-- `dgp_ac.py` — frozen DGP reference (unchanged)
-- `ac11_sandwich_microtest.py` — independent verification microtest (unchanged)
-- `test_sandwich_correction.py` — deterministic test suite
-- `test_output.txt` — captured test-suite output
-- `AC11_C06_MATHEMATICAL_DERIVATIONS.md` — mathematical re-derivation
-- `AC11_C06_DEVELOPMENT_DIFF.md` — full frozen->development diff
-- `README.md` — package overview and reproduction
-- `AC11_C06_PROVENANCE_REPORT.md` — this report
-- `run_tests.ps1` — test runner
-- `compute_hashes.ps1` — hash helper
+Manifest entries (see `AC11_C06_SANDWICH_MANIFEST.json`, 23 content files):
+
+| # | File | Role |
+|---|------|------|
+| 1 | `c06_feasible_variants_dev_corrected.py` | corrected development implementation (changed) |
+| 2 | `c06_feasible_variants_frozen_original.py` | frozen production source (unchanged, frozen reference) |
+| 3 | `dgp_ac.py` | frozen DGP reference (unchanged, frozen reference) |
+| 4 | `ac11_sandwich_microtest.py` | independent verification microtest (unchanged, frozen reference) |
+| 5 | `test_sandwich_correction.py` | deterministic test suite |
+| 6 | `test_output.txt` | captured test-suite output (clean-directory run) |
+| 7 | `AC11_C06_MATHEMATICAL_DERIVATIONS.md` | mathematical re-derivation |
+| 8 | `AC11_C06_DEVELOPMENT_DIFF.md` | full frozen -> development diff (incl. unified diff) |
+| 9 | `README.md` | package overview and reproduction |
+| 10 | `AC11_C06_PROVENANCE_REPORT.md` | this report |
+| 11 | `AC11_C06_NUISANCE_PARAMETER_ANALYSIS.md` | nuisance-parameter estimation procedure analysis |
+| 12 | `AC11_C06_SCALE_ESTIMATOR_AUDIT.md` | scale estimator audit (intercept + cross-replication defects) |
+| 13 | `AC11_C06_HISTORICAL_EVIDENCE_IMPACT_FINAL.md` | historical evidence impact register |
+| 14 | `AC11_C06_TEST_INDEPENDENCE_AUDIT.md` | test quality / independence audit |
+| 15 | `AC11_C06_FROZEN_HASH_VERIFICATION.md` | frozen-source hash verification report |
+| 16 | `run_tests.ps1` | test runner |
+| 17 | `compute_hashes.ps1` | SHA-256 helper |
+| 18 | `verify_published_files.ps1` | published-file verification helper |
+| 19 | `compute_manifest_body_hash.py` | manifest-body hash helper |
+| 20 | `_build_manifest.py` | manifest + archive build helper |
+| 21 | `_publish.ps1` | GitHub publish helper |
+| 22 | `_sync.ps1` | GitHub sync helper |
+| 23 | `_final_extract_github.py` | GitHub directory extract helper |
+
+Every manifest entry corresponds to an actual file shipped in the archive; no
+required package file is missing; ZIP entries exactly match the manifest file
+list plus the internal manifest body.
 
 ## 4. Hash and size verification
 
@@ -61,7 +82,10 @@ Specific defects from the previous manifest that are corrected here:
   real.
 - The manifest package hash previously differed from the archive SHA-256. Here
   `package_sha256` is computed from the published archive bytes and
-  `manifest_sha256` from the manifest bytes.
+  `manifest_sha256` is computed from the **manifest body** (the manifest object
+  with `package_sha256` and `manifest_sha256` omitted), NOT from the standalone
+  manifest file bytes. Both are recomputed from actual bytes at archive build
+  time (see `_build_manifest.py` and `compute_manifest_body_hash.py`).
 - Two manifest paths previously referred to external project files
   (`research_staging\...`). The corrected package is self-contained: every
   dependency (`dgp_ac.py`) is shipped inside the package.

@@ -754,6 +754,45 @@ def test_all_five_variants_end_to_end():
         check(f"{cid}: assemble_result invoked", assembled_ok, True)
         check(f"{cid}: assembled output schema complete", schema_ok, True)
         check(f"{cid}: assembled output JSON-serializable", serialization_ok, True)
+
+        # 8. Metadata correctness: assembled metadata must match the supplied
+        #    fixture (R=4, n=40, k=2), NOT the production globals
+        #    (N_REP=5000, N=300, K=2, DF_STAT=298).  Any contradiction fails.
+        if assembled is not None:
+            check(f"{cid}: assembled n_rep == fixture R ({R})",
+                  assembled["n_rep"], R)
+            check(f"{cid}: assembled n == fixture n ({n})",
+                  assembled["n"], n)
+            check(f"{cid}: assembled k == fixture k ({k})",
+                  assembled["k"], k)
+            check(f"{cid}: assembled n_total == fixture R ({R})",
+                  assembled["n_total"], R)
+            check(f"{cid}: assembled true_beta == TRUE_BETA ({DEV.TRUE_BETA})",
+                  assembled["true_beta"], DEV.TRUE_BETA)
+            check(f"{cid}: assembled df == DF_STAT ({DEV.DF_STAT})",
+                  assembled["df"], DEV.DF_STAT)
+            check(f"{cid}: assembled seed == supplied seed",
+                  assembled["seed"], seed)
+            check(f"{cid}: assembled base_seed == BASE_SEED",
+                  assembled["base_seed"], DEV.BASE_SEED)
+            # Metric calculations match compute_core_metrics on the same inputs.
+            m = DEV.compute_core_metrics(res["beta"], res["se"], DEV.DF_STAT, R)
+            check(f"{cid}: assembled se_emp_sd_ratio == metrics value",
+                  assembled["se_emp_sd_ratio"], m["se_emp_sd_ratio"])
+            check(f"{cid}: assembled t_sd == metrics value",
+                  assembled["t_sd"], m["t_sd"])
+            check(f"{cid}: assembled type_i_error == metrics value",
+                  assembled["type_i_error"], m["type_i_error"])
+            # OLS reference metrics match compute_core_metrics on ols_res.
+            om = DEV.compute_core_metrics(ols_res["beta"], ols_res["se"], DEV.DF_STAT, R)
+            check(f"{cid}: OLS ref se_emp_sd_ratio == metrics value",
+                  assembled["ols_reference"]["se_emp_sd_ratio"], om["se_emp_sd_ratio"])
+            check(f"{cid}: OLS ref t_sd == metrics value",
+                  assembled["ols_reference"]["t_sd"], om["t_sd"])
+            check(f"{cid}: OLS ref type_i_error == metrics value",
+                  assembled["ols_reference"]["type_i_error"], om["type_i_error"])
+            check(f"{cid}: OLS ref coverage_95 == metrics value",
+                  assembled["ols_reference"]["coverage_95"], om["coverage_95"])
         print(f"  {cid}: beta {res['beta'].shape} se {res['se'].shape} "
               f"se_mean={float(np.mean(res['se'])):.6f} n_valid={res['n_valid']} "
               f"assembled={assembled_ok} schema={schema_ok} serialized={serialization_ok} "
@@ -947,6 +986,70 @@ def test_c06_oracle_legacy_not_corrected():
 
 
 # ============================================================================
+# TEST 16 — HAC lag boundary handling (explicit validation, no silent skip)
+# ============================================================================
+def test_hac_boundary_cases():
+    """HAC lag boundary handling: explicit validation, no silent skipping.
+
+    Development function exercised: DEV._hac_meat.
+
+    Verified against the independent first-principles reference ref_hac_meat
+    (which never calls DEV._hac_meat).  The reference computes Gamma_l with
+    zero rows for empty lags, so it is only used for the ALLOWED lags
+    (0 .. n_star - 1); the DISALLOWED lags (lag >= n_star, lag < 0) must raise
+    in the development implementation.
+
+    Contract:
+      - lag = 0: White meat (Gamma_0 only).
+      - 1 <= lag <= n_star - 1: valid; exactly n_star - lag lagged pairs.
+      - lag >= n_star or lag < 0: raises ValueError.
+    """
+    print("\n" + "=" * 78)
+    print("TEST 16 — HAC lag boundary handling (explicit validation)")
+    print("=" * 78)
+    # Deterministic score with n_star = 6, k = 2, R = 1.
+    score_2d = np.array([
+        [1.0, 2.0],
+        [0.5, -1.0],
+        [-0.75, 0.25],
+        [2.0, 1.5],
+        [-1.25, 0.75],
+        [0.0, -2.0],
+    ])  # (6, 2)
+    S = score_2d[None, :, :]  # (1, 6, 2)
+    n_star = 6
+
+    def dev_meat(lag):
+        return DEV._hac_meat(S, lag)[0]
+
+    # --- Allowed boundary cases, verified against independent reference ---
+    for lag in (0, 1, n_star - 2, n_star - 1):
+        M_dev = dev_meat(lag)
+        M_ref = ref_hac_meat(score_2d, lag)
+        check(f"HAC lag={lag}: dev meat == independent reference",
+              M_dev, M_ref)
+        check(f"HAC lag={lag}: meat symmetric", M_dev, M_dev.T)
+        check(f"HAC lag={lag}: meat finite",
+              bool(np.all(np.isfinite(M_dev))), True)
+
+    # lag = 0 is the White meat (Gamma_0 only, no lagged pairs).
+    check("HAC lag=0 equals White meat S'S", dev_meat(0), S[0].T @ S[0])
+
+    # --- Disallowed edge cases raise (never silently skipped) ---
+    for bad in (n_star, n_star + 1, -1, -3):
+        raised = False
+        try:
+            dev_meat(bad)
+        except ValueError:
+            raised = True
+        check_true(f"HAC lag={bad} raises ValueError (no silent skip)", raised)
+
+    print(f"  n_star = {n_star}; allowed lags 0..{n_star - 1}; "
+          f"lag >= {n_star} and lag < 0 raise ValueError.")
+    return dev_meat
+
+
+# ============================================================================
 # MAIN
 # ============================================================================
 if __name__ == "__main__":
@@ -985,6 +1088,7 @@ if __name__ == "__main__":
     test_scale_flexible_bic_predictor_scale_invariance()
     test_scale_flexible_bic_independent_replication()
     test_c06_oracle_legacy_not_corrected()
+    test_hac_boundary_cases()
 
     # Summary
     print("\n" + "=" * 78)

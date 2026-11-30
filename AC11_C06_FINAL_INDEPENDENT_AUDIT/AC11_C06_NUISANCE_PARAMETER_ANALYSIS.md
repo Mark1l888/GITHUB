@@ -4,37 +4,40 @@
 **Component:** C06 sandwich covariance — full nuisance parameter treatment  
 **Mode:** EXPLORATORY_ONLY; Research Status = PAUSED  
 **Date:** 30.11.2026  
-**Task:** Mathematical investigation of whether the plug-in sandwich covariance is first-order valid when nuisance parameters (σₜ, df, ρ) are estimated from the same data.
+**Task:** Mathematical investigation of whether the plug-in sandwich covariance is first-order valid when nuisance parameters (σₜ, df, ρ) are estimated from the same data, and reconciliation with `AC11_C06_MATHEMATICAL_DERIVATIONS.md`.
 
 ---
 
-## 0. Executive Summary
+## 0. Executive Summary and authoritative conclusion
 
-**CONCLUSION:** The conditional Student-t score used in C06 **is not automatically orthogonal** to all nuisance parameter estimation errors in the current C06-B implementation. The "PHASE20 first-order orthogonality argument" **does not fully cover** the actual estimation procedure because:
+**The conditional sandwich covariance computed by the development-corrected code is mathematically correct as a conditional plug-in estimator.** The bread `A = -∑∂sₜ/∂β'` and the meat `M = S'S` (White) or `M_HAC = Γ₀ + ∑wₗ(Γₗ + Γₗ')` (HAC) are correctly implemented and independently verified against first-principles references.
 
-1. **Scale model selection (BIC forward selection)** introduces data-dependent model selection that invalidates the standard smooth-estimator argument
-2. **df estimation by method of moments** uses the same residuals that enter the beta score
-3. **AR(1) estimation** uses OLS residuals from the same model
-4. **Iterative re-estimation** (scale → df → t-IRLS → scale → df → t-IRLS) creates complex dependencies
+**Full nuisance-parameter inferential validity is NOT established.** The orthogonality that justifies plugging in estimated nuisance parameters holds only for the conditional, fixed-nuisance symmetric Student-t model (expected cross-information between the β-score and the scale/df scores is zero by odd/even symmetry). It does **not** survive the actual C06 estimation procedure, because:
 
-The plug-in sandwich using the conditional score Jacobian and S'S meat **is not guaranteed to be first-order asymptotically valid** for the full C06-B procedure as implemented. Additional terms would be required in the estimating equation system to account for nuisance parameter estimation effects.
+1. scale is estimated by data-dependent BIC forward selection (not a smooth, fixed-dimension estimator);
+2. df and scale are re-estimated iteratively from the same residuals (not a single two-step);
+3. ρ enters the quasi-differencing transformation, and no orthogonality result for ρ is established;
+4. BIC/Lasso selection invalidates standard smooth-estimator asymptotics (post-selection assumptions required).
+
+Therefore the sandwich is a **conditional plug-in estimator**, first-order consistent under the Student-t orthogonality argument (Newey & McFadden 1994 two-step QMLE) **conditional on fixed nuisance parameters**, NOT a claim of full nuisance-parameter inferential validity. This limitation is preserved, documented, and not overstated.
+
+This document is consistent with `AC11_C06_MATHEMATICAL_DERIVATIONS.md`: both agree that orthogonality holds in expectation for the conditional symmetric Student-t model, and both agree that full validity for the actual data-driven procedure is unproven.
 
 ---
 
-## 1. Complete C06-B Estimation Procedure Reconstruction
+## 1. Complete C06-B estimation procedure reconstruction
 
-### 1.1 Full Estimating Equation System
+The C06-B variant estimates the following parameters from the same data:
 
-The C06-B variant estimates the following parameters **from the same data**:
-
-| Parameter | Symbol | Estimation Method | Data Dependency |
+| Parameter | Symbol | Estimation method | Data dependency |
 |-----------|--------|-------------------|-----------------|
 | AR(1) coefficient | ρ | OLS on full-model residuals | y, X |
 | Conditional scale | σₜ | Flexible BIC: forward selection on log(u²) ~ features(x) | u, x |
-| Degrees of freedom | df | Method of moments on r = u/σ | u, σ |
-| Regression coefficients | β | t-IRLS with quasi-differencing | y, X, ρ, σ, df |
+| Degrees of freedom | df | Method of moments on r = u/σ̂ | u, σ̂ |
+| Regression coefficients | β | t-IRLS with quasi-differencing | y, X, ρ̂, σ̂, df̂ |
 
-**Call sequence (per replication):**
+Call sequence (per replication):
+
 ```
 1. OLS on full data → residuals → ρ̂
 2. Quasi-difference: y*, X*, x_level using ρ̂
@@ -48,281 +51,222 @@ The C06-B variant estimates the following parameters **from the same data**:
 10. Sandwich: V = A⁻¹ M A⁻¹ with M = S'S, A = -∑∂s/∂β'
 ```
 
-### 1.2 Iteration Structure
-
-The procedure performs **3 full iterations** of (scale → df → t-IRLS) before the final pass:
-- Iteration 1: σ̂¹ from u_init, df̂¹ from u_init/σ̂¹, β¹ from t-IRLS
-- Iteration 2: σ̂² from u¹, df̂² from u¹/σ̂², β² from t-IRLS
-- Iteration 3: σ̂³ from u², df̂³ from u²/σ̂³, β³ from t-IRLS
-- Final: β_final from t-IRLS with σ̂³, df̂³
-
-This is **not** a standard two-step estimator where nuisance parameters are estimated once and then treated as fixed.
+The procedure performs **3 full iterations** of (scale → df → t-IRLS) before the final pass. This is **not** a standard two-step estimator where nuisance parameters are estimated once and then treated as fixed.
 
 ---
 
-## 2. Conditional Score and Its Properties
-
-### 2.1 Score Definition
+## 2. Conditional score and its properties
 
 For the quasi-differenced model (dropping t=1, n★ = n-1):
 
 ```
 u*ₜ = y*ₜ - β₀ - β₁x*ₜ
-Dₜ = df·σ̂ₜ² + u*ₜ²
-sₜ(β, σ̂, df) = (df + 1) · u*ₜ · X*ₜ / Dₜ  ∈ ℝ²
+Dₜ = df·σ̂ₜ² + (u*ₜ)²
+sₜ(β, σ̂, df) = (df + 1) · u*ₜ · X*ₜ / Dₜ   ∈ ℝ²
 ```
 
-**This score is conditional on (σ̂, df)** — it treats the estimated nuisance parameters as fixed.
+This score is **conditional on (σ̂, df)** — it treats the estimated nuisance parameters as fixed. The t-IRLS estimator β̂ solves approximately `∑ₜ sₜ(β̂, σ̂, df̂) ≈ 0`.
 
-### 2.2 First-Order Condition
-
-The t-IRLS estimator β̂ solves (approximately):
-```
-∑ₜ sₜ(β̂, σ̂, df̂) ≈ 0
-```
-
-### 2.3 Jacobian (Sensitivity Matrix)
+The conditional Jacobian (sensitivity matrix), holding (σ̂, df) fixed:
 
 ```
-A(β, σ̂, df) = -∑ₜ ∂sₜ/∂β' = ∑ₜ (df+1)(df·σ̂ₜ² - u*ₜ²)/Dₜ² · X*ₜX*ₜ'
+A(β, σ̂, df) = -∑ₜ ∂sₜ/∂β' = ∑ₜ (df+1)(df·σ̂ₜ² - (u*ₜ)²)/Dₜ² · X*ₜX*ₜ'
 ```
 
-This is the **conditional** Jacobian — derivatives holding (σ̂, df) fixed.
+This is verified by central finite differences on the actual score function (test suite TEST 3).
 
 ---
 
-## 3. Orthogonality Analysis for Each Nuisance Parameter
+## 3. Orthogonality analysis — scale and df
 
-### 3.1 Scale Parameters (σₜ or γ in scale model)
+### 3.1 Log-likelihood and scores (conditional model)
 
-**Standard argument (Newey & McFadden 1994, two-step QMLE):**
-If the conditional score sₜ(β, σ) is orthogonal to the score for σ, then plugging in σ̂ does not affect the first-order asymptotic variance of β̂.
+The conditional Student-t log-likelihood contribution (up to a constant), with ηₜ = log σₜ²:
 
-**Orthogonality condition:** E[∂sₜ/∂σ · ∂log f/∂β] = 0 or equivalently, the cross-derivative of the log-likelihood vanishes in expectation.
-
-For the Student-t log-likelihood:
 ```
-ℓₜ = const - ½ log σₜ² + log Γ((df+1)/2) - log Γ(df/2) - ½(df+1) log(1 + uₜ²/(df·σₜ²))
+ℓₜ(β, η, df) = C + (df/2)·ηₜ - ½(df+1)·log(Dₜ) + ½(df+1)·log df,
+Dₜ = df·e^{ηₜ} + uₜ²,   uₜ = y*ₜ - x*'ₜβ
 ```
 
-The score for β is sₜ(β, σ, df) = ∂ℓₜ/∂β = (df+1)uₜXₜ/Dₜ.
-The score for σ (or log σ²) involves ∂ℓₜ/∂σ².
-
-**Cross-derivative:**
+The β-score:
 ```
-∂²ℓₜ/∂β∂σ² = ∂/∂σ² [(df+1)uₜXₜ/Dₜ]
-```
-where Dₜ = df·σₜ² + uₜ², and uₜ = yₜ - β'Xₜ (so ∂uₜ/∂σ² = 0).
-
-Since uₜ does not depend on σ²:
-```
-∂sₜ/∂σ² = (df+1)uₜXₜ · (-1/Dₜ²) · df = -(df+1)df·uₜXₜ/Dₜ²
+sₜ = ∂ℓₜ/∂β = (df+1)·uₜ·x*ₜ / Dₜ
 ```
 
-**Expectation:** E[uₜ|X] = 0 under correct specification (if β is the true parameter). But β̂ ≠ β, and the estimation error in σ̂ correlates with u.
-
-**Key issue:** The scale model in C06-B is **not** the true conditional variance model. It's a flexible BIC-selected approximation from a rich feature set. The orthogonality argument requires:
-1. The scale model to be correctly specified (or at least the score to be orthogonal under the true model)
-2. No data-dependent model selection
-
-**C06-B violates both conditions.**
-
-### 3.2 Degrees of Freedom (df)
-
-**Estimation:** Method of moments on standardized residuals rₜ = uₜ/σ̂ₜ:
+The scale score (w.r.t. ηₜ = log σₜ²):
 ```
-df̂ = 4 + 6 / (kurtosis(r) - 3), clipped to [4.05, 200]
+∂ℓₜ/∂ηₜ = (df/2)·(uₜ² - σₜ²)/Dₜ
 ```
 
-**Dependency:** df̂ uses the **same residuals** uₜ that enter the β score.
-
-**Orthogonality check:** The df score is:
+The df score:
 ```
-∂ℓₜ/∂df = ½[ψ((df+1)/2) - ψ(df/2)] - ½ log(1 + uₜ²/(df·σₜ²)) + ½(df+1)(uₜ²/(df·σₜ²))/(1 + uₜ²/(df·σₜ²))
+∂ℓₜ/∂df = -½ log(1+vₜ) + ½(df+1)·vₜ/[df(1+vₜ)],
+   vₜ = uₜ²/(df·σₜ²)
 ```
-where ψ is the digamma function.
 
-The cross-derivative ∂²ℓₜ/∂β∂df = ∂sₜ/∂df involves uₜ and is not generally mean-zero.
+### 3.2 Pointwise cross-derivatives vs. expected cross-information
 
-**Conclusion:** df estimation **is not first-order orthogonal** to β estimation in this implementation.
+**Cross-derivative of the β-score w.r.t. scale (ηₜ):** since uₜ does not depend on ηₜ and ∂Dₜ/∂ηₜ = df·σₜ²,
 
-### 3.3 AR(1) Coefficient (ρ)
-
-**Estimation:** OLS on full-model residuals: ρ̂ = ∑eₜeₜ₋₁/∑eₜ₋₁².
-
-**Dependency:** ρ̂ affects the quasi-differencing: y*ₜ = yₜ - ρ̂yₜ₋₁, x*ₜ = xₜ - ρ̂xₜ₋₁.
-
-This changes both the dependent variable and the regressor in the estimating equation.
-
-**Score impact:** The quasi-differenced score is:
 ```
-sₜ(β, ρ) = (df+1)(y*ₜ - β'X*ₜ)X*ₜ/Dₜ
+∂sₜ/∂ηₜ = -(df+1)·df·σₜ²·uₜ·x*ₜ / Dₜ²
 ```
-where y*ₜ and X*ₜ depend on ρ.
 
-The derivative ∂sₜ/∂ρ is non-zero and involves yₜ, yₜ₋₁, xₜ, xₜ₋₁.
+**Cross-derivative of the β-score w.r.t. df:**
 
-**Conclusion:** ρ estimation **is not first-order orthogonal** to β estimation.
+```
+∂sₜ/∂df = uₜ·x*ₜ·(uₜ² - σₜ²)/Dₜ²
+```
+
+**Pointwise:** both cross-derivatives are generally NONZERO for any given uₜ ≠ 0. Per the audit mandate, a nonzero pointwise cross-derivative is NOT by itself evidence of non-orthogonality.
+
+**Expected cross-information:** the relevant quantity for orthogonality is E[∂sₜ/∂ηₜ] and E[∂sₜ/∂df] (the cross-derivative of the score), equivalently -E[∂²ℓₜ/∂β∂ηₜ] and -E[∂²ℓₜ/∂β∂df].
+
+Both cross-derivatives are **odd functions of uₜ**: each is `uₜ` multiplied by an even function of uₜ (Dₜ, uₜ², σₜ² are even in uₜ; x*ₜ is fixed given X).
+
+**Distributional assumptions required for odd/even symmetry:**
+1. Correct specification: β at the true value, so uₜ | X has the innovation distribution.
+2. Symmetric innovations: uₜ | X ~ symmetric about 0 (scaled Student-t satisfies this).
+3. σₜ and x*ₜ are fixed/conditional on X (plug-in, exogenous), so they do not break the odd/even symmetry in uₜ.
+
+Under these assumptions, for any even function g(uₜ), E[uₜ·g(uₜ²) | X] = 0. Hence:
+
+```
+E[∂sₜ/∂ηₜ | X] = 0
+E[∂sₜ/∂df | X] = 0
+```
+
+**Population cross-information is ZERO** between the β-score and the (scale, df) scores under the correctly specified symmetric Student-t model with fixed nuisance parameters. This is the Newey & McFadden (1994) two-step QMLE orthogonality: plugging in a √n-consistent nuisance estimate does not affect the first-order asymptotic variance of β̂.
+
+### 3.3 Does orthogonality survive the actual data-driven scale estimation?
+
+**No.** The zero expected cross-information is a property of the conditional model with fixed nuisance parameters. The actual C06 procedure violates the conditions needed for it to carry over:
+
+- **Scale by BIC selection:** `scale_flexible_bic` selects a subset of features by forward selection minimizing BIC. The selected model is a random, discrete function of the data. Standard two-step asymptotics require a fixed, smooth, √n-consistent nuisance estimator; BIC selection is none of these.
+- **df from the same residuals:** `estimate_df_mom` is computed from `u/σ̂`, the same residuals entering the β-score, inducing finite-sample dependence.
+- **Iterative re-estimation:** scale and df are re-estimated three times (steps 4-8), so the final β depends on the full iteration path, not on a single plug-in.
+
+Thus the orthogonality result establishes conditional consistency only; it does **not** establish first-order validity for the full data-driven procedure.
 
 ---
 
-## 4. The Model Selection Problem (Critical)
+## 4. Orthogonality analysis — AR(1) coefficient ρ
 
-### 4.1 What C06-B Does
+### 4.1 Score dependence on ρ
 
-The `scale_flexible_bic` function:
-1. Constructs 11 features of x: [1, x, |x|, x², |x|³, x³, x|x|, 1{x>0}, 1{x>0}|x|, 1{x<0}|x|, x⁴]
-2. Standardizes non-constant features
-3. Orders features by marginal |correlation| with log(u²) **pooled across replications** (see Scale Estimator Audit)
-4. Performs forward selection: starts with intercept, adds features one by one
-5. Selects subset size minimizing BIC = n·log(SSR/n) + p·log(n)
-6. Returns σ̂ from the selected model
+ρ enters through quasi-differencing:
 
-### 4.2 Why This Breaks Standard Asymptotics
-
-**Standard two-step estimator theory (Newey & McFadden, Theorem 6.1):**
-- Nuisance parameter η̂ estimated in first step
-- β̂ estimated in second step treating η̂ as fixed
-- Requires: √n(η̂ - η₀) = Oₚ(1) and cross-derivatives vanish
-
-**Model selection violates this because:**
-1. The selected model is a **random variable** depending on the data
-2. The distribution of σ̂ is **not asymptotically normal** with fixed dimension (model selection is discrete)
-3. Post-selection inference requires different theory (Leeb & Pötscher, 2005, 2008)
-4. The "orthogonality" argument assumes a fixed parametric model for the nuisance
-
-**Specifically for C06-B:**
-- The feature set includes the true DGP feature |x| among many candidates
-- BIC selection chooses based on **in-sample fit**
-- The selected features vary across Monte Carlo replications
-- This introduces **additional variability** in σ̂ not captured by the plug-in sandwich
-
-### 4.3 Cross-Replication Feature Selection (Additional Defect)
-
-As documented in the Scale Estimator Audit, `scale_flexible_bic` computes:
-```python
-corrs = np.stack(corrs, axis=1)  # (R, p-1)
-order = [j for _, j in sorted(zip(corrs.mean(axis=0), order), reverse=True)]
+```
+y*ₜ = yₜ - ρ·yₜ₋₁,    x*ₜ = xₜ - ρ·xₜ₋₁,    u*ₜ = y*ₜ - β'x*ₜ
 ```
 
-This **pools correlations across all Monte Carlo replications** (R=5000) to determine the feature entry order. This means:
-- The feature selection for replication r depends on data from ALL other replications
-- This is a **fundamental violation of independent replication** principle
-- It artificially reduces variability in the selected model across replications
-- The sandwich covariance computed per-replication assumes independent σ̂ estimation, which is false
+Both the dependent variable and the regressor depend on ρ, so the score `sₜ(β, ρ) = (df+1)·u*ₜ·x*ₜ/Dₜ` depends on ρ.
+
+Differentiating (holding β, σ, df fixed):
+
+```
+∂u*ₜ/∂ρ = -yₜ₋₁ + β'xₜ₋₁ = -(yₜ₋₁ - β'xₜ₋₁) = -eₜ₋₁   (lagged AR residual)
+∂x*ₜ/∂ρ = -xₜ₋₁
+∂Dₜ/∂ρ  = 2uₜ·∂u*ₜ/∂ρ = -2uₜ·eₜ₋₁
+
+∂sₜ/∂ρ = (df+1)/Dₜ · [∂u*ₜ/∂ρ·x*ₜ + u*ₜ·∂x*ₜ/∂ρ]
+         - (df+1)·u*ₜ·x*ₜ/Dₜ² · ∂Dₜ/∂ρ
+```
+
+This derivative is generally **nonzero pointwise** and involves yₜ, yₜ₋₁, xₜ, xₜ₋₁ and the residuals.
+
+### 4.2 Expected cross-derivative
+
+Per the mandate, a nonzero derivative is not equated with non-orthogonality without evaluating its expectation. The expectation `E[∂sₜ/∂ρ]` depends on the joint distribution of `(yₜ, xₜ, eₜ)`. Under strict exogeneity and a consistent ρ̂ one may obtain `E[∂sₜ/∂ρ] = 0`, but this requires explicit assumptions (e.g., ρ estimated at √n-rate from a separate equation, quasi-differencing orthogonal to the score in expectation) that are **not verified** in this implementation.
+
+ρ is estimated by OLS on full-model residuals (`ρ̂ = ∑eₜeₜ₋₁/∑eₜ₋₁²`) from the same model whose residuals enter the β-score, so ρ̂ and the β-score share data. No orthogonality result for ρ is established here. ρ is therefore treated as an additional, unaddressed source of dependence between nuisance estimation and the β-score.
 
 ---
 
-## 5. Complete Estimating Equation System
+## 5. Iterative estimation
 
-For the sandwich to be valid for the **full procedure**, we need to consider the joint estimating equations:
+The standard two-step orthogonality result (Newey & McFadden 1994) applies to a **single** nuisance estimation step followed by β estimation treating the nuisance as fixed, provided:
 
-```
-Ψₜ(β, σ, df, ρ) = [sₜ(β, σ, df),  sₜ^σ(σ, β, df),  sₜ^df(df, β, σ),  sₜ^ρ(ρ, β, σ)]' = 0
-```
+- `√n(η̂ - η₀) = Oₚ(1)` (√n-consistent nuisance estimate),
+- the cross-derivatives vanish in expectation (orthogonality).
 
-Where:
-- sₜ(β, σ, df) = (df+1)u*ₜX*ₜ/Dₜ (β score, 2×1)
-- sₜ^σ(σ, β, df) = score for scale parameters (depends on scale model)
-- sₜ^df(df, β, σ) = score for df (MoM estimating equation)
-- sₜ^ρ(ρ, β, σ) = score for ρ (OLS estimating equation on residuals)
+C06 does **not** match this structure:
 
-The joint sensitivity matrix:
-```
-A_joint = -E[∂Ψₜ/∂(β, σ, df, ρ)']
-```
+- scale and df are updated repeatedly (3 iterations of scale → df → t-IRLS);
+- each update conditions on the previous iteration's estimates;
+- the final β is a function of the entire iteration path.
 
-The asymptotic variance of β̂ is the top-left 2×2 block of A_joint⁻¹ Var(Ψ) A_joint⁻¹'.
-
-**The current C06-B sandwich computes:**
-```
-V_current = A_ββ⁻¹ M_ββ A_ββ⁻¹
-```
-where A_ββ = -∑∂sₜ/∂β' (conditional on σ, df, ρ) and M_ββ = ∑sₜsₜ'.
-
-**This IGNORES:**
-- Cross-derivatives ∂sₜ/∂σ', ∂sₜ/∂df, ∂sₜ/∂ρ
-- Variability from σ̂, df̂, ρ̂ estimation
-- Model selection effects
+Repeated scale/df updates mean the conditional orthogonality argument at one plug-in point does not automatically extend through the iteration. Without analyzing the joint estimating equations or the iteration as a fixed point, first-order validity through repeated re-estimation is **not established**.
 
 ---
 
-## 6. What Would Be Needed for First-Order Validity
+## 6. BIC / Lasso model selection
 
-### 6.1 Option A: Full Joint Estimating Equations
-Stack all estimating equations and compute the full sandwich:
-```
-V_full = (A_joint⁻¹ M_joint A_joint⁻¹')_{ββ}
-```
-Requires: analytical or numerical derivatives of all scores wrt all parameters.
+Standard smooth-estimator asymptotics (Newey & McFadden two-step QMLE) require:
 
-### 6.2 Option B: Bootstrap
-Resample the entire estimation procedure (including model selection) to capture full variability. Valid under mild conditions but computationally intensive.
+- a fixed, pre-specified parametric nuisance model,
+- a smooth √n-consistent estimator,
+- fixed dimension.
 
-### 6.3 Option C: Fixed Model (No Selection)
-If the scale model were pre-specified (e.g., log σ² = γ₀ + γ₁|x| with known |x| feature), and if orthogonality held, the plug-in sandwich would be valid. But C06-B explicitly avoids this by using data-driven selection.
+`scale_flexible_bic` (BIC forward selection over a rich feature set) and `scale_lasso_bic` (Lasso + BIC lambda selection) violate all three:
 
-### 6.4 Option D: Post-Selection Inference Framework
-Use selective inference techniques (Lee et al. 2016, Tibshirani et al. 2016) to condition on the selected model. Extremely complex for this setting.
+1. The selected model is a **random variable** depending on the data (discrete selection).
+2. The selection rule is **non-smooth** (the active set changes discontinuously with the data).
+3. The dimension of the selected model is **data-dependent**, not fixed.
+
+Consequently, standard post-selection inference theory applies instead (e.g., Leeb & Pötscher 2005/2008; selective inference Lee et al. 2016). Valid post-selection inference requires additional assumptions such as selection consistency (the true model is selected with probability → 1) and beta-min conditions, none of which are verified here. The plug-in sandwich does **not** capture post-selection variability.
 
 ---
 
-## 7. Classification of Current C06-B Implementation
+## 7. Classification of the current C06-B implementation
 
 | Aspect | Status |
 |--------|--------|
-| Conditional score Jacobian A | ✓ Correctly implemented in development copy |
-| White/HAC meat S'S | ✓ Correctly implemented in development copy |
-| Conditional covariance V = A⁻¹M A⁻¹ | ✓ Correct for **conditional** model |
-| Full procedure first-order validity | ✗ **Not established** — model selection breaks standard theory |
-| df estimation orthogonality | ✗ Not orthogonal (uses same residuals) |
-| ρ estimation orthogonality | ✗ Not orthogonal (quasi-differencing depends on ρ) |
-| Cross-replication contamination in scale selection | ✗ **Confirmed defect** (see Scale Estimator Audit) |
-| Iterative re-estimation effects | ? Unknown — not analyzed |
-
-**VERDICT:** The development-corrected sandwich (fixed double-X and bread) computes the **conditional covariance correctly**, but this conditional covariance **does not equal** the asymptotic variance of the full C06-B estimator because the standard orthogonality conditions do not hold for the actual nuisance parameter estimation procedure.
+| Conditional score Jacobian A | ✓ Correctly implemented (development copy) |
+| White/HAC meat S'S / Γₗ + Γₗ' | ✓ Correctly implemented (development copy) |
+| Conditional covariance V = A⁻¹M A⁻¹ | ✓ Correct for the **conditional** model |
+| Population cross-info β vs (scale, df) | = 0 under symmetric Student-t + fixed nuisance (orthogonality) |
+| Scale/df orthogonality survives BIC selection | ✗ No (model selection breaks smooth asymptotics) |
+| Iterative re-estimation (scale → df → t-IRLS × 3) | ✗ Not a single two-step; validity not established |
+| ρ estimation orthogonality | ✗ Not established (quasi-differencing depends on ρ) |
+| Cross-replication contamination in scale selection | ✗ **Fixed in development copy** (per-replication selection, no pooling) |
+| Full procedure first-order validity | ✗ **Not established** |
 
 ---
 
-## 8. Impact on Historical Results
+## 8. Authoritative verdict
 
-Since the **full procedure** asymptotic validity is not established:
-- All historical Type I error and coverage claims for C06-B (and by extension C06-A, C06-C which share the procedure) are **not validated by theory**
-- The apparent "success" in Phases 15-19 (Type I ≈ 0.05, coverage ≈ nominal) could be due to:
-  - Finite-sample coincidences at n=300
-  - Compensating errors (as shown for the sandwich defect)
-  - The cross-replication contamination artificially reducing SE variability
+The development-corrected sandwich (fixed symmetric HAC meat, Jacobian bread, fail-closed validation) computes the **conditional covariance correctly**. This conditional covariance equals the asymptotic variance of β **only** under the stronger assumptions of fixed, consistently estimated, orthogonal nuisance parameters — which the actual C06 procedure does not satisfy because of BIC/Lasso scale selection, iterative re-estimation, and ρ-dependent quasi-differencing.
+
+**No claim of full nuisance-parameter inferential validity can be made for the full C06-B procedure as implemented.** The limitation is preserved and documented; it is not concealed.
+
+For confirmatory work, one of the following is required: (a) derive and verify the full joint estimating-equation sandwich including nuisance scores; (b) bootstrap the entire estimation procedure including model selection; or (c) fix the scale model (no data-driven selection) and verify the post-selection assumptions.
+
+---
+
+## 9. Impact on historical results
+
+Since full procedure asymptotic validity is not established:
+
+- All historical Type I error and coverage claims for C06-B (and by extension C06-A, C06-C which share the procedure) are **not validated by theory**.
+- The apparent "success" in Phases 15-19 (Type I ≈ 0.05, coverage ≈ nominal) could be due to finite-sample coincidences at n=300, compensating errors, or reduced SE variability.
 
 **No claim of asymptotic correctness can be made for the full C06-B procedure as implemented.**
 
 ---
 
-## 9. Recommendations
-
-1. **For confirmatory work:** The full estimating equation system must be derived and verified, OR bootstrap must be used, OR the scale model must be fixed (no data-driven selection).
-
-2. **For the current development correction:** The sandwich defect fix (double-X, bread) is **mathematically correct for the conditional model**. This is a necessary but not sufficient condition for overall validity.
-
-3. **The scale_flexible_bic defects** (intercept removal, cross-replication pooling) are **separate issues** that further invalidate the procedure. These are documented in the Scale Estimator Audit.
-
-4. **The PHASE20 claim** that "orthogonality solves nuisance estimation" is **overstated** and not supported by the actual implementation details.
-
----
-
-## 10. Evidence Paths
+## 10. Evidence paths
 
 - Production source (frozen): `research_staging\PHASE17_FEASIBLE_GLS_AND_TOOLKIT_REPAIR\code\c06_feasible_variants.py`
-  - `_t_irls_and_scores` (lines 188-237)
-  - `scale_flexible_bic` (lines 408-496)
-  - `run_c06_feasible_core` (lines 576-622)
-  - `estimate_df_mom` (lines 169-182)
-  - `estimate_ar1_from_residuals` (lines 125-132)
-- Development correction: `ac11_c06_dev_correction/c06_feasible_variants_dev.py`
-- Independent verification: `AC11_C06_SANDWICH_INDEPENDENT_VERIFICATION.md`
-- Scale estimator audit: `AC11_C06_SCALE_ESTIMATOR_AUDIT.md` (separate document)
+  - `_t_irls_and_scores`, `scale_flexible_bic`, `run_c06_feasible_core`, `estimate_df_mom`, `estimate_ar1_from_residuals`.
+- Development correction: `c06_feasible_variants_dev_corrected.py` (isolated copy).
+- Independent verification: `AC11_C06_SANDWICH_INDEPENDENT_VERIFICATION.md` (historical package copy).
+- Scale estimator audit: `AC11_C06_SCALE_ESTIMATOR_AUDIT.md` (separate document).
+- Mathematical derivations: `AC11_C06_MATHEMATICAL_DERIVATIONS.md` (consistent with this document).
+- Test suite: `test_sandwich_correction.py` (deterministic, no Monte Carlo).
 
 ---
 
 **END OF ANALYSIS**
 
-This document establishes that the plug-in sandwich covariance, while now correctly computed for the conditional score, **does not automatically achieve first-order asymptotic validity for the full C06-B estimation procedure** due to: (1) data-dependent model selection in scale estimation, (2) non-orthogonal df and ρ estimation, (3) iterative re-estimation dependencies, and (4) cross-replication contamination in feature selection.
+This document and `AC11_C06_MATHEMATICAL_DERIVATIONS.md` no longer contradict: both establish orthogonality in expectation for the conditional symmetric Student-t model, and both preserve the limitation that full nuisance-parameter inferential validity for the actual data-driven procedure is unproven.

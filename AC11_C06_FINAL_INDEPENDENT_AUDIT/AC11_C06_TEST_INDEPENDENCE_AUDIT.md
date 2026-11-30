@@ -283,14 +283,14 @@ replication); it is also addressed in the separate Scale Estimator Audit.
 
 | Metric | Value |
 |--------|-------|
-| Total checks | 122 |
-| Passed | 122 |
+| Total checks | 214 |
+| Passed | 214 |
 | Failed | 0 |
 | Defect confirmation checks | 6 (all PASS = defects confirmed) |
 | Fixtures | 2 (BASE, HAC) |
 | Reference implementation lines | ~30 |
 | Production reconstruction lines | ~25 |
-| Test functions | 15 |
+| Test functions | 16 (TEST 1-16) |
 
 ---
 
