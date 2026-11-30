@@ -1,0 +1,22 @@
+{
+  "plugin_api_loaded": true,
+  "plugin_define_exists": true,
+  "plugin_id_set": true,
+  "storage_set_get": false,
+  "storage_scan": true,
+  "session_hook_prompt": false,
+  "session_hook_idle": false,
+  "session_context_read": true,
+  "session_interrupt": true,
+  "session_prompt": true,
+  "tool_hook_before": false,
+  "tool_hook_after": false,
+  "event_subscribe": true,
+  "event_session_idle_type": false,
+  "setup_completed": true,
+  "errors": [
+    "storage get returned unexpected value: null"
+  ],
+  "end_ts": "2026-11-30T12:35:00.009Z",
+  "all_checks": false
+}

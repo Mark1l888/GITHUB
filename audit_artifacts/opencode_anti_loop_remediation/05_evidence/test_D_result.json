@@ -1,0 +1,14 @@
+﻿{
+    "task2_status":  "NORMAL",
+    "task1_blocked":  true,
+    "task3_status":  "NORMAL",
+    "task3_executed":  true,
+    "name":  "Next task progression",
+    "task1_status":  "BLOCKED_LOOP",
+    "next_independent_task":  "task-2",
+    "all_independent_done":  true,
+    "pass":  true,
+    "task2_executed":  true,
+    "test":  "D",
+    "task1_not_complete":  true
+}

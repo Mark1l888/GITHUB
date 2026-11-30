@@ -1,0 +1,17 @@
+﻿{
+    "next_task":  "test-b-task-2",
+    "name":  "Repeated tool error",
+    "call3_retry_count":  3,
+    "reason":  "Three identical tool errors; alternative also failed",
+    "recovery_allowed":  true,
+    "call3_suspected":  true,
+    "call3_status":  "LOOP_SUSPECTED",
+    "alt_call_status":  "LOOP_RECOVERY",
+    "call1_retry_count":  1,
+    "call2_retry_count":  2,
+    "blocked_task":  "test-b-task",
+    "pass":  true,
+    "blocked_status":  "BLOCKED_LOOP",
+    "test":  "B",
+    "recovery_attempt":  1
+}

@@ -1,0 +1,11 @@
+﻿{
+    "recovery_after_stop_reason":  "Recovery only allowed from LOOP_SUSPECTED",
+    "recovery_after_stop_allowed":  false,
+    "name":  "STOP",
+    "status_after_stop":  "STOP_REQUESTED",
+    "stop_status":  "STOP_REQUESTED",
+    "pass":  true,
+    "test":  "F",
+    "stop_action":  "Stop all recovery and continuation for this task",
+    "suspected_before_stop":  true
+}

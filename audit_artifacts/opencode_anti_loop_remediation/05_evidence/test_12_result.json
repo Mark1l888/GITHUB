@@ -1,0 +1,22 @@
+﻿{
+    "test":  "12",
+    "name":  "Background worker no state change",
+    "pass":  true,
+    "exit_code":  0,
+    "start_ts":  "2026-11-30T15:41:38.8741212+03:00",
+    "end_ts":  "2026-11-30T15:41:42.3043314+03:00",
+    "assertions":  [
+                       {
+                           "expected":  "NORMAL",
+                           "actual":  "NORMAL",
+                           "desc":  "loop_status=NORMAL"
+                       },
+                       {
+                           "expected":  0,
+                           "actual":  0,
+                           "desc":  "unchanged_turn_count=0 (progress markers do not count)"
+                       }
+                   ],
+    "actual":  null,
+    "expected":  null
+}

@@ -1,0 +1,35 @@
+[2026-11-30T12:34:59.997Z] [INFO] [poc-direct-api] Importing @opencode/plugin...
+[2026-11-30T12:35:00.003Z] [INFO] [poc-direct-api] Plugin type: undefined
+[2026-11-30T12:35:00.004Z] [INFO] [poc-direct-api] Plugin.define is a function
+[2026-11-30T12:35:00.005Z] [INFO] [poc-direct-api] setup() called
+[2026-11-30T12:35:00.005Z] [INFO] [poc-direct-api] ctx.app.version: 2.2.5
+[2026-11-30T12:35:00.005Z] [INFO] [poc-direct-api] ctx.location.directory: D:\ft_userdata\anti_loop_poc
+[2026-11-30T12:35:00.006Z] [INFO] [poc-direct-api] storage scan OK, entries: 0
+[2026-11-30T12:35:00.006Z] [INFO] [poc-direct-api] session.hook('prompt') registered with dispose
+[2026-11-30T12:35:00.006Z] [INFO] [poc-direct-api] session.hook('experimental.idle') registered with dispose
+[2026-11-30T12:35:00.007Z] [INFO] [poc-direct-api] session.context() callable, returned: null/empty
+[2026-11-30T12:35:00.007Z] [INFO] [poc-direct-api] session.interrupt is a function
+[2026-11-30T12:35:00.007Z] [INFO] [poc-direct-api] session.prompt is a function
+[2026-11-30T12:35:00.008Z] [INFO] [poc-direct-api] tool.hook('execute.before') registered with dispose
+[2026-11-30T12:35:00.008Z] [INFO] [poc-direct-api] tool.hook('execute.after') registered with dispose
+[2026-11-30T12:35:00.008Z] [INFO] [poc-direct-api] ctx.event.subscribe() returned async iterable
+[2026-11-30T12:35:00.009Z] [INFO] [poc-direct-api] setup() COMPLETED
+[2026-11-30T12:35:00.010Z] [INFO] [poc-direct-api] === RESULT SUMMARY ===
+[2026-11-30T12:35:00.011Z] [INFO] [poc-direct-api] PASS: plugin_api_loaded
+[2026-11-30T12:35:00.011Z] [INFO] [poc-direct-api] PASS: plugin_define_exists
+[2026-11-30T12:35:00.011Z] [INFO] [poc-direct-api] PASS: plugin_id_set
+[2026-11-30T12:35:00.012Z] [INFO] [poc-direct-api] FAIL: storage_set_get
+[2026-11-30T12:35:00.012Z] [INFO] [poc-direct-api] PASS: storage_scan
+[2026-11-30T12:35:00.013Z] [INFO] [poc-direct-api] FAIL: session_hook_prompt
+[2026-11-30T12:35:00.013Z] [INFO] [poc-direct-api] FAIL: session_hook_idle
+[2026-11-30T12:35:00.013Z] [INFO] [poc-direct-api] PASS: session_context_read
+[2026-11-30T12:35:00.013Z] [INFO] [poc-direct-api] PASS: session_interrupt
+[2026-11-30T12:35:00.014Z] [INFO] [poc-direct-api] PASS: session_prompt
+[2026-11-30T12:35:00.014Z] [INFO] [poc-direct-api] FAIL: tool_hook_before
+[2026-11-30T12:35:00.015Z] [INFO] [poc-direct-api] FAIL: tool_hook_after
+[2026-11-30T12:35:00.015Z] [INFO] [poc-direct-api] PASS: event_subscribe
+[2026-11-30T12:35:00.015Z] [INFO] [poc-direct-api] FAIL: event_session_idle_type
+[2026-11-30T12:35:00.016Z] [INFO] [poc-direct-api] PASS: setup_completed
+[2026-11-30T12:35:00.016Z] [ERROR] [poc-direct-api] === ERRORS ===
+[2026-11-30T12:35:00.016Z] [ERROR] [poc-direct-api]   - storage get returned unexpected value: null
+[2026-11-30T12:35:00.017Z] [ERROR] [poc-direct-api] ALL_CHECKS: FAIL

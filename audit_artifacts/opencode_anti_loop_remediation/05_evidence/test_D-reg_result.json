@@ -1,0 +1,37 @@
+﻿{
+    "test":  "D-reg",
+    "name":  "Regression D: next task progression",
+    "pass":  true,
+    "exit_code":  0,
+    "start_ts":  "2026-11-30T15:41:38.8741212+03:00",
+    "end_ts":  "2026-11-30T15:41:44.7440269+03:00",
+    "assertions":  [
+                       {
+                           "expected":  "BLOCKED_LOOP",
+                           "actual":  "BLOCKED_LOOP",
+                           "desc":  "task1 status=BLOCKED_LOOP"
+                       },
+                       {
+                           "expected":  true,
+                           "actual":  true,
+                           "desc":  "task1 not COMPLETE"
+                       },
+                       {
+                           "expected":  "task-2",
+                           "actual":  "task-2",
+                           "desc":  "task1 next_independent_task=task-2"
+                       },
+                       {
+                           "expected":  true,
+                           "actual":  true,
+                           "desc":  "task2 executed"
+                       },
+                       {
+                           "expected":  true,
+                           "actual":  true,
+                           "desc":  "task3 executed"
+                       }
+                   ],
+    "actual":  null,
+    "expected":  null
+}

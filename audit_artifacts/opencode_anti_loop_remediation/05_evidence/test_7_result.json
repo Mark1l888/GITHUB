@@ -1,0 +1,37 @@
+﻿{
+    "test":  "7",
+    "name":  "Unsuccessful recovery",
+    "pass":  true,
+    "exit_code":  0,
+    "start_ts":  "2026-11-30T15:41:38.8741212+03:00",
+    "end_ts":  "2026-11-30T15:41:40.7230388+03:00",
+    "assertions":  [
+                       {
+                           "expected":  true,
+                           "actual":  true,
+                           "desc":  "turn2 suspected=true"
+                       },
+                       {
+                           "expected":  1,
+                           "actual":  1,
+                           "desc":  "recovery allowed=true attempt=1"
+                       },
+                       {
+                           "expected":  "BLOCKED_LOOP",
+                           "actual":  "BLOCKED_LOOP",
+                           "desc":  "r3 status=BLOCKED_LOOP"
+                       },
+                       {
+                           "expected":  true,
+                           "actual":  true,
+                           "desc":  "r3 detected=true"
+                       },
+                       {
+                           "expected":  true,
+                           "actual":  true,
+                           "desc":  "r3 blocked=true"
+                       }
+                   ],
+    "actual":  null,
+    "expected":  null
+}

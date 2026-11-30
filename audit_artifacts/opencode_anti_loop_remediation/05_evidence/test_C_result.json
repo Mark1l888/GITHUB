@@ -1,0 +1,20 @@
+﻿{
+    "pass":  true,
+    "name":  "Subagent cycle",
+    "h1_repeat":  false,
+    "recovery_allowed":  true,
+    "h2_suspected":  true,
+    "recovery_attempt":  1,
+    "h3_status":  "LOOP_RECOVERY",
+    "after_progress_status":  "LOOP_RESOLVED",
+    "h2_status":  "LOOP_SUSPECTED",
+    "after_progress_resolved":  true,
+    "h3_repeat":  false,
+    "h2_repeat":  true,
+    "test":  "C",
+    "active_children":  [
+                            "child-A-1",
+                            "child-B-1",
+                            "child-C-1"
+                        ]
+}

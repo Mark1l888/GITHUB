@@ -1,0 +1,11 @@
+﻿{
+    "unchanged_turn_count":  0,
+    "worker_not_stopped":  true,
+    "name":  "Legitimate background monitoring",
+    "ticks_recorded":  5,
+    "last_progress_marker":  "worker: state changed to completed",
+    "pass":  true,
+    "not_blocked":  true,
+    "test":  "E",
+    "loop_status":  "NORMAL"
+}

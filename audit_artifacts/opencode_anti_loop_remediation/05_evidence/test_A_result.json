@@ -1,0 +1,14 @@
+﻿{
+    "recovery_allowed":  true,
+    "recovery_attempt":  1,
+    "after_progress_resolved":  true,
+    "name":  "Repeated assistant response",
+    "turn2_status":  "LOOP_SUSPECTED",
+    "turn1_unchanged_count":  1,
+    "after_progress_status":  "LOOP_RESOLVED",
+    "recovery_status":  "LOOP_RECOVERY",
+    "pass":  true,
+    "turn2_unchanged_count":  2,
+    "test":  "A",
+    "turn2_suspected":  true
+}
