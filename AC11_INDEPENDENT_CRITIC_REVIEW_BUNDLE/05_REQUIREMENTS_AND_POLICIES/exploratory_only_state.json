@@ -1,0 +1,10 @@
+{
+  "mode": "EXPLORATORY_ONLY",
+  "active": true,
+  "authorized_by": "owner",
+  "authorization_source": "AGENTS.md (lines 19-49)",
+  "authorized_at": "2026-11-20",
+  "description": "EXPLORATORY_ONLY mode is active. This file is the technical enforcement flag. It can only be changed by the owner. STOP file (autonomous_stop.txt) is NOT modified by this file вЂ” STOP continues to block trading/production/holdout independently.",
+  "stop_file_status": "STOP (unmodified, autonomous_stop.txt)",
+  "confirmatory_status": "BLOCKED"
+}

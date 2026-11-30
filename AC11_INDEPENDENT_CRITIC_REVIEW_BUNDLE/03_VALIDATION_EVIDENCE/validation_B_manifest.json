@@ -1,0 +1,92 @@
+{
+  "phase": "AC",
+  "version": "v1.1.0-FIXED",
+  "label": "validation",
+  "batch": "validation_B",
+  "seed": 2026112503,
+  "n_rep": 10000,
+  "n": 300,
+  "alpha": 0.05,
+  "min_power": 0.8,
+  "config_path": "D:\\ft_userdata\\research_staging\\HYBRID_AUTONOMOUS_AC_TO_AD_AE_20261125\\AC\\config\\ac_config_validation_B.json",
+  "source_hashes": {
+    "dgp_ac.py": "13a6608602bb4b97f5b47660857be312c15f51596c377d40af685db2b1e0ac03",
+    "stats_ac.py": "f04913420cf597217c52a53ecab2780c296d9304d3e9cdd827a0fcfb1ec1dace",
+    "runner_ac.py": "2f7e1ee66429a76cf6b8be8acd03aea8c759e41a15986941cc486a5a48faa6da"
+  },
+  "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+  "numpy": "2.5.4",
+  "generated_at": "2026-11-26T07:50:31Z",
+  "code_dir": "D:\\ft_userdata\\research_staging\\HYBRID_AUTONOMOUS_AC_TO_AD_AE_20261125\\AC\\code",
+  "output_dir": "D:\\ft_userdata\\research_staging\\HYBRID_AUTONOMOUS_AC_TO_AD_AE_20261125\\AC\\results\\validation_b",
+  "rng_architecture": "numpy.SeedSequence hierarchy (data vs resampling streams)",
+  "stop_conditions": {
+    "autonomous_stop_txt": "STOP",
+    "data_acquisition_stop_txt": "STOP",
+    "research_status": "PAUSED"
+  },
+  "seeds": {
+    "development": 2026112501,
+    "validation_A": 2026112502,
+    "validation_B": 2026112503
+  },
+  "mc_ci_primary": [
+    0.0457,
+    0.0543
+  ],
+  "methods": [
+    "hac_fixed_lag",
+    "hac_andrews",
+    "hac_fixedb_kv",
+    "block_bootstrap",
+    "stationary_bootstrap",
+    "wild_bootstrap_rademacher",
+    "wild_bootstrap_mammen",
+    "permutation",
+    "dependent_wild_bootstrap_rademacher",
+    "dependent_wild_bootstrap_mammen",
+    "block_wild_bootstrap_rademacher",
+    "block_wild_bootstrap_mammen",
+    "subsampling_regression",
+    "hc_robust_hc0",
+    "hc_robust_hc1",
+    "hc_robust_hc3",
+    "hac_prewhiten"
+  ],
+  "dgp_structure_map": {
+    "AC-N1": "iid",
+    "AC-N2": "serial_dependence",
+    "AC-N3": "persistent_predictor",
+    "AC-N4": "heteroskedastic_only",
+    "AC-N5": "heteroskedastic_only",
+    "AC-N6": "serial_and_heteroskedastic",
+    "AC-N7": "persistent_predictor",
+    "AC-N8": "heavy_tails",
+    "AC-N9": "structural_break",
+    "AC-N10": "overlapping_horizon",
+    "AC-N11": "dependence_between_hypotheses",
+    "AC-N12": "combined",
+    "AC-P1": "iid",
+    "AC-P2": "serial_dependence",
+    "AC-P3": "persistent_predictor",
+    "AC-P4": "heteroskedastic_only",
+    "AC-P5": "heteroskedastic_only",
+    "AC-P6": "heavy_tails",
+    "AC-P7": "structural_break",
+    "AC-P8": "overlapping_horizon",
+    "AC-P9": "regime_switching",
+    "AC-P10": "combined"
+  },
+  "pos_to_neg_map": {
+    "AC-P1": "AC-N1",
+    "AC-P2": "AC-N2",
+    "AC-P3": "AC-N3",
+    "AC-P4": "AC-N4",
+    "AC-P5": "AC-N5",
+    "AC-P6": "AC-N8",
+    "AC-P7": "AC-N9",
+    "AC-P8": "AC-N10",
+    "AC-P9": "AC-N1",
+    "AC-P10": "AC-N12"
+  }
+}
