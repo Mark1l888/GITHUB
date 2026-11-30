@@ -1,0 +1,145 @@
+{
+  "$schema": "https://json-schema.org/draft/07/schema#",
+  "$id": "https://hybrid-research.local/schemas/loop-guard-state/v1.0.0/loop_guard_state.schema.json",
+  "title": "loop_guard_state.json — OpenCode Anti-Loop state file schema",
+  "description": "Persistent per (session_id, task_id) anti-loop state maintained by loop-guard.ps1. The file is a JSON object whose keys are \"<session_id>|<task_id>\" and whose values are state objects. Updated atomically (temp file -> Move-Item). No API keys, credentials, or secrets are stored.",
+  "type": "object",
+  "additionalProperties": {
+    "$ref": "#/definitions/LoopGuardState"
+  },
+  "definitions": {
+    "LoopGuardState": {
+      "type": "object",
+      "required": [
+        "session_id",
+        "task_id",
+        "agent_id",
+        "parent_session_id",
+        "active_child_sessions",
+        "last_assistant_message_hash",
+        "last_tool_call_fingerprint",
+        "last_tool_result_fingerprint",
+        "last_error_fingerprint",
+        "last_progress_marker",
+        "unchanged_turn_count",
+        "identical_tool_retry_count",
+        "subagent_handoff_count",
+        "delegation_history",
+        "loop_status",
+        "recovery_attempts",
+        "blocked_tasks",
+        "next_independent_task",
+        "updated_at"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "session_id": {
+          "type": "string",
+          "description": "OpenCode session identifier"
+        },
+        "task_id": {
+          "type": "string",
+          "description": "Task identifier within the session"
+        },
+        "agent_id": {
+          "type": "string",
+          "description": "Agent id that owns this state; default 'research-agent'"
+        },
+        "parent_session_id": {
+          "type": "string",
+          "description": "Parent session id for subagent handoffs; empty string for root"
+        },
+        "active_child_sessions": {
+          "type": "array",
+          "description": "Currently tracked child session ids",
+          "items": { "type": "string" },
+          "uniqueItems": true
+        },
+        "last_assistant_message_hash": {
+          "type": "string",
+          "description": "Normalized SHA256-based fingerprint of the last assistant message content"
+        },
+        "last_tool_call_fingerprint": {
+          "type": "string",
+          "description": "Fingerprint of the last tool call: sessionId|toolName|normalized input"
+        },
+        "last_tool_result_fingerprint": {
+          "type": "string",
+          "description": "Fingerprint of the last tool result text"
+        },
+        "last_error_fingerprint": {
+          "type": "string",
+          "description": "Fingerprint of the last error: TYPE=<type>|MSG=<normalized message>; empty when no error"
+        },
+        "last_progress_marker": {
+          "type": "string",
+          "description": "Last recorded progress marker; may carry a BLOCKED: reason after Block-Subtask"
+        },
+        "unchanged_turn_count": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Consecutive turns with identical normalized assistant message (1 = first occurrence)"
+        },
+        "identical_tool_retry_count": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Consecutive identical tool calls with identical result/error (1 = first occurrence)"
+        },
+        "subagent_handoff_count": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Total number of recorded subagent handoffs for this session/task"
+        },
+        "delegation_history": {
+          "type": "array",
+          "description": "History of subagent handoffs; used to detect repeat handoff of identical task without new result",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["child_session_id", "agent_id", "task_fingerprint", "response_fingerprint", "returned_at"],
+            "properties": {
+              "child_session_id": { "type": "string" },
+              "agent_id": { "type": "string" },
+              "task_fingerprint": { "type": "string" },
+              "response_fingerprint": { "type": "string" },
+              "returned_at": { "type": "string", "format": "date-time" }
+            }
+          }
+        },
+        "loop_status": {
+          "type": "string",
+          "enum": [
+            "NORMAL",
+            "LOOP_SUSPECTED",
+            "LOOP_RECOVERY",
+            "LOOP_RESOLVED",
+            "BLOCKED_LOOP",
+            "STOP_REQUESTED",
+            "COMPLETE"
+          ],
+          "description": "Current loop-guard state machine status"
+        },
+        "recovery_attempts": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Number of recovery attempts used for the current loop fingerprint (limit 1)"
+        },
+        "blocked_tasks": {
+          "type": "array",
+          "description": "Task ids blocked with BLOCKED_LOOP for this session",
+          "items": { "type": "string" },
+          "uniqueItems": true
+        },
+        "next_independent_task": {
+          "type": "string",
+          "description": "Suggested next independent task after a block"
+        },
+        "updated_at": {
+          "type": "string",
+          "format": "date-time",
+          "description": "ISO-8601 timestamp of last state mutation"
+        }
+      }
+    }
+  }
+}

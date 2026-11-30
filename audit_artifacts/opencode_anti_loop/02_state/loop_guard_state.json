@@ -1,0 +1,240 @@
+﻿{
+    "test-b-session|test-b-task":  {
+                                       "updated_at":  "2026-11-30T15:05:38.8087135+03:00",
+                                       "last_progress_marker":  "BLOCKED: Three identical tool errors; alternative also failed",
+                                       "session_id":  "test-b-session",
+                                       "last_tool_call_fingerprint":  "f79af2751f8a10f493563c50006e8ab85899b082588445473e4f5161ccff5c26",
+                                       "last_tool_result_fingerprint":  "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                                       "parent_session_id":  "",
+                                       "agent_id":  "research-agent",
+                                       "recovery_attempts":  1,
+                                       "last_error_fingerprint":  "1bbfddde531567af2152b9a7701404b7c52aea86c026aaac7aa65a4fe248aeae",
+                                       "last_assistant_message_hash":  "",
+                                       "active_child_sessions":  [
+
+                                                                 ],
+                                       "identical_tool_retry_count":  1,
+                                       "delegation_history":  [
+
+                                                              ],
+                                       "blocked_tasks":  [
+                                                             "test-b-task"
+                                                         ],
+                                       "loop_status":  "BLOCKED_LOOP",
+                                       "next_independent_task":  "test-b-task-2",
+                                       "subagent_handoff_count":  0,
+                                       "task_id":  "test-b-task",
+                                       "unchanged_turn_count":  0
+                                   },
+    "test-f-session|test-f-task":  {
+                                       "updated_at":  "2026-11-30T15:05:39.9261824+03:00",
+                                       "last_progress_marker":  "",
+                                       "session_id":  "test-f-session",
+                                       "last_tool_call_fingerprint":  "",
+                                       "last_tool_result_fingerprint":  "",
+                                       "parent_session_id":  "",
+                                       "agent_id":  "research-agent",
+                                       "last_error_fingerprint":  "",
+                                       "last_assistant_message_hash":  "6cbde6385b8c4592157cef589eb268860790efb2f7757823c2982eab09cb182a",
+                                       "active_child_sessions":  [
+
+                                                                 ],
+                                       "next_independent_task":  "",
+                                       "identical_tool_retry_count":  0,
+                                       "delegation_history":  [
+
+                                                              ],
+                                       "loop_status":  "STOP_REQUESTED",
+                                       "blocked_tasks":  [
+
+                                                         ],
+                                       "recovery_attempts":  0,
+                                       "subagent_handoff_count":  0,
+                                       "task_id":  "test-f-task",
+                                       "unchanged_turn_count":  3
+                                   },
+    "test-e-session|test-e-task":  {
+                                       "updated_at":  "2026-11-30T15:05:39.6889440+03:00",
+                                       "last_progress_marker":  "worker: state changed to completed",
+                                       "session_id":  "test-e-session",
+                                       "last_tool_call_fingerprint":  "",
+                                       "last_tool_result_fingerprint":  "",
+                                       "parent_session_id":  "",
+                                       "agent_id":  "research-agent",
+                                       "last_error_fingerprint":  "",
+                                       "last_assistant_message_hash":  "",
+                                       "active_child_sessions":  [
+
+                                                                 ],
+                                       "next_independent_task":  "",
+                                       "identical_tool_retry_count":  0,
+                                       "delegation_history":  [
+
+                                                              ],
+                                       "loop_status":  "NORMAL",
+                                       "blocked_tasks":  [
+
+                                                         ],
+                                       "recovery_attempts":  0,
+                                       "subagent_handoff_count":  0,
+                                       "task_id":  "test-e-task",
+                                       "unchanged_turn_count":  0
+                                   },
+    "test-a-session|test-a-task":  {
+                                       "updated_at":  "2026-11-30T15:05:38.5854199+03:00",
+                                       "last_progress_marker":  "recovery: used alternative tool, new evidence obtained",
+                                       "session_id":  "test-a-session",
+                                       "last_tool_call_fingerprint":  "",
+                                       "last_tool_result_fingerprint":  "",
+                                       "parent_session_id":  "",
+                                       "agent_id":  "research-agent",
+                                       "recovery_attempts":  1,
+                                       "last_error_fingerprint":  "",
+                                       "last_assistant_message_hash":  "16a4a9c5ccdce66c8f239824fce0f587b53d003f28eab6b6bd1e37f1e4f6bf50",
+                                       "active_child_sessions":  [
+
+                                                                 ],
+                                       "identical_tool_retry_count":  0,
+                                       "delegation_history":  [
+
+                                                              ],
+                                       "blocked_tasks":  [
+
+                                                         ],
+                                       "loop_status":  "LOOP_RESOLVED",
+                                       "next_independent_task":  "",
+                                       "subagent_handoff_count":  0,
+                                       "task_id":  "test-a-task",
+                                       "unchanged_turn_count":  0
+                                   },
+    "test-c-session|test-c-task":  {
+                                       "updated_at":  "2026-11-30T15:05:39.0348732+03:00",
+                                       "last_progress_marker":  "recovery: subagent-C returned new evidence",
+                                       "session_id":  "test-c-session",
+                                       "last_tool_call_fingerprint":  "",
+                                       "last_tool_result_fingerprint":  "",
+                                       "parent_session_id":  "",
+                                       "agent_id":  "research-agent",
+                                       "recovery_attempts":  1,
+                                       "last_error_fingerprint":  "",
+                                       "last_assistant_message_hash":  "",
+                                       "active_child_sessions":  [
+                                                                     "child-A-1",
+                                                                     "child-B-1",
+                                                                     "child-C-1"
+                                                                 ],
+                                       "identical_tool_retry_count":  0,
+                                       "delegation_history":  [
+                                                                  {
+                                                                      "response_fingerprint":  "93fa4c58b6faaff05ad9453e6244e0f5402117c8397b3cf5b13cc9837ae57ee1",
+                                                                      "child_session_id":  "child-A-1",
+                                                                      "task_fingerprint":  "598b30b1b8da4e2d61715fc3cd0a476dc619f214a52c600581874c5306439eb6",
+                                                                      "agent_id":  "agent-A",
+                                                                      "returned_at":  "2026-11-30T15:05:38.8571984+03:00"
+                                                                  },
+                                                                  {
+                                                                      "response_fingerprint":  "93fa4c58b6faaff05ad9453e6244e0f5402117c8397b3cf5b13cc9837ae57ee1",
+                                                                      "child_session_id":  "child-B-1",
+                                                                      "task_fingerprint":  "598b30b1b8da4e2d61715fc3cd0a476dc619f214a52c600581874c5306439eb6",
+                                                                      "agent_id":  "agent-B",
+                                                                      "returned_at":  "2026-11-30T15:05:38.9076759+03:00"
+                                                                  },
+                                                                  {
+                                                                      "response_fingerprint":  "e8e02e060212ebfbc81b91cbe1e9d970ba4e5ac816eb8b8f93f51eb1e7a85682",
+                                                                      "child_session_id":  "child-C-1",
+                                                                      "task_fingerprint":  "76452bfb4d41dfecc389d45e2f4381c59890b184b65f95b0d6f8d8eb6deba31b",
+                                                                      "agent_id":  "agent-C",
+                                                                      "returned_at":  "2026-11-30T15:05:38.9938430+03:00"
+                                                                  }
+                                                              ],
+                                       "blocked_tasks":  [
+
+                                                         ],
+                                       "loop_status":  "LOOP_RESOLVED",
+                                       "next_independent_task":  "",
+                                       "subagent_handoff_count":  3,
+                                       "task_id":  "test-c-task",
+                                       "unchanged_turn_count":  0
+                                   },
+    "test-d-session|task-1":  {
+                                  "updated_at":  "2026-11-30T15:05:39.2327907+03:00",
+                                  "last_progress_marker":  "BLOCKED: Task 1 looped after recovery; no progress",
+                                  "session_id":  "test-d-session",
+                                  "last_tool_call_fingerprint":  "",
+                                  "last_tool_result_fingerprint":  "",
+                                  "parent_session_id":  "",
+                                  "agent_id":  "research-agent",
+                                  "last_error_fingerprint":  "",
+                                  "last_assistant_message_hash":  "adc236ee67cd2d1923c27b2e79a0749dcaaeef414823e20dbe99d81cff583d93",
+                                  "active_child_sessions":  [
+
+                                                            ],
+                                  "next_independent_task":  "task-2",
+                                  "identical_tool_retry_count":  0,
+                                  "delegation_history":  [
+
+                                                         ],
+                                  "loop_status":  "BLOCKED_LOOP",
+                                  "blocked_tasks":  [
+                                                        "task-1"
+                                                    ],
+                                  "recovery_attempts":  1,
+                                  "subagent_handoff_count":  0,
+                                  "task_id":  "task-1",
+                                  "unchanged_turn_count":  2
+                              },
+    "test-d-session|task-2":  {
+                                  "updated_at":  "2026-11-30T15:05:39.2777954+03:00",
+                                  "last_progress_marker":  "task-2 executed successfully",
+                                  "session_id":  "test-d-session",
+                                  "last_tool_call_fingerprint":  "",
+                                  "last_tool_result_fingerprint":  "",
+                                  "parent_session_id":  "",
+                                  "agent_id":  "research-agent",
+                                  "last_error_fingerprint":  "",
+                                  "last_assistant_message_hash":  "",
+                                  "active_child_sessions":  [
+
+                                                            ],
+                                  "next_independent_task":  "",
+                                  "identical_tool_retry_count":  0,
+                                  "delegation_history":  [
+
+                                                         ],
+                                  "loop_status":  "NORMAL",
+                                  "blocked_tasks":  [
+
+                                                    ],
+                                  "recovery_attempts":  0,
+                                  "subagent_handoff_count":  0,
+                                  "task_id":  "task-2",
+                                  "unchanged_turn_count":  0
+                              },
+    "test-d-session|task-3":  {
+                                  "updated_at":  "2026-11-30T15:05:39.3266698+03:00",
+                                  "last_progress_marker":  "task-3 executed successfully",
+                                  "session_id":  "test-d-session",
+                                  "last_tool_call_fingerprint":  "",
+                                  "last_tool_result_fingerprint":  "",
+                                  "parent_session_id":  "",
+                                  "agent_id":  "research-agent",
+                                  "recovery_attempts":  0,
+                                  "last_error_fingerprint":  "",
+                                  "last_assistant_message_hash":  "",
+                                  "active_child_sessions":  [
+
+                                                            ],
+                                  "identical_tool_retry_count":  0,
+                                  "delegation_history":  [
+
+                                                         ],
+                                  "blocked_tasks":  [
+
+                                                    ],
+                                  "loop_status":  "NORMAL",
+                                  "next_independent_task":  "",
+                                  "subagent_handoff_count":  0,
+                                  "task_id":  "task-3",
+                                  "unchanged_turn_count":  0
+                              }
+}
