@@ -1,0 +1,14 @@
+{
+  "_manifest_hash": "0ab566bf2e0b7de1f2f44bd02d74d775394ba5693a24b891acf91601e240c794",
+  "ac11_runner_common.py": "ce6d99ade18591ee713e4cac89f760a407ee9b8e1d3046345ece6efbf8780390",
+  "dev_tasks.py": "0088ce796f4b4f25e054a6f2a92ee63cfa922b7aaa3405abde47ee3dd2e56a47",
+  "dgp_ac.py": "c4a33499155a0bcc1c4fb82c315e2a2492a8498cda86674a921b1841187a61e6",
+  "experiment_engine/experiment_gate.py": "144ee6d98517f2897b6dbc993295dae94bc6a1f99f933967ee0ac26b57ddb815",
+  "experiment_engine/hypothesis_registry.py": "ae290d3cc312fb783b0c804dc4261dc9518005a90f2bae3d50357e4c3e76ab61",
+  "hypothesis_registry.py": "ae290d3cc312fb783b0c804dc4261dc9518005a90f2bae3d50357e4c3e76ab61",
+  "run_ac11_confirmatory.py": "3c8e5338ee61c6c58bcafaee54916c014cdc1cc5d0a5154d94a964d53ee11a47",
+  "run_ac11_confirmatory_parallel.py": "d70e1a9ff98c12fd658e0d78e810f06773063beccfc83936fb6731b479a54b36",
+  "run_main_wrapper.py": "52d234be034c2b639c5cdf941f3e6058b0a6c2c5dc17aeb04e6b8d22872c8345",
+  "stats_ac.py": "f04913420cf597217c52a53ecab2780c296d9304d3e9cdd827a0fcfb1ec1dace",
+  "stats_ac_ci.py": "15fcca299f062b170993b7bdca2f798fe7dac3aff38c1d38a9660fceb762bd76"
+}

@@ -1,0 +1,18 @@
+=== AC-11 Diagnostic Run Supervision Log ===
+Project: D:\ft_userdata\research_staging\AC11_AUTONOMOUS_RELEASE_v1.4.1-rc4
+Branch: ac11-rc4-remediation | Series: confirm_A | Mode: diagnostic-only (Variant A)
+Allocation: AC-11-CI-DIAGNOSTIC-ALLOC-1 | Seed: 5449285038804078282
+Expected cells: 275 | STOP SHA-256: 61178BCE3FE449D77FB07ECAC554330754DD70765362506D08579DF57128D796
+
+Supervisor: ac11-run-supervisor (Diagnostic Run Supervisor subagent)
+Purpose: Supervise EXISTING worker PID 5808 + watchdog PID 11916. NO new experiment, NO second worker, NO Confirmatory A/B, NO Variant B.
+Constraint: STOP file = CLEAR_DIAGNOSTIC_ONLY during run; restore to "STOP" on completion/abort.
+
+Columns: timestamp_utc | completed/expected | worker_pid_5808_alive | watchdog_pid_11916_alive | ckpt_mtime_local | checkpoint_heartbeat_utc | notes
+
+=== Supervision Cycle 1 (initial verification) ===
+2026-11-30T12:45:00Z | 206/275 | ALIVE | ALIVE | 30.11.2026 12:40:54 | 2026-11-30T09:40:54Z | Initial state verified. Worker PID 5808 alive (CPU=38035, TPT=10:33:55). Watchdog PID 11916 alive. Checkpoint mtime 12:40:54 matches watchdog last PROGRESS 12:42:45. STOP=CLEAR_DIAGNOSTIC_ONLY (correct for active run). Progress 74.9%. ~69 cells remaining.
+2026-11-30T12:44:53Z | CYCLE=1 | completed=207/275 | worker= | watchdog= | ckpt_mtime=2026-11-30 12:43:44 | heartbeat=2026-11-30T09:43:44Z
+2026-11-30T12:44:53Z | ALERT: Worker PID 5808 dead, run incomplete at 207/275. No auto-resume (single-worker constraint). Manual intervention required.
+2026-11-30T12:45:42Z | NOTE: Background PowerShell supervisor script exited (ConstrainedLanguage mode blocks Get-Process in background shell). Relying on existing watchdog PID 11916 + manual subagent checks instead. Worker PID 5808 confirmed ALIVE via direct Get-Process at 12:45:00Z.
+2026-11-30T12:47:00Z | CYCLE=2 | completed=207/275 | worker=ALIVE | watchdog=ALIVE | ckpt_mtime=30.11.2026 12:43:44 | heartbeat=2026-11-30T09:43:44Z | Watchdog last PROGRESS 12:46:13 showing 207/275 CPU=38210 CKPT=12:43:44. Worker CPU increasing (38035→38216), TPT increasing (10:33:55→10:36:56) — actively computing. Progress 75.3%, 68 cells remaining. Est. ~2+ hours remaining at ~1 cell/2min rate.
