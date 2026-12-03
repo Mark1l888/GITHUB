@@ -1,0 +1,27 @@
+{
+  "code_version": "v1.4.1-rc3",
+  "created_utc": "2026-11-29T00:00:00Z",
+  "lock_schema": "AC11_RELEASE_LOCK_v1",
+  "lock_version": "v1.4.1-rc3",
+  "notes": "Acyclic integrity anchor. NOT part of the hashable source-module set (absent from AC11_SOURCE_MANIFEST_SHA256.json). Verified fail-closed by ac11_runner_common.verify_release_lock. Neither this lock nor the preregistration document contains the other's hash; both SHAs are recorded externally in AC11_PREREGISTRATION_SHA256.txt.",
+  "preregistration": {
+    "filename": "AC11_PREREGISTRATION_V1_4_1_RC3_DRAFT.md",
+    "sha256": "01b9982a14c3c47b2c5c35c085a0fa39d14eac617631c4bde484d78d07587c48"
+  },
+  "protocol_version": "v1.4.1-RC3-DRAFT",
+  "seed_allocation": {
+    "cal": 2026112702,
+    "confirm_A": 555774268,
+    "confirm_B": 2026112704,
+    "consumed_prohibited": [
+      2026112703
+    ],
+    "dev": 2026112701
+  },
+  "source_manifest": {
+    "filename": "code/AC11_SOURCE_MANIFEST_SHA256.json",
+    "sha256": "b7cb6203d06737518c1f00e5fe6d0c1c60d4966472c7eb13dfacb2084733a749"
+  },
+  "task_count": 278,
+  "task_manifest_hash": "37ac882e13b560541702f59674bafc776795293e5055cda2ce7f3d4763889033"
+}

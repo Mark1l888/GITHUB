@@ -1,0 +1,293 @@
+========================================================================
+DIFF rc2 -> rc3 (code files changed by remediation)
+Generated: 2026-11-29T21:35:08.5955884+03:00
+========================================================================
+
+-----------------------------------------------------------------------
+FILE: run_ac11_confirmatory.py
+-----------------------------------------------------------------------
+       +     # Governance (fail-closed, read-only): Research Status, STOP, owner
+       +     # authorization, preregistration identity, Experiment Gate / Registry
+       +     # loading, and runtime provenance vs the pinned manifest.
+       +     check_global_research_status, check_owner_authorization,
+       +     verify_governance_state_anchor, verify_preregistration_identity,
+       +     load_real_experiment_gate, load_real_hypothesis_registry,
+       +     get_runtime_provenance, verify_runtime_provenance_against_manifest,
+       +     PREREGISTRATION_FILENAME,
+       +             # Defect 1 (resume): real comparison of computed preregistration
+       +             # SHA-256 vs the pinned approved value, fail-closed.
+       +             prereg_path = os.path.join(
+       +                 os.path.dirname(os.path.abspath(__file__)), "..", "..", "..",
+       +                 PREREGISTRATION_FILENAME)
+       +             ok, detail = verify_preregistration_identity(prereg_path)
+       +             if not ok:
+       +                 raise ValueError(
+       +                     f"confirmatory {series} resume: preregistration identity "
+       +                     f"check failed: {detail} — REJECT (fail-closed).")
+       +             # Lazily load the module so this entrypoint's provenance check does
+       +             # not depend on a prior external import of a sibling runner
+       +             # (defect 3: no dependence on a pre-imported sibling runner).
+       +             # Fail-closed: if it cannot be loaded, BLOCK.
+       +             try:
+       +                 __import__(mod_name)
+       +             except Exception as e:
+       +                     f"PROVENANCE BLOCK: required module not loadable: {mod_name} ({e})"
+       +             mod = sys.modules.get(mod_name)
+       +             if mod is None:
+       +                     f"PROVENANCE BLOCK: required module not imported: {mod_name}"
+       +                 raise SystemExit(
+       +                 )
+       +                 raise SystemExit(
+       +                 )
+       +     # Read REAL critic approval records from the authoritative registry.
+       +     # critic_signoff / critic_id are never faked and never taken from CLI.
+       +     # If no APPROVED review exists, both stay None and the gate BLOCKs.
+       +     critic_signoff = None
+       +     critic_id = None
+       +     try:
+       +         hyp = registry.get_hypothesis("AC-11-CI-COVERAGE")
+       +         reviews = hyp.get("independent_reviews", []) or []
+       +         approved = [r for r in reviews if r.get("verdict") == "APPROVED"]
+       +         if approved:
+       +             critic_signoff = "APPROVED"
+       +             critic_id = approved[0].get("critic_id")
+       +     except Exception:
+       +         # Hypothesis not registered / registry error -> critic stays None
+       +         # and the gate BLOCKs (fail-closed). No fake approval.
+       +         pass
+       +         critic_signoff=critic_signoff,
+       +         critic_id=critic_id,
+       + 
+       + 
+       -                 f"PROVENANCE BLOCK: required module not imported: {mod_name}"
+       -             raise SystemExit(
+       -             )
+       -         # Critic signoff must come from the authoritative registry (read-only).
+       -         # CLI args and test fixtures are NEVER accepted for confirmatory.
+       -         critic_signoff=None,
+       -         critic_id=None,
+
+-----------------------------------------------------------------------
+FILE: run_ac11_confirmatory_parallel.py
+-----------------------------------------------------------------------
+       +     # Governance (fail-closed, read-only): Research Status, STOP, owner
+       +     # authorization, preregistration identity, Experiment Gate / Registry
+       +     # loading, and runtime provenance vs the pinned manifest.
+       +     check_global_research_status, check_owner_authorization,
+       +     verify_governance_state_anchor, verify_preregistration_identity,
+       +     load_real_experiment_gate, load_real_hypothesis_registry,
+       +     get_runtime_provenance, verify_runtime_provenance_against_manifest,
+       +     PREREGISTRATION_FILENAME,
+       +             # Defect 1 (resume): real comparison of computed preregistration
+       +             # SHA-256 vs the pinned approved value, fail-closed.
+       +             prereg_path = os.path.join(STAGING_WORKSPACE, PREREGISTRATION_FILENAME)
+       +             ok, detail = verify_preregistration_identity(prereg_path)
+       +             if not ok:
+       +                 raise CheckpointRejected(
+       +                     f"worker {worker_id} resume: preregistration identity check "
+       +                     f"failed: {detail} — REJECT (fail-closed).")
+       +             # Lazily load the module so this entrypoint's provenance check does
+       +             # not depend on a prior external import of a sibling runner
+       +             # (defect 3: no dependence on a pre-imported serial runner).
+       +             # Fail-closed: if it cannot be loaded, BLOCK.
+       +             try:
+       +                 __import__(mod_name)
+       +             except Exception as e:
+       +                     f"PROVENANCE BLOCK: required module not loadable: {mod_name} ({e})"
+       +             mod = sys.modules.get(mod_name)
+       +             if mod is None:
+       +                     f"PROVENANCE BLOCK: required module not imported: {mod_name}"
+       +                 raise SystemExit(
+       +                 )
+       +                 raise SystemExit(
+       +                 )
+       +     # STOP-file guard (D-12): exact comparison, unreadable -> halt,
+       +     # never fail-open. Tested only on isolated copies; the real
+       +     # user_data/autonomous_stop.txt is never modified.
+       +     # Owner authorization applies to any experimental execution (dev included).
+       +             f"GOVERNANCE GUARD: {detail}. Execution blocked (fail-closed)."
+       +     # Preregistration identity: real SHA-256 vs pinned approved value.
+       +     # Checked at new launch, at resume, and before any worker starts.
+       +     prereg_path = os.path.join(STAGING_WORKSPACE, PREREGISTRATION_FILENAME)
+       +     # 2. Experiment Gate: can_run_confirmatory must be ALLOW before any
+       +     #    confirmatory computation. No critic signoff / registry / approved
+       +     #    protocol => BLOCK. Execution halts before any computation starts.
+       +     #    DEV mode is exploratory-only and does not require confirmatory gate.
+       +     if not args.dev:
+       +         # 2a. Global Research Status (confirmatory only): lifted from PAUSED.
+       +         ok, detail = check_global_research_status()
+       +         if not ok:
+       +                 f"GOVERNANCE GUARD: {detail}. Confirmatory execution blocked."
+       +         print(f"Global Research Status: {detail}")
+       +         # 2b. Governance state integrity anchor (confirmatory only).
+       +         ok, detail = verify_governance_state_anchor()
+       +         if not ok:
+       +                 f"GOVERNANCE GUARD: State file integrity check failed: {detail}. "
+       +                 f"Confirmatory execution blocked (fail-closed)."
+       +         print(f"State file integrity: {detail}")
+       +         # Load the authoritative Experiment Gate and the real Hypothesis
+       +         # Registry (never a test fixture, never inline-constructed).
+       +         registry = load_real_hypothesis_registry()
+       +         if registry is None:
+       +             raise SystemExit(
+       +                 "GOVERNANCE GUARD: Real Hypothesis Registry not available — "
+       +                 "cannot verify hypothesis registration and critic signoff. "
+       +                 "Refusing to start (fail-closed)."
+       +         gate = ExperimentGate(registry=registry,
+       +                               permitted_data_sources=["synthetic"])
+       +         # Read REAL critic approval records from the authoritative registry.
+       +         # critic_signoff / critic_id are never faked and never taken from CLI.
+       +         # If no APPROVED review exists, both stay None and the gate BLOCKs.
+       +         critic_signoff = None
+       +         critic_id = None
+       +             hyp = registry.get_hypothesis("AC-11-CI-COVERAGE")
+       +             reviews = hyp.get("independent_reviews", []) or []
+       +             approved = [r for r in reviews if r.get("verdict") == "APPROVED"]
+       +             if approved:
+       +                 critic_signoff = "APPROVED"
+       +                 critic_id = approved[0].get("critic_id")
+       +         except Exception:
+       +             # Hypothesis not registered / registry error -> critic stays None
+       +             # and the gate BLOCKs (fail-closed). No fake approval.
+       +             pass
+       +         verdict = gate.can_run_confirmatory(
+       +             hypothesis_id="AC-11-CI-COVERAGE",
+       +             data_version=CONFIG["preregistration_version"],
+       +             params={"n_rep": CONFIG["n_rep"], "n": CONFIG["n"],
+       +                     "alpha": CONFIG["alpha"],
+       +                     "block_len": CONFIG["block_len"],
+       +                     "subsample_b": CONFIG["subsample_b"],
+       +                     "ci_methods": list(CONFIG["ci_methods"]),
+       +                     "hac_methods": list(CONFIG["hac_methods"]),
+       +                     "multiplicity_method": CONFIG["multiplicity_method"]},
+       +             data_source="synthetic",
+       +             protocol=CONFIG["preregistration_filename"],
+       +             metrics={"primary_metric": "ci_coverage"},
+       +             critic_signoff=critic_signoff,
+       +             critic_id=critic_id,
+       +             n_eff=10000.0,
+       +             mde=0.10,
+       +             expected_power=0.80,
+       +             hypothesis_family_id="AC-11-CI-FAMILY",
+       +             multiplicity_method=CONFIG["multiplicity_method"],
+       +             family_size_m=len(CONFIG["ci_methods"]) + len(CONFIG["hac_methods"]),
+       +         if verdict.verdict != ALLOW:
+       +             failed = [n for n, (ok, _) in verdict.checks.items() if not ok]
+       +             raise SystemExit(
+       +                 f"GOVERNANCE GUARD: Experiment Gate blocked confirmatory run. "
+       +                 f"Verdict: {verdict.reason}. Failed checks: {failed}. "
+       +                 f"Confirmatory execution requires can_run_confirmatory=ALLOW "
+       +                 f"(critic signoff APPROVED, registered hypothesis, fixed data/params)."
+       +             )
+       +         print(f"Experiment Gate: {verdict.verdict} — {verdict.reason}")
+       +     # Runtime provenance: pin the exact loaded Experiment Gate and Hypothesis
+       +     # Registry (actually loaded modules of this entrypoint). A missing module
+       +     # -> BLOCK, never skip.
+       +             "PROVENANCE BLOCK: Experiment Gate module not found at runtime — "
+       +             "refusing to start."
+       +             "PROVENANCE BLOCK: Hypothesis Registry module not found at runtime — "
+       +             "refusing to start."
+       +     # Provenance: verify actual source SHA-256 against pinned release manifest.
+       +     # Fail-closed — any mismatch blocks execution before any worker starts.
+       +     _verify_provenance_against_pinned_manifest()
+       +             raise SystemExit(
+       +         try:
+       +             )
+       +             )
+       -                 f"PROVENANCE BLOCK: required module not imported: {mod_name}"
+       -     # Governance preflight checks (fail-closed, DEFECT-007 + DEFECT-015)
+       -     # All checks complete BEFORE any confirmatory computation.
+       -     # 1. STOP-file guard (D-12): exact comparison, unreadable -> halt,
+       -     #    never fail-open.
+       -     # 2. Global Research Status check (fail-closed)
+       -     #    Confirmatory execution requires Research Status lifted from PAUSED.
+       -     ok, detail = check_global_research_status()
+       -             f"GOVERNANCE GUARD: {detail}. Confirmatory execution blocked."
+       -     print(f"Global Research Status: {detail}")
+       -     # 3. Owner Authorization check (fail-closed)
+       -             f"GOVERNANCE GUARD: {detail}. Confirmatory execution blocked."
+       -     # 4. Governance state integrity anchor (fail-closed)
+       -     ok, detail = verify_governance_state_anchor()
+       -     if not ok:
+       -             f"GOVERNANCE GUARD: State file integrity check failed: {detail}. "
+       -             f"Confirmatory execution blocked (fail-closed)."
+       -     print(f"State file integrity: {detail}")
+       -     # 5. Preregistration identity check (fail-closed)
+       -     #    Compare actual preregistration SHA-256 against pinned approved SHA.
+       -     prereg_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..",
+       -                                "AC11_PREREGISTRATION_V1_4_0_AC11.md")
+       -     if not ok:
+       -     # 6. Experiment Gate: load authoritative gate and real Hypothesis Registry
+       -     #    Can_run_confirmatory must be ALLOW before any confirmatory computation.
+       -     #    No critic signoff / registry / approved protocol => BLOCK.
+       -     gate_class, gate_ok = load_real_experiment_gate()
+       -     if not gate_ok:
+       -         raise SystemExit(
+       -             f"GOVERNANCE GUARD: Experiment Gate module not available — {gate_class}. "
+       -             f"Refusing to start."
+       -     ExperimentGate = gate_class
+       -     ALLOW = "ALLOW"
+       -     BLOCK = "BLOCK"
+       -     registry = load_real_hypothesis_registry()
+       -     if registry is None:
+       -         raise SystemExit(
+       -             "GOVERNANCE GUARD: Real Hypothesis Registry not available — "
+       -             "cannot verify hypothesis registration and critic signoff. "
+       -             "Refusing to start (fail-closed)."
+       -         )
+       -     gate = ExperimentGate(registry=registry,
+       -                           permitted_data_sources=["synthetic"])
+       -     verdict = gate.can_run_confirmatory(
+       -         hypothesis_id="AC-11-CI-COVERAGE",
+       -         data_version=CONFIG["preregistration_version"],
+       -         params={"n_rep": CONFIG["n_rep"], "n": CONFIG["n"],
+       -                 "alpha": CONFIG["alpha"],
+       -                 "block_len": CONFIG["block_len"],
+       -                 "subsample_b": CONFIG["subsample_b"],
+       -                 "ci_methods": list(CONFIG["ci_methods"]),
+       -                 "hac_methods": list(CONFIG["hac_methods"]),
+       -                 "multiplicity_method": CONFIG["multiplicity_method"]},
+       -         data_source="synthetic",
+       -         protocol=CONFIG["preregistration_filename"],
+       -         metrics={"primary_metric": "ci_coverage"},
+       -         # Critic signoff must come from the authoritative registry (read-only).
+       -         # CLI args and test fixtures are NEVER accepted for confirmatory.
+       -         critic_signoff=None,
+       -         critic_id=None,
+       -         n_eff=10000.0,
+       -         mde=0.10,
+       -         expected_power=0.80,
+       -         hypothesis_family_id="AC-11-CI-FAMILY",
+       -         multiplicity_method=CONFIG["multiplicity_method"],
+       -         family_size_m=len(CONFIG["ci_methods"]) + len(CONFIG["hac_methods"]),
+       -     )
+       -     if verdict.verdict != ALLOW:
+       -         failed = [n for n, (ok, _) in verdict.checks.items() if not ok]
+       -         raise SystemExit(
+       -             f"GOVERNANCE GUARD: Experiment Gate blocked confirmatory run. "
+       -             f"Verdict: {verdict.reason}. Failed checks: {failed}. "
+       -             f"Confirmatory execution requires can_run_confirmatory=ALLOW "
+       -             f"(critic signoff APPROVED from registry, registered hypothesis, "
+       -             f"fixed data version, fixed params)."
+       -         )
+       -     # Critic_id binding is enforced by the Experiment Gate (critic_id must
+       -     # match an APPROVED review's critic_id). The gate performs this check
+       -     # internally against the authoritative registry; no CLI override.
+       -     print(f"Experiment Gate: {verdict.verdict} — {verdict.reason}")
+       -     # 7. Runtime provenance: pin the exact loaded Experiment Gate and Hypothesis Registry
+       -     #    Include them in the source manifest. A required manifest key missing -> BLOCK.
+       -         raise SystemExit(
+       -             "PROVENANCE BLOCK: Experiment Gate module not found at runtime — refusing to start."
+       -         )
+       -         raise SystemExit(
+       -             "PROVENANCE BLOCK: Hypothesis Registry module not found at runtime — refusing to start."
+       -         )
+       -     # 8. Provenance: verify actual source SHA-256 against pinned release manifest.
+       -     #    Fail-closed — any mismatch blocks execution before any worker starts.
+       -     verify_runtime_provenance_against_manifest()
+       - 
+       - 
+
+-----------------------------------------------------------------------
+FILE: ac11_runner_common.py
+-----------------------------------------------------------------------

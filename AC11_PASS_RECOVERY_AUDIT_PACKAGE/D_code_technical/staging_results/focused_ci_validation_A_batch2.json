@@ -1,0 +1,222 @@
+{
+  "AC-N1_subsampling_regression": {
+    "dgp_id": "AC-N1",
+    "method": "subsampling_regression",
+    "kind": "negative",
+    "structure": "iid",
+    "beta1_true": 0.0,
+    "seed": 2026112502,
+    "ci_levels": {
+      "90%": {
+        "covered": 10000,
+        "valid": 10000,
+        "coverage": 1.0,
+        "nominal": 0.9,
+        "mc_ci_lo": 0.89412,
+        "mc_ci_hi": 0.90588,
+        "pass_mc_ci": false,
+        "true_beta": 0.0,
+        "method": "subsampling_regression"
+      },
+      "95%": {
+        "covered": 10000,
+        "valid": 10000,
+        "coverage": 1.0,
+        "nominal": 0.95,
+        "mc_ci_lo": 0.9457282790353301,
+        "mc_ci_hi": 0.9542717209646698,
+        "pass_mc_ci": false,
+        "true_beta": 0.0,
+        "method": "subsampling_regression"
+      },
+      "99%": {
+        "covered": 10000,
+        "valid": 10000,
+        "coverage": 1.0,
+        "nominal": 0.99,
+        "mc_ci_lo": 0.9880498246232711,
+        "mc_ci_hi": 0.9919501753767289,
+        "pass_mc_ci": false,
+        "true_beta": 0.0,
+        "method": "subsampling_regression"
+      }
+    },
+    "elapsed_sec": 0.9236395359039307
+  },
+  "AC-N12_subsampling_regression": {
+    "dgp_id": "AC-N12",
+    "method": "subsampling_regression",
+    "kind": "negative",
+    "structure": "combined",
+    "beta1_true": 0.0,
+    "seed": 2026112502,
+    "ci_levels": {
+      "90%": {
+        "covered": 10000,
+        "valid": 10000,
+        "coverage": 1.0,
+        "nominal": 0.9,
+        "mc_ci_lo": 0.89412,
+        "mc_ci_hi": 0.90588,
+        "pass_mc_ci": false,
+        "true_beta": 0.0,
+        "method": "subsampling_regression"
+      },
+      "95%": {
+        "covered": 10000,
+        "valid": 10000,
+        "coverage": 1.0,
+        "nominal": 0.95,
+        "mc_ci_lo": 0.9457282790353301,
+        "mc_ci_hi": 0.9542717209646698,
+        "pass_mc_ci": false,
+        "true_beta": 0.0,
+        "method": "subsampling_regression"
+      },
+      "99%": {
+        "covered": 10000,
+        "valid": 10000,
+        "coverage": 1.0,
+        "nominal": 0.99,
+        "mc_ci_lo": 0.9880498246232711,
+        "mc_ci_hi": 0.9919501753767289,
+        "pass_mc_ci": false,
+        "true_beta": 0.0,
+        "method": "subsampling_regression"
+      }
+    },
+    "elapsed_sec": 0.9841268062591553
+  },
+  "AC-N6_dependent_wild_bootstrap_rademacher": {
+    "dgp_id": "AC-N6",
+    "method": "dependent_wild_bootstrap_rademacher",
+    "kind": "negative",
+    "structure": "serial_and_heteroskedastic",
+    "beta1_true": 0.0,
+    "seed": 2026112502,
+    "ci_levels": {
+      "90%": {
+        "covered": 8922,
+        "valid": 10000,
+        "coverage": 0.8922,
+        "nominal": 0.9,
+        "mc_ci_lo": 0.89412,
+        "mc_ci_hi": 0.90588,
+        "pass_mc_ci": false,
+        "true_beta": 0.0,
+        "method": "dependent_wild_bootstrap_rademacher"
+      },
+      "95%": {
+        "covered": 9373,
+        "valid": 10000,
+        "coverage": 0.9373,
+        "nominal": 0.95,
+        "mc_ci_lo": 0.9457282790353301,
+        "mc_ci_hi": 0.9542717209646698,
+        "pass_mc_ci": false,
+        "true_beta": 0.0,
+        "method": "dependent_wild_bootstrap_rademacher"
+      },
+      "99%": {
+        "covered": 9838,
+        "valid": 10000,
+        "coverage": 0.9838,
+        "nominal": 0.99,
+        "mc_ci_lo": 0.9880498246232711,
+        "mc_ci_hi": 0.9919501753767289,
+        "pass_mc_ci": false,
+        "true_beta": 0.0,
+        "method": "dependent_wild_bootstrap_rademacher"
+      }
+    },
+    "elapsed_sec": 417.40476417541504
+  },
+  "AC-N12_hac_fixed_lag": {
+    "dgp_id": "AC-N12",
+    "method": "hac_fixed_lag",
+    "kind": "negative",
+    "structure": "combined",
+    "beta1_true": 0.0,
+    "seed": 2026112502,
+    "ci_levels": {
+      "90%": {
+        "covered": 8747,
+        "valid": 10000,
+        "coverage": 0.8747,
+        "nominal": 0.9,
+        "mc_ci_lo": 0.89412,
+        "mc_ci_hi": 0.90588,
+        "pass_mc_ci": false,
+        "true_beta": 0.0,
+        "method": "hac_fixed_lag"
+      },
+      "95%": {
+        "covered": 9310,
+        "valid": 10000,
+        "coverage": 0.931,
+        "nominal": 0.95,
+        "mc_ci_lo": 0.9457282790353301,
+        "mc_ci_hi": 0.9542717209646698,
+        "pass_mc_ci": false,
+        "true_beta": 0.0,
+        "method": "hac_fixed_lag"
+      },
+      "99%": {
+        "covered": 9793,
+        "valid": 10000,
+        "coverage": 0.9793,
+        "nominal": 0.99,
+        "mc_ci_lo": 0.9880498246232711,
+        "mc_ci_hi": 0.9919501753767289,
+        "pass_mc_ci": false,
+        "true_beta": 0.0,
+        "method": "hac_fixed_lag"
+      }
+    },
+    "elapsed_sec": 0.2454543113708496
+  },
+  "AC-P10_subsampling_regression": {
+    "dgp_id": "AC-P10",
+    "method": "subsampling_regression",
+    "kind": "positive",
+    "structure": "combined",
+    "beta1_true": 0.2,
+    "seed": 2026112502,
+    "ci_levels": {
+      "90%": {
+        "covered": 10000,
+        "valid": 10000,
+        "coverage": 1.0,
+        "nominal": 0.9,
+        "mc_ci_lo": 0.89412,
+        "mc_ci_hi": 0.90588,
+        "pass_mc_ci": false,
+        "true_beta": 0.2,
+        "method": "subsampling_regression"
+      },
+      "95%": {
+        "covered": 10000,
+        "valid": 10000,
+        "coverage": 1.0,
+        "nominal": 0.95,
+        "mc_ci_lo": 0.9457282790353301,
+        "mc_ci_hi": 0.9542717209646698,
+        "pass_mc_ci": false,
+        "true_beta": 0.2,
+        "method": "subsampling_regression"
+      },
+      "99%": {
+        "covered": 10000,
+        "valid": 10000,
+        "coverage": 1.0,
+        "nominal": 0.99,
+        "mc_ci_lo": 0.9880498246232711,
+        "mc_ci_hi": 0.9919501753767289,
+        "pass_mc_ci": false,
+        "true_beta": 0.2,
+        "method": "subsampling_regression"
+      }
+    },
+    "elapsed_sec": 0.863072395324707
+  }
+}

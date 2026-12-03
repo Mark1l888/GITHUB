@@ -1,0 +1,46 @@
+{
+  "date": "2026-11-27",
+  "manifest_type": "SHA-256 source code manifest",
+  "notes": "SHA-256 hashes to be computed before confirmatory execution. Original code is read-only. stats_ac.py hash fixed to current staging value (F0491342...) for change tracking; not a confirmatory authorization. source_hash() in run_ac11_confirmatory_parallel.py is path-dependent (includes full file paths) — documented in its docstring and AC11_REMAINING_LIMITATIONS.md. source_content_hash() added (path-independent, content-based) for cross-directory code comparison. run_ac11_confirmatory.py subsample_b corrected 7→6 per v1.3.0-AC11 §2 element 8 (fixes D-2 from adversarial review). run_ac11_confirmatory_parallel.py main() now aborts with exit code 3 on merge corruption/mismatch (fixes D-1).",
+  "orig_dgp_ac.py": "13a6608602bb4b97f5b47660857be312c15f51596c377d40af685db2b1e0ac03",
+  "orig_orig_dgp_ac.py": "13a6608602bb4b97f5b47660857be312c15f51596c377d40af685db2b1e0ac03",
+  "orig_orig_runner_ac.py": "6d0c2753cae6ade31ab52b98ca2148c0e349757e4f5e83aa769161eb527f3d6f",
+  "orig_orig_stats_ac.py": "a1ea0e9d72ed425dbd5b07293857370b14f83095895dc7bd74eb953aac120504",
+  "orig_run_ac11_confirmatory.py": "be835d703f67b2041db740fbc139843cff133a16059f1ec1392f4be7d2a893c5",
+  "orig_stats_ac_ci.py": "84378af71402dddeb59732cd5c9176161766ead16643cea541074ec55b01a8cc",
+  "original_validation_code": {
+    "dgp_ac.py": "D:\\ft_userdata\\research_staging\\HYBRID_PHASE_AC_STATISTICAL_REMEDIATION_20261123\\code\\dgp_ac.py",
+    "runner_ac.py": "D:\\ft_userdata\\research_staging\\HYBRID_PHASE_AC_STATISTICAL_REMEDIATION_20261123\\code\\runner_ac.py",
+    "stats_ac.py": "D:\\ft_userdata\\research_staging\\HYBRID_PHASE_AC_STATISTICAL_REMEDIATION_20261123\\code\\stats_ac.py"
+  },
+  "phase": "AC-11 CI coverage remediation",
+  "preregistration_path": "AC11_PREREGISTRATION_V1_3_0_AC11.md",
+  "preregistration_sha256": "51f7ea466753b4ecb0468b3fbe4eb6810459a4bc816564112eb151f5e7af0701",
+  "source_content_hash": {
+    "description": "Content-based SHA-256 per file (path-independent). Identical content in any directory yields identical hash.",
+    "dgp_ac.py": "13a6608602bb4b97f5b47660857be312c15f51596c377d40af685db2b1e0ac03",
+    "manifest_hash": "24a2dce60d528a01d63ac98bfafc169e818317be9c9aa3058df77d6bf2b512b3",
+    "run_ac11_confirmatory.py": "0cfe7110e393380edc1a477dd8b2fb149b0667eab863d42f9ef580cefaea0ad6",
+    "run_ac11_confirmatory_parallel.py": "b15821c13872517ea37c1ef7bb8dda315dc41151d512df9540280f8a3e8a13ce",
+    "stats_ac.py": "f04913420cf597217c52a53ecab2780c296d9304d3e9cdd827a0fcfb1ec1dace",
+    "stats_ac_ci.py": "84378af71402dddeb59732cd5c9176161766ead16643cea541074ec55b01a8cc"
+  },
+  "source_files": {
+    "dgp_ac.py": "13a6608602bb4b97f5b47660857be312c15f51596c377d40af685db2b1e0ac03",
+    "run_ac11_confirmatory.py": "0cfe7110e393380edc1a477dd8b2fb149b0667eab863d42f9ef580cefaea0ad6",
+    "runner_ac.py": "PENDING",
+    "stats_ac.py": "F04913420CF597217C52A53ECAB2780C296D9304D3E9CDD827A0FCFB1EC1DACE",
+    "stats_ac_ci.py": "84378af71402dddeb59732cd5c9176161766ead16643cea541074ec55b01a8cc"
+  },
+  "staging_code": {
+    "dgp_ac.py": "D:\\ft_userdata\\research_staging\\AC11_CI_COVERAGE_STAGING\\code\\dgp_ac.py",
+    "run_ac11_confirmatory.py": "D:\\ft_userdata\\research_staging\\AC11_CI_COVERAGE_STAGING\\code\\run_ac11_confirmatory.py",
+    "stats_ac_ci.py": "D:\\ft_userdata\\research_staging\\AC11_CI_COVERAGE_STAGING\\code\\stats_ac_ci.py"
+  },
+  "stop_conditions": {
+    "autonomous_stop_txt": "STOP",
+    "data_acquisition_stop_txt": "STOP",
+    "research_status": "PAUSED"
+  },
+  "version": "v1.3.0-AC11"
+}

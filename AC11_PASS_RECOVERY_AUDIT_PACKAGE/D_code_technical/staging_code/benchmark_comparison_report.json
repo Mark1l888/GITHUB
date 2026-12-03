@@ -1,0 +1,178 @@
+{
+  "new_serial_sum_seconds": 4947.794518470764,
+  "old_serial_sum_seconds": 3498.6771981716156,
+  "old_measured_serial_wall": 2357.0,
+  "old_measured_4w_wall": 1120.0,
+  "old_speedup_4w": 2.1044642857142857,
+  "new_measured_4w_wall_seconds": 1787.0,
+  "new_speedup_4w_vs_serial": 2.768771414924882,
+  "numerical_checks": 39,
+  "numerical_mismatches": 0,
+  "numerical_diffs": [],
+  "per_task_rows": [
+    {
+      "dgp": "AC-N1",
+      "method": "block_bootstrap_studentized",
+      "old_4w_s": 268.8179557323456,
+      "new_4w_s": 285.6827676296234,
+      "delta_s": 16.9,
+      "status": "common"
+    },
+    {
+      "dgp": "AC-N1",
+      "method": "block_wild_bootstrap_studentized_mammen",
+      "old_4w_s": 423.85053968429565,
+      "new_4w_s": 422.45883679389954,
+      "delta_s": -1.4,
+      "status": "common"
+    },
+    {
+      "dgp": "AC-N1",
+      "method": "dependent_wild_bootstrap_studentized_mammen",
+      "old_4w_s": 621.6289620399475,
+      "new_4w_s": 642.4384496212006,
+      "delta_s": 20.8,
+      "status": "common"
+    },
+    {
+      "dgp": "AC-N1",
+      "method": "hac_andrews",
+      "old_4w_s": 0.30226945877075195,
+      "new_4w_s": 0.35133790969848633,
+      "delta_s": 0.0,
+      "status": "common"
+    },
+    {
+      "dgp": "AC-N1",
+      "method": "hac_fixed_lag",
+      "old_4w_s": 0.3750131130218506,
+      "new_4w_s": 0.40540361404418945,
+      "delta_s": 0.0,
+      "status": "common"
+    },
+    {
+      "dgp": "AC-N1",
+      "method": "stationary_bootstrap_studentized",
+      "old_4w_s": 489.083699464798,
+      "new_4w_s": 548.9244029521942,
+      "delta_s": 59.8,
+      "status": "common"
+    },
+    {
+      "dgp": "AC-N1",
+      "method": "subsampling_studentized_b7",
+      "old_4w_s": 1.5120909214019775,
+      "new_4w_s": 1.397251844406128,
+      "delta_s": -0.1,
+      "status": "common"
+    },
+    {
+      "dgp": "AC-N1",
+      "method": "wild_bootstrap_studentized_mammen",
+      "old_4w_s": 265.5798554420471,
+      "new_4w_s": 267.4287829399109,
+      "delta_s": 1.8,
+      "status": "common"
+    },
+    {
+      "dgp": "AC-N12",
+      "method": "subsampling_studentized_b7",
+      "old_4w_s": null,
+      "new_4w_s": 1.3711133003234863,
+      "delta_s": null,
+      "status": "new_only"
+    },
+    {
+      "dgp": "AC-N2",
+      "method": "dependent_wild_bootstrap_studentized_rademacher",
+      "old_4w_s": 532.4747354984283,
+      "new_4w_s": 575.0196762084961,
+      "delta_s": 42.5,
+      "status": "common"
+    },
+    {
+      "dgp": "AC-N2",
+      "method": "hac_prewhiten",
+      "old_4w_s": 0.6986045837402344,
+      "new_4w_s": 0.798253059387207,
+      "delta_s": 0.1,
+      "status": "common"
+    },
+    {
+      "dgp": "AC-N2",
+      "method": "subsampling_studentized_b7",
+      "old_4w_s": 1.2902345657348633,
+      "new_4w_s": 1.207275629043579,
+      "delta_s": -0.1,
+      "status": "common"
+    },
+    {
+      "dgp": "AC-N3",
+      "method": "dependent_wild_bootstrap_studentized_mammen",
+      "old_4w_s": null,
+      "new_4w_s": 408.5403423309326,
+      "delta_s": null,
+      "status": "new_only"
+    },
+    {
+      "dgp": "AC-N4",
+      "method": "dependent_wild_bootstrap_studentized_mammen",
+      "old_4w_s": 630.3433372974396,
+      "new_4w_s": 638.4955012798309,
+      "delta_s": 8.2,
+      "status": "common"
+    },
+    {
+      "dgp": "AC-N6",
+      "method": "dependent_wild_bootstrap_studentized_mammen",
+      "old_4w_s": null,
+      "new_4w_s": 446.6999580860138,
+      "delta_s": null,
+      "status": "new_only"
+    },
+    {
+      "dgp": "AC-N8",
+      "method": "wild_bootstrap_studentized_mammen",
+      "old_4w_s": null,
+      "new_4w_s": 255.99732947349548,
+      "delta_s": null,
+      "status": "new_only"
+    },
+    {
+      "dgp": "AC-P1",
+      "method": "block_bootstrap_studentized",
+      "old_4w_s": null,
+      "new_4w_s": 191.60869908332825,
+      "delta_s": null,
+      "status": "new_only"
+    },
+    {
+      "dgp": "AC-P4",
+      "method": "wild_bootstrap_studentized_mammen",
+      "old_4w_s": 262.71990036964417,
+      "new_4w_s": 258.9691367149353,
+      "delta_s": -3.8,
+      "status": "common"
+    }
+  ],
+  "dgp_distribution": {
+    "AC-N1": 8,
+    "AC-N12": 1,
+    "AC-N2": 3,
+    "AC-N3": 1,
+    "AC-N4": 1,
+    "AC-N6": 1,
+    "AC-N8": 1,
+    "AC-P1": 1,
+    "AC-P4": 1
+  },
+  "family_distribution": {
+    "Block": 2,
+    "Block Wild": 1,
+    "DWB": 5,
+    "HAC": 3,
+    "Other": 1,
+    "Subsampling": 3,
+    "Wild": 3
+  }
+}

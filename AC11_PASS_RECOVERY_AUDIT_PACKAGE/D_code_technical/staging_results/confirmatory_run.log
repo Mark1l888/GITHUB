@@ -1,0 +1,35 @@
+=== AC-11 CI-Only Confirmatory Validation (v1.1.1-AC11) ===
+Start: 2026-11-27T14:21:38Z
+n_rep=10000, n=300, n_bootstrap=2000, block_len=11, subsample_b=11
+CI levels: [0.9, 0.95, 0.99]
+Confirmatory seeds: A=2026112703, B=2026112704
+Methods: ['block_bootstrap_studentized', 'stationary_bootstrap_studentized', 'wild_bootstrap_studentized_rademacher', 'wild_bootstrap_studentized_mammen', 'dependent_wild_bootstrap_studentized_rademacher', 'dependent_wild_bootstrap_studentized_mammen', 'block_wild_bootstrap_studentized_rademacher', 'block_wild_bootstrap_studentized_mammen', 'subsampling_studentized_b7'] + ['hac_fixed_lag', 'hac_andrews', 'hac_prewhiten']
+
+=== Confirmation confirm_A (seed=2026112703) ===
+CI coverage computations: 304 (243 bootstrap/wild/subsampling, 61 HAC)
+  [  1/304] AC-N1      block_bootstrap_studentized                   cov95=0.9498 (3/3 pass) [185.9s] PASS
+  [  2/304] AC-N1      stationary_bootstrap_studentized              cov95=0.9501 (3/3 pass) [383.3s] PASS
+  [  3/304] AC-N1      wild_bootstrap_studentized_rademacher         cov95=0.9477 (2/3 pass) [166.5s] PARTIAL
+  [  4/304] AC-N1      wild_bootstrap_studentized_mammen             cov95=0.9483 (2/3 pass) [158.2s] PARTIAL
+  [  5/304] AC-N1      dependent_wild_bootstrap_studentized_rademacher cov95=0.9477 (2/3 pass) [373.6s] PARTIAL
+  [  6/304] AC-N1      dependent_wild_bootstrap_studentized_mammen   cov95=0.9483 (2/3 pass) [363.3s] PARTIAL
+  [  7/304] AC-N1      block_wild_bootstrap_studentized_rademacher   cov95=0.9510 (3/3 pass) [260.3s] PASS
+  [  8/304] AC-N1      block_wild_bootstrap_studentized_mammen       cov95=0.9493 (2/3 pass) [251.8s] PARTIAL
+  [  9/304] AC-N1      subsampling_studentized_b7                    cov95=0.9553 (0/3 pass) [0.9s] FAIL
+  [ 10/304] AC-N1      hac_fixed_lag                                 cov95=0.9449 (0/3 pass) [0.3s] FAIL
+  [ 11/304] AC-N1      hac_andrews                                   cov95=0.9484 (1/3 pass) [0.3s] PARTIAL
+  [ 12/304] AC-N2      dependent_wild_bootstrap_studentized_rademacher cov95=0.9477 (3/3 pass) [357.5s] PASS
+  [ 13/304] AC-N2      dependent_wild_bootstrap_studentized_mammen   cov95=0.9473 (2/3 pass) [346.1s] PARTIAL
+  [ 14/304] AC-N2      block_wild_bootstrap_studentized_rademacher   cov95=0.9506 (3/3 pass) [260.3s] PASS
+  [ 15/304] AC-N2      block_wild_bootstrap_studentized_mammen       cov95=0.9510 (3/3 pass) [251.1s] PASS
+  [ 16/304] AC-N2      subsampling_studentized_b7                    cov95=0.9512 (2/3 pass) [0.9s] PARTIAL
+  [ 17/304] AC-N2      hac_prewhiten                                 cov95=0.9995 (0/3 pass) [0.6s] FAIL
+  [ 18/304] AC-N3      dependent_wild_bootstrap_studentized_rademacher cov95=0.9429 (0/3 pass) [355.5s] FAIL
+  [ 19/304] AC-N3      dependent_wild_bootstrap_studentized_mammen   cov95=0.9417 (0/3 pass) [344.6s] FAIL
+  [ 20/304] AC-N3      block_wild_bootstrap_studentized_rademacher   cov95=0.9444 (0/3 pass) [266.3s] FAIL
+  [ 21/304] AC-N3      block_wild_bootstrap_studentized_mammen       cov95=0.9442 (0/3 pass) [261.5s] FAIL
+  [ 22/304] AC-N3      subsampling_studentized_b7                    cov95=0.9561 (1/3 pass) [0.9s] PARTIAL
+  [ 23/304] AC-N3      hac_prewhiten                                 cov95=0.9336 (0/3 pass) [0.6s] FAIL
+  [ 24/304] AC-N4      wild_bootstrap_studentized_rademacher         cov95=0.9456 (0/3 pass) [177.3s] FAIL
+  [ 25/304] AC-N4      wild_bootstrap_studentized_mammen             cov95=0.9446 (0/3 pass) [166.0s] FAIL
+  [ 26/304] AC-N4      dependent_wild_bootstrap_studentized_rademacher cov95=0.9455 (0/3 pass) [371.5s] FAIL

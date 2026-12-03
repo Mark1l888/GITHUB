@@ -1,0 +1,21 @@
+AC-11 Preregistration SHA-256 Fixation
+=====================================
+Project: HYBRID 3.0 — Phase AC-11 CI Confirmatory Validation
+Document: AC11_PREREGISTRATION_V1_4_0_AC11.md
+Version: v1.4.0-AC11
+Status: FROZEN (approved normative preregistration)
+Date fixed: 2026-11-29 (UTC)
+
+SHA-256 of AC11_PREREGISTRATION_V1_4_0_AC11.md:
+  F79AFAF692E0B11A449174BF6EAF541941F69D08855794EB987DE9CE05A5EA2E
+
+Fixation rule: this hash is recorded BEFORE any confirmatory calculation
+(Series A / Series B). It is stored in the execution manifest and bound to
+the canonical RC2 code (code manifest hash 28913cf65fbf3e4366b1a2b37c836f02d205a5f30b286f18746fabb05dc5a1ba;
+RC2 ZIP SHA-256 80b6f12bc2204202155b5e56508284ee1c7c02598795a47dc65806b031ecea8c).
+
+Any subsequent change to this preregistration requires a new version and a
+new SHA-256 fixation; the frozen v1.4.0-AC11 must not be edited after this
+fixation.
+
+Proof of timestamp: see AC11_TIMESTAMP_PROOF.md.
