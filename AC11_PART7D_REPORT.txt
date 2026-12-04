@@ -1,0 +1,70 @@
+ОТЧЁТ AC-11 PART 7D - СОГЛАСОВАННОСТЬ ДОКАЗАТЕЛЬСТВ И ФИНАЛЬНАЯ АДЪЮДИКАЦИЯ СТАТУСОВ
+==============================================================================
+Режим: READ-ONLY (статический + замкнутый математический анализ). Gate не вызывался, тесты/pytest/Monte Carlo/RNG/генерация данных не запускались, исходники не менялись, push в GitHub не делался.
+Pinned commit: fb1ff3a41f49b7eb9f1ecca08c8639d648471d25 | handoff: 655d72d35aed8d065610570f8fde09e4ca4afb9b
+V2 SHA-256 пересчитан: 603be2c165fd484890e128f24c5f5f64b686411580e38852ddd7ddc0ebd8422a (совпадает). SHA256SUMS: 85 файлов OK, 0 ошибок.
+
+ГОВЕРНАНС (сохранён): Research Status = PAUSED | STOP = PRESENT | can_run_confirmatory = NOT ALLOW | AC-11 PASS = NOT ESTABLISHED
+
+1. ГЛАВНЫЙ ВЫВОД
+ - Part 7 в целом НЕ завершён; PASS не установлен; запуск не разрешён. Вердикт: NOT APPROVED.
+ - Описание задачи не совпадает с полученными артефактами 7C: в реальном JSON DEFECT-016..020 и 022 уже PARTIALLY VERIFIED, P-7 = NOT VERIFIED. Реальные противоречия: DEFECT-021 (VERIFIED среди PARTIALLY VERIFIED) и P-7 (NOT VERIFIED в JSON, BLOCKED в тексте). Оба исправлены.
+
+2. DEFECT-016..023 (раздельные поля; исполняемый код RC1 = NOT VERIFIED / NOT AVAILABLE, ZIP 4AA26D15...FBBA не найден)
+ DEFECT-016: дефект в RC2 = PRESENT (static); RC1 док. заявление = есть; RC1 exec = NOT VERIFIED/NOT AVAILABLE; Stage23 = YES; закрыт по всем трекам = НЕТ; ИТОГ = PARTIALLY VERIFIED
+ DEFECT-017: дефект в RC2 = PRESENT (static); RC1 док. заявление = есть; RC1 exec = NOT VERIFIED/NOT AVAILABLE; Stage23 = NO; закрыт по всем трекам = НЕТ; ИТОГ = PARTIALLY VERIFIED
+ DEFECT-018: дефект в RC2 = PRESENT (static); RC1 док. заявление = есть; RC1 exec = NOT VERIFIED/NOT AVAILABLE; Stage23 = YES, partly; закрыт по всем трекам = НЕТ; ИТОГ = PARTIALLY VERIFIED
+ DEFECT-019: дефект в RC2 = PRESENT (static); RC1 док. заявление = есть; RC1 exec = NOT VERIFIED/NOT AVAILABLE; Stage23 = NO; закрыт по всем трекам = НЕТ; ИТОГ = PARTIALLY VERIFIED
+ DEFECT-020: дефект в RC2 = PRESENT (static); RC1 док. заявление = есть; RC1 exec = NOT VERIFIED/NOT AVAILABLE; Stage23 = NO; закрыт по всем трекам = НЕТ; ИТОГ = PARTIALLY VERIFIED
+ DEFECT-021: дефект в RC2 = PRESENT (static); RC1 док. заявление = есть; RC1 exec = NOT VERIFIED/NOT AVAILABLE; Stage23 = NO for code; закрыт по всем трекам = НЕТ; ИТОГ = PARTIALLY VERIFIED
+ DEFECT-022: дефект в RC2 = PRESENT (static); RC1 док. заявление = есть; RC1 exec = NOT VERIFIED/NOT AVAILABLE; Stage23 = NO; закрыт по всем трекам = НЕТ; ИТОГ = PARTIALLY VERIFIED
+ DEFECT-023: дефект в RC2 = PRESENT (static); RC1 док. заявление = есть (не заявлено исправление); RC1 exec = NOT VERIFIED/NOT AVAILABLE; Stage23 = NO; закрыт по всем трекам = НЕТ; ИТОГ = VERIFIED
+   (DEFECT-021: VERIFIED -> PARTIALLY VERIFIED. DEFECT-023: VERIFIED только как существование; closure OPEN.)
+
+3. P-7 / GATE
+ - Call site: ExperimentGate() без Registry (RUNP:1893) = VERIFIED (static); critic_signoff/critic_id = None (RUNP:1904-1905) = VERIFIED (static).
+ - Статическая логика упакованного Gate (SHA-256 84312022F25BE588...) даёт BLOCK = VERIFIED (только для этого файла). Он = LF-версия "tracked" Gate d906f28b..., и НЕ равен внешнему Gate 4126F6A6... .
+ - Идентичность внешнего Gate, реально загружаемого рантаймом = BLOCKED. Фактический результат Gate = не существует (Gate не вызывался).
+ - Итог: P-7 = PARTIALLY VERIFIED (было NOT VERIFIED), P3-02 = PARTIALLY VERIFIED, P3-18 = BLOCKED, N-20 = BLOCKED, DEFECT-019 = PARTIALLY VERIFIED.
+
+4. P3-05 (точная конечная выборка)
+ - n/(n-k)=300/298 применяется ОДИН раз (внутри newey_west_regression на предбелённых данных), множитель на SE = 1.0033500931; при рекраске повторно не применяется. df=298 и t-квантиль совпадают с реализацией CI.
+ - Ранее "returned" 2.0000 / 1.6667 / 5.0473 - АСИМПТОТИЧЕСКИЕ (без n/(n-k) и без смещения phi-hat); покрытие считалось по ним.
+ - Конечная выборка (детерм. часть): N2 2.006700, N6 1.672250, N10 5.064163; с точным E[phi-hat]: N2 1.973756, N10 4.852380, N6 - точно не вычислено.
+ - Покрытие (miss, нормальный числитель, fs-коэффициент): см. таблицу в MD-отчёте; все три случая сильно консервативны при любой конвенции. Вывод о дефекте кода не меняется; атрибуция Andrews-Monahan (1992) = NOT VERIFIED. Статус P3-05 = PARTIALLY VERIFIED.
+
+5. ГЛУБИНА ЧТЕНИЯ RC1-ДОКУМЕНТОВ
+ - AC11_PREREGISTRATION_V1_4_1_RC1_DRAFT.md: 13973 B, 243 строк, SHA-256 af11818ccfda0548bb422d1d8c83a2b57a72661deab56d4d85ad7bcb9ea0566f; ALL LINES DISPLAYED AND READ
+ - AC11_CRITICAL_REMEDIATION_REPORT.md: 10072 B, 218 строк, SHA-256 1547e1d7a8413f439f115ef91a33fb3aa5397bd8eca83ab86e63df597a3f6bc0; ALL LINES DISPLAYED AND READ
+ - AC11_OWNER_DECISION_MEMO.md: 4744 B, 111 строк, SHA-256 2453965797064611a81b2414485ae40990e2a30c8a24e39d9a2a1e500a3588a8; ALL LINES DISPLAYED AND READ
+ - AC11_MULTIPLE_TESTING_OPEN_DECISION.md: 6571 B, 151 строк, SHA-256 a1f8385af2c8dfa9b8cc91a3e9716fbecdf3b10efff5c839c21d49b0fb15a54a; ALL LINES DISPLAYED AND READ
+ - AC11_MULTIPLE_TESTING_POLICY.md: 11628 B, 150 строк, SHA-256 c2d4a9c594f8902ccfa53930973bc880341bb10d201a75fcf3bee11a2edf5245; ALL LINES DISPLAYED AND READ
+ - AC11_DEFECT_LEDGER.md: 4158 B, 53 строк, SHA-256 5cc682dd626848e4247dd2224da61edd7d63ebf9cfab1bb13e76f02b3cbe2097; ALL LINES DISPLAYED AND READ
+ Отличающиеся версии handoff (другая линия v1.4.2-RC2, DEFECT-024..030) - прочитаны ЧАСТИЧНО:
+ - AC11_CRITICAL_REMEDIATION_REPORT.md: 16110 B, 333 строк, SHA-256 50f78a430578d7048a4b2847459c7acdbea2d3f0129c5ee8af49241cb1375071; PARTIALLY READ: header, executive summary, full Wave-2 section (DEFECT-024..030), SHA table and test-results section displayed; Wave-1 section (lines ~25-138) seen only through grep hits; 'Open issues' heading to EOF not displayed
+ - AC11_OWNER_DECISION_MEMO.md: 7456 B, 146 строк, SHA-256 ea90a85c2a1d321732d7e4eb75ca275712fc75e09284e41364450cbcf867bea1; PARTIALLY READ: lines 1-15 plus ~30 grep-matched lines; remaining body unread
+ - AC11_DEFECT_LEDGER.md: 6580 B, 66 строк, SHA-256 f1a0c2381c644339de4b8e03d9d4d6fed0d64da3092a03c4c3b56d4f8bc41b9b; PARTIALLY READ: lines 1-14 plus grep-matched lines; remaining rows unread
+
+6. N-23: атрибуция трека = RC4 (решено); просмотрены все 806 строк, ~5.7% хвостов длинных строк не отображено; артефакты рецензента по полным хешам НЕ идентифицируются; новых неповторяющихся находок для RC2 нет. Статус = PARTIALLY VERIFIED.
+
+7. РЕЕСТР
+ - 77 уникальных записей подтверждены (75 + NEW-P7-01 + NEW-P7-02; NEW-P7-03 влит в P-9). Итоги 7C пересчитаны по записям: V34/PV34/NV4/NR3/B2.
+ - После правок 7D (77): VERIFIED 33 / PARTIALLY VERIFIED 36 / NOT VERIFIED 3 / NOT REVIEWABLE 3 / BLOCKED 2.
+ - Новая запись NEW-P7D-01 (LOW, VERIFIED): AC-N2 инициализация ошибок с дисперсией 4/3 вместо стационарной 1 (docstring). Итого 78: VERIFIED 34 / PARTIALLY VERIFIED 36 / NOT VERIFIED 3 / NOT REVIEWABLE 3 / BLOCKED 2.
+ - Поправка к 7C: "точный биномиальный 0.6230" - для округлённой полосы 8941..9059; для полосы кода (8942..9058) = 0.6105705842.
+
+8. ОСТАВШИЕСЯ БЛОКЕРЫ
+1. RC1 executable ZIP 4AA26D15AE4C...FBBA (code manifest 517dc9f6...) - not recovered (no repository or nested ZIP matches); v1.4.2-RC2 'Wave-2' executable also unavailable
+2. External Gate/Registry actually loaded (expected 4126F6A6... / 60D67909..., hypotheses.jsonl e4f031c3...) - files not supplied; no Gate result exists
+3. Primary texts: Andrews-Monahan 1992, Andrews 1991 final, Politis-Romano-Wolf, Kunsch 1989, Shao 2010 (P3-04/P3-05/P3-17 attribution)
+4. Original bodies of N-19, N-21, N-33; Part 5/Part 6/Appendix C (Addendum A)
+5. Validation A/B runner_ac.py 2f7e1ee6... and focused configs
+6. Unread: ~5.7% display-truncated tails of N-23; Wave-2 variants of Remediation Report/Owner Memo/Defect Ledger (partial); Stage18-20 bodies; Stage21-25 beyond selected sections; per-function bodies of test_defect_fixes.py and test_e2e_dev_serial.py
+7. Exact finite-sample SE ratio for AC-N6 (x-dependent heteroskedasticity prevents the closed-form E[phi-hat]); Newey-West kernel finite-sample bias and SE randomness for all three cases (would need simulation - prohibited)
+8. External trusted timestamp; origin of the '153 cells' figure
+
+9. ФАЙЛЫ
+ AC11_PART7D_EVIDENCE_CONSISTENCY_REPORT.md; AC11_PART7D_CANONICAL_EVIDENCE_LEDGER.json; AC11_PART7D_REPORT.txt; p3_05_math_audit.py (+results.json, identity_check.py); gen_part7d.py, make_reports.py.
+
+ФИНАЛЬНЫЙ ГОВЕРНАНС: Research Status = PAUSED | STOP = PRESENT | can_run_confirmatory = NOT ALLOW | AC-11 PASS = NOT ESTABLISHED
+Статический анализ - не результат Gate. Отчёт ничего не разрешает.

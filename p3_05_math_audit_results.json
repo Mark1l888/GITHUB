@@ -1,0 +1,292 @@
+{
+ "n": 300,
+ "k": 2,
+ "df": 298,
+ "fs_factor_on_variance": 1.0067114093959733,
+ "fs_factor_on_se": 1.0033500931359767,
+ "N10_score_autocov": [
+  0.11808000000000012,
+  -0.005120000000000013,
+  0.0,
+  0.0,
+  0.0,
+  -0.0
+ ],
+ "N10_nw_over_true_asym": 1.009450889307077,
+ "N10_true_lrv": 0.10784000000000009,
+ "N10_nw_lrv": 0.1098880000000001,
+ "asymptotic_returned_SE_ratio": {
+  "N2": 2.0,
+  "N6": 1.6666666666666667,
+  "N10": 5.047254446535386
+ },
+ "finite_sample_deterministic_ratio": {
+  "N2": 2.0067001862719533,
+  "N6": 1.6722501552266278,
+  "N10": 5.064163219012252
+ },
+ "expected_pooled_phihat_R_to_inf": {
+  "N2_actual_dgp_init_var_4/3": 0.491654459944188,
+  "N2_if_stationary_init": 0.4916446319897376,
+  "N10": 0.7912709349549217,
+  "N6": "NOT COMPUTED EXACTLY: sigma_t=0.5+|x_t| makes eps depend on x; isotropy identity not applicable (population phi->rho=0.4)"
+ },
+ "finite_sample_ratio_with_exact_expected_phihat": {
+  "N2": 1.9737560656592312,
+  "N10": 4.852379536044553,
+  "N6": "NOT COMPUTED EXACTLY"
+ },
+ "N6_sensitivity_dlogratio_per_unit_phi": 1.6666666666666667,
+ "t_crit_df298": {
+  "0.9": 1.6499829759956088,
+  "0.95": 1.9679565064968196,
+  "0.99": 2.592427731943993
+ },
+ "z_crit": {
+  "0.9": 1.6448536269514722,
+  "0.95": 1.959963984540054,
+  "0.99": 2.5758293035489004
+ },
+ "coverage_rows": [
+  {
+   "case": "N2",
+   "ratio_kind": "asym",
+   "ratio": 2.0,
+   "nominal": 0.9,
+   "miss_normal_numerator": "0.00096696559144233530137",
+   "coverage_normal_numerator": "0.9990330344085576647",
+   "miss_t298_numerator": "0.0010843802642949351353",
+   "coverage_t298_numerator": "0.99891561973570506486"
+  },
+  {
+   "case": "N2",
+   "ratio_kind": "asym",
+   "ratio": 2.0,
+   "nominal": 0.95,
+   "miss_normal_numerator": "0.000082880991976880512988",
+   "coverage_normal_numerator": "0.99991711900802311949",
+   "miss_t298_numerator": "0.00010321459330811607496",
+   "coverage_t298_numerator": "0.99989678540669188393"
+  },
+  {
+   "case": "N2",
+   "ratio_kind": "asym",
+   "ratio": 2.0,
+   "nominal": 0.99,
+   "miss_normal_numerator": "2.1618245368751193242e-7",
+   "coverage_normal_numerator": "0.99999978381754631249",
+   "miss_t298_numerator": "3.9972568643870172421e-7",
+   "coverage_t298_numerator": "0.9999996002743135613"
+  },
+  {
+   "case": "N2",
+   "ratio_kind": "fs",
+   "ratio": 2.0067001862719533,
+   "nominal": 0.9,
+   "miss_normal_numerator": "0.00092956184124496329585",
+   "coverage_normal_numerator": "0.9990704381587550367",
+   "miss_t298_numerator": "0.0010439048038659230581",
+   "coverage_t298_numerator": "0.99895609519613407694"
+  },
+  {
+   "case": "N2",
+   "ratio_kind": "fs",
+   "ratio": 2.0067001862719533,
+   "nominal": 0.95,
+   "miss_normal_numerator": "0.000078446007508181027954",
+   "coverage_normal_numerator": "0.99992155399249181897",
+   "miss_t298_numerator": "0.000097959740966568892425",
+   "coverage_t298_numerator": "0.99990204025903343111"
+  },
+  {
+   "case": "N2",
+   "ratio_kind": "fs",
+   "ratio": 2.0067001862719533,
+   "nominal": 0.99,
+   "miss_normal_numerator": "1.9691639022032140926e-7",
+   "coverage_normal_numerator": "0.99999980308360977968",
+   "miss_t298_numerator": "3.6694027652096382655e-7",
+   "coverage_t298_numerator": "0.99999963305972347904"
+  },
+  {
+   "case": "N2",
+   "ratio_kind": "fs_phihat",
+   "ratio": 1.9737560656592312,
+   "nominal": 0.9,
+   "miss_normal_numerator": "0.0011272982456098232861",
+   "coverage_normal_numerator": "0.99887270175439017671",
+   "miss_t298_numerator": "0.0012573790415810832868",
+   "coverage_t298_numerator": "0.99874262095841891671"
+  },
+  {
+   "case": "N2",
+   "ratio_kind": "fs_phihat",
+   "ratio": 1.9737560656592312,
+   "nominal": 0.95,
+   "miss_normal_numerator": "0.00010263945132439522568",
+   "coverage_normal_numerator": "0.99989736054867560477",
+   "miss_t298_numerator": "0.00012648607193731106974",
+   "coverage_t298_numerator": "0.99987351392806268893"
+  },
+  {
+   "case": "N2",
+   "ratio_kind": "fs_phihat",
+   "ratio": 1.9737560656592312,
+   "nominal": 0.99,
+   "miss_normal_numerator": "3.107299625187498784e-7",
+   "coverage_normal_numerator": "0.99999968927003748125",
+   "miss_t298_numerator": "5.5771831527718943702e-7",
+   "coverage_t298_numerator": "0.99999944228168472281"
+  },
+  {
+   "case": "N6",
+   "ratio_kind": "asym",
+   "ratio": 1.6666666666666667,
+   "nominal": 0.9,
+   "miss_normal_numerator": "0.0059600425197347961903",
+   "coverage_normal_numerator": "0.99403995748026520381",
+   "miss_t298_numerator": "0.0063243303488827555536",
+   "coverage_t298_numerator": "0.99367566965111724445"
+  },
+  {
+   "case": "N6",
+   "ratio_kind": "asym",
+   "ratio": 1.6666666666666667,
+   "nominal": 0.95,
+   "miss_normal_numerator": "0.0010383376185795392472",
+   "coverage_normal_numerator": "0.99896166238142046075",
+   "miss_t298_numerator": "0.001161486575713756601",
+   "coverage_t298_numerator": "0.9988385134242862434"
+  },
+  {
+   "case": "N6",
+   "ratio_kind": "asym",
+   "ratio": 1.6666666666666667,
+   "nominal": 0.99,
+   "miss_normal_numerator": "0.000015552592823886220924",
+   "coverage_normal_numerator": "0.99998444740717611378",
+   "miss_t298_numerator": "0.000021215645232426430658",
+   "coverage_t298_numerator": "0.99997878435476757357"
+  },
+  {
+   "case": "N6",
+   "ratio_kind": "fs",
+   "ratio": 1.6722501552266278,
+   "nominal": 0.9,
+   "miss_normal_numerator": "0.0057945847320656125012",
+   "coverage_normal_numerator": "0.9942054152679343875",
+   "miss_t298_numerator": "0.0061531359499423267378",
+   "coverage_t298_numerator": "0.99384686405005767326"
+  },
+  {
+   "case": "N6",
+   "ratio_kind": "fs",
+   "ratio": 1.6722501552266278,
+   "nominal": 0.95,
+   "miss_normal_numerator": "0.00099861879143310617242",
+   "coverage_normal_numerator": "0.99900138120856689383",
+   "miss_t298_numerator": "0.0011185965776887725996",
+   "coverage_t298_numerator": "0.9988814034223112274"
+  },
+  {
+   "case": "N6",
+   "ratio_kind": "fs",
+   "ratio": 1.6722501552266278,
+   "nominal": 0.99,
+   "miss_normal_numerator": "0.000014563581554509668672",
+   "coverage_normal_numerator": "0.99998543641844549033",
+   "miss_t298_numerator": "0.00001994417084378043815",
+   "coverage_t298_numerator": "0.99998005582915621956"
+  },
+  {
+   "case": "N10",
+   "ratio_kind": "asym",
+   "ratio": 5.047254446535386,
+   "nominal": 0.9,
+   "miss_normal_numerator": "8.2300156653856741529e-17",
+   "coverage_normal_numerator": "0.9999999999999999177",
+   "miss_t298_numerator": "3.0277185207002604772e-15",
+   "coverage_t298_numerator": "0.99999999999999697228"
+  },
+  {
+   "case": "N10",
+   "ratio_kind": "asym",
+   "ratio": 5.047254446535386,
+   "nominal": 0.95,
+   "miss_normal_numerator": "2.9978727975094936632e-23",
+   "coverage_normal_numerator": "1.0",
+   "miss_t298_numerator": "2.8589595357481844794e-20",
+   "coverage_t298_numerator": "0.99999999999999999997"
+  },
+  {
+   "case": "N10",
+   "ratio_kind": "asym",
+   "ratio": 5.047254446535386,
+   "nominal": 0.99,
+   "miss_normal_numerator": "4.0305256827914911328e-39",
+   "coverage_normal_numerator": "1.0",
+   "miss_t298_numerator": "3.2040539362652623853e-31",
+   "coverage_t298_numerator": "1.0"
+  },
+  {
+   "case": "N10",
+   "ratio_kind": "fs",
+   "ratio": 5.064163219012252,
+   "nominal": 0.9,
+   "miss_normal_numerator": "6.5000048297687096072e-17",
+   "coverage_normal_numerator": "0.999999999999999935",
+   "miss_t298_numerator": "2.5005588882782968284e-15",
+   "coverage_t298_numerator": "0.99999999999999749944"
+  },
+  {
+   "case": "N10",
+   "ratio_kind": "fs",
+   "ratio": 5.064163219012252,
+   "nominal": 0.95,
+   "miss_normal_numerator": "2.1458780785175853314e-23",
+   "coverage_normal_numerator": "1.0",
+   "miss_t298_numerator": "2.2244097724085772522e-20",
+   "coverage_t298_numerator": "0.99999999999999999998"
+  },
+  {
+   "case": "N10",
+   "ratio_kind": "fs",
+   "ratio": 5.064163219012252,
+   "nominal": 0.99,
+   "miss_normal_numerator": "2.2615877823269759878e-39",
+   "coverage_normal_numerator": "1.0",
+   "miss_t298_numerator": "2.2208543517308108045e-31",
+   "coverage_t298_numerator": "1.0"
+  },
+  {
+   "case": "N10",
+   "ratio_kind": "fs_phihat",
+   "ratio": 4.852379536044553,
+   "nominal": 0.9,
+   "miss_normal_numerator": "1.1816924001959515325e-15",
+   "coverage_normal_numerator": "0.99999999999999881831",
+   "miss_t298_numerator": "2.6696718827395861162e-14",
+   "coverage_t298_numerator": "0.99999999999997330328"
+  },
+  {
+   "case": "N10",
+   "ratio_kind": "fs_phihat",
+   "ratio": 4.852379536044553,
+   "nominal": 0.95,
+   "miss_normal_numerator": "1.3061099729495260226e-21",
+   "coverage_normal_numerator": "1.0",
+   "miss_t298_numerator": "5.0042156390314311681e-19",
+   "coverage_t298_numerator": "0.9999999999999999995"
+  },
+  {
+   "case": "N10",
+   "ratio_kind": "fs_phihat",
+   "ratio": 4.852379536044553,
+   "nominal": 0.99,
+   "miss_normal_numerator": "2.7395368745306054753e-36",
+   "coverage_normal_numerator": "1.0",
+   "miss_t298_numerator": "2.1369408119304389939e-29",
+   "coverage_t298_numerator": "1.0"
+  }
+ ]
+}
