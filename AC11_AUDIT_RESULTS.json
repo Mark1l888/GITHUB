@@ -1,0 +1,122 @@
+{
+ "RC2_serial_file_sha256": "f9601335ae5c56be0e6df4899203f0fd3766d9d0e3cee9a12e67cd33c4f353ec",
+ "RC2_parallel_file_sha256": "88e1d4f4ccff43dcd8bf5732b523b4df7626a799f4ed2c22aad21df8760ee9f0",
+ "RC3code_serial_file_sha256": "ddb5e58c782587e4841192a68182e6b87e19c4f616be8e967c8ac7d5543f513f",
+ "RC3code_parallel_file_sha256": "6b1897858d944dc7d9f534bc7e7f5a41014b428cd28a304f3a473fec3ede809d",
+ "comp_seed_lines": {
+  "RC2_serial": [
+   223,
+   231
+  ],
+  "RC2_parallel": [
+   408,
+   412
+  ],
+  "RC3code_serial": [
+   239,
+   253
+  ],
+  "RC3code_parallel": [
+   429,
+   441
+  ]
+ },
+ "comp_seed_ast_identical_RC2_serial_vs_parallel": true,
+ "DGP_TAGS_identical": true,
+ "METHOD_TAGS_identical": true,
+ "derive_dgp_seed_ast_identical": true,
+ "serial_map_equals_parallel_map": true,
+ "counts": {
+  "source_map_keys": 35,
+  "raw_task_identities": 278,
+  "unique_dgp_method_pairs": 148,
+  "unique_dgp_beta_method": 278,
+  "unique_dgp_kind_beta_method": 278,
+  "unique_dgp_ids": 19,
+  "unique_methods": 12,
+  "negative_tasks": 83,
+  "positive_tasks": 195,
+  "negative_pairs": 83,
+  "positive_pairs": 65
+ },
+ "pair_multiplicity_hist": {
+  "1": 83,
+  "3": 65
+ },
+ "all_methods_have_tags": true,
+ "all_dgps_have_tags": true,
+ "pairs148_serialization": "lines \"dgp_id|method_name\\n\", sorted by (dgp_id,method_name) python str order, UTF-8, LF, trailing LF",
+ "pairs148_sha256": "51e6e2c592512ef941d6dde93ea3a3e43910e7505173b038ca8632d43d40aeeb",
+ "keys35_sha256": "32c84784a64ebbbc9feb754e4155e7a361ee4e64afc005e0a7e92492c0cc7231",
+ "keys35_serialization": "json.dumps(sorted [dgp_id,kind,beta1] lists by (dgp_id,beta1), separators=(\",\",\":\"))",
+ "tasks278_sha256": "0210b3c8f69cdb8d4e27b97d289745379005b1bd4e2393cda0cac12d14a1b976",
+ "tasks278_serialization": "lines \"dgp_id|kind|repr(beta1)|method\\n\" sorted tuple order",
+ "seeds": {
+  "modulus": 2147483647,
+  "series_A_seed": 555774268,
+  "series_B_seed": 2026112704,
+  "A_unique": 148,
+  "B_unique": 148,
+  "A_n": 148,
+  "B_n": 148,
+  "A_internal_collisions": 0,
+  "B_internal_collisions": 0,
+  "intersection_size": 0,
+  "union_unique": 296,
+  "A_min": 725029264,
+  "A_max": 725048285,
+  "B_min": 173649318,
+  "B_max": 173668339,
+  "A_base_mod": 725028263,
+  "B_base_mod": 173648317,
+  "same_identity_A_eq_B_count": 0,
+  "offset_min": 1001,
+  "offset_max": 20022,
+  "offsets_injective_over_148": true,
+  "cyclic_distance_A_to_B_base": 551379946,
+  "collision_possible_if_distance_le": 19021,
+  "A_mapping_sha256": "33965cc986d71a35646df734b006e5ec2833adda779bb9adee352add3a5b44d6",
+  "B_mapping_sha256": "90720d27d2de5001e262893f38005ce369d904e720c0ea4c6275a43aefc454cd",
+  "intersection_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "mapping_serialization": "lines \"dgp_id|method_name|seed\\n\" sorted by key string; intersection: sorted ints one per line (empty -> sha256 of empty string e3b0c442...)"
+ },
+ "data_seeds": {
+  "n_dgps": 19,
+  "A_unique": 19,
+  "B_unique": 19,
+  "A_inter_B": 0,
+  "all_seeds_total": 334,
+  "all_seeds_unique": 334,
+  "data_vs_comp_overlap_any": 0
+ },
+ "rng_static": {
+  "pairs_with_bootstrap_resampling_seed": 117,
+  "hac_pairs_no_comp_seed_use": 31,
+  "tasks_with_resampling_seed": 221,
+  "tasks_hac": 57,
+  "distinct_comp_seed_values_used_by_resampling_tasks_per_series": 117,
+  "distinct_dgp_data_seeds_per_series": 19
+ },
+ "beta_reuse": {
+  "pairs_with_multiple_beta_tasks": 65,
+  "tasks_in_those_pairs": 195,
+  "all_share_single_seed": true,
+  "extra_task_records_beyond_one_per_pair": 130
+ },
+ "RC3code_contrast": {
+  "note": "02_SOURCE_CODE comp_seed(series,dgp,method,beta1_true=0.0) at same commit; calls the pure formula only; NOT the RC2 canonical code",
+  "tasks": 278,
+  "A_unique": 278,
+  "B_unique": 278,
+  "A_inter_B": 0
+ },
+ "natural_candidates_for_153": {
+  "RC2 pairs": 148,
+  "RC2 tasks": 278,
+  "RC2 pairs at beta0.1 slice": 148,
+  "RC2 neg tasks": 83,
+  "RC2 pos tasks": 195,
+  "RC2 pos pairs": 65
+ },
+ "any_candidate_equals_153": false
+}

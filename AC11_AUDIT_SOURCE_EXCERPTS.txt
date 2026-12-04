@@ -1,0 +1,82 @@
+# Verbatim excerpts, pinned commit fb1ff3a41f49b7eb9f1ecca08c8639d648471d25
+# base = AC11_PASS_RECOVERY_AUDIT_PACKAGE/D_code_technical/rc2_canonical_code/
+
+## AC11_PASS_RECOVERY_AUDIT_PACKAGE/D_code_technical/rc2_canonical_code/run_ac11_confirmatory.py lines 126-126
+   126	        "confirm_A": 2026112703,
+
+## AC11_PASS_RECOVERY_AUDIT_PACKAGE/D_code_technical/rc2_canonical_code/run_ac11_confirmatory_parallel.py lines 153-153
+   153	        "confirm_A": 2026112703,
+
+## AC11_PASS_RECOVERY_AUDIT_PACKAGE/D_code_technical/rc2_canonical_code/run_ac11_confirmatory.py lines 196-231
+   196	DGP_TAGS = {
+   197	    "AC-N1": 1, "AC-N2": 2, "AC-N3": 3, "AC-N4": 4, "AC-N5": 5,
+   198	    "AC-N6": 6, "AC-N7": 7, "AC-N8": 8, "AC-N9": 9, "AC-N10": 10,
+   199	    "AC-N11": 11, "AC-N12": 12,
+   200	    "AC-P1": 13, "AC-P2": 14, "AC-P3": 15, "AC-P4": 16, "AC-P5": 17,
+   201	    "AC-P6": 18, "AC-P7": 19, "AC-P8": 20, "AC-P9": 21, "AC-P10": 22,
+   202	}
+   203	
+   204	# Method tags for independent per-computation seed derivation.
+   205	# Each (series, DGP, method) computation gets its own bootstrap RNG seed
+   206	# to avoid seed reuse across methods (methodological weakness in v1.1.1-AC11).
+   207	METHOD_TAGS = {
+   208	    "block_bootstrap_studentized": 1,
+   209	    "stationary_bootstrap_studentized": 2,
+   210	    "wild_bootstrap_studentized_rademacher": 3,
+   211	    "wild_bootstrap_studentized_mammen": 4,
+   212	    "dependent_wild_bootstrap_studentized_rademacher": 5,
+   213	    "dependent_wild_bootstrap_studentized_mammen": 6,
+   214	    "block_wild_bootstrap_studentized_rademacher": 7,
+   215	    "block_wild_bootstrap_studentized_mammen": 8,
+   216	    "subsampling_studentized": 9,
+   217	    "hac_fixed_lag": 20,
+   218	    "hac_andrews": 21,
+   219	    "hac_prewhiten": 22,
+   220	}
+   221	
+   222	
+   223	def comp_seed(series_seed, dgp_id, method_name):
+   224	    """Derive an independent bootstrap seed per (series, DGP, method) computation.
+   225	
+   226	    Avoids the v1.1.1-AC11 weakness where all methods shared the same series
+   227	    seed, causing correlated bootstrap random numbers across method×DGP cells.
+   228	    """
+   229	    dtag = DGP_TAGS[dgp_id]
+   230	    mtag = METHOD_TAGS.get(method_name, 0)
+   231	    return (int(series_seed) * 1000003 + dtag * 1000 + mtag) % (2**31 - 1)
+
+## AC11_PASS_RECOVERY_AUDIT_PACKAGE/D_code_technical/rc2_canonical_code/run_ac11_confirmatory_parallel.py lines 384-412
+   384	DGP_TAGS = {
+   385	    "AC-N1": 1, "AC-N2": 2, "AC-N3": 3, "AC-N4": 4, "AC-N5": 5,
+   386	    "AC-N6": 6, "AC-N7": 7, "AC-N8": 8, "AC-N9": 9, "AC-N10": 10,
+   387	    "AC-N11": 11, "AC-N12": 12,
+   388	    "AC-P1": 13, "AC-P2": 14, "AC-P3": 15, "AC-P4": 16, "AC-P5": 17,
+   389	    "AC-P6": 18, "AC-P7": 19, "AC-P8": 20, "AC-P9": 21, "AC-P10": 22,
+   390	}
+   391	
+   392	METHOD_TAGS = {
+   393	    "block_bootstrap_studentized": 1,
+   394	    "stationary_bootstrap_studentized": 2,
+   395	    "wild_bootstrap_studentized_rademacher": 3,
+   396	    "wild_bootstrap_studentized_mammen": 4,
+   397	    "dependent_wild_bootstrap_studentized_rademacher": 5,
+   398	    "dependent_wild_bootstrap_studentized_mammen": 6,
+   399	    "block_wild_bootstrap_studentized_rademacher": 7,
+   400	    "block_wild_bootstrap_studentized_mammen": 8,
+   401	    "subsampling_studentized": 9,
+   402	    "hac_fixed_lag": 20,
+   403	    "hac_andrews": 21,
+   404	    "hac_prewhiten": 22,
+   405	}
+   406	
+   407	
+   408	def comp_seed(series_seed, dgp_id, method_name):
+   409	    """Independent bootstrap seed per (series, DGP, method) computation."""
+   410	    dtag = DGP_TAGS[dgp_id]
+   411	    mtag = METHOD_TAGS.get(method_name, 0)
+   412	    return (int(series_seed) * 1000003 + dtag * 1000 + mtag) % (2**31 - 1)
+
+## Stage 18 line 346 (blob 8c038273a1bde2def185c01fd59566a904d8dd8a @724efe5a)
+| BLK-02 | Frozen protocol discrepancy | v1.3.0 pins, `2026112703` in serial:126/parallel:153, v1.3.0 protocol/data_version | §2, §14, §20; §11/§12 | OD-C | YES | YES | YES | Re-pin versions/seed/protocol; prereghash to `F79AFAF6…` |
+## D6 line 117 (Owner Decisions Log blob 337bae45428ce7e3ca09e20cca56c5bc576d2aaf)
+- New Series A seed: **555774268**, generated via OS cryptographic randomness (`secrets.randbelow(2^31 - 2) + 1`), verified collision-free against all known base seeds, with derive_dgp_seed / comp_seed independence verified between Series A and Series B (153 compute cells each; cross-series value spaces fully disjoint).

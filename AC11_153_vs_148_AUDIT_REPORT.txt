@@ -1,0 +1,486 @@
+=====================================================================================
+HYBRID 3.0 / AC-11 — INDEPENDENT BASH AUDIT OF THE 153-vs-148 SEED-PROVENANCE DISCREPANCY
+Final independent check (read-only, static, no RNG)
+=====================================================================================
+
+Auditor environment : Linux sandbox with bash, git, python3 (bash availability CONFIRMED)
+Repository audited  : https://github.com/Mark1l888/GITHUB (full clone, all 12 remote branches fetched)
+Pinned commits (all verified to exist as commit objects):
+  RC2 research-source commit : fb1ff3a41f49b7eb9f1ecca08c8639d648471d25
+  Part 7D report commit      : 724efe5a9ebf5d53340e9eef0714a15d6e1bae08  (= origin/main)
+  Local forensic final commit: dd9672caa659304135187134065c7b94f75919ca
+Governance state (taken as given, not altered): Research PAUSED / STOP PRESENT /
+  can_run_confirmatory NOT ALLOW / AC-11 PASS NOT ESTABLISHED.
+
+Evidence levels used: VERIFIED | STRONGLY SUPPORTED | PLAUSIBLE HYPOTHESIS | UNVERIFIED | CONTRADICTED
+
+
+=====================================================================================
+1. EXECUTIVE CONCLUSION
+=====================================================================================
+
+1.1  The central hypothesis of the local audit is CONTRADICTED by primary evidence.
+     The Stage 18 text "serial:126 / parallel:153" is NOT a pair of compute counts
+     (serial 126, parallel 153) and is NOT a v1.3.0 execution count. They are SOURCE LINE
+     NUMBERS: line 126 of run_ac11_confirmatory.py and line 153 of
+     run_ac11_confirmatory_parallel.py, where the consumed seed literal
+     `"confirm_A": 2026112703,` sits in the canonical RC2 code. I read both lines at the
+     pinned commit and both contain exactly that literal. Four other documents in the same
+     package use the same line-number reading (Stage 13, Stage 16, Stage 17, Part 7D ledger).
+     "153" in D6 therefore has NO verified link to the Stage 18 artifact; and the Stage 18
+     file was first committed 2026-12-03, i.e. AFTER "153 compute cells" already
+     appeared in git (2026-11-29, commit 5ed1f89). Chronologically the Stage 18 text cannot
+     be the source of D6's 153 either.
+
+1.2  148 is REPRODUCED independently from the pinned canonical RC2 code (serial and parallel
+     maps are byte-for-byte equal as parsed Python literals):
+       278 raw task identities = 35 source-map keys expanded by method lists
+       148 unique (dgp_id, method_name) pairs  = 83 negative + 65 positive
+       278 unique (dgp_id, kind, beta1, method) identities
+       The collapse 278 -> 148 is exactly the 65 positive-control pairs, each appearing at
+       3 effect levels {0.10, 0.20, 0.40}: 195 positive tasks -> 65 pairs; 130 duplicates.
+
+1.3  153 CANNOT be reproduced from any source version in the repository. I parsed every
+     historical version of the serial/parallel runners in all commits/branches:
+       RC2 canonical    : 278 tasks / 148 pairs / 35 keys
+       02_SOURCE_CODE   : 278 tasks / 148 pairs / 35 keys   (RC3-style code, comp_seed has beta1)
+       staging_code     : 304 tasks / 162 pairs / 39 keys   (the "26/304" of v1.1.1)
+       RC4 branch code  : 275 tasks / 147 pairs / 35 keys   (= 278-3 tasks, 148-1 pair)
+     No version yields 153 and none of the natural quantities I computed equals 153.
+     No .py or .json file in the repository contains the number 153 as a count; it exists
+     only in prose (D6, preregistration v1.4.0 line 235, FINAL_SEED_ALLOCATION,
+     SEED_HISTORY, FINAL_PREFLIGHT/READINESS/TEST reports, MULTIPLE_TESTING_OPEN_DECISION).
+     The Part 7D ledger itself lists "origin of the '153 cells' figure" as an unresolved item.
+     => The origin of 153 is UNVERIFIED. The D6 wording "153 compute cells each" is
+        unsupported and needs an erratum (it must not be silently edited: the log is append-only).
+
+1.4  Series A and Series B seed-value sets ARE DISJOINT for all 148 identities
+     (VERIFIED by deterministic evaluation of the pure comp_seed arithmetic):
+       |A| = 148 unique, |B| = 148 unique, |A ∩ B| = 0, within-series collisions: 0 / 0.
+     The conclusion of D6's disjointness assertion is therefore TRUE, even though its count
+     (153) is unsupported and no artifact documents the calculation. Disjointness is also
+     structurally guaranteed (section 6), not a numerical accident.
+
+1.5  Beta-level seed reuse is a REAL property of canonical RC2: comp_seed has no beta1
+     input, so all 3 effect levels of each of the 65 positive pairs get the SAME seed value
+     (and the same DGP data seed). The frozen v1.4.0 preregistration leaves this unspecified
+     (see section 7). Later NON-frozen drafts call it a defect.
+
+1.6  Classification of acceptance outcome: OUTCOME B (partially reconciled), with an
+     important modification: the proposed "legacy v1.3.0 origin of 153" is not merely
+     unverified, it is CONTRADICTED. Exact missing lineage artifact: the script / console
+     output of the 2026-11-29 D6 seed-verification run that printed "153 cells" (not in
+     any repository version; no code or data file carries it).
+
+
+=====================================================================================
+2. DIRECT D6 EVIDENCE AND ITS EXACT MEANING
+=====================================================================================
+
+Source: AC11_PASS_RECOVERY_AUDIT_PACKAGE/B_protocols_governance/AC11_OWNER_DECISIONS_LOG.md
+  at 724efe5a  (git blob 337bae45428ce7e3ca09e20cca56c5bc576d2aaf,
+  SHA-256 ba3b96bab0520d3e0b05d5f5ccffe9e4487f5ccf2583e8df795994c41b4e9595,
+  205 lines; identical bytes at fb1ff3a). I read all 205 lines.
+  Log header: dated 2026-11-29, "APPEND-ONLY", entries D1-D9 only (no D10 exists;
+  Stage 19 line 90 confirms D10+ are proposals only).
+
+Exact D6 wording (line 117):
+  "New Series A seed: **555774268**, generated via OS cryptographic randomness
+   (`secrets.randbelow(2^31 - 2) + 1`), verified collision-free against all known base
+   seeds, with derive_dgp_seed / comp_seed independence verified between Series A and
+   Series B (153 compute cells each; cross-series value spaces fully disjoint)."
+
+Answers:
+ a) Meaning of "153 compute cells each": a bare count, per series. D6 itself gives no
+    definition. The only definition is in supporting docs (05_SEEDS_AND_MANIFESTS/
+    AC11_FINAL_SEED_ALLOCATION.md section 4 and AC11_SEED_HISTORY.md section 6, blob
+    f2dc5b12edaa7df3fca34c1ad62c5878f9b6543e): "all size-valid method x DGP cells,
+    Reading B; AC-N12/AC-P10/AC-P9 excluded". That phrase is a verbal description, not an
+    enumeration; it is also inconsistent with 148 (RC2) and 278 (4-tuple tasks).
+ b) Link to a manifest / source version / code hash / enumeration: NONE in D6. (D1/D7 elsewhere
+    in the log bind RC2 manifest 28913cf6..., but D6 does not tie 153 to it.)
+ c) Actual list of 153 identities: NONE, in D6 or anywhere in the repository.
+ d) Definition of "compute cell": NOT in D6. The supporting doc's phrase above is the only one.
+ e) Independent support for the cross-series disjointness claim: NO artifact (no script,
+    no output, no JSON) supports it in the repository; it is a prose assertion plus
+    PASS-lines in reports (FINAL_TEST_REPORT l.67, SEED_HISTORY l.100, PREFLIGHT l.50).
+    I have now supplied the missing calculation (section 6) - it confirms disjointness.
+ f) Verdict: D6 documents a count and a disjointness assertion, NOT a reproducible seed
+    allocation. The seed constants themselves (555774268 / 2026112704) are reproducible;
+    the "153" is not.
+ Note: D1 designates RC2 as "AC11_AUTONOMOUS_RELEASE_v1.3.0-AC11-rc2-fixed". RC2 is itself the
+ v1.3.0-labelled release, so "v1.3.0 count" vs "RC2 count" is not a separable pair of code
+ populations: RC2's map is the only v1.3.0-labelled map and it gives 278/148.
+
+
+=====================================================================================
+3. INDEPENDENT REPRODUCTION OF 148 FROM CANONICAL RC2
+=====================================================================================
+
+Which tree is "canonical RC2" at fb1ff3a (important, because THREE code trees coexist):
+  * AC11_PASS_RECOVERY_AUDIT_PACKAGE/D_code_technical/rc2_canonical_code/  <- RC2 (T1).
+      Per-file SHA-256 equal to SHA256_MANIFEST.json / D7: serial f9601335ae5c56be...,
+      parallel 88e1d4f4ccff43dc... (blobs 596f0a63... / 1844672f...).
+      comp_seed(series_seed, dgp_id, method_name)  - 3 parameters, no beta1.
+      CONFIG confirm_A = 2026112703 (CONSUMED), not 555774268.
+  * 02_SOURCE_CODE/ (T3, RC3-style): comp_seed(series_seed, dgp_id, method_name,
+      beta1_true=0.0); confirm_A = 555774268. NOT RC2 (Stage 19 line 62: "different source
+      identity; four of eight files diverge"). Anyone reading 02_SOURCE_CODE and calling it
+      "RC2" will wrongly conclude beta is part of the seed.
+  * staging_code/: 304 tasks / 162 pairs; v1.1.1-era.
+All numbers below are from rc2_canonical_code. Method: Python `ast` parse of the literal
+DGP_SIZE_VALID_CI (serial lines 237-550, parallel lines 421-731); no import/exec of the runner.
+
+ Property                                              Serial  Parallel
+ source-map keys (dgp_id, kind, beta1)                   35      35     <- matches claim 35
+ raw task identities (sum of method-list lengths)       278     278     <- matches claim 278
+ unique (dgp_id, method_name) pairs, beta ignored       148     148     <- matches claim 148
+ unique (dgp_id, beta1, method)                         278     278
+ unique (dgp_id, kind, beta1, method)                   278     278
+ distinct dgp_ids / methods                              19 / 12
+ negative tasks / pairs                                  83 / 83  (beta1 = 0.0, one level)
+ positive tasks / pairs                                 195 / 65  (beta1 in {0.1,0.2,0.4})
+ pair multiplicity histogram                            {1: 83, 3: 65}
+ serial map == parallel map (literal equality)           True
+ within-key duplicate methods                            none
+
+WHY 278 -> 148: keys are (dgp_id, kind, beta1). The 11 negative DGPs (AC-N1..AC-N11) have a
+single key each (beta1=0.0): 83 method entries -> 83 pairs. The 8 positive DGPs (AC-P1..AC-P8)
+have 3 keys each (beta1=0.1/0.2/0.4) with IDENTICAL method lists: 65 methods x 3 = 195 task
+identities that all project onto the same 65 (dgp_id, method_name) pairs.
+  83 + 195 = 278 ;  83 + 65 = 148 ;  278 - 148 = 130 = 65 x 2 redundant beta copies.
+AC-N12, AC-P10 are absent (Reading B, D3); AC-P9 is absent from the map as well (descriptive-only).
+
+Deterministic serialization and hashes (files in evidence directory):
+  pairs: one line per pair  "dgp_id|method_name\n", Python str-sorted, UTF-8, LF, trailing LF
+  SHA-256(148 pairs)  = 51e6e2c592512ef941d6dde93ea3a3e43910e7505173b038ca8632d43d40aeeb
+  35 keys: json.dumps(list of [dgp_id,kind,beta1] sorted by (dgp_id,beta1), separators (",",":"))
+  SHA-256(35 keys)    = 32c84784a64ebbbc9feb754e4155e7a361ee4e64afc005e0a7e92492c0cc7231
+  278 tasks: "dgp_id|kind|repr(beta1)|method\n" sorted
+  SHA-256(278 tasks)  = 0210b3c8f69cdb8d4e27b97d289745379005b1bd4e2393cda0cac12d14a1b976
+  The exact 148-pair set: AC11_AUDIT_148_PAIRS.csv / .json (columns include the number of
+  beta levels collapsed per pair).
+Cross-check: the RC4 branch (2e70e39 / 8ae7e0d) has 275 tasks / 147 pairs = 278-3 / 148-1,
+consistent with the removal of AC-P6 x subsampling (3 task identities, 1 pair). I did not
+redo the D10 inventory; the 278 base reproduces and the 278-3=275 step is corroborated by
+that independent code version.
+
+
+=====================================================================================
+4. STAGE 18  "serial:126 / parallel:153"  EVIDENCE
+=====================================================================================
+
+Artifact FOUND in the public repository (not "unverified because it is local-only").
+  Path   : AC11_PASS_RECOVERY_AUDIT_PACKAGE/B_protocols_governance/
+           AC11_STAGE18_STAGE17_ERRATA_AND_OWNER_DECISION_READINESS_AUDIT.md
+  Commit : first added in ec751971624a4656b62ef56bb01a74525800ff68 (2026-12-03 21:34 +0300);
+           present at 724efe5a and fb1ff3a lineage as listed in the repo.
+  Blob   : 8c038273a1bde2def185c01fd59566a904d8dd8a
+  SHA-256: 430082ad25e7b62e09980086ecc06ffc0e0cd3d4e8ae8882d68a254998e7aea2
+  Line 346 (section 11 "Updated blocker inventory (Audit H)"), verbatim:
+   | BLK-02 | Frozen protocol discrepancy | v1.3.0 pins, `2026112703` in serial:126/parallel:153,
+     v1.3.0 protocol/data_version | §2, §14, §20; §11/§12 | OD-C | YES | YES | YES |
+     Re-pin versions/seed/protocol; prereghash to `F79AFAF6…` |
+
+What the text actually says: BLK-02 = "RC2 code is bound to v1.3.0 (version strings, protocol,
+data_version) and embeds the consumed seed 2026112703". "v1.3.0" qualifies the PINS. The column
+"Exact evidence" lists WHERE the seed literal is: "serial:126 / parallel:153".
+
+Direct verification at fb1ff3a (rc2_canonical_code):
+  run_ac11_confirmatory.py          line 126:  "confirm_A": 2026112703,
+  run_ac11_confirmatory_parallel.py line 153:  "confirm_A": 2026112703,
+Corroborating line-number usage in sibling documents:
+  Stage 17 l.732: "run_ac11_confirmatory.py (lines 126-127, 145-146, 1148, 1154);
+                   run_ac11_confirmatory_parallel.py (lines 149-150, 153-154, ...)"
+  Stage 13 l.598: "126 (confirm_A=2026112703 WRONG), 127 (confirm_B=2026112704 ok) ... 237-550
+                   (DGP_SIZE_VALID_CI, 278/series)"      <- same package states 278 per series
+  Stage 16 l.226, l.524; Part 7D ledger (blob in 724efe5a): "RUNP:153 and RUNS:126 CONFIG
+                   confirm_A = 2026112703"; Part 4 line 1015: "...confirmatory(_parallel).py:126/153".
+
+Verdicts:
+ * "Stage 18 BLK-02 serial:126/parallel:153 counts compute cells (126 serial, 153 parallel)":
+   CONTRADICTED.
+ * "153 is a confirmed v1.3.0 parallel-execution count": CONTRADICTED. No v1.3.0
+   confirmatory execution is documented anywhere; the only executed series is Series A under
+   v1.1.1-AC11 (26/304 computations, b=7), and 304 is the staging map, not 153.
+ * "153 is the same quantity described later in D6": CONTRADICTED / not supportable (different
+   unit: source line number vs compute-cell count; and the Stage 18 file post-dates D6).
+ * That the parallel-runner LINE number happens to equal D6's 153 is a numerical coincidence
+   with no textual link. I do not claim D6 copied it: UNVERIFIED (and chronologically
+   impossible via Stage 18).
+ * The separate claim "a v1.3.0 map would have had 153 pairs": UNVERIFIED and unsupported - the only
+   v1.3.0-labelled code (RC2) has 148, and no historical version has 153.
+
+
+=====================================================================================
+5. EXACT comp_seed IMPLEMENTATION ANALYSIS (canonical RC2)
+=====================================================================================
+
+Locations (rc2_canonical_code, commit fb1ff3a):
+  serial   run_ac11_confirmatory.py          DGP_TAGS L196-202, METHOD_TAGS L207-220,
+                                             comp_seed L223-231, derive_dgp_seed L187-189
+  parallel run_ac11_confirmatory_parallel.py DGP_TAGS L384-390, METHOD_TAGS L392-405,
+                                             comp_seed L408-412, derive_dgp_seed L415-417
+Signature : comp_seed(series_seed, dgp_id, method_name)
+Body      : dtag = DGP_TAGS[dgp_id]            # KeyError on unknown DGP
+            mtag = METHOD_TAGS.get(method_name, 0)   # unknown method silently -> 0 (hazard)
+            return (int(series_seed) * 1000003 + dtag * 1000 + mtag) % (2**31 - 1)
+Inputs actually used : series_seed (numeric value only; the label "confirm_A"/"confirm_B" is
+  not an input), dgp_id (via tag 1..22), method_name (via tag 1..9 and 20..22).
+Inputs NOT used      : beta1 / effect level, kind, sample size n, n_rep, replication index,
+  task index. Series identity enters only through the series_seed value.
+Method    : linear integer arithmetic + modulus. NO hash, NO digest, NO SeedSequence.
+Output    : Python int in [0, 2^31-2] (modulus 2147483647). No float conversion/truncation.
+  Passed as np.random.default_rng(int(seed)) (stats_ac_ci.py default_rng sites; dgp_ac._make_rng).
+Determinism/side effects: pure; reads module globals only; no RNG, I/O or state.
+Serial vs parallel : AST of the two function bodies IDENTICAL (docstrings excluded); DGP_TAGS,
+  METHOD_TAGS and derive_dgp_seed also identical. Same implementation.
+How I evaluated it: I extracted ONLY DGP_TAGS, METHOD_TAGS, derive_dgp_seed and comp_seed by AST,
+  verified that their ASTs contain no import and no call other than int(), and executed them in an
+  empty namespace. The runners, numpy and any RNG were never imported or called.
+
+Collision analysis (is bounded-range arithmetic a collision risk?)
+ * offset = dtag*1000 + mtag, with 1<=dtag<=22 and 1<=mtag<=22 < 1000 -> offset is injective in
+   (dtag, mtag). Over the 148 pairs offsets lie in [1001, 20022] and are all distinct (checked).
+ * Within one series, value = (S*1000003 mod M + offset) mod M. Distinct offsets smaller than M
+   give distinct values: within-series collisions are impossible (not merely absent).
+ * Across series, a collision requires the cyclic distance between the two base values
+   (S*1000003 mod M) to be <= (max offset - min offset) = 19,021. Actual distance:
+   551,379,946  -> impossible for ANY pair of identities. Disjointness is structural.
+ * Residual hazard: METHOD_TAGS.get(...,0) maps any untagged method to tag 0; two untagged methods
+   on one DGP would collide. All 12 methods in the map are tagged, so not triggered now.
+ * Values within a series are packed in a window ~19k wide (A: 725,029,264-725,048,285).
+   NumPy default_rng(int) hashes the integer through SeedSequence, so adjacency is not by itself a
+   defect; I make NO claim about statistical independence of the resulting streams.
+
+Counts - keep them separate (per series):
+  task identities (4-tuples)                                   : 278
+  distinct (dgp_id, method) seed identities                    : 148
+  distinct seed VALUES                                         : 148 (A), 148 (B)
+  seed identities that are actually CONSUMED by an RNG         : 117
+      static check: the 3 HAC branches (hac_fixed_lag, hac_andrews, hac_prewhiten) of
+      compute_ci_coverage_for_dgp_method contain no seed/rng reference; the 9 resampling
+      methods pass comp_seed(...) into default_rng. HAC pairs: 31 -> their comp_seed value
+      is computed (and logged in the parallel task_record) but never consumed.
+  RNG initializations for resampling (static, one default_rng per stats call): 221 tasks
+      -> only 117 distinct seeds, i.e. 104 initializations replay an already-used seed
+      (each positive resampling pair is initialized 3x with the same seed).
+  distinct DGP data seeds (derive_dgp_seed(base, DGP tag))      : 19 per series (N1-N11, P1-P8);
+      data generation is per task (parallel worker: generate_confirmatory_data per task),
+      so 278 data-generator initializations map to only 19 distinct data seeds.
+  independent random streams actually used: <= 117 (resampling) and <= 19 (data) per series.
+  (Serial-runner frequency of data generation per task was not established in this audit.)
+  data-seed vs comp-seed collisions across both series (334 values total): 0.
+Caveat required by the brief: 148 distinct seed identities is a deterministic seed-allocation
+property. It is NOT 148 independently validated statistical experiments; cells in one DGP
+share one data set (and, for positive controls, one data seed across beta levels).
+
+
+=====================================================================================
+6. SERIES A / SERIES B DISJOINTNESS CALCULATION (148 canonical identities)
+=====================================================================================
+
+Constants: Series A = 555774268, Series B = 2026112704, modulus M = 2^31-1 = 2147483647.
+Mapping : AC11_AUDIT_SEED_MAPPING_148.csv / .json (identity, dtag, mtag, offset, seed A, seed B).
+  Base values: A = (555774268*1000003) mod M = 725,028,263 ; B = 173,648,317.
+
+  Series A: n=148 unique=148 collisions=0  min=725,029,264  max=725,048,285
+  Series B: n=148 unique=148 collisions=0  min=173,649,318  max=173,668,339
+  |A ∩ B| = 0 ; |A ∪ B| = 296 ; same identity with equal seed in A and B: 0
+  Output range of the function [0, 2,147,483,646]; actual values use <1% of it.
+  derive_dgp_seed data seeds: 19 unique per series, A ∩ B = 0, no overlap with comp seeds.
+  Hashes (serialization "dgp_id|method_name|seed\n", sorted by key; intersection = sorted ints):
+   SHA-256(Series A mapping) = 33965cc986d71a35646df734b006e5ec2833adda779bb9adee352add3a5b44d6
+   SHA-256(Series B mapping) = 90720d27d2de5001e262893f38005ce369d904e720c0ea4c6275a43aefc454cd
+   SHA-256(intersection)     = e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+                               (empty intersection = SHA-256 of the empty string)
+Result: deterministic disjointness of the finite seed-value sets: VERIFIED. This does not
+establish statistical independence of simulation outputs (it says nothing about outputs).
+Contrast, labelled as NOT RC2: the RC3-style comp_seed in 02_SOURCE_CODE (same commit), evaluated
+on the 278 4-tuples, gives 278 unique values per series and A ∩ B = 0.
+
+
+=====================================================================================
+7. BETA-LEVEL SEED REUSE
+=====================================================================================
+
+Established: in canonical RC2 the 65 positive (dgp_id, method) pairs each appear at beta1 in
+{0.1, 0.2, 0.4}. All three tasks of a pair receive the identical comp_seed value (65/65 pairs,
+195 tasks -> 65 seed values; 130 redundant). Per series. Additionally the data seed
+derive_dgp_seed(base_seed, DGP tag) has no beta input, and the positive DGP functions
+(dgp_ac.py L289-) forward the seed unchanged to the corresponding negative-DGP generator, so
+the three effect levels use the same underlying random draws (common random numbers; y differs
+by the beta1 effect term). Consequence for the three effect levels: their bootstrap randomness is
+identical and their data noise is shared; they are strongly dependent, not three independent checks.
+
+Possible readings (the evidence does not decide between them):
+  (i)  Intentional CRN across effect levels - efficient for comparisons, but then the
+       three levels must not be counted as independent evidence in any multiplicity argument.
+  (ii) Unintended reuse where per-task uniqueness was intended.
+What the documents say:
+  * Frozen v1.4.0-AC11 (AC11_PREREGISTRATION_V1_4_0_AC11.md, SHA-256 f79afaf6...5ea2e, blob
+    aa61b566...): element 20 (line 74) = "comp_seed = (series_seed x 1000003 + dgp_tag x 1000 +
+    method_tag) mod (2^31-1), independent per (series, DGP, method)" - no beta term; section 3.6
+    (line 108) repeats it. Element 1 (line 55) calls the objects "42 DGP x effect cells" and line
+    262 says task identity is the canonical 4-tuple incl. beta1. It never states that effect levels
+    share, or must not share, a seed. => seed reuse across beta is UNSPECIFIED by the frozen
+    preregistration; "independent per (series, DGP, method)" is satisfied literally by RC2 if "DGP"
+    means dgp_id, but is ambiguous if "DGP" is read as "DGP x effect cell".
+  * Non-frozen later drafts (v1.4.1 RC1 draft line 33-34; RC3 draft line 20) say the omission of
+    beta1_true is a defect ("positive-control variants share bootstrap streams") and add beta1_true
+    (btag = round(beta1*1000)). No document calls the sharing intentional. These drafts have no
+    normative force over frozen v1.4.0.
+  * Earlier owner memo (RC1) cited "0 collisions across 278 cells per series", i.e. an earlier
+    document already used 278, not 153.
+
+
+=====================================================================================
+8. 153-versus-148 COMPARISON TABLE AND EVIDENCE CLASSIFICATION
+=====================================================================================
+
+Property                    | D6: 153                          | RC2: 148
+----------------------------+----------------------------------+--------------------------------------------
+Primary source              | AC11_OWNER_DECISIONS_LOG.md l.117| rc2_canonical_code DGP_SIZE_VALID_CI
+                            | (prose only)                     | (serial 237-550 / parallel 421-731)
+Source version              | none stated (log dated 11-29)    | RC2, v1.3.0-labelled, manifest 28913cf6...,
+                            |                                  | files f9601335... / 88e1d4f4...
+Unit being counted          | "compute cells" (undefined;      | unique (dgp_id, method_name) pairs
+                            | docs: size-valid method x DGP)   | (= comp_seed identities)
+Reproducible enumeration    | NO (no list, script or output)   | YES (CSV/JSON + SHA-256 51e6e2c5...)
+Relation to comp_seed       | claimed "independence verified"  | exactly the set of distinct comp_seed
+                            | for 153 values; not reproducible | arguments: 148 values / series
+Relation to beta levels     | not stated                       | beta ignored; 65 pairs span 3 levels
+Suitable as canonical seed  | NO (not enumerable)              | YES for RC2 as written; but only 117 of
+identity count              |                                  | 148 are consumed, and 148 is not the task count
+Evidence strength           | D6 states 153: VERIFIED (as a    | 148: VERIFIED (static AST + pure
+                            | statement). 153's meaning:       | evaluation, serial = parallel)
+                            | UNVERIFIED. Legacy-v1.3.0-count  |
+                            | origin: CONTRADICTED             |
+
+Explicit answers
+ 1. Is 153 a confirmed v1.3.0 parallel-execution count?  NO - CONTRADICTED. "parallel:153" is a source
+    line number (the consumed-seed literal at run_ac11_confirmatory_parallel.py:153).
+ 2. Is 153 directly linked to the D6 wording, or only a plausible historical origin?  Neither: no direct
+    link exists, and the proposed origin is contradicted. Numerical coincidence with a line number only.
+    (Kept separate: it is true that 153 is a parallel-runner LINE number; it is not true that this is a count.)
+ 3. Is 148 the correct number of unique (dgp_id, method_name) seed identities in canonical RC2?  YES -
+    VERIFIED (serial and parallel identical). 278 is the task-identity count; 117 identities are consumed by an RNG.
+ 4. Are Series A and B seed-value sets disjoint for all 148 identities?  YES - VERIFIED, intersection = 0,
+    structural margin 551,379,946 vs 19,021 maximum offset span.
+ 5. Does D6 "153 compute cells each" remain unsupported or require amendment?  Unsupported; it requires an
+    erratum/superseding entry. D6's disjointness conclusion survives; its count does not.
+ 6. Can the old 153 statement be preserved as historical context while a new owner-approved D10 defines the
+    RC2 seed identity scheme?  YES, and that is the correct handling: the log is append-only, so D6 stays
+    verbatim, annotated as "count unsupported, origin unresolved (no artifact), superseded by D10 for the seed
+    identity scheme". It must NOT be described as inherited from v1.3.0, and no 153->148 transformation should
+    be asserted (the sets cannot be reconstructed; the repository contains no 153-element set).
+
+
+=====================================================================================
+9. D10 IMPLICATIONS BY READINESS LAYER
+=====================================================================================
+
+Layer 1 - protocol / task-set approval
+  * 278 raw task identities reproduced; 275 corroborated by the independent RC4 code (278-3). The
+    153/148 question does NOT change the task-set arithmetic (278-3=275; 275-64=211; 211-23=188;
+    64+23+188=275 - arithmetic only; I did not re-derive the 64/23 report-only and subsampling
+    classes). The owner can approve a task manifest at this layer.
+  * The D10 text must state the seed identity unit explicitly (task 4-tuple vs (dgp_id, method)) and must not
+    cite "153". Recommended wording: "Task manifest: N identities. Seed identity scheme: <chosen unit>. Historical
+    D6 count of 153 is unsupported and retained for history only."
+  * A Layer-1 approval authorizes NOTHING executable.
+Layer 2 - implementation and seed-provenance readiness  (the issue lands here)
+  * Canonical RC2 comp_seed has no beta input -> 148 seed identities for 278 tasks; whether that is acceptable is an
+    owner design decision (section 7), not something the code or the frozen preregistration settles.
+  * Independent of the 153/148 question, RC2 still embeds consumed seed 2026112703 at serial:126 / parallel:153,
+    v1.3.0 version pins, and neither runner sets 555774268; any byte change invalidates manifest 28913cf6...
+    (Stage 19 l.131-162), so the seed scheme, seed constants and pins must be fixed in ONE authorized byte freeze,
+    followed by a new manifest and identity.
+  * If the owner chooses per-task seeds (4-tuple), the data seed derive_dgp_seed must be revisited too, otherwise
+    data remain shared across effect levels even if bootstrap seeds are not.
+  * If a seed scheme is accepted as-is, the owner should record that the 3 effect levels are CRN-dependent and
+    that only 117 (resampling) identities and 19 data seeds per series are independent seed streams.
+  * The seed-disjointness evidence now exists as reproducible files (section 6) and should replace the prose-only claim.
+Layer 3 - Gate / Registry / governance authorization
+  * Unaffected by the 153/148 result and still closed: PAUSED, STOP present, can_run_confirmatory NOT ALLOW,
+    critic signoff not APPROVED (D9 PENDING), Gate/Registry identity unresolved (Stage 19 OD-D/OD-E).
+    Nothing in this audit lifts or substitutes for any of those.
+
+
+=====================================================================================
+10. REMAINING OWNER DECISIONS AND PRE-EXECUTION BLOCKERS
+=====================================================================================
+
+Owner decisions still needed (seed-provenance scope only):
+  O-1  Record an erratum for D6 (new entry, e.g. D10): "153" unsupported, origin unverified, not derived
+       from v1.3.0; supersede it for the RC2 seed identity scheme. Do not edit D6.
+  O-2  Decide the seed identity unit: (a) keep RC2 (dgp_id, method) = 148 identities with explicit CRN across
+       effect levels, or (b) per-task 4-tuple (278 identities) via a beta term, including the data seed. My
+       recommendation: (b) if per-effect-level independence is wanted for any evidence counting; (a) only if the owner
+       explicitly accepts and records CRN and its consequences. Either way the choice must be written down - the frozen
+       preregistration does not decide it.
+  O-3  Decide how HAC pairs (31 pairs, 57 tasks, no RNG) are treated in seed counting.
+  O-4  Authorize (or not) the single source change that replaces consumed seed 2026112703 with 555774268,
+       the v1.3.0 pins, and the seed scheme; then regenerate the manifest/identity (Stage 19 OD-A / OD-C).
+  O-5  Designate which tree is canonical: rc2_canonical_code (T1) vs 02_SOURCE_CODE (T3); they differ in comp_seed.
+Pre-execution blockers that this audit leaves unchanged: STOP/PAUSED/NOT ALLOW; critic signoff not APPROVED;
+  RC2 embeds consumed seed 2026112703 (serial:126 / parallel:153) and v1.3.0 pins; Gate/Registry authority unresolved;
+  untagged-method fallback `METHOD_TAGS.get(name, 0)` should be turned into a fail-closed error when the code is next
+  authorized to change (not changed here).
+Unavailable artifact / unsupported inference, stated exactly:
+  * Unavailable: the script/console output of the 2026-11-29 D6 verification that produced "153 cells" (and the Windows-
+    local files AC11_D10_153_VS_148_*.md/json/csv, AC11_D10_148_PAIRS.*, AC11_D10_35_KEYS.json - not in any public
+    branch of the repository; their contents were NOT inspected and were independently recomputed instead).
+  * Unsupported inference: that "serial:126 / parallel:153" are counts, or that 153 originates in v1.3.0.
+
+
+=====================================================================================
+11. EVIDENCE PATHS, COMMITS, LINES, HASHES, REPRODUCTION
+=====================================================================================
+
+Commits: fb1ff3a41f49b7eb9f1ecca08c8639d648471d25 ; 724efe5a9ebf5d53340e9eef0714a15d6e1bae08 ;
+         dd9672caa659304135187134065c7b94f75919ca ; Stage 18 added in ec751971624a4656b62ef56bb01a74525800ff68 ;
+         first "153 compute cells" in git: 5ed1f89 (2026-11-29 22:45 +0300).
+Key paths (repo-relative):
+  AC11_PASS_RECOVERY_AUDIT_PACKAGE/B_protocols_governance/AC11_OWNER_DECISIONS_LOG.md  (l.110-129, l.117, l.195)
+  AC11_PASS_RECOVERY_AUDIT_PACKAGE/B_protocols_governance/AC11_PREREGISTRATION_V1_4_0_AC11.md (l.55,74,108,235,251,262)
+  AC11_PASS_RECOVERY_AUDIT_PACKAGE/B_protocols_governance/AC11_STAGE18_...AUDIT.md (l.346); STAGE17 (l.732); STAGE16 (l.226,524);
+  STAGE13 (l.598); STAGE19 (l.62,90,131-162)
+  AC11_PASS_RECOVERY_AUDIT_PACKAGE/D_code_technical/rc2_canonical_code/run_ac11_confirmatory.py (L126, 187-231, 237-550)
+  .../run_ac11_confirmatory_parallel.py (L153, 384-417, 421-731, 1012-1031, 1150, 1338)
+  .../dgp_ac.py (L38-45 _make_rng; L289-326 positive wrappers) ; .../stats_ac_ci.py (default_rng at L267..1137)
+  05_SEEDS_AND_MANIFESTS/AC11_FINAL_SEED_ALLOCATION.md (section 4), AC11_SEED_HISTORY.md (section 6)
+  02_SOURCE_CODE/run_ac11_confirmatory.py L239-253 and ..._parallel.py L429-441 (RC3-style comp_seed with beta1_true)
+  AC11_PART7D_CANONICAL_EVIDENCE_LEDGER.json (RUNP:153 / RUNS:126 notes; open item "origin of the '153 cells' figure")
+Evidence files created by this audit (workspace only; repository untouched):
+  AC11_AUDIT_148_PAIRS.csv / .json ; AC11_AUDIT_35_KEYS.json ; AC11_AUDIT_278_TASKS.csv (with RC2 A/B seeds)
+  AC11_AUDIT_SEED_MAPPING_148.csv / .json ; AC11_AUDIT_RESULTS.json ; AC11_AUDIT_SOURCE_EXCERPTS.txt
+  AC11_AUDIT_reproduce_seeds.py ; AC11_AUDIT_parse_map.py
+Reproduction: git clone https://github.com/Mark1l888/GITHUB; place the pinned tree under the paths read by the scripts
+  (scripts use `git show fb1ff3a...:<path>`), run `python3 AC11_AUDIT_reproduce_seeds.py`. It parses with `ast`,
+  executes only the pure tag tables and arithmetic, and never imports the runners, numpy or any RNG.
+
+
+=====================================================================================
+12. COMPLIANCE CONFIRMATION
+=====================================================================================
+
+I confirm that during this audit: NO ExperimentGate was invoked; NO Registry mutation occurred; NO confirmatory,
+diagnostic, development, Monte Carlo or validation run was launched; NO RNG-consuming code was executed (comp_seed
+and derive_dgp_seed were evaluated as pure integer arithmetic after AST extraction, with no RNG initialized);
+NO AC-11 simulation or statistical workload ran; NO source, governance, preregistration, manifest or project file
+of the audited repository was modified; NOTHING was committed or pushed to GitHub (read-only clone, no remotes
+written). I did not access, and do not claim to have inspected, any local Windows file or D:\ft_userdata.
+
+=====================================================================================
+КРАТКО (RU)
+=====================================================================================
+bash доступен. 148 воспроизведено (278 задач -> 148 пар: 83 негативных + 65 позитивных x 3 уровня beta).
+"serial:126/parallel:153" в Stage 18 - это НОМЕРА СТРОК исходников (где записан израсходованный seed 2026112703),
+а не счётчики; гипотеза "153 = наследие v1.3.0" ОПРОВЕРГНУТА. Происхождение 153 в D6 не установлено ни одной
+версией кода в репозитории (UNVERIFIED), D6 требует erratum (новая запись D10, старый текст сохранить как историю).
+Серии A и B: 148/148 уникальных значений, пересечение = 0 (VERIFIED, структурный запас 551 млн против 19 тыс.).
+comp_seed не включает beta -> 3 уровня effect получают один seed (65 пар); замороженная преданная регистрация
+v1.4.0 это не регулирует. Только 117 из 148 seed-идентичностей реально потребляются RNG (31 HAC-пара RNG не использует).
+Layer 1 (манифест задач) можно утверждать; Layer 2 (seed-схема, 2026112703 в коде) требует решения/правки; Layer 3
+(Gate/Registry/STOP/PAUSED/critic) остаётся закрытым. Никакие запуски, Gate, Registry, push не выполнялись.
