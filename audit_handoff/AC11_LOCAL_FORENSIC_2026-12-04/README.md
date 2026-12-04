@@ -30,7 +30,7 @@ Excluded:
 - No holdout data, credentials, API keys, tokens or environment variable values.
 - No large raw datasets, no unnecessary binary outputs, no full project copy.
 - Personal home path segments are redacted in `GATE_RUNTIME_IDENTITY.json`; project paths are retained because they are needed for verification.
-- All 1,224 scanned local ZIPs are summarized by count and by six meaningful candidates; irrelevant market-data archives are not enumerated.
+- All 1,224 scanned local ZIPs plus a 33,384-file sweep are summarized by count and by ten meaningful candidates in `RC1_SEARCH_MANIFEST.json`; irrelevant market-data archives are not enumerated and no binary was copied.
 
 ## Local search scope
 
