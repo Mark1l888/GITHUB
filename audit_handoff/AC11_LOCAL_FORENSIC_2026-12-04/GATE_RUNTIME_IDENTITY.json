@@ -1,0 +1,95 @@
+﻿{
+    "schema":  "GATE_RUNTIME_IDENTITY_v1",
+    "generated":  "2026-12-04 local forensic audit",
+    "governance":  "Research Status PAUSED; STOP PRESENT; can_run_confirmatory NOT ALLOW; AC-11 PASS NOT ESTABLISHED (unchanged)",
+    "runtime_state_during_audit":  "No python/pythonw process was active; no live sys.modules inspection possible",
+    "interpreter":  {
+                        "python_version_observed":  "CPython 3.12 (from .cpython-312.pyc filenames)",
+                        "venv_candidates":  [
+                                                "D:/ft_userdata/.venv : 3.12.10, home \u003cUSER_HOME\u003e/AppData/Local/Programs/Python/Python312 (redacted)",
+                                                "D:/ft_userdata/research_venv : 3.12.10, home \u003cPROGRAM_FILES\u003e/Python312"
+                                            ],
+                        "actual_interpreter_established":  false,
+                        "reason":  "No runtime process or log naming the executing interpreter"
+                    },
+    "module_import":  {
+                          "module_name":  "ac11_experiment_gate",
+                          "fallback_dotted_import":  "research_platform.experiment_engine.experiment_gate",
+                          "mechanism":  "importlib.util.spec_from_file_location",
+                          "evidence":  "run_ac11_confirmatory.py lines 81-92 (T1); run_ac11_confirmatory_parallel.py lines 62-91",
+                          "live_sys_modules_observed":  false,
+                          "fallback_used":  false
+                      },
+    "actual_file":  {
+                        "hash_source":  "direct Get-FileHash recomputation + AC11_STAGE15/16/17/18 reports",
+                        "path":  "D:/ft_userdata/research_platform/experiment_engine/experiment_gate.py",
+                        "redaction":  "project path retained; no personal home segment present",
+                        "last_modified_utc":  "2026-12-02T23:16:14+03:00",
+                        "package_copy":  "EVIDENCE_FILES/gate/experiment_gate.external.py",
+                        "sha256":  "4126F6A68C89DAEFEA8BE8C5A107A4DA351CAB80098FCD64F7A3DE4C72F739CD",
+                        "bytes":  66292,
+                        "expected_full_hash_from_reports":  "4126F6A68C89DAEFEA8BE8C5A107A4DA351CAB80098FCD64F7A3DE4C72F739CD",
+                        "hash_match":  true
+                    },
+    "module_version":  {
+                           "note":  "No __version__, GATE_VERSION, dist-info/RECORD, pyproject.toml or requirements pin. data_version=v1.3.0-AC11 is a call argument, not module version.",
+                           "established":  false
+                       },
+    "connecting_evidence":  [
+                                {
+                                    "kind":  "static_path_resolution",
+                                    "source":  "EVIDENCE_FILES/gate/run_ac11_confirmatory.T1.py and run_ac11_confirmatory_parallel.runtime_files.py",
+                                    "finding":  "three parent levels from T1 code dir resolve to project root, then research_platform/experiment_engine/experiment_gate.py",
+                                    "class":  "direct source observation",
+                                    "historical":  false
+                                },
+                                {
+                                    "kind":  "runtime_diagnostic_log",
+                                    "source":  "EVIDENCE_FILES/gate/check_imports_out.txt (SHA B27BC292...), check_imports_out2.txt (SHA 32CD634E...)",
+                                    "finding":  "records exact gate path",
+                                    "class":  "historical diagnostic output",
+                                    "historical":  true
+                                },
+                                {
+                                    "kind":  "authoritative_report",
+                                    "source":  "AC11_STAGE16 line 350/619 and AC11_STAGE19 line 63/179 (copies in EVIDENCE_FILES/reports)",
+                                    "finding":  "T1 _GATE_MODULE_PATH resolves here; actually loaded by T1",
+                                    "class":  "historical documentation",
+                                    "historical":  true
+                                },
+                                {
+                                    "kind":  "bytecode_artifact",
+                                    "source":  "EVIDENCE_FILES/gate/experiment_gate.cpython-312.pyc (SHA 78185A59...)",
+                                    "finding":  "CPython 3.12 pyc header source mtime 1796242574 and size 66292 match current source; import/compile occurred 2026-12-02 23:16:39",
+                                    "class":  "direct artifact observation",
+                                    "historical":  true
+                                },
+                                {
+                                    "kind":  "registry_context",
+                                    "source":  "EVIDENCE_FILES/gate/hypothesis_registry.py, gate_token.py",
+                                    "finding":  "external Registry SHA 60D679092055BCD0..., gate_token SHA 8E62A5E3D9515FA...",
+                                    "class":  "direct observation",
+                                    "historical":  false
+                                }
+                            ],
+    "packaged_gate":  {
+                          "sha256":  "84312022F25BE588B9927AD76BCCE95A8C93AE0A391EEAB0746908619EA61CFD",
+                          "bytes":  54218,
+                          "package_copy":  "EVIDENCE_FILES/gate/experiment_gate.packaged_rc3.py",
+                          "path":  "D:/ft_userdata/research_staging/AC11_AUTONOMOUS_RELEASE_v1.4.1-rc3/code/gate/experiment_gate.py",
+                          "tracked_variant_sha":  "D906F28BA455ED4D49E58BACBB3A81EFB2C3E1D509BC7D0BF56DE9ABBEED54D0",
+                          "is_runtime_module":  false
+                      },
+    "historical_gate_result":  {
+                                   "available":  false,
+                                   "note":  "No JSON/log artifact containing an actual can_run_confirmatory verdict, GateVerdict or gate_issued_at was found. Static BLOCK prediction is not an executed Gate result."
+                               },
+    "unresolved":  [
+                       "live sys.modules / process identity",
+                       "which of the two Python 3.12.10 venvs executed T1",
+                       "module/package semantic version",
+                       "runtime artifact embedding the loaded file hash at import time",
+                       "any historical Gate verdict"
+                   ],
+    "comparison_to_part7d":  "Part 7D claim that the external Gate file is unavailable/BLOCKED is contradicted by direct file presence and full hash match; its BLOCK status for runtime identity is therefore not sustained by current local evidence, though no Gate verdict exists."
+}

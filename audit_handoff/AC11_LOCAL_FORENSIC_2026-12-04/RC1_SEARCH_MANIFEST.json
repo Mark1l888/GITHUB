@@ -1,0 +1,161 @@
+﻿{
+    "schema":  "RC1_SEARCH_MANIFEST_v2",
+    "expected_sha256":  "4AA26D15AE4CA93646BC705C72D0DE25215E18210A82389B8B97DCF1FCFEDBBA",
+    "expected_artifact_name":  "AC11_AUTONOMOUS_RELEASE_v1.4.1-rc1 executable ZIP",
+    "hash_claim_source":  "EVIDENCE_FILES/rc1/AC11_CRITICAL_REMEDIATION_REPORT.RC1_claim.md line 164, SHA-256 1547E1D7A8413F439F115EF91A33FB3AA5397BD8ECA83AB86E63DF597A3F6BC0",
+    "search_scope_and_method":  [
+                                    {
+                                        "location":  "D:/ft_userdata recursive *.zip",
+                                        "method":  "Get-ChildItem + Get-FileHash",
+                                        "result":  "1224 ZIPs hashed; no expected-hash match"
+                                    },
+                                    {
+                                        "location":  "D:/ft_userdata full file sweep",
+                                        "method":  "Get-FileHash on 33384 files (excluding node_modules, venvs, site-packages, research_data, user_data/data, files \u003e=200MB)",
+                                        "result":  "no match"
+                                    },
+                                    {
+                                        "location":  "research_staging",
+                                        "method":  "5713 files hashed",
+                                        "result":  "no match; named RC1 ZIP found with mismatching hash"
+                                    },
+                                    {
+                                        "location":  "archives/backups/exports/tmp/stage worktrees",
+                                        "method":  "ZIP inventory and hashing",
+                                        "result":  "no match"
+                                    },
+                                    {
+                                        "location":  "8 local Git repositories",
+                                        "method":  "read-only git ls-tree/rev-list/cat-file; 13 unique ZIP blobs hashed in memory",
+                                        "result":  "no match; no tags"
+                                    },
+                                    {
+                                        "location":  "embedded ZIP entries of 9 major bundles",
+                                        "method":  "entry-name listing only, no extraction/execution",
+                                        "result":  "no RC1 release ZIP embedded"
+                                    },
+                                    {
+                                        "location":  "GitHub public API",
+                                        "method":  "releases, tags, has_downloads",
+                                        "result":  "releases=[], tags=[], has_downloads=false"
+                                    },
+                                    {
+                                        "location":  "Temp, Downloads, Desktop, D: root, Recycle Bin",
+                                        "method":  "project-name filter and hashing of 14 Temp ZIPs",
+                                        "result":  "no match"
+                                    }
+                                ],
+    "candidates":  [
+                       {
+                           "filename":  "AC11_AUTONOMOUS_RELEASE_v1.4.1-rc1.zip",
+                           "relative_path":  "research_staging/AC11_AUTONOMOUS_RELEASE_v1.4.1-rc1.zip",
+                           "bytes":  124996,
+                           "last_modified_utc":  "2026-11-29T17:54:43Z",
+                           "sha256":  "E1E56BC936A49985DDBF03027E7C33A263DAF663153DA0CED30D6E27E3492029",
+                           "match":  false,
+                           "classification":  "FOUND BUT HASH MISMATCH",
+                           "note":  "Named and positioned as the documented RC1 release ZIP, 32 entries; hash differs from expected. Identity NOT established."
+                       },
+                       {
+                           "filename":  "AC11_RC1_INDEPENDENT_REVIEW_BUNDLE.zip",
+                           "relative_path":  "research_staging/AC11_RC1_INDEPENDENT_REVIEW_BUNDLE.zip",
+                           "bytes":  134750,
+                           "last_modified_utc":  "2026-11-29T17:53:16Z",
+                           "sha256":  "580956326B2F5A23A7C12B9B80FD6C0BFD808D6AF52AB2F981075EED5DBFB3B0",
+                           "match":  false,
+                           "classification":  "CANDIDATE",
+                           "note":  "Hash matches its own documented review-bundle identity; different artifact"
+                       },
+                       {
+                           "filename":  "AC11_AUTONOMOUS_RELEASE_v1.3.0-AC11-rc1-fixed.zip",
+                           "relative_path":  "research_staging/AC11_AUTONOMOUS_RELEASE_v1.3.0-AC11-rc1-fixed.zip",
+                           "bytes":  126415,
+                           "last_modified_utc":  "2026-11-29T16:08:39Z",
+                           "sha256":  "BE86568CD4680B21E3C5B56522CFD8CF1F88DF06B43B358BBD881254FD8AD85F",
+                           "match":  false,
+                           "classification":  "CANDIDATE",
+                           "note":  "older v1.3.0 rc1-fixed; not v1.4.1 RC1"
+                       },
+                       {
+                           "filename":  "AC11_AUTONOMOUS_RELEASE.zip",
+                           "relative_path":  "research_staging/AC11_AUTONOMOUS_RELEASE.zip",
+                           "bytes":  124694,
+                           "last_modified_utc":  "2026-11-29T15:47:33Z",
+                           "sha256":  "15A5EB8791E7BCC4155EE7F7487B0CA5046B9E27A17AEF2C5CDDE33980BB5811",
+                           "match":  false,
+                           "classification":  "CANDIDATE",
+                           "note":  "early unversioned bundle"
+                       },
+                       {
+                           "filename":  "AC11_AUTONOMOUS_RELEASE_v1.3.0-AC11-rc2-fixed.zip",
+                           "relative_path":  "research_staging/AC11_AUTONOMOUS_RELEASE_v1.3.0-AC11-rc2-fixed.zip",
+                           "bytes":  127315,
+                           "last_modified_utc":  "2026-11-29T19:36:03Z",
+                           "sha256":  "80B6F12BC2204202155B5E56508284EE1C7C02598795A47DC65806B031ECEA8C",
+                           "match":  false,
+                           "classification":  "NOT RC1",
+                           "note":  "hash matches documented RC2 value; validates hashing method"
+                       },
+                       {
+                           "filename":  "AC11_AUTONOMOUS_RELEASE_v1.4.1-rc2.zip",
+                           "relative_path":  "research_staging/AC11_AUTONOMOUS_RELEASE_v1.4.1-rc2.zip",
+                           "bytes":  322702,
+                           "last_modified_utc":  "2026-11-29T21:30:56Z",
+                           "sha256":  "B43E7CD5938E7D8090FA53ADC4E2D9017DD274AD0E67C84C3A73DEC0EA13D561",
+                           "match":  false,
+                           "classification":  "NOT RC1",
+                           "note":  "RC2 release bundle"
+                       },
+                       {
+                           "filename":  "remote_blob.zip",
+                           "relative_path":  "remote_blob.zip",
+                           "bytes":  217500,
+                           "last_modified_utc":  "2026-11-30T19:20:09Z",
+                           "sha256":  "4C592FDEB06A6F2F183C8E600E9BD402426ED0AFA9AC0E443171C72E9D2A91F1",
+                           "match":  false,
+                           "classification":  "CANDIDATE",
+                           "note":  "generic blob"
+                       },
+                       {
+                           "filename":  "AC11_C06_SANDWICH_CORRECTION_PACKAGE.zip",
+                           "relative_path":  "AC11_C06_SANDWICH_CORRECTION_PACKAGE.zip",
+                           "bytes":  112198,
+                           "last_modified_utc":  "2026-11-30T17:15:21Z",
+                           "sha256":  "285DF2E0D9597093A08A6F0549D8C9524E0DF2D59EFB8D42D09025E144FD02E9",
+                           "match":  false,
+                           "classification":  "NOT RC1",
+                           "note":  "documentation package"
+                       },
+                       {
+                           "filename":  "AC11_CLAUDE_REVIEW_HANDOFF_20261201_v2.zip",
+                           "relative_path":  "AC11_CLAUDE_REVIEW_HANDOFF_20261201_v2.zip",
+                           "bytes":  1250698,
+                           "last_modified_utc":  "2026-12-01T18:46:52Z",
+                           "sha256":  "BC48BF6BA7E22EC30178D3508D564EAD4BCB0A40901F42F4BBBED332EC2A55DB",
+                           "match":  false,
+                           "classification":  "NOT RC1",
+                           "note":  "review handoff"
+                       },
+                       {
+                           "filename":  "AC11_EXTERNAL_CRITIC_HANDOFF_20261202_v2.zip",
+                           "relative_path":  "AC11_EXTERNAL_CRITIC_HANDOFF_20261202_v2.zip",
+                           "bytes":  11131850,
+                           "last_modified_utc":  "2026-12-01T21:45:24Z",
+                           "sha256":  "02E28C8B6BDCF5C3B93C0EF93A0889EAC6B0A9069C0F2C11A8C4C3470D85D17A",
+                           "match":  false,
+                           "classification":  "NOT RC1",
+                           "note":  "hash matches documented Part 7D handoff ZIP"
+                       }
+                   ],
+    "hash_match_count":  0,
+    "named_rc1_zip_found_but_mismatch":  true,
+    "non_executing_inspection":  "Hashes and entry-name listing only. No archive extracted or executed.",
+    "classification":  "NOT FOUND IN SEARCHED LOCATIONS (one named RC1 ZIP FOUND BUT HASH MISMATCH)",
+    "unsearched_or_inaccessible":  [
+                                       "unrelated personal documents",
+                                       "owner other machines/email/cloud storage",
+                                       "private release channels"
+                                   ],
+    "binary_publication":  "No ZIP copied into this package. The mismatching named RC1 ZIP is not a public release artifact and was not published.",
+    "final_limitation":  "Absence here is not global non-existence. The expected binary hash cannot be recomputed by the second auditor unless the original artifact is provided through an authorized channel."
+}

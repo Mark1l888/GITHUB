@@ -1,0 +1,1543 @@
+{
+  "block_len": 11,
+  "ci_levels": [
+    0.9,
+    0.95,
+    0.99
+  ],
+  "ci_methods": [
+    "block_bootstrap_studentized",
+    "stationary_bootstrap_studentized",
+    "wild_bootstrap_studentized_rademacher",
+    "wild_bootstrap_studentized_mammen",
+    "dependent_wild_bootstrap_studentized_rademacher",
+    "dependent_wild_bootstrap_studentized_mammen",
+    "block_wild_bootstrap_studentized_rademacher",
+    "block_wild_bootstrap_studentized_mammen",
+    "subsampling_studentized"
+  ],
+  "claim_bearing_effect_sizes": [
+    0.2,
+    0.4
+  ],
+  "code_version": "v1.3.0-AC11-rc2",
+  "hac_methods": [
+    "hac_fixed_lag",
+    "hac_andrews",
+    "hac_prewhiten"
+  ],
+  "n": 300,
+  "n_bootstrap": 2000,
+  "n_rep": 10000,
+  "notes": "Candidate task manifest \u2014 claim-bearing tasks only (beta1=0.10 excluded).",
+  "preregistration_sha256": "F79AFAF692E0B11A449174BF6EAF541941F69D08855794EB987DE9CE05A5EA2E",
+  "preregistration_version": "v1.4.0-AC11",
+  "release_candidate_version": "rc2",
+  "remediation_date": "2026-12-01",
+  "report_only_effect_sizes": [
+    0.1
+  ],
+  "seed_confirm_A": 555774268,
+  "seed_confirm_B": 2026112704,
+  "seed_consumed_prohibited": [
+    2026112703
+  ],
+  "status": "CANDIDATE \u2014 NOT APPROVED, NOT CANONICAL",
+  "subsample_b": 6,
+  "task_count": 213,
+  "task_hash": "a94edd789e3bc871df4631d04d5948ccafec0dd6ae4433f6e546ac3ecf9f0944",
+  "task_manifest_type": "AC11_CANDIDATE_TASK_MANIFEST",
+  "tasks": [
+    {
+      "beta1_true": 0.0,
+      "dgp_id": "AC-N1",
+      "kind": "negative",
+      "method_name": "block_bootstrap_studentized",
+      "task_key": "AC-N1|negative|beta1=0.0|block_bootstrap_studentized"
+    },
+    {
+      "beta1_true": 0.0,
+      "dgp_id": "AC-N1",
+      "kind": "negative",
+      "method_name": "block_wild_bootstrap_studentized_mammen",
+      "task_key": "AC-N1|negative|beta1=0.0|block_wild_bootstrap_studentized_mammen"
+    },
+    {
+      "beta1_true": 0.0,
+      "dgp_id": "AC-N1",
+      "kind": "negative",
+      "method_name": "block_wild_bootstrap_studentized_rademacher",
+      "task_key": "AC-N1|negative|beta1=0.0|block_wild_bootstrap_studentized_rademacher"
+    },
+    {
+      "beta1_true": 0.0,
+      "dgp_id": "AC-N1",
+      "kind": "negative",
+      "method_name": "dependent_wild_bootstrap_studentized_mammen",
+      "task_key": "AC-N1|negative|beta1=0.0|dependent_wild_bootstrap_studentized_mammen"
+    },
+    {
+      "beta1_true": 0.0,
+      "dgp_id": "AC-N1",
+      "kind": "negative",
+      "method_name": "dependent_wild_bootstrap_studentized_rademacher",
+      "task_key": "AC-N1|negative|beta1=0.0|dependent_wild_bootstrap_studentized_rademacher"
+    },
+    {
+      "beta1_true": 0.0,
+      "dgp_id": "AC-N1",
+      "kind": "negative",
+      "method_name": "hac_andrews",
+      "task_key": "AC-N1|negative|beta1=0.0|hac_andrews"
+    },
+    {
+      "beta1_true": 0.0,
+      "dgp_id": "AC-N1",
+      "kind": "negative",
+      "method_name": "hac_fixed_lag",
+      "task_key": "AC-N1|negative|beta1=0.0|hac_fixed_lag"
+    },
+    {
+      "beta1_true": 0.0,
+      "dgp_id": "AC-N1",
+      "kind": "negative",
+      "method_name": "stationary_bootstrap_studentized",
+      "task_key": "AC-N1|negative|beta1=0.0|stationary_bootstrap_studentized"
+    },
+    {
+      "beta1_true": 0.0,
+      "dgp_id": "AC-N1",
+      "kind": "negative",
+      "method_name": "subsampling_studentized",
+      "task_key": "AC-N1|negative|beta1=0.0|subsampling_studentized"
+    },
+    {
+      "beta1_true": 0.0,
+      "dgp_id": "AC-N1",
+      "kind": "negative",
+      "method_name": "wild_bootstrap_studentized_mammen",
+      "task_key": "AC-N1|negative|beta1=0.0|wild_bootstrap_studentized_mammen"
+    },
+    {
+      "beta1_true": 0.0,
+      "dgp_id": "AC-N1",
+      "kind": "negative",
+      "method_name": "wild_bootstrap_studentized_rademacher",
+      "task_key": "AC-N1|negative|beta1=0.0|wild_bootstrap_studentized_rademacher"
+    },
+    {
+      "beta1_true": 0.0,
+      "dgp_id": "AC-N10",
+      "kind": "negative",
+      "method_name": "block_wild_bootstrap_studentized_mammen",
+      "task_key": "AC-N10|negative|beta1=0.0|block_wild_bootstrap_studentized_mammen"
+    },
+    {
+      "beta1_true": 0.0,
+      "dgp_id": "AC-N10",
+      "kind": "negative",
+      "method_name": "block_wild_bootstrap_studentized_rademacher",
+      "task_key": "AC-N10|negative|beta1=0.0|block_wild_bootstrap_studentized_rademacher"
+    },
+    {
+      "beta1_true": 0.0,
+      "dgp_id": "AC-N10",
+      "kind": "negative",
+      "method_name": "dependent_wild_bootstrap_studentized_mammen",
+      "task_key": "AC-N10|negative|beta1=0.0|dependent_wild_bootstrap_studentized_mammen"
+    },
+    {
+      "beta1_true": 0.0,
+      "dgp_id": "AC-N10",
+      "kind": "negative",
+      "method_name": "dependent_wild_bootstrap_studentized_rademacher",
+      "task_key": "AC-N10|negative|beta1=0.0|dependent_wild_bootstrap_studentized_rademacher"
+    },
+    {
+      "beta1_true": 0.0,
+      "dgp_id": "AC-N10",
+      "kind": "negative",
+      "method_name": "hac_prewhiten",
+      "task_key": "AC-N10|negative|beta1=0.0|hac_prewhiten"
+    },
+    {
+      "beta1_true": 0.0,
+      "dgp_id": "AC-N10",
+      "kind": "negative",
+      "method_name": "subsampling_studentized",
+      "task_key": "AC-N10|negative|beta1=0.0|subsampling_studentized"
+    },
+    {
+      "beta1_true": 0.0,
+      "dgp_id": "AC-N11",
+      "kind": "negative",
+      "method_name": "block_wild_bootstrap_studentized_mammen",
+      "task_key": "AC-N11|negative|beta1=0.0|block_wild_bootstrap_studentized_mammen"
+    },
+    {
+      "beta1_true": 0.0,
+      "dgp_id": "AC-N11",
+      "kind": "negative",
+      "method_name": "block_wild_bootstrap_studentized_rademacher",
+      "task_key": "AC-N11|negative|beta1=0.0|block_wild_bootstrap_studentized_rademacher"
+    },
+    {
+      "beta1_true": 0.0,
+      "dgp_id": "AC-N11",
+      "kind": "negative",
+      "method_name": "dependent_wild_bootstrap_studentized_mammen",
+      "task_key": "AC-N11|negative|beta1=0.0|dependent_wild_bootstrap_studentized_mammen"
+    },
+    {
+      "beta1_true": 0.0,
+      "dgp_id": "AC-N11",
+      "kind": "negative",
+      "method_name": "dependent_wild_bootstrap_studentized_rademacher",
+      "task_key": "AC-N11|negative|beta1=0.0|dependent_wild_bootstrap_studentized_rademacher"
+    },
+    {
+      "beta1_true": 0.0,
+      "dgp_id": "AC-N11",
+      "kind": "negative",
+      "method_name": "hac_andrews",
+      "task_key": "AC-N11|negative|beta1=0.0|hac_andrews"
+    },
+    {
+      "beta1_true": 0.0,
+      "dgp_id": "AC-N11",
+      "kind": "negative",
+      "method_name": "hac_fixed_lag",
+      "task_key": "AC-N11|negative|beta1=0.0|hac_fixed_lag"
+    },
+    {
+      "beta1_true": 0.0,
+      "dgp_id": "AC-N11",
+      "kind": "negative",
+      "method_name": "hac_prewhiten",
+      "task_key": "AC-N11|negative|beta1=0.0|hac_prewhiten"
+    },
+    {
+      "beta1_true": 0.0,
+      "dgp_id": "AC-N11",
+      "kind": "negative",
+      "method_name": "subsampling_studentized",
+      "task_key": "AC-N11|negative|beta1=0.0|subsampling_studentized"
+    },
+    {
+      "beta1_true": 0.0,
+      "dgp_id": "AC-N2",
+      "kind": "negative",
+      "method_name": "block_wild_bootstrap_studentized_mammen",
+      "task_key": "AC-N2|negative|beta1=0.0|block_wild_bootstrap_studentized_mammen"
+    },
+    {
+      "beta1_true": 0.0,
+      "dgp_id": "AC-N2",
+      "kind": "negative",
+      "method_name": "block_wild_bootstrap_studentized_rademacher",
+      "task_key": "AC-N2|negative|beta1=0.0|block_wild_bootstrap_studentized_rademacher"
+    },
+    {
+      "beta1_true": 0.0,
+      "dgp_id": "AC-N2",
+      "kind": "negative",
+      "method_name": "dependent_wild_bootstrap_studentized_mammen",
+      "task_key": "AC-N2|negative|beta1=0.0|dependent_wild_bootstrap_studentized_mammen"
+    },
+    {
+      "beta1_true": 0.0,
+      "dgp_id": "AC-N2",
+      "kind": "negative",
+      "method_name": "dependent_wild_bootstrap_studentized_rademacher",
+      "task_key": "AC-N2|negative|beta1=0.0|dependent_wild_bootstrap_studentized_rademacher"
+    },
+    {
+      "beta1_true": 0.0,
+      "dgp_id": "AC-N2",
+      "kind": "negative",
+      "method_name": "hac_prewhiten",
+      "task_key": "AC-N2|negative|beta1=0.0|hac_prewhiten"
+    },
+    {
+      "beta1_true": 0.0,
+      "dgp_id": "AC-N2",
+      "kind": "negative",
+      "method_name": "subsampling_studentized",
+      "task_key": "AC-N2|negative|beta1=0.0|subsampling_studentized"
+    },
+    {
+      "beta1_true": 0.0,
+      "dgp_id": "AC-N3",
+      "kind": "negative",
+      "method_name": "block_wild_bootstrap_studentized_mammen",
+      "task_key": "AC-N3|negative|beta1=0.0|block_wild_bootstrap_studentized_mammen"
+    },
+    {
+      "beta1_true": 0.0,
+      "dgp_id": "AC-N3",
+      "kind": "negative",
+      "method_name": "block_wild_bootstrap_studentized_rademacher",
+      "task_key": "AC-N3|negative|beta1=0.0|block_wild_bootstrap_studentized_rademacher"
+    },
+    {
+      "beta1_true": 0.0,
+      "dgp_id": "AC-N3",
+      "kind": "negative",
+      "method_name": "dependent_wild_bootstrap_studentized_mammen",
+      "task_key": "AC-N3|negative|beta1=0.0|dependent_wild_bootstrap_studentized_mammen"
+    },
+    {
+      "beta1_true": 0.0,
+      "dgp_id": "AC-N3",
+      "kind": "negative",
+      "method_name": "dependent_wild_bootstrap_studentized_rademacher",
+      "task_key": "AC-N3|negative|beta1=0.0|dependent_wild_bootstrap_studentized_rademacher"
+    },
+    {
+      "beta1_true": 0.0,
+      "dgp_id": "AC-N3",
+      "kind": "negative",
+      "method_name": "hac_prewhiten",
+      "task_key": "AC-N3|negative|beta1=0.0|hac_prewhiten"
+    },
+    {
+      "beta1_true": 0.0,
+      "dgp_id": "AC-N3",
+      "kind": "negative",
+      "method_name": "subsampling_studentized",
+      "task_key": "AC-N3|negative|beta1=0.0|subsampling_studentized"
+    },
+    {
+      "beta1_true": 0.0,
+      "dgp_id": "AC-N4",
+      "kind": "negative",
+      "method_name": "block_wild_bootstrap_studentized_mammen",
+      "task_key": "AC-N4|negative|beta1=0.0|block_wild_bootstrap_studentized_mammen"
+    },
+    {
+      "beta1_true": 0.0,
+      "dgp_id": "AC-N4",
+      "kind": "negative",
+      "method_name": "block_wild_bootstrap_studentized_rademacher",
+      "task_key": "AC-N4|negative|beta1=0.0|block_wild_bootstrap_studentized_rademacher"
+    },
+    {
+      "beta1_true": 0.0,
+      "dgp_id": "AC-N4",
+      "kind": "negative",
+      "method_name": "dependent_wild_bootstrap_studentized_mammen",
+      "task_key": "AC-N4|negative|beta1=0.0|dependent_wild_bootstrap_studentized_mammen"
+    },
+    {
+      "beta1_true": 0.0,
+      "dgp_id": "AC-N4",
+      "kind": "negative",
+      "method_name": "dependent_wild_bootstrap_studentized_rademacher",
+      "task_key": "AC-N4|negative|beta1=0.0|dependent_wild_bootstrap_studentized_rademacher"
+    },
+    {
+      "beta1_true": 0.0,
+      "dgp_id": "AC-N4",
+      "kind": "negative",
+      "method_name": "hac_andrews",
+      "task_key": "AC-N4|negative|beta1=0.0|hac_andrews"
+    },
+    {
+      "beta1_true": 0.0,
+      "dgp_id": "AC-N4",
+      "kind": "negative",
+      "method_name": "hac_fixed_lag",
+      "task_key": "AC-N4|negative|beta1=0.0|hac_fixed_lag"
+    },
+    {
+      "beta1_true": 0.0,
+      "dgp_id": "AC-N4",
+      "kind": "negative",
+      "method_name": "subsampling_studentized",
+      "task_key": "AC-N4|negative|beta1=0.0|subsampling_studentized"
+    },
+    {
+      "beta1_true": 0.0,
+      "dgp_id": "AC-N4",
+      "kind": "negative",
+      "method_name": "wild_bootstrap_studentized_mammen",
+      "task_key": "AC-N4|negative|beta1=0.0|wild_bootstrap_studentized_mammen"
+    },
+    {
+      "beta1_true": 0.0,
+      "dgp_id": "AC-N4",
+      "kind": "negative",
+      "method_name": "wild_bootstrap_studentized_rademacher",
+      "task_key": "AC-N4|negative|beta1=0.0|wild_bootstrap_studentized_rademacher"
+    },
+    {
+      "beta1_true": 0.0,
+      "dgp_id": "AC-N5",
+      "kind": "negative",
+      "method_name": "block_wild_bootstrap_studentized_mammen",
+      "task_key": "AC-N5|negative|beta1=0.0|block_wild_bootstrap_studentized_mammen"
+    },
+    {
+      "beta1_true": 0.0,
+      "dgp_id": "AC-N5",
+      "kind": "negative",
+      "method_name": "block_wild_bootstrap_studentized_rademacher",
+      "task_key": "AC-N5|negative|beta1=0.0|block_wild_bootstrap_studentized_rademacher"
+    },
+    {
+      "beta1_true": 0.0,
+      "dgp_id": "AC-N5",
+      "kind": "negative",
+      "method_name": "dependent_wild_bootstrap_studentized_mammen",
+      "task_key": "AC-N5|negative|beta1=0.0|dependent_wild_bootstrap_studentized_mammen"
+    },
+    {
+      "beta1_true": 0.0,
+      "dgp_id": "AC-N5",
+      "kind": "negative",
+      "method_name": "dependent_wild_bootstrap_studentized_rademacher",
+      "task_key": "AC-N5|negative|beta1=0.0|dependent_wild_bootstrap_studentized_rademacher"
+    },
+    {
+      "beta1_true": 0.0,
+      "dgp_id": "AC-N5",
+      "kind": "negative",
+      "method_name": "hac_andrews",
+      "task_key": "AC-N5|negative|beta1=0.0|hac_andrews"
+    },
+    {
+      "beta1_true": 0.0,
+      "dgp_id": "AC-N5",
+      "kind": "negative",
+      "method_name": "hac_fixed_lag",
+      "task_key": "AC-N5|negative|beta1=0.0|hac_fixed_lag"
+    },
+    {
+      "beta1_true": 0.0,
+      "dgp_id": "AC-N5",
+      "kind": "negative",
+      "method_name": "subsampling_studentized",
+      "task_key": "AC-N5|negative|beta1=0.0|subsampling_studentized"
+    },
+    {
+      "beta1_true": 0.0,
+      "dgp_id": "AC-N5",
+      "kind": "negative",
+      "method_name": "wild_bootstrap_studentized_mammen",
+      "task_key": "AC-N5|negative|beta1=0.0|wild_bootstrap_studentized_mammen"
+    },
+    {
+      "beta1_true": 0.0,
+      "dgp_id": "AC-N5",
+      "kind": "negative",
+      "method_name": "wild_bootstrap_studentized_rademacher",
+      "task_key": "AC-N5|negative|beta1=0.0|wild_bootstrap_studentized_rademacher"
+    },
+    {
+      "beta1_true": 0.0,
+      "dgp_id": "AC-N6",
+      "kind": "negative",
+      "method_name": "block_wild_bootstrap_studentized_mammen",
+      "task_key": "AC-N6|negative|beta1=0.0|block_wild_bootstrap_studentized_mammen"
+    },
+    {
+      "beta1_true": 0.0,
+      "dgp_id": "AC-N6",
+      "kind": "negative",
+      "method_name": "block_wild_bootstrap_studentized_rademacher",
+      "task_key": "AC-N6|negative|beta1=0.0|block_wild_bootstrap_studentized_rademacher"
+    },
+    {
+      "beta1_true": 0.0,
+      "dgp_id": "AC-N6",
+      "kind": "negative",
+      "method_name": "dependent_wild_bootstrap_studentized_mammen",
+      "task_key": "AC-N6|negative|beta1=0.0|dependent_wild_bootstrap_studentized_mammen"
+    },
+    {
+      "beta1_true": 0.0,
+      "dgp_id": "AC-N6",
+      "kind": "negative",
+      "method_name": "dependent_wild_bootstrap_studentized_rademacher",
+      "task_key": "AC-N6|negative|beta1=0.0|dependent_wild_bootstrap_studentized_rademacher"
+    },
+    {
+      "beta1_true": 0.0,
+      "dgp_id": "AC-N6",
+      "kind": "negative",
+      "method_name": "hac_prewhiten",
+      "task_key": "AC-N6|negative|beta1=0.0|hac_prewhiten"
+    },
+    {
+      "beta1_true": 0.0,
+      "dgp_id": "AC-N7",
+      "kind": "negative",
+      "method_name": "block_wild_bootstrap_studentized_mammen",
+      "task_key": "AC-N7|negative|beta1=0.0|block_wild_bootstrap_studentized_mammen"
+    },
+    {
+      "beta1_true": 0.0,
+      "dgp_id": "AC-N7",
+      "kind": "negative",
+      "method_name": "block_wild_bootstrap_studentized_rademacher",
+      "task_key": "AC-N7|negative|beta1=0.0|block_wild_bootstrap_studentized_rademacher"
+    },
+    {
+      "beta1_true": 0.0,
+      "dgp_id": "AC-N7",
+      "kind": "negative",
+      "method_name": "dependent_wild_bootstrap_studentized_mammen",
+      "task_key": "AC-N7|negative|beta1=0.0|dependent_wild_bootstrap_studentized_mammen"
+    },
+    {
+      "beta1_true": 0.0,
+      "dgp_id": "AC-N7",
+      "kind": "negative",
+      "method_name": "dependent_wild_bootstrap_studentized_rademacher",
+      "task_key": "AC-N7|negative|beta1=0.0|dependent_wild_bootstrap_studentized_rademacher"
+    },
+    {
+      "beta1_true": 0.0,
+      "dgp_id": "AC-N7",
+      "kind": "negative",
+      "method_name": "hac_prewhiten",
+      "task_key": "AC-N7|negative|beta1=0.0|hac_prewhiten"
+    },
+    {
+      "beta1_true": 0.0,
+      "dgp_id": "AC-N7",
+      "kind": "negative",
+      "method_name": "subsampling_studentized",
+      "task_key": "AC-N7|negative|beta1=0.0|subsampling_studentized"
+    },
+    {
+      "beta1_true": 0.0,
+      "dgp_id": "AC-N8",
+      "kind": "negative",
+      "method_name": "block_wild_bootstrap_studentized_mammen",
+      "task_key": "AC-N8|negative|beta1=0.0|block_wild_bootstrap_studentized_mammen"
+    },
+    {
+      "beta1_true": 0.0,
+      "dgp_id": "AC-N8",
+      "kind": "negative",
+      "method_name": "block_wild_bootstrap_studentized_rademacher",
+      "task_key": "AC-N8|negative|beta1=0.0|block_wild_bootstrap_studentized_rademacher"
+    },
+    {
+      "beta1_true": 0.0,
+      "dgp_id": "AC-N8",
+      "kind": "negative",
+      "method_name": "dependent_wild_bootstrap_studentized_mammen",
+      "task_key": "AC-N8|negative|beta1=0.0|dependent_wild_bootstrap_studentized_mammen"
+    },
+    {
+      "beta1_true": 0.0,
+      "dgp_id": "AC-N8",
+      "kind": "negative",
+      "method_name": "dependent_wild_bootstrap_studentized_rademacher",
+      "task_key": "AC-N8|negative|beta1=0.0|dependent_wild_bootstrap_studentized_rademacher"
+    },
+    {
+      "beta1_true": 0.0,
+      "dgp_id": "AC-N8",
+      "kind": "negative",
+      "method_name": "hac_andrews",
+      "task_key": "AC-N8|negative|beta1=0.0|hac_andrews"
+    },
+    {
+      "beta1_true": 0.0,
+      "dgp_id": "AC-N8",
+      "kind": "negative",
+      "method_name": "hac_fixed_lag",
+      "task_key": "AC-N8|negative|beta1=0.0|hac_fixed_lag"
+    },
+    {
+      "beta1_true": 0.0,
+      "dgp_id": "AC-N8",
+      "kind": "negative",
+      "method_name": "wild_bootstrap_studentized_mammen",
+      "task_key": "AC-N8|negative|beta1=0.0|wild_bootstrap_studentized_mammen"
+    },
+    {
+      "beta1_true": 0.0,
+      "dgp_id": "AC-N8",
+      "kind": "negative",
+      "method_name": "wild_bootstrap_studentized_rademacher",
+      "task_key": "AC-N8|negative|beta1=0.0|wild_bootstrap_studentized_rademacher"
+    },
+    {
+      "beta1_true": 0.0,
+      "dgp_id": "AC-N9",
+      "kind": "negative",
+      "method_name": "block_wild_bootstrap_studentized_mammen",
+      "task_key": "AC-N9|negative|beta1=0.0|block_wild_bootstrap_studentized_mammen"
+    },
+    {
+      "beta1_true": 0.0,
+      "dgp_id": "AC-N9",
+      "kind": "negative",
+      "method_name": "block_wild_bootstrap_studentized_rademacher",
+      "task_key": "AC-N9|negative|beta1=0.0|block_wild_bootstrap_studentized_rademacher"
+    },
+    {
+      "beta1_true": 0.0,
+      "dgp_id": "AC-N9",
+      "kind": "negative",
+      "method_name": "dependent_wild_bootstrap_studentized_mammen",
+      "task_key": "AC-N9|negative|beta1=0.0|dependent_wild_bootstrap_studentized_mammen"
+    },
+    {
+      "beta1_true": 0.0,
+      "dgp_id": "AC-N9",
+      "kind": "negative",
+      "method_name": "dependent_wild_bootstrap_studentized_rademacher",
+      "task_key": "AC-N9|negative|beta1=0.0|dependent_wild_bootstrap_studentized_rademacher"
+    },
+    {
+      "beta1_true": 0.0,
+      "dgp_id": "AC-N9",
+      "kind": "negative",
+      "method_name": "hac_andrews",
+      "task_key": "AC-N9|negative|beta1=0.0|hac_andrews"
+    },
+    {
+      "beta1_true": 0.0,
+      "dgp_id": "AC-N9",
+      "kind": "negative",
+      "method_name": "hac_fixed_lag",
+      "task_key": "AC-N9|negative|beta1=0.0|hac_fixed_lag"
+    },
+    {
+      "beta1_true": 0.0,
+      "dgp_id": "AC-N9",
+      "kind": "negative",
+      "method_name": "subsampling_studentized",
+      "task_key": "AC-N9|negative|beta1=0.0|subsampling_studentized"
+    },
+    {
+      "beta1_true": 0.0,
+      "dgp_id": "AC-N9",
+      "kind": "negative",
+      "method_name": "wild_bootstrap_studentized_mammen",
+      "task_key": "AC-N9|negative|beta1=0.0|wild_bootstrap_studentized_mammen"
+    },
+    {
+      "beta1_true": 0.0,
+      "dgp_id": "AC-N9",
+      "kind": "negative",
+      "method_name": "wild_bootstrap_studentized_rademacher",
+      "task_key": "AC-N9|negative|beta1=0.0|wild_bootstrap_studentized_rademacher"
+    },
+    {
+      "beta1_true": 0.2,
+      "dgp_id": "AC-P1",
+      "kind": "positive",
+      "method_name": "block_bootstrap_studentized",
+      "task_key": "AC-P1|positive|beta1=0.2|block_bootstrap_studentized"
+    },
+    {
+      "beta1_true": 0.2,
+      "dgp_id": "AC-P1",
+      "kind": "positive",
+      "method_name": "block_wild_bootstrap_studentized_mammen",
+      "task_key": "AC-P1|positive|beta1=0.2|block_wild_bootstrap_studentized_mammen"
+    },
+    {
+      "beta1_true": 0.2,
+      "dgp_id": "AC-P1",
+      "kind": "positive",
+      "method_name": "block_wild_bootstrap_studentized_rademacher",
+      "task_key": "AC-P1|positive|beta1=0.2|block_wild_bootstrap_studentized_rademacher"
+    },
+    {
+      "beta1_true": 0.2,
+      "dgp_id": "AC-P1",
+      "kind": "positive",
+      "method_name": "dependent_wild_bootstrap_studentized_mammen",
+      "task_key": "AC-P1|positive|beta1=0.2|dependent_wild_bootstrap_studentized_mammen"
+    },
+    {
+      "beta1_true": 0.2,
+      "dgp_id": "AC-P1",
+      "kind": "positive",
+      "method_name": "dependent_wild_bootstrap_studentized_rademacher",
+      "task_key": "AC-P1|positive|beta1=0.2|dependent_wild_bootstrap_studentized_rademacher"
+    },
+    {
+      "beta1_true": 0.2,
+      "dgp_id": "AC-P1",
+      "kind": "positive",
+      "method_name": "hac_andrews",
+      "task_key": "AC-P1|positive|beta1=0.2|hac_andrews"
+    },
+    {
+      "beta1_true": 0.2,
+      "dgp_id": "AC-P1",
+      "kind": "positive",
+      "method_name": "hac_fixed_lag",
+      "task_key": "AC-P1|positive|beta1=0.2|hac_fixed_lag"
+    },
+    {
+      "beta1_true": 0.2,
+      "dgp_id": "AC-P1",
+      "kind": "positive",
+      "method_name": "stationary_bootstrap_studentized",
+      "task_key": "AC-P1|positive|beta1=0.2|stationary_bootstrap_studentized"
+    },
+    {
+      "beta1_true": 0.2,
+      "dgp_id": "AC-P1",
+      "kind": "positive",
+      "method_name": "subsampling_studentized",
+      "task_key": "AC-P1|positive|beta1=0.2|subsampling_studentized"
+    },
+    {
+      "beta1_true": 0.2,
+      "dgp_id": "AC-P1",
+      "kind": "positive",
+      "method_name": "wild_bootstrap_studentized_mammen",
+      "task_key": "AC-P1|positive|beta1=0.2|wild_bootstrap_studentized_mammen"
+    },
+    {
+      "beta1_true": 0.2,
+      "dgp_id": "AC-P1",
+      "kind": "positive",
+      "method_name": "wild_bootstrap_studentized_rademacher",
+      "task_key": "AC-P1|positive|beta1=0.2|wild_bootstrap_studentized_rademacher"
+    },
+    {
+      "beta1_true": 0.4,
+      "dgp_id": "AC-P1",
+      "kind": "positive",
+      "method_name": "block_bootstrap_studentized",
+      "task_key": "AC-P1|positive|beta1=0.4|block_bootstrap_studentized"
+    },
+    {
+      "beta1_true": 0.4,
+      "dgp_id": "AC-P1",
+      "kind": "positive",
+      "method_name": "block_wild_bootstrap_studentized_mammen",
+      "task_key": "AC-P1|positive|beta1=0.4|block_wild_bootstrap_studentized_mammen"
+    },
+    {
+      "beta1_true": 0.4,
+      "dgp_id": "AC-P1",
+      "kind": "positive",
+      "method_name": "block_wild_bootstrap_studentized_rademacher",
+      "task_key": "AC-P1|positive|beta1=0.4|block_wild_bootstrap_studentized_rademacher"
+    },
+    {
+      "beta1_true": 0.4,
+      "dgp_id": "AC-P1",
+      "kind": "positive",
+      "method_name": "dependent_wild_bootstrap_studentized_mammen",
+      "task_key": "AC-P1|positive|beta1=0.4|dependent_wild_bootstrap_studentized_mammen"
+    },
+    {
+      "beta1_true": 0.4,
+      "dgp_id": "AC-P1",
+      "kind": "positive",
+      "method_name": "dependent_wild_bootstrap_studentized_rademacher",
+      "task_key": "AC-P1|positive|beta1=0.4|dependent_wild_bootstrap_studentized_rademacher"
+    },
+    {
+      "beta1_true": 0.4,
+      "dgp_id": "AC-P1",
+      "kind": "positive",
+      "method_name": "hac_andrews",
+      "task_key": "AC-P1|positive|beta1=0.4|hac_andrews"
+    },
+    {
+      "beta1_true": 0.4,
+      "dgp_id": "AC-P1",
+      "kind": "positive",
+      "method_name": "hac_fixed_lag",
+      "task_key": "AC-P1|positive|beta1=0.4|hac_fixed_lag"
+    },
+    {
+      "beta1_true": 0.4,
+      "dgp_id": "AC-P1",
+      "kind": "positive",
+      "method_name": "stationary_bootstrap_studentized",
+      "task_key": "AC-P1|positive|beta1=0.4|stationary_bootstrap_studentized"
+    },
+    {
+      "beta1_true": 0.4,
+      "dgp_id": "AC-P1",
+      "kind": "positive",
+      "method_name": "subsampling_studentized",
+      "task_key": "AC-P1|positive|beta1=0.4|subsampling_studentized"
+    },
+    {
+      "beta1_true": 0.4,
+      "dgp_id": "AC-P1",
+      "kind": "positive",
+      "method_name": "wild_bootstrap_studentized_mammen",
+      "task_key": "AC-P1|positive|beta1=0.4|wild_bootstrap_studentized_mammen"
+    },
+    {
+      "beta1_true": 0.4,
+      "dgp_id": "AC-P1",
+      "kind": "positive",
+      "method_name": "wild_bootstrap_studentized_rademacher",
+      "task_key": "AC-P1|positive|beta1=0.4|wild_bootstrap_studentized_rademacher"
+    },
+    {
+      "beta1_true": 0.2,
+      "dgp_id": "AC-P2",
+      "kind": "positive",
+      "method_name": "block_wild_bootstrap_studentized_mammen",
+      "task_key": "AC-P2|positive|beta1=0.2|block_wild_bootstrap_studentized_mammen"
+    },
+    {
+      "beta1_true": 0.2,
+      "dgp_id": "AC-P2",
+      "kind": "positive",
+      "method_name": "block_wild_bootstrap_studentized_rademacher",
+      "task_key": "AC-P2|positive|beta1=0.2|block_wild_bootstrap_studentized_rademacher"
+    },
+    {
+      "beta1_true": 0.2,
+      "dgp_id": "AC-P2",
+      "kind": "positive",
+      "method_name": "dependent_wild_bootstrap_studentized_mammen",
+      "task_key": "AC-P2|positive|beta1=0.2|dependent_wild_bootstrap_studentized_mammen"
+    },
+    {
+      "beta1_true": 0.2,
+      "dgp_id": "AC-P2",
+      "kind": "positive",
+      "method_name": "dependent_wild_bootstrap_studentized_rademacher",
+      "task_key": "AC-P2|positive|beta1=0.2|dependent_wild_bootstrap_studentized_rademacher"
+    },
+    {
+      "beta1_true": 0.2,
+      "dgp_id": "AC-P2",
+      "kind": "positive",
+      "method_name": "hac_prewhiten",
+      "task_key": "AC-P2|positive|beta1=0.2|hac_prewhiten"
+    },
+    {
+      "beta1_true": 0.2,
+      "dgp_id": "AC-P2",
+      "kind": "positive",
+      "method_name": "subsampling_studentized",
+      "task_key": "AC-P2|positive|beta1=0.2|subsampling_studentized"
+    },
+    {
+      "beta1_true": 0.4,
+      "dgp_id": "AC-P2",
+      "kind": "positive",
+      "method_name": "block_wild_bootstrap_studentized_mammen",
+      "task_key": "AC-P2|positive|beta1=0.4|block_wild_bootstrap_studentized_mammen"
+    },
+    {
+      "beta1_true": 0.4,
+      "dgp_id": "AC-P2",
+      "kind": "positive",
+      "method_name": "block_wild_bootstrap_studentized_rademacher",
+      "task_key": "AC-P2|positive|beta1=0.4|block_wild_bootstrap_studentized_rademacher"
+    },
+    {
+      "beta1_true": 0.4,
+      "dgp_id": "AC-P2",
+      "kind": "positive",
+      "method_name": "dependent_wild_bootstrap_studentized_mammen",
+      "task_key": "AC-P2|positive|beta1=0.4|dependent_wild_bootstrap_studentized_mammen"
+    },
+    {
+      "beta1_true": 0.4,
+      "dgp_id": "AC-P2",
+      "kind": "positive",
+      "method_name": "dependent_wild_bootstrap_studentized_rademacher",
+      "task_key": "AC-P2|positive|beta1=0.4|dependent_wild_bootstrap_studentized_rademacher"
+    },
+    {
+      "beta1_true": 0.4,
+      "dgp_id": "AC-P2",
+      "kind": "positive",
+      "method_name": "hac_prewhiten",
+      "task_key": "AC-P2|positive|beta1=0.4|hac_prewhiten"
+    },
+    {
+      "beta1_true": 0.4,
+      "dgp_id": "AC-P2",
+      "kind": "positive",
+      "method_name": "subsampling_studentized",
+      "task_key": "AC-P2|positive|beta1=0.4|subsampling_studentized"
+    },
+    {
+      "beta1_true": 0.2,
+      "dgp_id": "AC-P3",
+      "kind": "positive",
+      "method_name": "block_wild_bootstrap_studentized_mammen",
+      "task_key": "AC-P3|positive|beta1=0.2|block_wild_bootstrap_studentized_mammen"
+    },
+    {
+      "beta1_true": 0.2,
+      "dgp_id": "AC-P3",
+      "kind": "positive",
+      "method_name": "block_wild_bootstrap_studentized_rademacher",
+      "task_key": "AC-P3|positive|beta1=0.2|block_wild_bootstrap_studentized_rademacher"
+    },
+    {
+      "beta1_true": 0.2,
+      "dgp_id": "AC-P3",
+      "kind": "positive",
+      "method_name": "dependent_wild_bootstrap_studentized_mammen",
+      "task_key": "AC-P3|positive|beta1=0.2|dependent_wild_bootstrap_studentized_mammen"
+    },
+    {
+      "beta1_true": 0.2,
+      "dgp_id": "AC-P3",
+      "kind": "positive",
+      "method_name": "dependent_wild_bootstrap_studentized_rademacher",
+      "task_key": "AC-P3|positive|beta1=0.2|dependent_wild_bootstrap_studentized_rademacher"
+    },
+    {
+      "beta1_true": 0.2,
+      "dgp_id": "AC-P3",
+      "kind": "positive",
+      "method_name": "hac_prewhiten",
+      "task_key": "AC-P3|positive|beta1=0.2|hac_prewhiten"
+    },
+    {
+      "beta1_true": 0.2,
+      "dgp_id": "AC-P3",
+      "kind": "positive",
+      "method_name": "subsampling_studentized",
+      "task_key": "AC-P3|positive|beta1=0.2|subsampling_studentized"
+    },
+    {
+      "beta1_true": 0.4,
+      "dgp_id": "AC-P3",
+      "kind": "positive",
+      "method_name": "block_wild_bootstrap_studentized_mammen",
+      "task_key": "AC-P3|positive|beta1=0.4|block_wild_bootstrap_studentized_mammen"
+    },
+    {
+      "beta1_true": 0.4,
+      "dgp_id": "AC-P3",
+      "kind": "positive",
+      "method_name": "block_wild_bootstrap_studentized_rademacher",
+      "task_key": "AC-P3|positive|beta1=0.4|block_wild_bootstrap_studentized_rademacher"
+    },
+    {
+      "beta1_true": 0.4,
+      "dgp_id": "AC-P3",
+      "kind": "positive",
+      "method_name": "dependent_wild_bootstrap_studentized_mammen",
+      "task_key": "AC-P3|positive|beta1=0.4|dependent_wild_bootstrap_studentized_mammen"
+    },
+    {
+      "beta1_true": 0.4,
+      "dgp_id": "AC-P3",
+      "kind": "positive",
+      "method_name": "dependent_wild_bootstrap_studentized_rademacher",
+      "task_key": "AC-P3|positive|beta1=0.4|dependent_wild_bootstrap_studentized_rademacher"
+    },
+    {
+      "beta1_true": 0.4,
+      "dgp_id": "AC-P3",
+      "kind": "positive",
+      "method_name": "hac_prewhiten",
+      "task_key": "AC-P3|positive|beta1=0.4|hac_prewhiten"
+    },
+    {
+      "beta1_true": 0.4,
+      "dgp_id": "AC-P3",
+      "kind": "positive",
+      "method_name": "subsampling_studentized",
+      "task_key": "AC-P3|positive|beta1=0.4|subsampling_studentized"
+    },
+    {
+      "beta1_true": 0.2,
+      "dgp_id": "AC-P4",
+      "kind": "positive",
+      "method_name": "block_wild_bootstrap_studentized_mammen",
+      "task_key": "AC-P4|positive|beta1=0.2|block_wild_bootstrap_studentized_mammen"
+    },
+    {
+      "beta1_true": 0.2,
+      "dgp_id": "AC-P4",
+      "kind": "positive",
+      "method_name": "block_wild_bootstrap_studentized_rademacher",
+      "task_key": "AC-P4|positive|beta1=0.2|block_wild_bootstrap_studentized_rademacher"
+    },
+    {
+      "beta1_true": 0.2,
+      "dgp_id": "AC-P4",
+      "kind": "positive",
+      "method_name": "dependent_wild_bootstrap_studentized_mammen",
+      "task_key": "AC-P4|positive|beta1=0.2|dependent_wild_bootstrap_studentized_mammen"
+    },
+    {
+      "beta1_true": 0.2,
+      "dgp_id": "AC-P4",
+      "kind": "positive",
+      "method_name": "dependent_wild_bootstrap_studentized_rademacher",
+      "task_key": "AC-P4|positive|beta1=0.2|dependent_wild_bootstrap_studentized_rademacher"
+    },
+    {
+      "beta1_true": 0.2,
+      "dgp_id": "AC-P4",
+      "kind": "positive",
+      "method_name": "hac_andrews",
+      "task_key": "AC-P4|positive|beta1=0.2|hac_andrews"
+    },
+    {
+      "beta1_true": 0.2,
+      "dgp_id": "AC-P4",
+      "kind": "positive",
+      "method_name": "hac_fixed_lag",
+      "task_key": "AC-P4|positive|beta1=0.2|hac_fixed_lag"
+    },
+    {
+      "beta1_true": 0.2,
+      "dgp_id": "AC-P4",
+      "kind": "positive",
+      "method_name": "subsampling_studentized",
+      "task_key": "AC-P4|positive|beta1=0.2|subsampling_studentized"
+    },
+    {
+      "beta1_true": 0.2,
+      "dgp_id": "AC-P4",
+      "kind": "positive",
+      "method_name": "wild_bootstrap_studentized_mammen",
+      "task_key": "AC-P4|positive|beta1=0.2|wild_bootstrap_studentized_mammen"
+    },
+    {
+      "beta1_true": 0.2,
+      "dgp_id": "AC-P4",
+      "kind": "positive",
+      "method_name": "wild_bootstrap_studentized_rademacher",
+      "task_key": "AC-P4|positive|beta1=0.2|wild_bootstrap_studentized_rademacher"
+    },
+    {
+      "beta1_true": 0.4,
+      "dgp_id": "AC-P4",
+      "kind": "positive",
+      "method_name": "block_wild_bootstrap_studentized_mammen",
+      "task_key": "AC-P4|positive|beta1=0.4|block_wild_bootstrap_studentized_mammen"
+    },
+    {
+      "beta1_true": 0.4,
+      "dgp_id": "AC-P4",
+      "kind": "positive",
+      "method_name": "block_wild_bootstrap_studentized_rademacher",
+      "task_key": "AC-P4|positive|beta1=0.4|block_wild_bootstrap_studentized_rademacher"
+    },
+    {
+      "beta1_true": 0.4,
+      "dgp_id": "AC-P4",
+      "kind": "positive",
+      "method_name": "dependent_wild_bootstrap_studentized_mammen",
+      "task_key": "AC-P4|positive|beta1=0.4|dependent_wild_bootstrap_studentized_mammen"
+    },
+    {
+      "beta1_true": 0.4,
+      "dgp_id": "AC-P4",
+      "kind": "positive",
+      "method_name": "dependent_wild_bootstrap_studentized_rademacher",
+      "task_key": "AC-P4|positive|beta1=0.4|dependent_wild_bootstrap_studentized_rademacher"
+    },
+    {
+      "beta1_true": 0.4,
+      "dgp_id": "AC-P4",
+      "kind": "positive",
+      "method_name": "hac_andrews",
+      "task_key": "AC-P4|positive|beta1=0.4|hac_andrews"
+    },
+    {
+      "beta1_true": 0.4,
+      "dgp_id": "AC-P4",
+      "kind": "positive",
+      "method_name": "hac_fixed_lag",
+      "task_key": "AC-P4|positive|beta1=0.4|hac_fixed_lag"
+    },
+    {
+      "beta1_true": 0.4,
+      "dgp_id": "AC-P4",
+      "kind": "positive",
+      "method_name": "subsampling_studentized",
+      "task_key": "AC-P4|positive|beta1=0.4|subsampling_studentized"
+    },
+    {
+      "beta1_true": 0.4,
+      "dgp_id": "AC-P4",
+      "kind": "positive",
+      "method_name": "wild_bootstrap_studentized_mammen",
+      "task_key": "AC-P4|positive|beta1=0.4|wild_bootstrap_studentized_mammen"
+    },
+    {
+      "beta1_true": 0.4,
+      "dgp_id": "AC-P4",
+      "kind": "positive",
+      "method_name": "wild_bootstrap_studentized_rademacher",
+      "task_key": "AC-P4|positive|beta1=0.4|wild_bootstrap_studentized_rademacher"
+    },
+    {
+      "beta1_true": 0.2,
+      "dgp_id": "AC-P5",
+      "kind": "positive",
+      "method_name": "block_wild_bootstrap_studentized_mammen",
+      "task_key": "AC-P5|positive|beta1=0.2|block_wild_bootstrap_studentized_mammen"
+    },
+    {
+      "beta1_true": 0.2,
+      "dgp_id": "AC-P5",
+      "kind": "positive",
+      "method_name": "block_wild_bootstrap_studentized_rademacher",
+      "task_key": "AC-P5|positive|beta1=0.2|block_wild_bootstrap_studentized_rademacher"
+    },
+    {
+      "beta1_true": 0.2,
+      "dgp_id": "AC-P5",
+      "kind": "positive",
+      "method_name": "dependent_wild_bootstrap_studentized_mammen",
+      "task_key": "AC-P5|positive|beta1=0.2|dependent_wild_bootstrap_studentized_mammen"
+    },
+    {
+      "beta1_true": 0.2,
+      "dgp_id": "AC-P5",
+      "kind": "positive",
+      "method_name": "dependent_wild_bootstrap_studentized_rademacher",
+      "task_key": "AC-P5|positive|beta1=0.2|dependent_wild_bootstrap_studentized_rademacher"
+    },
+    {
+      "beta1_true": 0.2,
+      "dgp_id": "AC-P5",
+      "kind": "positive",
+      "method_name": "hac_andrews",
+      "task_key": "AC-P5|positive|beta1=0.2|hac_andrews"
+    },
+    {
+      "beta1_true": 0.2,
+      "dgp_id": "AC-P5",
+      "kind": "positive",
+      "method_name": "hac_fixed_lag",
+      "task_key": "AC-P5|positive|beta1=0.2|hac_fixed_lag"
+    },
+    {
+      "beta1_true": 0.2,
+      "dgp_id": "AC-P5",
+      "kind": "positive",
+      "method_name": "subsampling_studentized",
+      "task_key": "AC-P5|positive|beta1=0.2|subsampling_studentized"
+    },
+    {
+      "beta1_true": 0.2,
+      "dgp_id": "AC-P5",
+      "kind": "positive",
+      "method_name": "wild_bootstrap_studentized_mammen",
+      "task_key": "AC-P5|positive|beta1=0.2|wild_bootstrap_studentized_mammen"
+    },
+    {
+      "beta1_true": 0.2,
+      "dgp_id": "AC-P5",
+      "kind": "positive",
+      "method_name": "wild_bootstrap_studentized_rademacher",
+      "task_key": "AC-P5|positive|beta1=0.2|wild_bootstrap_studentized_rademacher"
+    },
+    {
+      "beta1_true": 0.4,
+      "dgp_id": "AC-P5",
+      "kind": "positive",
+      "method_name": "block_wild_bootstrap_studentized_mammen",
+      "task_key": "AC-P5|positive|beta1=0.4|block_wild_bootstrap_studentized_mammen"
+    },
+    {
+      "beta1_true": 0.4,
+      "dgp_id": "AC-P5",
+      "kind": "positive",
+      "method_name": "block_wild_bootstrap_studentized_rademacher",
+      "task_key": "AC-P5|positive|beta1=0.4|block_wild_bootstrap_studentized_rademacher"
+    },
+    {
+      "beta1_true": 0.4,
+      "dgp_id": "AC-P5",
+      "kind": "positive",
+      "method_name": "dependent_wild_bootstrap_studentized_mammen",
+      "task_key": "AC-P5|positive|beta1=0.4|dependent_wild_bootstrap_studentized_mammen"
+    },
+    {
+      "beta1_true": 0.4,
+      "dgp_id": "AC-P5",
+      "kind": "positive",
+      "method_name": "dependent_wild_bootstrap_studentized_rademacher",
+      "task_key": "AC-P5|positive|beta1=0.4|dependent_wild_bootstrap_studentized_rademacher"
+    },
+    {
+      "beta1_true": 0.4,
+      "dgp_id": "AC-P5",
+      "kind": "positive",
+      "method_name": "hac_andrews",
+      "task_key": "AC-P5|positive|beta1=0.4|hac_andrews"
+    },
+    {
+      "beta1_true": 0.4,
+      "dgp_id": "AC-P5",
+      "kind": "positive",
+      "method_name": "hac_fixed_lag",
+      "task_key": "AC-P5|positive|beta1=0.4|hac_fixed_lag"
+    },
+    {
+      "beta1_true": 0.4,
+      "dgp_id": "AC-P5",
+      "kind": "positive",
+      "method_name": "subsampling_studentized",
+      "task_key": "AC-P5|positive|beta1=0.4|subsampling_studentized"
+    },
+    {
+      "beta1_true": 0.4,
+      "dgp_id": "AC-P5",
+      "kind": "positive",
+      "method_name": "wild_bootstrap_studentized_mammen",
+      "task_key": "AC-P5|positive|beta1=0.4|wild_bootstrap_studentized_mammen"
+    },
+    {
+      "beta1_true": 0.4,
+      "dgp_id": "AC-P5",
+      "kind": "positive",
+      "method_name": "wild_bootstrap_studentized_rademacher",
+      "task_key": "AC-P5|positive|beta1=0.4|wild_bootstrap_studentized_rademacher"
+    },
+    {
+      "beta1_true": 0.2,
+      "dgp_id": "AC-P6",
+      "kind": "positive",
+      "method_name": "block_wild_bootstrap_studentized_mammen",
+      "task_key": "AC-P6|positive|beta1=0.2|block_wild_bootstrap_studentized_mammen"
+    },
+    {
+      "beta1_true": 0.2,
+      "dgp_id": "AC-P6",
+      "kind": "positive",
+      "method_name": "block_wild_bootstrap_studentized_rademacher",
+      "task_key": "AC-P6|positive|beta1=0.2|block_wild_bootstrap_studentized_rademacher"
+    },
+    {
+      "beta1_true": 0.2,
+      "dgp_id": "AC-P6",
+      "kind": "positive",
+      "method_name": "dependent_wild_bootstrap_studentized_mammen",
+      "task_key": "AC-P6|positive|beta1=0.2|dependent_wild_bootstrap_studentized_mammen"
+    },
+    {
+      "beta1_true": 0.2,
+      "dgp_id": "AC-P6",
+      "kind": "positive",
+      "method_name": "dependent_wild_bootstrap_studentized_rademacher",
+      "task_key": "AC-P6|positive|beta1=0.2|dependent_wild_bootstrap_studentized_rademacher"
+    },
+    {
+      "beta1_true": 0.2,
+      "dgp_id": "AC-P6",
+      "kind": "positive",
+      "method_name": "hac_andrews",
+      "task_key": "AC-P6|positive|beta1=0.2|hac_andrews"
+    },
+    {
+      "beta1_true": 0.2,
+      "dgp_id": "AC-P6",
+      "kind": "positive",
+      "method_name": "hac_fixed_lag",
+      "task_key": "AC-P6|positive|beta1=0.2|hac_fixed_lag"
+    },
+    {
+      "beta1_true": 0.2,
+      "dgp_id": "AC-P6",
+      "kind": "positive",
+      "method_name": "subsampling_studentized",
+      "task_key": "AC-P6|positive|beta1=0.2|subsampling_studentized"
+    },
+    {
+      "beta1_true": 0.2,
+      "dgp_id": "AC-P6",
+      "kind": "positive",
+      "method_name": "wild_bootstrap_studentized_mammen",
+      "task_key": "AC-P6|positive|beta1=0.2|wild_bootstrap_studentized_mammen"
+    },
+    {
+      "beta1_true": 0.2,
+      "dgp_id": "AC-P6",
+      "kind": "positive",
+      "method_name": "wild_bootstrap_studentized_rademacher",
+      "task_key": "AC-P6|positive|beta1=0.2|wild_bootstrap_studentized_rademacher"
+    },
+    {
+      "beta1_true": 0.4,
+      "dgp_id": "AC-P6",
+      "kind": "positive",
+      "method_name": "block_wild_bootstrap_studentized_mammen",
+      "task_key": "AC-P6|positive|beta1=0.4|block_wild_bootstrap_studentized_mammen"
+    },
+    {
+      "beta1_true": 0.4,
+      "dgp_id": "AC-P6",
+      "kind": "positive",
+      "method_name": "block_wild_bootstrap_studentized_rademacher",
+      "task_key": "AC-P6|positive|beta1=0.4|block_wild_bootstrap_studentized_rademacher"
+    },
+    {
+      "beta1_true": 0.4,
+      "dgp_id": "AC-P6",
+      "kind": "positive",
+      "method_name": "dependent_wild_bootstrap_studentized_mammen",
+      "task_key": "AC-P6|positive|beta1=0.4|dependent_wild_bootstrap_studentized_mammen"
+    },
+    {
+      "beta1_true": 0.4,
+      "dgp_id": "AC-P6",
+      "kind": "positive",
+      "method_name": "dependent_wild_bootstrap_studentized_rademacher",
+      "task_key": "AC-P6|positive|beta1=0.4|dependent_wild_bootstrap_studentized_rademacher"
+    },
+    {
+      "beta1_true": 0.4,
+      "dgp_id": "AC-P6",
+      "kind": "positive",
+      "method_name": "hac_andrews",
+      "task_key": "AC-P6|positive|beta1=0.4|hac_andrews"
+    },
+    {
+      "beta1_true": 0.4,
+      "dgp_id": "AC-P6",
+      "kind": "positive",
+      "method_name": "hac_fixed_lag",
+      "task_key": "AC-P6|positive|beta1=0.4|hac_fixed_lag"
+    },
+    {
+      "beta1_true": 0.4,
+      "dgp_id": "AC-P6",
+      "kind": "positive",
+      "method_name": "subsampling_studentized",
+      "task_key": "AC-P6|positive|beta1=0.4|subsampling_studentized"
+    },
+    {
+      "beta1_true": 0.4,
+      "dgp_id": "AC-P6",
+      "kind": "positive",
+      "method_name": "wild_bootstrap_studentized_mammen",
+      "task_key": "AC-P6|positive|beta1=0.4|wild_bootstrap_studentized_mammen"
+    },
+    {
+      "beta1_true": 0.4,
+      "dgp_id": "AC-P6",
+      "kind": "positive",
+      "method_name": "wild_bootstrap_studentized_rademacher",
+      "task_key": "AC-P6|positive|beta1=0.4|wild_bootstrap_studentized_rademacher"
+    },
+    {
+      "beta1_true": 0.2,
+      "dgp_id": "AC-P7",
+      "kind": "positive",
+      "method_name": "block_wild_bootstrap_studentized_mammen",
+      "task_key": "AC-P7|positive|beta1=0.2|block_wild_bootstrap_studentized_mammen"
+    },
+    {
+      "beta1_true": 0.2,
+      "dgp_id": "AC-P7",
+      "kind": "positive",
+      "method_name": "block_wild_bootstrap_studentized_rademacher",
+      "task_key": "AC-P7|positive|beta1=0.2|block_wild_bootstrap_studentized_rademacher"
+    },
+    {
+      "beta1_true": 0.2,
+      "dgp_id": "AC-P7",
+      "kind": "positive",
+      "method_name": "dependent_wild_bootstrap_studentized_mammen",
+      "task_key": "AC-P7|positive|beta1=0.2|dependent_wild_bootstrap_studentized_mammen"
+    },
+    {
+      "beta1_true": 0.2,
+      "dgp_id": "AC-P7",
+      "kind": "positive",
+      "method_name": "dependent_wild_bootstrap_studentized_rademacher",
+      "task_key": "AC-P7|positive|beta1=0.2|dependent_wild_bootstrap_studentized_rademacher"
+    },
+    {
+      "beta1_true": 0.2,
+      "dgp_id": "AC-P7",
+      "kind": "positive",
+      "method_name": "hac_andrews",
+      "task_key": "AC-P7|positive|beta1=0.2|hac_andrews"
+    },
+    {
+      "beta1_true": 0.2,
+      "dgp_id": "AC-P7",
+      "kind": "positive",
+      "method_name": "hac_fixed_lag",
+      "task_key": "AC-P7|positive|beta1=0.2|hac_fixed_lag"
+    },
+    {
+      "beta1_true": 0.2,
+      "dgp_id": "AC-P7",
+      "kind": "positive",
+      "method_name": "subsampling_studentized",
+      "task_key": "AC-P7|positive|beta1=0.2|subsampling_studentized"
+    },
+    {
+      "beta1_true": 0.2,
+      "dgp_id": "AC-P7",
+      "kind": "positive",
+      "method_name": "wild_bootstrap_studentized_mammen",
+      "task_key": "AC-P7|positive|beta1=0.2|wild_bootstrap_studentized_mammen"
+    },
+    {
+      "beta1_true": 0.2,
+      "dgp_id": "AC-P7",
+      "kind": "positive",
+      "method_name": "wild_bootstrap_studentized_rademacher",
+      "task_key": "AC-P7|positive|beta1=0.2|wild_bootstrap_studentized_rademacher"
+    },
+    {
+      "beta1_true": 0.4,
+      "dgp_id": "AC-P7",
+      "kind": "positive",
+      "method_name": "block_wild_bootstrap_studentized_mammen",
+      "task_key": "AC-P7|positive|beta1=0.4|block_wild_bootstrap_studentized_mammen"
+    },
+    {
+      "beta1_true": 0.4,
+      "dgp_id": "AC-P7",
+      "kind": "positive",
+      "method_name": "block_wild_bootstrap_studentized_rademacher",
+      "task_key": "AC-P7|positive|beta1=0.4|block_wild_bootstrap_studentized_rademacher"
+    },
+    {
+      "beta1_true": 0.4,
+      "dgp_id": "AC-P7",
+      "kind": "positive",
+      "method_name": "dependent_wild_bootstrap_studentized_mammen",
+      "task_key": "AC-P7|positive|beta1=0.4|dependent_wild_bootstrap_studentized_mammen"
+    },
+    {
+      "beta1_true": 0.4,
+      "dgp_id": "AC-P7",
+      "kind": "positive",
+      "method_name": "dependent_wild_bootstrap_studentized_rademacher",
+      "task_key": "AC-P7|positive|beta1=0.4|dependent_wild_bootstrap_studentized_rademacher"
+    },
+    {
+      "beta1_true": 0.4,
+      "dgp_id": "AC-P7",
+      "kind": "positive",
+      "method_name": "hac_andrews",
+      "task_key": "AC-P7|positive|beta1=0.4|hac_andrews"
+    },
+    {
+      "beta1_true": 0.4,
+      "dgp_id": "AC-P7",
+      "kind": "positive",
+      "method_name": "hac_fixed_lag",
+      "task_key": "AC-P7|positive|beta1=0.4|hac_fixed_lag"
+    },
+    {
+      "beta1_true": 0.4,
+      "dgp_id": "AC-P7",
+      "kind": "positive",
+      "method_name": "subsampling_studentized",
+      "task_key": "AC-P7|positive|beta1=0.4|subsampling_studentized"
+    },
+    {
+      "beta1_true": 0.4,
+      "dgp_id": "AC-P7",
+      "kind": "positive",
+      "method_name": "wild_bootstrap_studentized_mammen",
+      "task_key": "AC-P7|positive|beta1=0.4|wild_bootstrap_studentized_mammen"
+    },
+    {
+      "beta1_true": 0.4,
+      "dgp_id": "AC-P7",
+      "kind": "positive",
+      "method_name": "wild_bootstrap_studentized_rademacher",
+      "task_key": "AC-P7|positive|beta1=0.4|wild_bootstrap_studentized_rademacher"
+    },
+    {
+      "beta1_true": 0.2,
+      "dgp_id": "AC-P8",
+      "kind": "positive",
+      "method_name": "block_wild_bootstrap_studentized_mammen",
+      "task_key": "AC-P8|positive|beta1=0.2|block_wild_bootstrap_studentized_mammen"
+    },
+    {
+      "beta1_true": 0.2,
+      "dgp_id": "AC-P8",
+      "kind": "positive",
+      "method_name": "block_wild_bootstrap_studentized_rademacher",
+      "task_key": "AC-P8|positive|beta1=0.2|block_wild_bootstrap_studentized_rademacher"
+    },
+    {
+      "beta1_true": 0.2,
+      "dgp_id": "AC-P8",
+      "kind": "positive",
+      "method_name": "dependent_wild_bootstrap_studentized_mammen",
+      "task_key": "AC-P8|positive|beta1=0.2|dependent_wild_bootstrap_studentized_mammen"
+    },
+    {
+      "beta1_true": 0.2,
+      "dgp_id": "AC-P8",
+      "kind": "positive",
+      "method_name": "dependent_wild_bootstrap_studentized_rademacher",
+      "task_key": "AC-P8|positive|beta1=0.2|dependent_wild_bootstrap_studentized_rademacher"
+    },
+    {
+      "beta1_true": 0.2,
+      "dgp_id": "AC-P8",
+      "kind": "positive",
+      "method_name": "hac_prewhiten",
+      "task_key": "AC-P8|positive|beta1=0.2|hac_prewhiten"
+    },
+    {
+      "beta1_true": 0.2,
+      "dgp_id": "AC-P8",
+      "kind": "positive",
+      "method_name": "subsampling_studentized",
+      "task_key": "AC-P8|positive|beta1=0.2|subsampling_studentized"
+    },
+    {
+      "beta1_true": 0.4,
+      "dgp_id": "AC-P8",
+      "kind": "positive",
+      "method_name": "block_wild_bootstrap_studentized_mammen",
+      "task_key": "AC-P8|positive|beta1=0.4|block_wild_bootstrap_studentized_mammen"
+    },
+    {
+      "beta1_true": 0.4,
+      "dgp_id": "AC-P8",
+      "kind": "positive",
+      "method_name": "block_wild_bootstrap_studentized_rademacher",
+      "task_key": "AC-P8|positive|beta1=0.4|block_wild_bootstrap_studentized_rademacher"
+    },
+    {
+      "beta1_true": 0.4,
+      "dgp_id": "AC-P8",
+      "kind": "positive",
+      "method_name": "dependent_wild_bootstrap_studentized_mammen",
+      "task_key": "AC-P8|positive|beta1=0.4|dependent_wild_bootstrap_studentized_mammen"
+    },
+    {
+      "beta1_true": 0.4,
+      "dgp_id": "AC-P8",
+      "kind": "positive",
+      "method_name": "dependent_wild_bootstrap_studentized_rademacher",
+      "task_key": "AC-P8|positive|beta1=0.4|dependent_wild_bootstrap_studentized_rademacher"
+    },
+    {
+      "beta1_true": 0.4,
+      "dgp_id": "AC-P8",
+      "kind": "positive",
+      "method_name": "hac_prewhiten",
+      "task_key": "AC-P8|positive|beta1=0.4|hac_prewhiten"
+    },
+    {
+      "beta1_true": 0.4,
+      "dgp_id": "AC-P8",
+      "kind": "positive",
+      "method_name": "subsampling_studentized",
+      "task_key": "AC-P8|positive|beta1=0.4|subsampling_studentized"
+    }
+  ]
+}
