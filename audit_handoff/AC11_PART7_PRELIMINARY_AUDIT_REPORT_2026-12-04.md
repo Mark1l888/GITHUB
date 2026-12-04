@@ -368,7 +368,7 @@ Evidence classes are kept separate: static source evidence, deterministic calcul
 
 75 unique IDs (N-01…N-38, P3-01…P3-19, P-1…P-10, DEFECT-016…023). Machine-readable copy: audit_artifacts/AC11_PART7_EVIDENCE_LEDGER.json. All crosswalks above are generated from this ledger.
 
-[The full 75-record ledger is represented by the detailed P3, N, P-1…P-10 and DEFECT-016…023 tables above. The previous report also lists the precise remaining evidence and closure requirements for each record.]
+The complete 75-record provisional ledger is preserved separately in `audit_handoff/AC11_PART7_PRELIMINARY_EVIDENCE_LEDGER_2026-12-04.md`. It includes all original N-01…N-38, P3-01…P3-19, P-1…P-10 and DEFECT-016…DEFECT-023 records, plus the three proposed NEW-P7 findings in a separate section. Treat it as provisional evidence requiring Part 7B reconciliation.
 
 ## 20. All remaining blockers
 
