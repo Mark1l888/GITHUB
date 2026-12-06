@@ -1,0 +1,3 @@
+# Preserve exact bytes for forensic evidence: no line-ending normalization,
+# no CRLF<->LF conversion, so GitHub raw bytes equal the local source bytes.
+* -text
