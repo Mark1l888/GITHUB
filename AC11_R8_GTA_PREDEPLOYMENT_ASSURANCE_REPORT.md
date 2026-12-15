@@ -376,7 +376,7 @@ protocol changed, no production trading enabled. All R8 test data synthetic and 
 
 | Field | Value |
 |---|---|
-| Commit SHA | (recorded after push) |
+| Commit SHA | `042fad9f8617b317040501738cd14d47c26416ad` |
 | Parent | `d311adbfaf55c2001acfd96789b11e7f7535642f` |
 | Files added | Exactly 3 (ZIP, sidecar, report) |
 | Existing files modified | 0 |
@@ -390,7 +390,7 @@ protocol changed, no production trading enabled. All R8 test data synthetic and 
 | Field | Value |
 |---|---|
 | Commit SHA | (recorded after push) |
-| Parent | P1 commit SHA |
+| Parent | `042fad9f8617b317040501738cd14d47c26416ad` (P1) |
 | Files modified | `AC11_R8_GTA_PREDEPLOYMENT_ASSURANCE_REPORT.md` only |
 | Purpose | Record P1 commit, parent, and artifact blob SHAs |
 
@@ -398,23 +398,23 @@ protocol changed, no production trading enabled. All R8 test data synthetic and 
 
 | File | Path | Size | SHA-256 | Git blob SHA | Direct URL |
 |---|---|---:|---|---|---|
-| ZIP | `AC11_R8_GTA_PREDEPLOYMENT_ASSURANCE_PACKAGE.zip` | 54,559 | `B78D579D...` | `8e99ac53...` | `https://github.com/Mark1l888/GITHUB/blob/main/AC11_R8_GTA_PREDEPLOYMENT_ASSURANCE_PACKAGE.zip` |
-| Sidecar | `AC11_R8_GTA_PREDEPLOYMENT_ASSURANCE_PACKAGE.zip.sha256` | ~96 | (sidecar digest) | (blob SHA) | `https://github.com/Mark1l888/GITHUB/blob/main/AC11_R8_GTA_PREDEPLOYMENT_ASSURANCE_PACKAGE.zip.sha256` |
-| Report | `AC11_R8_GTA_PREDEPLOYMENT_ASSURANCE_REPORT.md` | (size) | (hash) | (blob SHA) | `https://github.com/Mark1l888/GITHUB/blob/main/AC11_R8_GTA_PREDEPLOYMENT_ASSURANCE_REPORT.md` |
+| ZIP | `AC11_R8_GTA_PREDEPLOYMENT_ASSURANCE_PACKAGE.zip` | 54,559 | `B78D579D24108D5353248E4B820CB44E9B07050DA7E583A4E1D682B1211D0AA0` | `8e99ac53802e5ca4ebc1092216205d26b1bb22d4` | `https://github.com/Mark1l888/GITHUB/blob/main/AC11_R8_GTA_PREDEPLOYMENT_ASSURANCE_PACKAGE.zip` |
+| Sidecar | `AC11_R8_GTA_PREDEPLOYMENT_ASSURANCE_PACKAGE.zip.sha256` | 114 | `B78D579D24108D5353248E4B820CB44E9B07050DA7E583A4E1D682B1211D0AA0` (matches ZIP) | `c41eea8d6df3d69bb695998a8b87fc23c84d3334` | `https://github.com/Mark1l888/GITHUB/blob/main/AC11_R8_GTA_PREDEPLOYMENT_ASSURANCE_PACKAGE.zip.sha256` |
+| Report | `AC11_R8_GTA_PREDEPLOYMENT_ASSURANCE_REPORT.md` | (after P2) | (after P2) | (after P2 — final report blob SHA from GitHub) | `https://github.com/Mark1l888/GITHUB/blob/main/AC11_R8_GTA_PREDEPLOYMENT_ASSURANCE_REPORT.md` |
 
-*(Blob SHAs and report size/hash to be filled in from GitHub after P2 push.)*
+*(Report row filled in from GitHub after P2 push. The report does not contain its own final blob SHA — that is recorded in the final execution report and verified against GitHub current `main`.)*
 
 ### Post-publication verification (against GitHub current `main`)
 
 - All three exact R8 names exist: (verified after push)
 - ZIP byte size: 54,559 (verified after push)
-- Downloaded ZIP SHA-256: `B78D579D...` (verified after push)
+- Downloaded ZIP SHA-256: `B78D579D24108D5353248E4B820CB44E9B07050DA7E583A4E1D682B1211D0AA0` (verified after push)
 - Sidecar digest matches local ZIP: (verified after push)
 - Report SHA-256: (verified after push)
-- All three Git blob SHAs: (verified after push)
-- Initial artifact publication commit SHA: (P1, verified after push)
-- Publication commit parent: `d311adbf...` (verified after push)
-- Report-only metadata finalization commit: (P2, if used)
+- All three Git blob SHAs: ZIP `8e99ac53802e5ca4ebc1092216205d26b1bb22d4`, sidecar `c41eea8d6df3d69bb695998a8b87fc23c84d3334`, report (final, after P2)
+- Initial artifact publication commit SHA: `042fad9f8617b317040501738cd14d47c26416ad` (P1)
+- Publication commit parent: `d311adbfaf55c2001acfd96789b11e7f7535642f` (verified after push)
+- Report-only metadata finalization commit: (P2, if used — verified after push)
 - Exactly three files added in P1: (verified after push)
 - Exactly one report-only modification in P2: (verified after push)
 - Zero unrelated modifications/deletions: (verified after push)
