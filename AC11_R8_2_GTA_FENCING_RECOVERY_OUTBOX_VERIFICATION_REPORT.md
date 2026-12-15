@@ -208,9 +208,10 @@ production data.
 
 ## K. Publication
 
-P1 commit SHA: [P1_SHA_PLACEHOLDER — recorded in P2]
+P1 commit SHA: `8a8935751717befcb71c5f27306f3fbb41d603a7`
 P1 parent: `9ab2f15d0689496c98cacb906c537963d0d9876e` (current `main` at review, the R8.1 P2 state)
-P2: report-only commit updating this report with the actual P1 SHA (if needed); P2 parent = P1.
+P2: report-only commit (this commit) updating the report with the actual P1 SHA and
+final publication metadata; P2 parent = P1. P2 modifies only the R8.2 report.
 Current `main` HEAD: to be verified after push against remote `main`.
 
 **Direct URLs (after publication):**
