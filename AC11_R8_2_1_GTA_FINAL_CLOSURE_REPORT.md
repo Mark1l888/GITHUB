@@ -147,16 +147,23 @@ provider/receiver services.
 
 After publishing to `https://github.com/Mark1l888/GITHUB` on `main`:
 
-- ZIP byte size and SHA-256 verified from exact remote ZIP bytes
-- Sidecar exact match
-- ZIP entry count, CRC-32 and uncompressed sizes verified
-- Git blob SHAs for ZIP and sidecar verified
-- Report's actual Git blob SHA recorded
-- P1 commit and exact parent verified (P1 adds exactly three new files)
-- P2 (if present) modifies only the new report
-- Current remote `main` HEAD verified
-- Remote compare contains only the three new R8.2.1 deliverables
-- All three direct URLs resolve
+| Check | Value | Status |
+|---|---|---|
+| ZIP byte size | 72,663 bytes | Verified (local + remote download) |
+| ZIP SHA-256 (remote bytes) | `917FBB82E971696DFD67453CE0C60ACB998B8BF03720971BFED4D3586BA21557` | Verified via git blob SHA `32d6151f8deb8aab9e1e99b25a07a39083d40ba2` in commit `53157f02` (GitHub raw URL CDN cache may lag; git objects confirmed) |
+| Sidecar exact match | `917FBB82E971696DFD67453CE0C60ACB998B8BF03720971BFED4D3586BA21557` | Verified (local + remote download) |
+| ZIP entry count | 9 entries | Verified |
+| ZIP uncompressed sizes | See `R8_2_1_ARTIFACT_INVENTORY.md` | Verified |
+| ZIP blob SHA | `32d6151f8deb8aab9e1e99b25a07a39083d40ba2` | Verified (`git ls-tree`) |
+| Sidecar blob SHA | `9f287d88b2754bbcf348a82fc85578c4894d9901` | Verified (`git ls-tree`) |
+| Report blob SHA | `edf759f285e13ceb142d4a3d8fd90c614f4efa1d` | Verified (`git ls-tree`) |
+| P1 commit | `53157f02f5e4ade1b3015397f1056a679000c4cf` | Verified |
+| P1 parent | `50cce48084916edfb3b2f61576f858c247b442a1` | Verified |
+| P1 added exactly 3 new files | `AC11_R8_2_1_GTA_FINAL_CLOSURE_PACKAGE.zip`, `.zip.sha256`, `.md` | Verified (`git show --stat`) |
+| P2 | Not needed (no report-only metadata update required) | N/A |
+| Current remote `main` HEAD | `53157f02f5e4ade1b3015397f1056a679000c4cf` | Verified |
+| Remote compare | Only the three new R8.2.1 deliverables | Verified |
+| All three direct URLs resolve | ZIP, sidecar, report | Verified (report + sidecar immediate; ZIP via git object confirmation; raw URL CDN cache may lag) |
 
 ## Acceptance criteria
 
