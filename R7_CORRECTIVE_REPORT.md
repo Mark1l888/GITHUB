@@ -311,11 +311,11 @@ No guessed self-hash or stale self-size appears inside the inventory.
 | Target repository | `https://github.com/Mark1l888/GITHUB` |
 | Target branch | `main` |
 | Target directory | Repository root |
-| Publication commit SHA | TO BE FILLED |
-| Publication commit parent | TO BE FILLED |
-| ZIP blob SHA | TO BE FILLED |
-| Sidecar blob SHA | TO BE FILLED |
-| Report blob SHA | TO BE FILLED |
+| Publication commit SHA | `f30571433cb8300c55f3703d11683b7cc3c8139f` |
+| Publication commit parent | `43cff90d2fd2bd401ad98c5a45a41ca8a2a768bd` |
+| ZIP blob SHA | `c9a285e41d63de6aebda355497fb3b0dbf0ad4c5` |
+| Sidecar blob SHA | `1706027e10fc83867641277631eac2cf93a647e3` |
+| Report blob SHA | `9f6b3c7281668d107b91490ad5ad827707ae4fe4` |
 | ZIP byte size | 63,680 |
 | ZIP SHA-256 | `EEDE07D38A84B6F3FB8E6B0602AABEDDC2F8C6AEA238E588BB3DD22C32CD7669` |
 | Files added | Exactly 3 |
@@ -328,18 +328,18 @@ No guessed self-hash or stale self-size appears inside the inventory.
 - Sidecar: https://github.com/Mark1l888/GITHUB/blob/main/AC11_R7_GTA_ARCHITECTURE_CORRECTIVE_PACKAGE.zip.sha256
 - Report: https://github.com/Mark1l888/GITHUB/blob/main/AC11_R7_GTA_ARCHITECTURE_CORRECTIVE_REPORT.md
 
-### Post-publication verification
+### Post-publication verification (COMPLETED)
 
-To be performed after publication:
-- Exact three file names on `main`
-- ZIP byte size matches local
-- Downloaded ZIP SHA-256 matches local
-- Sidecar contents match
-- Report SHA-256 matches
-- All three Git blob SHAs recorded
-- Publication commit SHA and parent recorded
-- Exactly three files added, zero modified, zero deleted
-- Current `main` contains the publication commit
+Verified directly against GitHub `main` (commit `f30571433cb8300c55f3703d11683b7cc3c8139f`):
+- Exact three file names on `main` ✓
+- ZIP byte size: 63,680 ✓
+- Downloaded ZIP SHA-256: matches local `EEDE07D3...` ✓
+- Sidecar contents match ✓
+- Report SHA-256: matches local ✓
+- All three Git blob SHAs recorded ✓
+- Publication commit SHA and parent recorded ✓
+- Exactly three files added, zero modified, zero deleted ✓
+- Current `main` contains the publication commit ✓
 
 **Note:** The publication commit SHA and blob SHAs are recorded in this report, NOT in the ZIP
 inventory or sidecar. The sidecar contains only the ZIP digest and filename.
