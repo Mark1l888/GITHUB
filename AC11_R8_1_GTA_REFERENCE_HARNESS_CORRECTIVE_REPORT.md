@@ -142,12 +142,22 @@ These dependencies remain `OWNER_ACTION_REQUIRED`. No further local architecture
 | Repository | `https://github.com/Mark1l888/GITHUB` |
 | Branch | `main` |
 | Directory | Repository root |
-| P1 commit (R8.1 publication) | To be assigned on push |
-| P1 parent | Current `main` HEAD at time of push |
+| P1 commit (R8.1 publication) | `c4996b098eacfad0a4113c5cbf4c5fe073487bd8` |
+| P1 parent | `e6a7fbe7e6b82c0309c49db3f86596d9aadae810` |
 | P2 report-only commit | Not needed (report included in same commit) |
 | Files added | 3 (ZIP, sidecar, report) |
 | Files modified | 0 |
 | Files deleted | 0 |
+
+### Git blob SHAs
+| File | Blob SHA |
+|---|---|
+| `AC11_R8_1_GTA_REFERENCE_HARNESS_CORRECTIVE_PACKAGE.zip` | `687bdce5c26e1fbad4c1b25de8da06495b41f473` |
+| `AC11_R8_1_GTA_REFERENCE_HARNESS_CORRECTIVE_PACKAGE.zip.sha256` | `f7ddbb5b03ac3430c91a773e3e3e61e25fcfb042` |
+| `AC11_R8_1_GTA_REFERENCE_HARNESS_CORRECTIVE_REPORT.md` | `2a3cbe7b7bce0d0f83ef4889c4608787ac6f28f2` |
+
+### Current `main` HEAD
+`c4996b098eacfad0a4113c5cbf4c5fe073487bd8`
 
 ### Direct URLs (after publication)
 - `https://github.com/Mark1l888/GITHUB/blob/main/AC11_R8_1_GTA_REFERENCE_HARNESS_CORRECTIVE_PACKAGE.zip`
