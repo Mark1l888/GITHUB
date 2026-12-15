@@ -311,11 +311,11 @@ No guessed self-hash or stale self-size appears inside the inventory.
 | Target repository | `https://github.com/Mark1l888/GITHUB` |
 | Target branch | `main` |
 | Target directory | Repository root |
-| Publication commit SHA | `f30571433cb8300c55f3703d11683b7cc3c8139f` |
-| Publication commit parent | `43cff90d2fd2bd401ad98c5a45a41ca8a2a768bd` |
+| Publication commit SHA | `aab02fc25bcc625378df291ee497af618f551118` |
+| Publication commit parent | `f30571433cb8300c55f3703d11683b7cc3c8139f` |
 | ZIP blob SHA | `c9a285e41d63de6aebda355497fb3b0dbf0ad4c5` |
 | Sidecar blob SHA | `1706027e10fc83867641277631eac2cf93a647e3` |
-| Report blob SHA | `9f6b3c7281668d107b91490ad5ad827707ae4fe4` |
+| Report blob SHA | `7ffa358d0aa9a6951609fdfd6970af97f5bad632` |
 | ZIP byte size | 63,680 |
 | ZIP SHA-256 | `EEDE07D38A84B6F3FB8E6B0602AABEDDC2F8C6AEA238E588BB3DD22C32CD7669` |
 | Files added | Exactly 3 |
@@ -330,7 +330,7 @@ No guessed self-hash or stale self-size appears inside the inventory.
 
 ### Post-publication verification (COMPLETED)
 
-Verified directly against GitHub `main` (commit `f30571433cb8300c55f3703d11683b7cc3c8139f`):
+Verified directly against GitHub `main` (commit `aab02fc25bcc625378df291ee497af618f551118`):
 - Exact three file names on `main` ✓
 - ZIP byte size: 63,680 ✓
 - Downloaded ZIP SHA-256: matches local `EEDE07D3...` ✓
