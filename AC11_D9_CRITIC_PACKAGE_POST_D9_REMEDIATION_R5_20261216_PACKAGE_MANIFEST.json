@@ -5,7 +5,7 @@
     "audited_zip_sha256": "560b132361c475c1b1a1f4cf6609f3f2949de05a001671f1151179533b779aff",
     "r3_baseline_commit": "3c8555b780965b0cd540eaae463e97ccc1077efd"
   },
-  "file_count": 137,
+  "file_count": 141,
   "files": {
     "00_README/INDEPENDENT_D9_AUDIT_PROMPT.md": {
       "crc32": "cb006aa4",
@@ -32,10 +32,10 @@
       "size": 8054
     },
     "00_README/R5_SECURITY_CHANGE_REPORT.md": {
-      "crc32": "2b87ba66",
+      "crc32": "a4d17a9a",
       "path": "00_README/R5_SECURITY_CHANGE_REPORT.md",
-      "sha256": "e9f2a9a3432c559100840bd05554bd041c430bd458102491c6b71c8c82bb9f82",
-      "size": 11418
+      "sha256": "f8ad3ac17af591c75694088c04e6393f5981dec34d4dccc6dc1e4bf7a01333ed",
+      "size": 13158
     },
     "00_README/REMEDIATION_MATRIX.md": {
       "crc32": "f64982ae",
@@ -56,10 +56,10 @@
       "size": 5166
     },
     "00_README/TEST_REPORT.json": {
-      "crc32": "789abd9b",
+      "crc32": "7589a1ea",
       "path": "00_README/TEST_REPORT.json",
-      "sha256": "3e15f191f814c39e1fbb1bc59aa11c3af1ccc28a5edd8d675aa14fa3ced40d29",
-      "size": 6973
+      "sha256": "a8488a1d5a47d921a0c9ebabfba71dad83afa7c8de2171533bbe6aa4a5f71612",
+      "size": 7311
     },
     "00_README/TRUST_BOOTSTRAP_DESIGN.md": {
       "crc32": "8d623d10",
@@ -158,9 +158,9 @@
       "size": 26974
     },
     "01_PREREGISTRATION/AC11_RELEASE_LOCK.json": {
-      "crc32": "1a645c22",
+      "crc32": "164629b7",
       "path": "01_PREREGISTRATION/AC11_RELEASE_LOCK.json",
-      "sha256": "c2ca24d3a44239963d7355d2139e6a805b98c08c3988fb58613c49ac18785dc9",
+      "sha256": "7e67d7619cfd8d71b374553c4eaf2d8a8beb23112b6b76d61a3aed211b1c4d21",
       "size": 2881
     },
     "02_SOURCE_CODE/ac11_common.py": {
@@ -278,28 +278,28 @@
       "size": 59622
     },
     "04_GOVERNANCE/AC11_OWNER_DECISIONS_LOG.md": {
-      "crc32": "0f34ba12",
+      "crc32": "7d4c677e",
       "path": "04_GOVERNANCE/AC11_OWNER_DECISIONS_LOG.md",
-      "sha256": "db3c02bc282cd467fdda7b25ff224c97bb4836ea4e77f63fbfd3e9a494a9e59e",
-      "size": 20968
+      "sha256": "c847f2d7a2b634f71f9b862cdb26f2ffcb5370803bf21e317cee5ae1fe3ce13b",
+      "size": 21836
     },
     "04_GOVERNANCE/VALID_LOCK.json": {
-      "crc32": "0e5b1d1c",
+      "crc32": "3f10efb3",
       "path": "04_GOVERNANCE/VALID_LOCK.json",
-      "sha256": "978259ba067b4e44bd4970c7c19d362b6f4f6b8a5ac23fcce33b3525fddecced",
-      "size": 5478
+      "sha256": "d9e1fb04a50ece9def61ed9ad8e124fddad56a1aedf6b91f047ec2c4ba3449fb",
+      "size": 5534
     },
     "04_GOVERNANCE/VALID_LOCK.signature.json": {
-      "crc32": "42f4bc7d",
+      "crc32": "b37f7a28",
       "path": "04_GOVERNANCE/VALID_LOCK.signature.json",
-      "sha256": "490250b7011df0e28c4dba711847697e2d59e30acb0bf7b3585630041cbc86a5",
-      "size": 1250
+      "sha256": "f6480b8fd6ce95189df8a31d85d2f4b7aee6c3ebc014bae5d25397c63119da45",
+      "size": 1307
     },
     "04_GOVERNANCE/delegation_certificate.json": {
-      "crc32": "005ee850",
+      "crc32": "c73b0dbb",
       "path": "04_GOVERNANCE/delegation_certificate.json",
-      "sha256": "e7ce7a2ce75c9a5de090c76c95593bfcb52c688ae6aadb565407fd5f4b16e40d",
-      "size": 4394
+      "sha256": "038dbfc588ca7b6932ba282d9879fc2ffcd205c0408d5291d7f2ce8fdf9db1f1",
+      "size": 4469
     },
     "04_GOVERNANCE/exploratory_only_state_r2.json": {
       "crc32": "fca5a18f",
@@ -326,9 +326,9 @@
       "size": 2538
     },
     "04_GOVERNANCE/governance_state_signed.json": {
-      "crc32": "a7226eae",
+      "crc32": "6de1d569",
       "path": "04_GOVERNANCE/governance_state_signed.json",
-      "sha256": "18926f67d5a74b75b61a51a90aba92b66754729790767d48e8f600a51a311ffc",
+      "sha256": "3017640371edea3b5000d2b04e00dce5eba6dd44a2b35ff7b332b520d314ccae",
       "size": 3354
     },
     "04_GOVERNANCE/history/R3_SIGNED/AC11_B1_FINAL_OWNER_ROOT_DELEGATION_AND_LOCK_VERIFICATION.md": {
@@ -511,6 +511,30 @@
       "sha256": "b8a2bf52b5885bf5a70a7ce16abb69f772e178cff812b0555217b3384ab98837",
       "size": 4143
     },
+    "04_GOVERNANCE/history/R5_FIRST_ROUND/R5_PACKAGE_MANIFEST.json": {
+      "crc32": "0a9c8e13",
+      "path": "04_GOVERNANCE/history/R5_FIRST_ROUND/R5_PACKAGE_MANIFEST.json",
+      "sha256": "a0e4253b5b4d21d263b82ba26a9d39d3ca0ba298bf028ebfe8549c5a870150a6",
+      "size": 35739
+    },
+    "04_GOVERNANCE/history/R5_FIRST_ROUND/R5_PACKAGE_SHA256.txt": {
+      "crc32": "436da04c",
+      "path": "04_GOVERNANCE/history/R5_FIRST_ROUND/R5_PACKAGE_SHA256.txt",
+      "sha256": "02ec6a5f83485556bff7d4d985aadac0636d89d504680b3a3b0d187399005e7c",
+      "size": 125
+    },
+    "04_GOVERNANCE/history/R5_FIRST_ROUND/R5_SIGNING_EVIDENCE.json": {
+      "crc32": "ca4c3c1d",
+      "path": "04_GOVERNANCE/history/R5_FIRST_ROUND/R5_SIGNING_EVIDENCE.json",
+      "sha256": "9718587a52b3827dcf3a22920204ceeabe4ee853817ca36fdab25b8a6439626e",
+      "size": 5630
+    },
+    "04_GOVERNANCE/history/R5_FIRST_ROUND/SUPERSESSION_NOTE.md": {
+      "crc32": "b53121a9",
+      "path": "04_GOVERNANCE/history/R5_FIRST_ROUND/SUPERSESSION_NOTE.md",
+      "sha256": "d949686edeb25817fab8d0a6b465f839cfb62c5ddcbb795d96dbadd785675fdc",
+      "size": 1144
+    },
     "04_GOVERNANCE/owner_root_trust_anchor.json": {
       "crc32": "2a8e531a",
       "path": "04_GOVERNANCE/owner_root_trust_anchor.json",
@@ -536,10 +560,10 @@
       "size": 229649
     },
     "04_GOVERNANCE/revocation_registry.json": {
-      "crc32": "f9fb20c6",
+      "crc32": "9f12ac12",
       "path": "04_GOVERNANCE/revocation_registry.json",
-      "sha256": "f4fa1b84e8f03ea32dab04484a3f7b1fd6dc63c8ecd5e0f18a702bd215e3003f",
-      "size": 5040
+      "sha256": "8c65e5ee4ac74eb15f8116128a9dd4850d7f52c44b2f6ce7f68602f27405071e",
+      "size": 6167
     },
     "04_GOVERNANCE/stop_controls/autonomous_stop.txt": {
       "crc32": "8fc3fb02",
@@ -572,10 +596,10 @@
       "size": 912
     },
     "05_SEEDS_AND_MANIFESTS/AC11_RELEASE_CONTENTS_SHA256.json": {
-      "crc32": "e60e0041",
+      "crc32": "3c1e1260",
       "path": "05_SEEDS_AND_MANIFESTS/AC11_RELEASE_CONTENTS_SHA256.json",
-      "sha256": "e81c8d9b39863b5ea355d34200b35cda8e6f2346e51dfc9c7490dad9a7d9ff63",
-      "size": 13735
+      "sha256": "a81aa8e9e431571aa20bf3fab833f0602a12331d0592fa8b93470459b5eeb53b",
+      "size": 14268
     },
     "05_SEEDS_AND_MANIFESTS/AC11_SOURCE_MANIFEST_SHA256.json": {
       "crc32": "b1e9c683",
@@ -704,10 +728,10 @@
       "size": 7023
     },
     "06_TESTS/test_d9_attack_suite_reproduction.py": {
-      "crc32": "cf93bd07",
+      "crc32": "9af3ada5",
       "path": "06_TESTS/test_d9_attack_suite_reproduction.py",
-      "sha256": "0a0fc6934f40228acf03bbcc39bb5bbed4850aac06197451559b34b4e024d871",
-      "size": 12214
+      "sha256": "52498c40d7a1af6ef7087d75ac3df66736c0d537ab99ae85c0527b6493023184",
+      "size": 12147
     },
     "06_TESTS/test_defect_fixes.py": {
       "crc32": "fcb8cc04",
@@ -830,8 +854,8 @@
       "size": 16218
     }
   },
-  "generated": "2026-12-16T20:13:10Z",
+  "generated": "2026-12-16T20:29:27Z",
   "package": "AC11_D9_CRITIC_PACKAGE_POST_D9_REMEDIATION_R5_20261216.zip",
-  "zip_sha256": "d9cfe29bc3e8215c8c7e7c5071e0f9733e3b61b8c9ed5075c0f7b504d29abe9a",
-  "zip_size": 557436
+  "zip_sha256": "e183ffb695f4e4bf2c083ca64049787bb032db978b3d92741491725fa6f182d8",
+  "zip_size": 572745
 }
