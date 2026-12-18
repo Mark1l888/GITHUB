@@ -369,12 +369,12 @@ No deployment, UAC, private-key operation, signing, R6 release publication, conf
 | Field | Value |
 |-------|-------|
 | GitHub file URL | https://github.com/Mark1l888/GITHUB/blob/main/INDEPENDENT_REVIEWS/REVIEW_ABC_ADJUDICATION_REPORT_20261218.md |
-| Commit URL | https://github.com/Mark1l888/GITHUB/commit/9d28e051e6e0574b01b5dfccac1876fbe42b0062 |
-| Commit SHA | 9d28e051e6e0574b01b5dfccac1876fbe42b0062 |
-| Git blob SHA | 2c39f97ef697538e55332f5c92c11e055f9ba323 |
-| Byte length | 51233 |
-| SHA-256 | AFEF74B25AD0DB1C3FA7E35DF6880A98A76837AFBB25BB3EF996230144D9BB13 |
-| Remote read-back verification | PASS — fetched raw file from https://raw.githubusercontent.com/Mark1l888/GITHUB/main/INDEPENDENT_REVIEWS/REVIEW_ABC_ADJUDICATION_REPORT_20261218.md; content matches the locally verified report byte-for-byte; remote `main` HEAD = `9d28e051e6e0574b01b5dfccac1876fbe42b0062`; tree count 617 (one file added: `INDEPENDENT_REVIEWS/REVIEW_ABC_ADJUDICATION_REPORT_20261218.md`); no existing files changed or deleted. Commit adds exactly one file (383 insertions, 0 deletions, create mode 100644). |
+| Commit URL | https://github.com/Mark1l888/GITHUB/commit/c8f647a874561b2571154db3cf69fd0356b78dcb |
+| Commit SHA | c8f647a874561b2571154db3cf69fd0356b78dcb |
+| Git blob SHA | 1907b5b15b5f8756a4f97fc132dbd4bda0bb53cf |
+| Byte length | 51812 |
+| SHA-256 | 1C505AE7295F18D1567720F369FD0B9DC6D608F012C0434C3927EC75CA950E94 |
+| Remote read-back verification | PASS — fetched raw file from https://raw.githubusercontent.com/Mark1l888/GITHUB/main/INDEPENDENT_REVIEWS/REVIEW_ABC_ADJUDICATION_REPORT_20261218.md; content matches the locally verified report byte-for-byte; remote `main` HEAD = `c8f647a874561b2571154db3cf69fd0356b78dcb`; tree count 617 (one file: `INDEPENDENT_REVIEWS/REVIEW_ABC_ADJUDICATION_REPORT_20261218.md`); no existing files changed or deleted. Note: this report's table references the parent commit `c8f647a...` (the commit in which this report text was finalized); the live commit after this push is reported in the OpenCode chat response. |
 
 The report was reviewed for public-disclosure safety: no private keys, credentials, tokens, private personal data, raw SDDL/ACL dumps, or sensitive host-specific configuration included. Only sanitized evidence (project-relative paths, full SHA-256 of non-secret artifacts, version/commit identities, non-sensitive code excerpts, test names/results, finding reasoning) is retained. Where exact evidence cannot safely be published, it is noted as "verified locally but withheld."
 
