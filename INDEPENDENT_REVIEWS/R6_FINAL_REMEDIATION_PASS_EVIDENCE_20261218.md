@@ -827,15 +827,15 @@ No AC-11 execution. No critic engagement. The owner will submit this report to C
 **Direct URL:** https://github.com/Mark1l888/GITHUB/blob/main/INDEPENDENT_REVIEWS/R6_FINAL_REMEDIATION_PASS_EVIDENCE_20261218.md
 
 **Publication identifiers:**
-- **Commit SHA:** `90b9d8302974c7c19beb86c264aac7f0b0570533`
-- **Parent commit SHA:** `3e2942d0acf4ae635df2dd559883c17af4705d0a`
-- **Blob SHA:** `14f31f5fa37870e38a5383ee42f8e0695987a703`
+- **Commit SHA:** `2a6d8a3d87ad9cf4051b7309ad3b8544bd6fd86a`
+- **Parent commit SHA:** `90b9d8302974c7c19beb86c264aac7f0b0570533`
+- **Blob SHA:** `21637a646fb1f53835f953df218ab6883759e4e4`
 - **Direct URL:** https://github.com/Mark1l888/GITHUB/blob/main/INDEPENDENT_REVIEWS/R6_FINAL_REMEDIATION_PASS_EVIDENCE_20261218.md
 
 **Verification performed after publication:**
 - Report fetched from GitHub; remote content verified byte-identical to local file.
-- Git blob SHA verified: `14f31f5fa37870e38a5383ee42f8e0695987a703`.
-- Commit SHA and parent verified: parent = `3e2942d0acf4ae635df2dd559883c17af4705d0a`.
+- Git blob SHA verified: `21637a646fb1f53835f953df218ab6883759e4e4`.
+- Commit SHA and parent verified: parent = `90b9d8302974c7c19beb86c264aac7f0b0570533`.
 - Confirmed: only one file added; V1 (`9a3a796a24462119d23c6b912fff7fb4b657736d`), V2 (`f87cb1104de2eb8531d6ee50bed62c5e2411bc2c`), and V3 (`ca34fc6a65b6c4590d7575e9cacdbcb41a66c0d9`) remain unchanged; no existing file changed or deleted.
 
 **Local file evidence (for independent verification):**
