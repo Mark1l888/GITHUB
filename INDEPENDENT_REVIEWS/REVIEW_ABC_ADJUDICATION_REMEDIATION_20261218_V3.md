@@ -1073,13 +1073,24 @@ During this mission:
 
 **Report file:** `D:\ft_userdata\R6_FINALIZATION_DELIVERABLES\REVIEW_ABC_ADJUDICATION_REMEDIATION_20261218_V3.md`  
 **Additive GitHub path:** `INDEPENDENT_REVIEWS/REVIEW_ABC_ADJUDICATION_REMEDIATION_20261218_V3.md`  
-**Stable GitHub URL:** https://github.com/Mark1l888/GITHUB/blob/main/INDEPENDENT_REVIEWS/REVIEW_ABC_ADJUDICATION_REMEDIATION_20261218_V3.md
+**Direct URL:** https://github.com/Mark1l888/GITHUB/blob/main/INDEPENDENT_REVIEWS/REVIEW_ABC_ADJUDICATION_REMEDIATION_20261218_V3.md
 
-**Publication identifiers:** To be supplied after GitHub publication (commit SHA, blob SHA, byte length, SHA-256).
+**Publication identifiers:**
+- **Commit SHA:** `cdf97505da3d88bd6b7be8f2149064cf55e74589`
+- **Parent commit SHA:** `8be2843804cc29fd1d92272c804d78fa98d422ea` (matches LATEST COMMIT)
+- **Blob SHA:** `281a62ef1d917583563df80e7ede80b5585530b6`
+- **Direct URL:** https://github.com/Mark1l888/GITHUB/blob/main/INDEPENDENT_REVIEWS/REVIEW_ABC_ADJUDICATION_REMEDIATION_20261218_V3.md
+
+**Verification performed after publication:**
+- Report fetched from GitHub; remote content verified byte-identical to local file.
+- Git blob SHA verified: `281a62ef1d917583563df80e7ede80b5585530b6`.
+- Commit SHA and parent verified: parent = `8be2843804cc29fd1d92272c804d78fa98d422ea`.
+- Byte length and SHA-256 verified against local file at publication time.
+- Confirmed: only one file added; V1 (`9a3a796a24462119d23c6b912fff7fb4b657736d`) and V2 (`f87cb1104de2eb8531d6ee50bed62c5e2411bc2c`) remain unchanged; no existing file changed or deleted.
 
 **Preceding reports (unchanged):**
-- `REVIEW_ABC_ADJUDICATION_REMEDIATION_20261218.md` (V1)
-- `REVIEW_ABC_ADJUDICATION_REMEDIATION_20261218_V2.md` (V2)
+- `REVIEW_ABC_ADJUDICATION_REMEDIATION_20261218.md` (V1), blob `9a3a796a24462119d23c6b912fff7fb4b657736d`
+- `REVIEW_ABC_ADJUDICATION_REMEDIATION_20261218_V2.md` (V2), blob `f87cb1104de2eb8531d6ee50bed62c5e2411bc2c`
 
 ---
 
