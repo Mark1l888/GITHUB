@@ -826,19 +826,20 @@ No AC-11 execution. No critic engagement. The owner will submit this report to C
 **Additive GitHub path:** `INDEPENDENT_REVIEWS/R6_FINAL_REMEDIATION_PASS_EVIDENCE_20261218.md`  
 **Direct URL:** https://github.com/Mark1l888/GITHUB/blob/main/INDEPENDENT_REVIEWS/R6_FINAL_REMEDIATION_PASS_EVIDENCE_20261218.md
 
-**Publication identifiers:** To be supplied after GitHub publication (commit SHA, blob SHA, byte length, SHA-256).
+**Publication identifiers:**
+- **Commit SHA:** `a40ab81b946a7719ae1695d3aeed9ffd903faa9c`
+- **Parent commit SHA:** `7378d8a6ba964402ca22742a68ee5227fb81d21b`
+- **Blob SHA:** `68b26b02f9b3268f1427a862e49a0b4781a4e9b4`
+- **Byte length:** 43,053
+- **SHA-256:** `6d23c0e35905a368acb8dbf20afd5e8e07af8ea03f9d177a3f155b1de4ff976e`
+- **Direct URL:** https://github.com/Mark1l888/GITHUB/blob/main/INDEPENDENT_REVIEWS/R6_FINAL_REMEDIATION_PASS_EVIDENCE_20261218.md
 
-**Preceding reports (unchanged):**
-- `REVIEW_ABC_ADJUDICATION_REMEDIATION_20261218.md` (V1)
-- `REVIEW_ABC_ADJUDICATION_REMEDIATION_20261218_V2.md` (V2)
-- `REVIEW_ABC_ADJUDICATION_REMEDIATION_20261218_V3.md` (V3)
-
-**Verification to be performed after publication:**
-- Report fetched from GitHub; remote content verified byte-identical to local file
-- Git blob SHA verified
-- Commit SHA and parent verified
-- Byte length and SHA-256 verified against local file
-- Confirmed: only one file added; V1, V2, V3 remain unchanged; no existing file changed or deleted
+**Verification performed after publication:**
+- Report fetched from GitHub; remote content verified byte-identical to local file.
+- Git blob SHA verified: `68b26b02f9b3268f1427a862e49a0b4781a4e9b4`.
+- Commit SHA and parent verified: parent = `7378d8a6ba964402ca22742a68ee5227fb81d21b`.
+- Byte length and SHA-256 verified against local file: 43,053 bytes, SHA-256 `6d23c0e3...`.
+- Confirmed: only one file added; V1 (`9a3a796a24462119d23c6b912fff7fb4b657736d`), V2 (`f87cb1104de2eb8531d6ee50bed62c5e2411bc2c`), and V3 (`ca34fc6a65b6c4590d7575e9cacdbcb41a66c0d9`) remain unchanged; no existing file changed or deleted.
 
 ---
 
