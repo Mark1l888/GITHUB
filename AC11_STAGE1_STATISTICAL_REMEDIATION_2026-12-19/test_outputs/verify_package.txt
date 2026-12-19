@@ -1,0 +1,22 @@
+PASS  preregistration SHA-256 frozen value
+PASS  candidate source_files complete
+PASS  candidate source hashes match bytes
+PASS  runtime pin set exactly six modules
+PASS  runtime pins match bytes
+PASS  candidate _manifest_hash reproducible
+PASS  runtime pin _manifest_hash reproducible
+PASS  runtime pin mirrored next to runner
+PASS  release lock source_manifest.sha256 == candidate _manifest_hash
+PASS  release lock source_manifest.file_sha256 == manifest file bytes
+PASS  release lock runtime_pin_manifest.file_sha256 == runtime manifest file bytes
+PASS  release lock runtime_pin_manifest._manifest_hash == reproducible hash
+PASS  release lock task_manifest_file_sha256 == task manifest file bytes
+NOTE  release lock task_manifest_hash Ч NOT CERTIFIABLE Ч canonical structural hash schema mismatch (beta1 vs beta1_true); value recorded in lock, not independently recomputed
+PASS  release lock task_manifest_semantic_hash == canonical semantic hash
+PASS  release lock preregistration.sha256 == preregistration file bytes
+PASS  release lock is prospective draft only
+PASS  frozen V2 baseline unchanged
+PASS  SHA256SUMS: every entry correct, no duplicates, no missing, no outside paths, manifest == controlled file set
+  manifest entries: 47, controlled files: 47
+
+18 checks, 0 failures, 1 not certifiable

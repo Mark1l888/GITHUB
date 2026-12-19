@@ -1,2 +1,8 @@
-# Auto detect text files and perform LF normalization
+# Preserve the repository's existing default.
 * text=auto
+
+# V2 package: ensure checksummed text files retain exact Git-blob LF bytes.
+AC11_STAGE8_FINAL_TEST_CORRECTION_V2_2026-12-19/** text eol=lf
+
+# This pytest output is UTF-16LE and must remain byte-preserved.
+AC11_STAGE8_FINAL_TEST_CORRECTION_V2_2026-12-19/test_outputs/remediation_test_out.txt -text

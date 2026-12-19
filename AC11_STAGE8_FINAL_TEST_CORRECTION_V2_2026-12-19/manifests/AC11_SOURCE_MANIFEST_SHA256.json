@@ -1,0 +1,12 @@
+{
+  "_manifest_hash": "e3796bd8c2b6930891a688dc67360eaefeebcfc9ad881b985e43226a51d461cf",
+  "ac11_common": "4ceffe3e18571973e3f595bf0208a6fcc66723c85a130ce68613207692ba1987",
+  "ac11_inventory": "325f044fbd460e33a04882e4dcc7418cb19c5ec72a588a7186b89a1d036e015d",
+  "ac11_runner_common": "faf420d12d2b8f691378ed9e310e422b276be107f8cd029de593aa1895ddc530",
+  "dev_tasks": "0088ce796f4b4f25e054a6f2a92ee63cfa922b7aaa3405abde47ee3dd2e56a47",
+  "dgp_ac": "dd2aa58c279e5a5fb6c7f8c85f8513361a8f642c3d3b473340b47698d0644e82",
+  "run_ac11_confirmatory_serial_candidate": "fbd6dbeb01953d83a3f81f81fa47a91e733fd38b6ef1e0bc67980f83d4969905",
+  "stats_ac": "f04913420cf597217c52a53ecab2780c296d9304d3e9cdd827a0fcfb1ec1dace",
+  "stats_ac_ci": "a0976e56adbaccf81bc688afdaf37d0f05cb3ccd97fedaa86fd66baa687cb1ca",
+  "schema": "ac11-source-manifest-sha256-v1"
+}

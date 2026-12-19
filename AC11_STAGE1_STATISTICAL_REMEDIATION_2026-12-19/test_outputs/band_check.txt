@@ -1,0 +1,14 @@
+scipy: True
+nominal=0.90 band_counts=[8942,9058] P(accept|exact nominal)=0.948850
+nominal=0.95 band_counts=[9458,9542] P(accept|exact nominal)=0.948884
+nominal=0.99 band_counts=[9881,9919] P(accept|exact nominal)=0.950272
+
+F-07 idealized DeltaC = -2C/(B+1), B=2000:
+nominal=0.90 DeltaC=-0.00089955 hypothetical c=0.89910045 P(accept|c)=0.937177 P(accept|nominal)=0.948850
+nominal=0.95 DeltaC=-0.00094953 hypothetical c=0.94905047 P(accept|c)=0.923991 P(accept|nominal)=0.948884
+nominal=0.99 DeltaC=-0.00098951 hypothetical c=0.98901049 P(accept|c)=0.820617 P(accept|nominal)=0.950272
+
+MC band width in counts at each level:
+nominal=0.90 width_counts=116 halfwidth=0.005880000
+nominal=0.95 width_counts=84 halfwidth=0.004271721
+nominal=0.99 width_counts=38 halfwidth=0.001950175

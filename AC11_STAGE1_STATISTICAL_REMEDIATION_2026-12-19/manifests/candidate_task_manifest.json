@@ -1,0 +1,2516 @@
+{
+  "canonical_internal_hash": "65137700747d99aa0e78b44ffd2612384e392fd070b551afa17cafbd8bd02a6a",
+  "disposition_counts": {
+    "APPLICABLE": 188,
+    "BLOCKER_REPORTING": 23,
+    "METHOD_INAPPLICABLE": 3,
+    "REPORT_ONLY": 64
+  },
+  "schema": "ac11-stage7-task-manifest-v1",
+  "task_count": 278,
+  "task_manifest_hash": "NOT CERTIFIABLE",
+  "tasks": [
+    {
+      "beta1": "0.00",
+      "dgp_id": "AC-N1",
+      "disposition": "APPLICABLE",
+      "disposition_reason": "Acceptance-bearing: HAC/bootstrap/wild-bootstrap on size-valid DGP, beta1 in {0.0, 0.2, 0.4}",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "negative",
+      "method_name": "block_bootstrap_studentized"
+    },
+    {
+      "beta1": "0.00",
+      "dgp_id": "AC-N1",
+      "disposition": "APPLICABLE",
+      "disposition_reason": "Acceptance-bearing: HAC/bootstrap/wild-bootstrap on size-valid DGP, beta1 in {0.0, 0.2, 0.4}",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "negative",
+      "method_name": "block_wild_bootstrap_studentized_mammen"
+    },
+    {
+      "beta1": "0.00",
+      "dgp_id": "AC-N1",
+      "disposition": "APPLICABLE",
+      "disposition_reason": "Acceptance-bearing: HAC/bootstrap/wild-bootstrap on size-valid DGP, beta1 in {0.0, 0.2, 0.4}",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "negative",
+      "method_name": "block_wild_bootstrap_studentized_rademacher"
+    },
+    {
+      "beta1": "0.00",
+      "dgp_id": "AC-N1",
+      "disposition": "APPLICABLE",
+      "disposition_reason": "Acceptance-bearing: HAC/bootstrap/wild-bootstrap on size-valid DGP, beta1 in {0.0, 0.2, 0.4}",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "negative",
+      "method_name": "dependent_wild_bootstrap_studentized_mammen"
+    },
+    {
+      "beta1": "0.00",
+      "dgp_id": "AC-N1",
+      "disposition": "APPLICABLE",
+      "disposition_reason": "Acceptance-bearing: HAC/bootstrap/wild-bootstrap on size-valid DGP, beta1 in {0.0, 0.2, 0.4}",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "negative",
+      "method_name": "dependent_wild_bootstrap_studentized_rademacher"
+    },
+    {
+      "beta1": "0.00",
+      "dgp_id": "AC-N1",
+      "disposition": "APPLICABLE",
+      "disposition_reason": "Acceptance-bearing: HAC/bootstrap/wild-bootstrap on size-valid DGP, beta1 in {0.0, 0.2, 0.4}",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "negative",
+      "method_name": "hac_andrews"
+    },
+    {
+      "beta1": "0.00",
+      "dgp_id": "AC-N1",
+      "disposition": "APPLICABLE",
+      "disposition_reason": "Acceptance-bearing: HAC/bootstrap/wild-bootstrap on size-valid DGP, beta1 in {0.0, 0.2, 0.4}",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "negative",
+      "method_name": "hac_fixed_lag"
+    },
+    {
+      "beta1": "0.00",
+      "dgp_id": "AC-N1",
+      "disposition": "APPLICABLE",
+      "disposition_reason": "Acceptance-bearing: HAC/bootstrap/wild-bootstrap on size-valid DGP, beta1 in {0.0, 0.2, 0.4}",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "negative",
+      "method_name": "stationary_bootstrap_studentized"
+    },
+    {
+      "beta1": "0.00",
+      "dgp_id": "AC-N1",
+      "disposition": "BLOCKER_REPORTING",
+      "disposition_reason": "Subsampling at n=300: family cannot be met, blocker documented not forced to PASS",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "negative",
+      "method_name": "subsampling_studentized"
+    },
+    {
+      "beta1": "0.00",
+      "dgp_id": "AC-N1",
+      "disposition": "APPLICABLE",
+      "disposition_reason": "Acceptance-bearing: HAC/bootstrap/wild-bootstrap on size-valid DGP, beta1 in {0.0, 0.2, 0.4}",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "negative",
+      "method_name": "wild_bootstrap_studentized_mammen"
+    },
+    {
+      "beta1": "0.00",
+      "dgp_id": "AC-N1",
+      "disposition": "APPLICABLE",
+      "disposition_reason": "Acceptance-bearing: HAC/bootstrap/wild-bootstrap on size-valid DGP, beta1 in {0.0, 0.2, 0.4}",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "negative",
+      "method_name": "wild_bootstrap_studentized_rademacher"
+    },
+    {
+      "beta1": "0.00",
+      "dgp_id": "AC-N10",
+      "disposition": "APPLICABLE",
+      "disposition_reason": "Acceptance-bearing: HAC/bootstrap/wild-bootstrap on size-valid DGP, beta1 in {0.0, 0.2, 0.4}",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "negative",
+      "method_name": "block_wild_bootstrap_studentized_mammen"
+    },
+    {
+      "beta1": "0.00",
+      "dgp_id": "AC-N10",
+      "disposition": "APPLICABLE",
+      "disposition_reason": "Acceptance-bearing: HAC/bootstrap/wild-bootstrap on size-valid DGP, beta1 in {0.0, 0.2, 0.4}",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "negative",
+      "method_name": "block_wild_bootstrap_studentized_rademacher"
+    },
+    {
+      "beta1": "0.00",
+      "dgp_id": "AC-N10",
+      "disposition": "APPLICABLE",
+      "disposition_reason": "Acceptance-bearing: HAC/bootstrap/wild-bootstrap on size-valid DGP, beta1 in {0.0, 0.2, 0.4}",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "negative",
+      "method_name": "dependent_wild_bootstrap_studentized_mammen"
+    },
+    {
+      "beta1": "0.00",
+      "dgp_id": "AC-N10",
+      "disposition": "APPLICABLE",
+      "disposition_reason": "Acceptance-bearing: HAC/bootstrap/wild-bootstrap on size-valid DGP, beta1 in {0.0, 0.2, 0.4}",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "negative",
+      "method_name": "dependent_wild_bootstrap_studentized_rademacher"
+    },
+    {
+      "beta1": "0.00",
+      "dgp_id": "AC-N10",
+      "disposition": "APPLICABLE",
+      "disposition_reason": "Acceptance-bearing: HAC/bootstrap/wild-bootstrap on size-valid DGP, beta1 in {0.0, 0.2, 0.4}",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "negative",
+      "method_name": "hac_prewhiten"
+    },
+    {
+      "beta1": "0.00",
+      "dgp_id": "AC-N10",
+      "disposition": "BLOCKER_REPORTING",
+      "disposition_reason": "Subsampling at n=300: family cannot be met, blocker documented not forced to PASS",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "negative",
+      "method_name": "subsampling_studentized"
+    },
+    {
+      "beta1": "0.00",
+      "dgp_id": "AC-N11",
+      "disposition": "APPLICABLE",
+      "disposition_reason": "Acceptance-bearing: HAC/bootstrap/wild-bootstrap on size-valid DGP, beta1 in {0.0, 0.2, 0.4}",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "negative",
+      "method_name": "block_wild_bootstrap_studentized_mammen"
+    },
+    {
+      "beta1": "0.00",
+      "dgp_id": "AC-N11",
+      "disposition": "APPLICABLE",
+      "disposition_reason": "Acceptance-bearing: HAC/bootstrap/wild-bootstrap on size-valid DGP, beta1 in {0.0, 0.2, 0.4}",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "negative",
+      "method_name": "block_wild_bootstrap_studentized_rademacher"
+    },
+    {
+      "beta1": "0.00",
+      "dgp_id": "AC-N11",
+      "disposition": "APPLICABLE",
+      "disposition_reason": "Acceptance-bearing: HAC/bootstrap/wild-bootstrap on size-valid DGP, beta1 in {0.0, 0.2, 0.4}",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "negative",
+      "method_name": "dependent_wild_bootstrap_studentized_mammen"
+    },
+    {
+      "beta1": "0.00",
+      "dgp_id": "AC-N11",
+      "disposition": "APPLICABLE",
+      "disposition_reason": "Acceptance-bearing: HAC/bootstrap/wild-bootstrap on size-valid DGP, beta1 in {0.0, 0.2, 0.4}",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "negative",
+      "method_name": "dependent_wild_bootstrap_studentized_rademacher"
+    },
+    {
+      "beta1": "0.00",
+      "dgp_id": "AC-N11",
+      "disposition": "APPLICABLE",
+      "disposition_reason": "Acceptance-bearing: HAC/bootstrap/wild-bootstrap on size-valid DGP, beta1 in {0.0, 0.2, 0.4}",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "negative",
+      "method_name": "hac_andrews"
+    },
+    {
+      "beta1": "0.00",
+      "dgp_id": "AC-N11",
+      "disposition": "APPLICABLE",
+      "disposition_reason": "Acceptance-bearing: HAC/bootstrap/wild-bootstrap on size-valid DGP, beta1 in {0.0, 0.2, 0.4}",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "negative",
+      "method_name": "hac_fixed_lag"
+    },
+    {
+      "beta1": "0.00",
+      "dgp_id": "AC-N11",
+      "disposition": "APPLICABLE",
+      "disposition_reason": "Acceptance-bearing: HAC/bootstrap/wild-bootstrap on size-valid DGP, beta1 in {0.0, 0.2, 0.4}",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "negative",
+      "method_name": "hac_prewhiten"
+    },
+    {
+      "beta1": "0.00",
+      "dgp_id": "AC-N11",
+      "disposition": "BLOCKER_REPORTING",
+      "disposition_reason": "Subsampling at n=300: family cannot be met, blocker documented not forced to PASS",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "negative",
+      "method_name": "subsampling_studentized"
+    },
+    {
+      "beta1": "0.00",
+      "dgp_id": "AC-N2",
+      "disposition": "APPLICABLE",
+      "disposition_reason": "Acceptance-bearing: HAC/bootstrap/wild-bootstrap on size-valid DGP, beta1 in {0.0, 0.2, 0.4}",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "negative",
+      "method_name": "block_wild_bootstrap_studentized_mammen"
+    },
+    {
+      "beta1": "0.00",
+      "dgp_id": "AC-N2",
+      "disposition": "APPLICABLE",
+      "disposition_reason": "Acceptance-bearing: HAC/bootstrap/wild-bootstrap on size-valid DGP, beta1 in {0.0, 0.2, 0.4}",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "negative",
+      "method_name": "block_wild_bootstrap_studentized_rademacher"
+    },
+    {
+      "beta1": "0.00",
+      "dgp_id": "AC-N2",
+      "disposition": "APPLICABLE",
+      "disposition_reason": "Acceptance-bearing: HAC/bootstrap/wild-bootstrap on size-valid DGP, beta1 in {0.0, 0.2, 0.4}",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "negative",
+      "method_name": "dependent_wild_bootstrap_studentized_mammen"
+    },
+    {
+      "beta1": "0.00",
+      "dgp_id": "AC-N2",
+      "disposition": "APPLICABLE",
+      "disposition_reason": "Acceptance-bearing: HAC/bootstrap/wild-bootstrap on size-valid DGP, beta1 in {0.0, 0.2, 0.4}",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "negative",
+      "method_name": "dependent_wild_bootstrap_studentized_rademacher"
+    },
+    {
+      "beta1": "0.00",
+      "dgp_id": "AC-N2",
+      "disposition": "APPLICABLE",
+      "disposition_reason": "Acceptance-bearing: HAC/bootstrap/wild-bootstrap on size-valid DGP, beta1 in {0.0, 0.2, 0.4}",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "negative",
+      "method_name": "hac_prewhiten"
+    },
+    {
+      "beta1": "0.00",
+      "dgp_id": "AC-N2",
+      "disposition": "BLOCKER_REPORTING",
+      "disposition_reason": "Subsampling at n=300: family cannot be met, blocker documented not forced to PASS",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "negative",
+      "method_name": "subsampling_studentized"
+    },
+    {
+      "beta1": "0.00",
+      "dgp_id": "AC-N3",
+      "disposition": "APPLICABLE",
+      "disposition_reason": "Acceptance-bearing: HAC/bootstrap/wild-bootstrap on size-valid DGP, beta1 in {0.0, 0.2, 0.4}",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "negative",
+      "method_name": "block_wild_bootstrap_studentized_mammen"
+    },
+    {
+      "beta1": "0.00",
+      "dgp_id": "AC-N3",
+      "disposition": "APPLICABLE",
+      "disposition_reason": "Acceptance-bearing: HAC/bootstrap/wild-bootstrap on size-valid DGP, beta1 in {0.0, 0.2, 0.4}",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "negative",
+      "method_name": "block_wild_bootstrap_studentized_rademacher"
+    },
+    {
+      "beta1": "0.00",
+      "dgp_id": "AC-N3",
+      "disposition": "APPLICABLE",
+      "disposition_reason": "Acceptance-bearing: HAC/bootstrap/wild-bootstrap on size-valid DGP, beta1 in {0.0, 0.2, 0.4}",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "negative",
+      "method_name": "dependent_wild_bootstrap_studentized_mammen"
+    },
+    {
+      "beta1": "0.00",
+      "dgp_id": "AC-N3",
+      "disposition": "APPLICABLE",
+      "disposition_reason": "Acceptance-bearing: HAC/bootstrap/wild-bootstrap on size-valid DGP, beta1 in {0.0, 0.2, 0.4}",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "negative",
+      "method_name": "dependent_wild_bootstrap_studentized_rademacher"
+    },
+    {
+      "beta1": "0.00",
+      "dgp_id": "AC-N3",
+      "disposition": "APPLICABLE",
+      "disposition_reason": "Acceptance-bearing: HAC/bootstrap/wild-bootstrap on size-valid DGP, beta1 in {0.0, 0.2, 0.4}",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "negative",
+      "method_name": "hac_prewhiten"
+    },
+    {
+      "beta1": "0.00",
+      "dgp_id": "AC-N3",
+      "disposition": "BLOCKER_REPORTING",
+      "disposition_reason": "Subsampling at n=300: family cannot be met, blocker documented not forced to PASS",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "negative",
+      "method_name": "subsampling_studentized"
+    },
+    {
+      "beta1": "0.00",
+      "dgp_id": "AC-N4",
+      "disposition": "APPLICABLE",
+      "disposition_reason": "Acceptance-bearing: HAC/bootstrap/wild-bootstrap on size-valid DGP, beta1 in {0.0, 0.2, 0.4}",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "negative",
+      "method_name": "block_wild_bootstrap_studentized_mammen"
+    },
+    {
+      "beta1": "0.00",
+      "dgp_id": "AC-N4",
+      "disposition": "APPLICABLE",
+      "disposition_reason": "Acceptance-bearing: HAC/bootstrap/wild-bootstrap on size-valid DGP, beta1 in {0.0, 0.2, 0.4}",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "negative",
+      "method_name": "block_wild_bootstrap_studentized_rademacher"
+    },
+    {
+      "beta1": "0.00",
+      "dgp_id": "AC-N4",
+      "disposition": "APPLICABLE",
+      "disposition_reason": "Acceptance-bearing: HAC/bootstrap/wild-bootstrap on size-valid DGP, beta1 in {0.0, 0.2, 0.4}",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "negative",
+      "method_name": "dependent_wild_bootstrap_studentized_mammen"
+    },
+    {
+      "beta1": "0.00",
+      "dgp_id": "AC-N4",
+      "disposition": "APPLICABLE",
+      "disposition_reason": "Acceptance-bearing: HAC/bootstrap/wild-bootstrap on size-valid DGP, beta1 in {0.0, 0.2, 0.4}",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "negative",
+      "method_name": "dependent_wild_bootstrap_studentized_rademacher"
+    },
+    {
+      "beta1": "0.00",
+      "dgp_id": "AC-N4",
+      "disposition": "APPLICABLE",
+      "disposition_reason": "Acceptance-bearing: HAC/bootstrap/wild-bootstrap on size-valid DGP, beta1 in {0.0, 0.2, 0.4}",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "negative",
+      "method_name": "hac_andrews"
+    },
+    {
+      "beta1": "0.00",
+      "dgp_id": "AC-N4",
+      "disposition": "APPLICABLE",
+      "disposition_reason": "Acceptance-bearing: HAC/bootstrap/wild-bootstrap on size-valid DGP, beta1 in {0.0, 0.2, 0.4}",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "negative",
+      "method_name": "hac_fixed_lag"
+    },
+    {
+      "beta1": "0.00",
+      "dgp_id": "AC-N4",
+      "disposition": "BLOCKER_REPORTING",
+      "disposition_reason": "Subsampling at n=300: family cannot be met, blocker documented not forced to PASS",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "negative",
+      "method_name": "subsampling_studentized"
+    },
+    {
+      "beta1": "0.00",
+      "dgp_id": "AC-N4",
+      "disposition": "APPLICABLE",
+      "disposition_reason": "Acceptance-bearing: HAC/bootstrap/wild-bootstrap on size-valid DGP, beta1 in {0.0, 0.2, 0.4}",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "negative",
+      "method_name": "wild_bootstrap_studentized_mammen"
+    },
+    {
+      "beta1": "0.00",
+      "dgp_id": "AC-N4",
+      "disposition": "APPLICABLE",
+      "disposition_reason": "Acceptance-bearing: HAC/bootstrap/wild-bootstrap on size-valid DGP, beta1 in {0.0, 0.2, 0.4}",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "negative",
+      "method_name": "wild_bootstrap_studentized_rademacher"
+    },
+    {
+      "beta1": "0.00",
+      "dgp_id": "AC-N5",
+      "disposition": "APPLICABLE",
+      "disposition_reason": "Acceptance-bearing: HAC/bootstrap/wild-bootstrap on size-valid DGP, beta1 in {0.0, 0.2, 0.4}",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "negative",
+      "method_name": "block_wild_bootstrap_studentized_mammen"
+    },
+    {
+      "beta1": "0.00",
+      "dgp_id": "AC-N5",
+      "disposition": "APPLICABLE",
+      "disposition_reason": "Acceptance-bearing: HAC/bootstrap/wild-bootstrap on size-valid DGP, beta1 in {0.0, 0.2, 0.4}",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "negative",
+      "method_name": "block_wild_bootstrap_studentized_rademacher"
+    },
+    {
+      "beta1": "0.00",
+      "dgp_id": "AC-N5",
+      "disposition": "APPLICABLE",
+      "disposition_reason": "Acceptance-bearing: HAC/bootstrap/wild-bootstrap on size-valid DGP, beta1 in {0.0, 0.2, 0.4}",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "negative",
+      "method_name": "dependent_wild_bootstrap_studentized_mammen"
+    },
+    {
+      "beta1": "0.00",
+      "dgp_id": "AC-N5",
+      "disposition": "APPLICABLE",
+      "disposition_reason": "Acceptance-bearing: HAC/bootstrap/wild-bootstrap on size-valid DGP, beta1 in {0.0, 0.2, 0.4}",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "negative",
+      "method_name": "dependent_wild_bootstrap_studentized_rademacher"
+    },
+    {
+      "beta1": "0.00",
+      "dgp_id": "AC-N5",
+      "disposition": "APPLICABLE",
+      "disposition_reason": "Acceptance-bearing: HAC/bootstrap/wild-bootstrap on size-valid DGP, beta1 in {0.0, 0.2, 0.4}",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "negative",
+      "method_name": "hac_andrews"
+    },
+    {
+      "beta1": "0.00",
+      "dgp_id": "AC-N5",
+      "disposition": "APPLICABLE",
+      "disposition_reason": "Acceptance-bearing: HAC/bootstrap/wild-bootstrap on size-valid DGP, beta1 in {0.0, 0.2, 0.4}",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "negative",
+      "method_name": "hac_fixed_lag"
+    },
+    {
+      "beta1": "0.00",
+      "dgp_id": "AC-N5",
+      "disposition": "BLOCKER_REPORTING",
+      "disposition_reason": "Subsampling at n=300: family cannot be met, blocker documented not forced to PASS",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "negative",
+      "method_name": "subsampling_studentized"
+    },
+    {
+      "beta1": "0.00",
+      "dgp_id": "AC-N5",
+      "disposition": "APPLICABLE",
+      "disposition_reason": "Acceptance-bearing: HAC/bootstrap/wild-bootstrap on size-valid DGP, beta1 in {0.0, 0.2, 0.4}",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "negative",
+      "method_name": "wild_bootstrap_studentized_mammen"
+    },
+    {
+      "beta1": "0.00",
+      "dgp_id": "AC-N5",
+      "disposition": "APPLICABLE",
+      "disposition_reason": "Acceptance-bearing: HAC/bootstrap/wild-bootstrap on size-valid DGP, beta1 in {0.0, 0.2, 0.4}",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "negative",
+      "method_name": "wild_bootstrap_studentized_rademacher"
+    },
+    {
+      "beta1": "0.00",
+      "dgp_id": "AC-N6",
+      "disposition": "APPLICABLE",
+      "disposition_reason": "Acceptance-bearing: HAC/bootstrap/wild-bootstrap on size-valid DGP, beta1 in {0.0, 0.2, 0.4}",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "negative",
+      "method_name": "block_wild_bootstrap_studentized_mammen"
+    },
+    {
+      "beta1": "0.00",
+      "dgp_id": "AC-N6",
+      "disposition": "APPLICABLE",
+      "disposition_reason": "Acceptance-bearing: HAC/bootstrap/wild-bootstrap on size-valid DGP, beta1 in {0.0, 0.2, 0.4}",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "negative",
+      "method_name": "block_wild_bootstrap_studentized_rademacher"
+    },
+    {
+      "beta1": "0.00",
+      "dgp_id": "AC-N6",
+      "disposition": "APPLICABLE",
+      "disposition_reason": "Acceptance-bearing: HAC/bootstrap/wild-bootstrap on size-valid DGP, beta1 in {0.0, 0.2, 0.4}",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "negative",
+      "method_name": "dependent_wild_bootstrap_studentized_mammen"
+    },
+    {
+      "beta1": "0.00",
+      "dgp_id": "AC-N6",
+      "disposition": "APPLICABLE",
+      "disposition_reason": "Acceptance-bearing: HAC/bootstrap/wild-bootstrap on size-valid DGP, beta1 in {0.0, 0.2, 0.4}",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "negative",
+      "method_name": "dependent_wild_bootstrap_studentized_rademacher"
+    },
+    {
+      "beta1": "0.00",
+      "dgp_id": "AC-N6",
+      "disposition": "APPLICABLE",
+      "disposition_reason": "Acceptance-bearing: HAC/bootstrap/wild-bootstrap on size-valid DGP, beta1 in {0.0, 0.2, 0.4}",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "negative",
+      "method_name": "hac_prewhiten"
+    },
+    {
+      "beta1": "0.00",
+      "dgp_id": "AC-N7",
+      "disposition": "APPLICABLE",
+      "disposition_reason": "Acceptance-bearing: HAC/bootstrap/wild-bootstrap on size-valid DGP, beta1 in {0.0, 0.2, 0.4}",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "negative",
+      "method_name": "block_wild_bootstrap_studentized_mammen"
+    },
+    {
+      "beta1": "0.00",
+      "dgp_id": "AC-N7",
+      "disposition": "APPLICABLE",
+      "disposition_reason": "Acceptance-bearing: HAC/bootstrap/wild-bootstrap on size-valid DGP, beta1 in {0.0, 0.2, 0.4}",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "negative",
+      "method_name": "block_wild_bootstrap_studentized_rademacher"
+    },
+    {
+      "beta1": "0.00",
+      "dgp_id": "AC-N7",
+      "disposition": "APPLICABLE",
+      "disposition_reason": "Acceptance-bearing: HAC/bootstrap/wild-bootstrap on size-valid DGP, beta1 in {0.0, 0.2, 0.4}",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "negative",
+      "method_name": "dependent_wild_bootstrap_studentized_mammen"
+    },
+    {
+      "beta1": "0.00",
+      "dgp_id": "AC-N7",
+      "disposition": "APPLICABLE",
+      "disposition_reason": "Acceptance-bearing: HAC/bootstrap/wild-bootstrap on size-valid DGP, beta1 in {0.0, 0.2, 0.4}",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "negative",
+      "method_name": "dependent_wild_bootstrap_studentized_rademacher"
+    },
+    {
+      "beta1": "0.00",
+      "dgp_id": "AC-N7",
+      "disposition": "APPLICABLE",
+      "disposition_reason": "Acceptance-bearing: HAC/bootstrap/wild-bootstrap on size-valid DGP, beta1 in {0.0, 0.2, 0.4}",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "negative",
+      "method_name": "hac_prewhiten"
+    },
+    {
+      "beta1": "0.00",
+      "dgp_id": "AC-N7",
+      "disposition": "BLOCKER_REPORTING",
+      "disposition_reason": "Subsampling at n=300: family cannot be met, blocker documented not forced to PASS",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "negative",
+      "method_name": "subsampling_studentized"
+    },
+    {
+      "beta1": "0.00",
+      "dgp_id": "AC-N8",
+      "disposition": "APPLICABLE",
+      "disposition_reason": "Acceptance-bearing: HAC/bootstrap/wild-bootstrap on size-valid DGP, beta1 in {0.0, 0.2, 0.4}",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "negative",
+      "method_name": "block_wild_bootstrap_studentized_mammen"
+    },
+    {
+      "beta1": "0.00",
+      "dgp_id": "AC-N8",
+      "disposition": "APPLICABLE",
+      "disposition_reason": "Acceptance-bearing: HAC/bootstrap/wild-bootstrap on size-valid DGP, beta1 in {0.0, 0.2, 0.4}",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "negative",
+      "method_name": "block_wild_bootstrap_studentized_rademacher"
+    },
+    {
+      "beta1": "0.00",
+      "dgp_id": "AC-N8",
+      "disposition": "APPLICABLE",
+      "disposition_reason": "Acceptance-bearing: HAC/bootstrap/wild-bootstrap on size-valid DGP, beta1 in {0.0, 0.2, 0.4}",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "negative",
+      "method_name": "dependent_wild_bootstrap_studentized_mammen"
+    },
+    {
+      "beta1": "0.00",
+      "dgp_id": "AC-N8",
+      "disposition": "APPLICABLE",
+      "disposition_reason": "Acceptance-bearing: HAC/bootstrap/wild-bootstrap on size-valid DGP, beta1 in {0.0, 0.2, 0.4}",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "negative",
+      "method_name": "dependent_wild_bootstrap_studentized_rademacher"
+    },
+    {
+      "beta1": "0.00",
+      "dgp_id": "AC-N8",
+      "disposition": "APPLICABLE",
+      "disposition_reason": "Acceptance-bearing: HAC/bootstrap/wild-bootstrap on size-valid DGP, beta1 in {0.0, 0.2, 0.4}",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "negative",
+      "method_name": "hac_andrews"
+    },
+    {
+      "beta1": "0.00",
+      "dgp_id": "AC-N8",
+      "disposition": "APPLICABLE",
+      "disposition_reason": "Acceptance-bearing: HAC/bootstrap/wild-bootstrap on size-valid DGP, beta1 in {0.0, 0.2, 0.4}",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "negative",
+      "method_name": "hac_fixed_lag"
+    },
+    {
+      "beta1": "0.00",
+      "dgp_id": "AC-N8",
+      "disposition": "APPLICABLE",
+      "disposition_reason": "Acceptance-bearing: HAC/bootstrap/wild-bootstrap on size-valid DGP, beta1 in {0.0, 0.2, 0.4}",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "negative",
+      "method_name": "wild_bootstrap_studentized_mammen"
+    },
+    {
+      "beta1": "0.00",
+      "dgp_id": "AC-N8",
+      "disposition": "APPLICABLE",
+      "disposition_reason": "Acceptance-bearing: HAC/bootstrap/wild-bootstrap on size-valid DGP, beta1 in {0.0, 0.2, 0.4}",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "negative",
+      "method_name": "wild_bootstrap_studentized_rademacher"
+    },
+    {
+      "beta1": "0.00",
+      "dgp_id": "AC-N9",
+      "disposition": "APPLICABLE",
+      "disposition_reason": "Acceptance-bearing: HAC/bootstrap/wild-bootstrap on size-valid DGP, beta1 in {0.0, 0.2, 0.4}",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "negative",
+      "method_name": "block_wild_bootstrap_studentized_mammen"
+    },
+    {
+      "beta1": "0.00",
+      "dgp_id": "AC-N9",
+      "disposition": "APPLICABLE",
+      "disposition_reason": "Acceptance-bearing: HAC/bootstrap/wild-bootstrap on size-valid DGP, beta1 in {0.0, 0.2, 0.4}",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "negative",
+      "method_name": "block_wild_bootstrap_studentized_rademacher"
+    },
+    {
+      "beta1": "0.00",
+      "dgp_id": "AC-N9",
+      "disposition": "APPLICABLE",
+      "disposition_reason": "Acceptance-bearing: HAC/bootstrap/wild-bootstrap on size-valid DGP, beta1 in {0.0, 0.2, 0.4}",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "negative",
+      "method_name": "dependent_wild_bootstrap_studentized_mammen"
+    },
+    {
+      "beta1": "0.00",
+      "dgp_id": "AC-N9",
+      "disposition": "APPLICABLE",
+      "disposition_reason": "Acceptance-bearing: HAC/bootstrap/wild-bootstrap on size-valid DGP, beta1 in {0.0, 0.2, 0.4}",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "negative",
+      "method_name": "dependent_wild_bootstrap_studentized_rademacher"
+    },
+    {
+      "beta1": "0.00",
+      "dgp_id": "AC-N9",
+      "disposition": "APPLICABLE",
+      "disposition_reason": "Acceptance-bearing: HAC/bootstrap/wild-bootstrap on size-valid DGP, beta1 in {0.0, 0.2, 0.4}",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "negative",
+      "method_name": "hac_andrews"
+    },
+    {
+      "beta1": "0.00",
+      "dgp_id": "AC-N9",
+      "disposition": "APPLICABLE",
+      "disposition_reason": "Acceptance-bearing: HAC/bootstrap/wild-bootstrap on size-valid DGP, beta1 in {0.0, 0.2, 0.4}",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "negative",
+      "method_name": "hac_fixed_lag"
+    },
+    {
+      "beta1": "0.00",
+      "dgp_id": "AC-N9",
+      "disposition": "BLOCKER_REPORTING",
+      "disposition_reason": "Subsampling at n=300: family cannot be met, blocker documented not forced to PASS",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "negative",
+      "method_name": "subsampling_studentized"
+    },
+    {
+      "beta1": "0.00",
+      "dgp_id": "AC-N9",
+      "disposition": "APPLICABLE",
+      "disposition_reason": "Acceptance-bearing: HAC/bootstrap/wild-bootstrap on size-valid DGP, beta1 in {0.0, 0.2, 0.4}",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "negative",
+      "method_name": "wild_bootstrap_studentized_mammen"
+    },
+    {
+      "beta1": "0.00",
+      "dgp_id": "AC-N9",
+      "disposition": "APPLICABLE",
+      "disposition_reason": "Acceptance-bearing: HAC/bootstrap/wild-bootstrap on size-valid DGP, beta1 in {0.0, 0.2, 0.4}",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "negative",
+      "method_name": "wild_bootstrap_studentized_rademacher"
+    },
+    {
+      "beta1": "0.10",
+      "dgp_id": "AC-P1",
+      "disposition": "REPORT_ONLY",
+      "disposition_reason": "Exploratory beta1=0.10, report only",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "positive",
+      "method_name": "block_bootstrap_studentized"
+    },
+    {
+      "beta1": "0.10",
+      "dgp_id": "AC-P1",
+      "disposition": "REPORT_ONLY",
+      "disposition_reason": "Exploratory beta1=0.10, report only",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "positive",
+      "method_name": "block_wild_bootstrap_studentized_mammen"
+    },
+    {
+      "beta1": "0.10",
+      "dgp_id": "AC-P1",
+      "disposition": "REPORT_ONLY",
+      "disposition_reason": "Exploratory beta1=0.10, report only",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "positive",
+      "method_name": "block_wild_bootstrap_studentized_rademacher"
+    },
+    {
+      "beta1": "0.10",
+      "dgp_id": "AC-P1",
+      "disposition": "REPORT_ONLY",
+      "disposition_reason": "Exploratory beta1=0.10, report only",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "positive",
+      "method_name": "dependent_wild_bootstrap_studentized_mammen"
+    },
+    {
+      "beta1": "0.10",
+      "dgp_id": "AC-P1",
+      "disposition": "REPORT_ONLY",
+      "disposition_reason": "Exploratory beta1=0.10, report only",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "positive",
+      "method_name": "dependent_wild_bootstrap_studentized_rademacher"
+    },
+    {
+      "beta1": "0.10",
+      "dgp_id": "AC-P1",
+      "disposition": "REPORT_ONLY",
+      "disposition_reason": "Exploratory beta1=0.10, report only",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "positive",
+      "method_name": "hac_andrews"
+    },
+    {
+      "beta1": "0.10",
+      "dgp_id": "AC-P1",
+      "disposition": "REPORT_ONLY",
+      "disposition_reason": "Exploratory beta1=0.10, report only",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "positive",
+      "method_name": "hac_fixed_lag"
+    },
+    {
+      "beta1": "0.10",
+      "dgp_id": "AC-P1",
+      "disposition": "REPORT_ONLY",
+      "disposition_reason": "Exploratory beta1=0.10, report only",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "positive",
+      "method_name": "stationary_bootstrap_studentized"
+    },
+    {
+      "beta1": "0.10",
+      "dgp_id": "AC-P1",
+      "disposition": "REPORT_ONLY",
+      "disposition_reason": "Exploratory beta1=0.10, report only",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "positive",
+      "method_name": "subsampling_studentized"
+    },
+    {
+      "beta1": "0.10",
+      "dgp_id": "AC-P1",
+      "disposition": "REPORT_ONLY",
+      "disposition_reason": "Exploratory beta1=0.10, report only",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "positive",
+      "method_name": "wild_bootstrap_studentized_mammen"
+    },
+    {
+      "beta1": "0.10",
+      "dgp_id": "AC-P1",
+      "disposition": "REPORT_ONLY",
+      "disposition_reason": "Exploratory beta1=0.10, report only",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "positive",
+      "method_name": "wild_bootstrap_studentized_rademacher"
+    },
+    {
+      "beta1": "0.20",
+      "dgp_id": "AC-P1",
+      "disposition": "APPLICABLE",
+      "disposition_reason": "Acceptance-bearing: HAC/bootstrap/wild-bootstrap on size-valid DGP, beta1 in {0.0, 0.2, 0.4}",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "positive",
+      "method_name": "block_bootstrap_studentized"
+    },
+    {
+      "beta1": "0.20",
+      "dgp_id": "AC-P1",
+      "disposition": "APPLICABLE",
+      "disposition_reason": "Acceptance-bearing: HAC/bootstrap/wild-bootstrap on size-valid DGP, beta1 in {0.0, 0.2, 0.4}",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "positive",
+      "method_name": "block_wild_bootstrap_studentized_mammen"
+    },
+    {
+      "beta1": "0.20",
+      "dgp_id": "AC-P1",
+      "disposition": "APPLICABLE",
+      "disposition_reason": "Acceptance-bearing: HAC/bootstrap/wild-bootstrap on size-valid DGP, beta1 in {0.0, 0.2, 0.4}",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "positive",
+      "method_name": "block_wild_bootstrap_studentized_rademacher"
+    },
+    {
+      "beta1": "0.20",
+      "dgp_id": "AC-P1",
+      "disposition": "APPLICABLE",
+      "disposition_reason": "Acceptance-bearing: HAC/bootstrap/wild-bootstrap on size-valid DGP, beta1 in {0.0, 0.2, 0.4}",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "positive",
+      "method_name": "dependent_wild_bootstrap_studentized_mammen"
+    },
+    {
+      "beta1": "0.20",
+      "dgp_id": "AC-P1",
+      "disposition": "APPLICABLE",
+      "disposition_reason": "Acceptance-bearing: HAC/bootstrap/wild-bootstrap on size-valid DGP, beta1 in {0.0, 0.2, 0.4}",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "positive",
+      "method_name": "dependent_wild_bootstrap_studentized_rademacher"
+    },
+    {
+      "beta1": "0.20",
+      "dgp_id": "AC-P1",
+      "disposition": "APPLICABLE",
+      "disposition_reason": "Acceptance-bearing: HAC/bootstrap/wild-bootstrap on size-valid DGP, beta1 in {0.0, 0.2, 0.4}",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "positive",
+      "method_name": "hac_andrews"
+    },
+    {
+      "beta1": "0.20",
+      "dgp_id": "AC-P1",
+      "disposition": "APPLICABLE",
+      "disposition_reason": "Acceptance-bearing: HAC/bootstrap/wild-bootstrap on size-valid DGP, beta1 in {0.0, 0.2, 0.4}",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "positive",
+      "method_name": "hac_fixed_lag"
+    },
+    {
+      "beta1": "0.20",
+      "dgp_id": "AC-P1",
+      "disposition": "APPLICABLE",
+      "disposition_reason": "Acceptance-bearing: HAC/bootstrap/wild-bootstrap on size-valid DGP, beta1 in {0.0, 0.2, 0.4}",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "positive",
+      "method_name": "stationary_bootstrap_studentized"
+    },
+    {
+      "beta1": "0.20",
+      "dgp_id": "AC-P1",
+      "disposition": "BLOCKER_REPORTING",
+      "disposition_reason": "Subsampling at n=300: family cannot be met, blocker documented not forced to PASS",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "positive",
+      "method_name": "subsampling_studentized"
+    },
+    {
+      "beta1": "0.20",
+      "dgp_id": "AC-P1",
+      "disposition": "APPLICABLE",
+      "disposition_reason": "Acceptance-bearing: HAC/bootstrap/wild-bootstrap on size-valid DGP, beta1 in {0.0, 0.2, 0.4}",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "positive",
+      "method_name": "wild_bootstrap_studentized_mammen"
+    },
+    {
+      "beta1": "0.20",
+      "dgp_id": "AC-P1",
+      "disposition": "APPLICABLE",
+      "disposition_reason": "Acceptance-bearing: HAC/bootstrap/wild-bootstrap on size-valid DGP, beta1 in {0.0, 0.2, 0.4}",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "positive",
+      "method_name": "wild_bootstrap_studentized_rademacher"
+    },
+    {
+      "beta1": "0.40",
+      "dgp_id": "AC-P1",
+      "disposition": "APPLICABLE",
+      "disposition_reason": "Acceptance-bearing: HAC/bootstrap/wild-bootstrap on size-valid DGP, beta1 in {0.0, 0.2, 0.4}",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "positive",
+      "method_name": "block_bootstrap_studentized"
+    },
+    {
+      "beta1": "0.40",
+      "dgp_id": "AC-P1",
+      "disposition": "APPLICABLE",
+      "disposition_reason": "Acceptance-bearing: HAC/bootstrap/wild-bootstrap on size-valid DGP, beta1 in {0.0, 0.2, 0.4}",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "positive",
+      "method_name": "block_wild_bootstrap_studentized_mammen"
+    },
+    {
+      "beta1": "0.40",
+      "dgp_id": "AC-P1",
+      "disposition": "APPLICABLE",
+      "disposition_reason": "Acceptance-bearing: HAC/bootstrap/wild-bootstrap on size-valid DGP, beta1 in {0.0, 0.2, 0.4}",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "positive",
+      "method_name": "block_wild_bootstrap_studentized_rademacher"
+    },
+    {
+      "beta1": "0.40",
+      "dgp_id": "AC-P1",
+      "disposition": "APPLICABLE",
+      "disposition_reason": "Acceptance-bearing: HAC/bootstrap/wild-bootstrap on size-valid DGP, beta1 in {0.0, 0.2, 0.4}",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "positive",
+      "method_name": "dependent_wild_bootstrap_studentized_mammen"
+    },
+    {
+      "beta1": "0.40",
+      "dgp_id": "AC-P1",
+      "disposition": "APPLICABLE",
+      "disposition_reason": "Acceptance-bearing: HAC/bootstrap/wild-bootstrap on size-valid DGP, beta1 in {0.0, 0.2, 0.4}",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "positive",
+      "method_name": "dependent_wild_bootstrap_studentized_rademacher"
+    },
+    {
+      "beta1": "0.40",
+      "dgp_id": "AC-P1",
+      "disposition": "APPLICABLE",
+      "disposition_reason": "Acceptance-bearing: HAC/bootstrap/wild-bootstrap on size-valid DGP, beta1 in {0.0, 0.2, 0.4}",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "positive",
+      "method_name": "hac_andrews"
+    },
+    {
+      "beta1": "0.40",
+      "dgp_id": "AC-P1",
+      "disposition": "APPLICABLE",
+      "disposition_reason": "Acceptance-bearing: HAC/bootstrap/wild-bootstrap on size-valid DGP, beta1 in {0.0, 0.2, 0.4}",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "positive",
+      "method_name": "hac_fixed_lag"
+    },
+    {
+      "beta1": "0.40",
+      "dgp_id": "AC-P1",
+      "disposition": "APPLICABLE",
+      "disposition_reason": "Acceptance-bearing: HAC/bootstrap/wild-bootstrap on size-valid DGP, beta1 in {0.0, 0.2, 0.4}",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "positive",
+      "method_name": "stationary_bootstrap_studentized"
+    },
+    {
+      "beta1": "0.40",
+      "dgp_id": "AC-P1",
+      "disposition": "BLOCKER_REPORTING",
+      "disposition_reason": "Subsampling at n=300: family cannot be met, blocker documented not forced to PASS",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "positive",
+      "method_name": "subsampling_studentized"
+    },
+    {
+      "beta1": "0.40",
+      "dgp_id": "AC-P1",
+      "disposition": "APPLICABLE",
+      "disposition_reason": "Acceptance-bearing: HAC/bootstrap/wild-bootstrap on size-valid DGP, beta1 in {0.0, 0.2, 0.4}",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "positive",
+      "method_name": "wild_bootstrap_studentized_mammen"
+    },
+    {
+      "beta1": "0.40",
+      "dgp_id": "AC-P1",
+      "disposition": "APPLICABLE",
+      "disposition_reason": "Acceptance-bearing: HAC/bootstrap/wild-bootstrap on size-valid DGP, beta1 in {0.0, 0.2, 0.4}",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "positive",
+      "method_name": "wild_bootstrap_studentized_rademacher"
+    },
+    {
+      "beta1": "0.10",
+      "dgp_id": "AC-P2",
+      "disposition": "REPORT_ONLY",
+      "disposition_reason": "Exploratory beta1=0.10, report only",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "positive",
+      "method_name": "block_wild_bootstrap_studentized_mammen"
+    },
+    {
+      "beta1": "0.10",
+      "dgp_id": "AC-P2",
+      "disposition": "REPORT_ONLY",
+      "disposition_reason": "Exploratory beta1=0.10, report only",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "positive",
+      "method_name": "block_wild_bootstrap_studentized_rademacher"
+    },
+    {
+      "beta1": "0.10",
+      "dgp_id": "AC-P2",
+      "disposition": "REPORT_ONLY",
+      "disposition_reason": "Exploratory beta1=0.10, report only",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "positive",
+      "method_name": "dependent_wild_bootstrap_studentized_mammen"
+    },
+    {
+      "beta1": "0.10",
+      "dgp_id": "AC-P2",
+      "disposition": "REPORT_ONLY",
+      "disposition_reason": "Exploratory beta1=0.10, report only",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "positive",
+      "method_name": "dependent_wild_bootstrap_studentized_rademacher"
+    },
+    {
+      "beta1": "0.10",
+      "dgp_id": "AC-P2",
+      "disposition": "REPORT_ONLY",
+      "disposition_reason": "Exploratory beta1=0.10, report only",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "positive",
+      "method_name": "hac_prewhiten"
+    },
+    {
+      "beta1": "0.10",
+      "dgp_id": "AC-P2",
+      "disposition": "REPORT_ONLY",
+      "disposition_reason": "Exploratory beta1=0.10, report only",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "positive",
+      "method_name": "subsampling_studentized"
+    },
+    {
+      "beta1": "0.20",
+      "dgp_id": "AC-P2",
+      "disposition": "APPLICABLE",
+      "disposition_reason": "Acceptance-bearing: HAC/bootstrap/wild-bootstrap on size-valid DGP, beta1 in {0.0, 0.2, 0.4}",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "positive",
+      "method_name": "block_wild_bootstrap_studentized_mammen"
+    },
+    {
+      "beta1": "0.20",
+      "dgp_id": "AC-P2",
+      "disposition": "APPLICABLE",
+      "disposition_reason": "Acceptance-bearing: HAC/bootstrap/wild-bootstrap on size-valid DGP, beta1 in {0.0, 0.2, 0.4}",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "positive",
+      "method_name": "block_wild_bootstrap_studentized_rademacher"
+    },
+    {
+      "beta1": "0.20",
+      "dgp_id": "AC-P2",
+      "disposition": "APPLICABLE",
+      "disposition_reason": "Acceptance-bearing: HAC/bootstrap/wild-bootstrap on size-valid DGP, beta1 in {0.0, 0.2, 0.4}",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "positive",
+      "method_name": "dependent_wild_bootstrap_studentized_mammen"
+    },
+    {
+      "beta1": "0.20",
+      "dgp_id": "AC-P2",
+      "disposition": "APPLICABLE",
+      "disposition_reason": "Acceptance-bearing: HAC/bootstrap/wild-bootstrap on size-valid DGP, beta1 in {0.0, 0.2, 0.4}",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "positive",
+      "method_name": "dependent_wild_bootstrap_studentized_rademacher"
+    },
+    {
+      "beta1": "0.20",
+      "dgp_id": "AC-P2",
+      "disposition": "APPLICABLE",
+      "disposition_reason": "Acceptance-bearing: HAC/bootstrap/wild-bootstrap on size-valid DGP, beta1 in {0.0, 0.2, 0.4}",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "positive",
+      "method_name": "hac_prewhiten"
+    },
+    {
+      "beta1": "0.20",
+      "dgp_id": "AC-P2",
+      "disposition": "BLOCKER_REPORTING",
+      "disposition_reason": "Subsampling at n=300: family cannot be met, blocker documented not forced to PASS",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "positive",
+      "method_name": "subsampling_studentized"
+    },
+    {
+      "beta1": "0.40",
+      "dgp_id": "AC-P2",
+      "disposition": "APPLICABLE",
+      "disposition_reason": "Acceptance-bearing: HAC/bootstrap/wild-bootstrap on size-valid DGP, beta1 in {0.0, 0.2, 0.4}",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "positive",
+      "method_name": "block_wild_bootstrap_studentized_mammen"
+    },
+    {
+      "beta1": "0.40",
+      "dgp_id": "AC-P2",
+      "disposition": "APPLICABLE",
+      "disposition_reason": "Acceptance-bearing: HAC/bootstrap/wild-bootstrap on size-valid DGP, beta1 in {0.0, 0.2, 0.4}",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "positive",
+      "method_name": "block_wild_bootstrap_studentized_rademacher"
+    },
+    {
+      "beta1": "0.40",
+      "dgp_id": "AC-P2",
+      "disposition": "APPLICABLE",
+      "disposition_reason": "Acceptance-bearing: HAC/bootstrap/wild-bootstrap on size-valid DGP, beta1 in {0.0, 0.2, 0.4}",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "positive",
+      "method_name": "dependent_wild_bootstrap_studentized_mammen"
+    },
+    {
+      "beta1": "0.40",
+      "dgp_id": "AC-P2",
+      "disposition": "APPLICABLE",
+      "disposition_reason": "Acceptance-bearing: HAC/bootstrap/wild-bootstrap on size-valid DGP, beta1 in {0.0, 0.2, 0.4}",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "positive",
+      "method_name": "dependent_wild_bootstrap_studentized_rademacher"
+    },
+    {
+      "beta1": "0.40",
+      "dgp_id": "AC-P2",
+      "disposition": "APPLICABLE",
+      "disposition_reason": "Acceptance-bearing: HAC/bootstrap/wild-bootstrap on size-valid DGP, beta1 in {0.0, 0.2, 0.4}",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "positive",
+      "method_name": "hac_prewhiten"
+    },
+    {
+      "beta1": "0.40",
+      "dgp_id": "AC-P2",
+      "disposition": "BLOCKER_REPORTING",
+      "disposition_reason": "Subsampling at n=300: family cannot be met, blocker documented not forced to PASS",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "positive",
+      "method_name": "subsampling_studentized"
+    },
+    {
+      "beta1": "0.10",
+      "dgp_id": "AC-P3",
+      "disposition": "REPORT_ONLY",
+      "disposition_reason": "Exploratory beta1=0.10, report only",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "positive",
+      "method_name": "block_wild_bootstrap_studentized_mammen"
+    },
+    {
+      "beta1": "0.10",
+      "dgp_id": "AC-P3",
+      "disposition": "REPORT_ONLY",
+      "disposition_reason": "Exploratory beta1=0.10, report only",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "positive",
+      "method_name": "block_wild_bootstrap_studentized_rademacher"
+    },
+    {
+      "beta1": "0.10",
+      "dgp_id": "AC-P3",
+      "disposition": "REPORT_ONLY",
+      "disposition_reason": "Exploratory beta1=0.10, report only",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "positive",
+      "method_name": "dependent_wild_bootstrap_studentized_mammen"
+    },
+    {
+      "beta1": "0.10",
+      "dgp_id": "AC-P3",
+      "disposition": "REPORT_ONLY",
+      "disposition_reason": "Exploratory beta1=0.10, report only",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "positive",
+      "method_name": "dependent_wild_bootstrap_studentized_rademacher"
+    },
+    {
+      "beta1": "0.10",
+      "dgp_id": "AC-P3",
+      "disposition": "REPORT_ONLY",
+      "disposition_reason": "Exploratory beta1=0.10, report only",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "positive",
+      "method_name": "hac_prewhiten"
+    },
+    {
+      "beta1": "0.10",
+      "dgp_id": "AC-P3",
+      "disposition": "REPORT_ONLY",
+      "disposition_reason": "Exploratory beta1=0.10, report only",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "positive",
+      "method_name": "subsampling_studentized"
+    },
+    {
+      "beta1": "0.20",
+      "dgp_id": "AC-P3",
+      "disposition": "APPLICABLE",
+      "disposition_reason": "Acceptance-bearing: HAC/bootstrap/wild-bootstrap on size-valid DGP, beta1 in {0.0, 0.2, 0.4}",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "positive",
+      "method_name": "block_wild_bootstrap_studentized_mammen"
+    },
+    {
+      "beta1": "0.20",
+      "dgp_id": "AC-P3",
+      "disposition": "APPLICABLE",
+      "disposition_reason": "Acceptance-bearing: HAC/bootstrap/wild-bootstrap on size-valid DGP, beta1 in {0.0, 0.2, 0.4}",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "positive",
+      "method_name": "block_wild_bootstrap_studentized_rademacher"
+    },
+    {
+      "beta1": "0.20",
+      "dgp_id": "AC-P3",
+      "disposition": "APPLICABLE",
+      "disposition_reason": "Acceptance-bearing: HAC/bootstrap/wild-bootstrap on size-valid DGP, beta1 in {0.0, 0.2, 0.4}",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "positive",
+      "method_name": "dependent_wild_bootstrap_studentized_mammen"
+    },
+    {
+      "beta1": "0.20",
+      "dgp_id": "AC-P3",
+      "disposition": "APPLICABLE",
+      "disposition_reason": "Acceptance-bearing: HAC/bootstrap/wild-bootstrap on size-valid DGP, beta1 in {0.0, 0.2, 0.4}",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "positive",
+      "method_name": "dependent_wild_bootstrap_studentized_rademacher"
+    },
+    {
+      "beta1": "0.20",
+      "dgp_id": "AC-P3",
+      "disposition": "APPLICABLE",
+      "disposition_reason": "Acceptance-bearing: HAC/bootstrap/wild-bootstrap on size-valid DGP, beta1 in {0.0, 0.2, 0.4}",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "positive",
+      "method_name": "hac_prewhiten"
+    },
+    {
+      "beta1": "0.20",
+      "dgp_id": "AC-P3",
+      "disposition": "BLOCKER_REPORTING",
+      "disposition_reason": "Subsampling at n=300: family cannot be met, blocker documented not forced to PASS",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "positive",
+      "method_name": "subsampling_studentized"
+    },
+    {
+      "beta1": "0.40",
+      "dgp_id": "AC-P3",
+      "disposition": "APPLICABLE",
+      "disposition_reason": "Acceptance-bearing: HAC/bootstrap/wild-bootstrap on size-valid DGP, beta1 in {0.0, 0.2, 0.4}",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "positive",
+      "method_name": "block_wild_bootstrap_studentized_mammen"
+    },
+    {
+      "beta1": "0.40",
+      "dgp_id": "AC-P3",
+      "disposition": "APPLICABLE",
+      "disposition_reason": "Acceptance-bearing: HAC/bootstrap/wild-bootstrap on size-valid DGP, beta1 in {0.0, 0.2, 0.4}",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "positive",
+      "method_name": "block_wild_bootstrap_studentized_rademacher"
+    },
+    {
+      "beta1": "0.40",
+      "dgp_id": "AC-P3",
+      "disposition": "APPLICABLE",
+      "disposition_reason": "Acceptance-bearing: HAC/bootstrap/wild-bootstrap on size-valid DGP, beta1 in {0.0, 0.2, 0.4}",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "positive",
+      "method_name": "dependent_wild_bootstrap_studentized_mammen"
+    },
+    {
+      "beta1": "0.40",
+      "dgp_id": "AC-P3",
+      "disposition": "APPLICABLE",
+      "disposition_reason": "Acceptance-bearing: HAC/bootstrap/wild-bootstrap on size-valid DGP, beta1 in {0.0, 0.2, 0.4}",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "positive",
+      "method_name": "dependent_wild_bootstrap_studentized_rademacher"
+    },
+    {
+      "beta1": "0.40",
+      "dgp_id": "AC-P3",
+      "disposition": "APPLICABLE",
+      "disposition_reason": "Acceptance-bearing: HAC/bootstrap/wild-bootstrap on size-valid DGP, beta1 in {0.0, 0.2, 0.4}",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "positive",
+      "method_name": "hac_prewhiten"
+    },
+    {
+      "beta1": "0.40",
+      "dgp_id": "AC-P3",
+      "disposition": "BLOCKER_REPORTING",
+      "disposition_reason": "Subsampling at n=300: family cannot be met, blocker documented not forced to PASS",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "positive",
+      "method_name": "subsampling_studentized"
+    },
+    {
+      "beta1": "0.10",
+      "dgp_id": "AC-P4",
+      "disposition": "REPORT_ONLY",
+      "disposition_reason": "Exploratory beta1=0.10, report only",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "positive",
+      "method_name": "block_wild_bootstrap_studentized_mammen"
+    },
+    {
+      "beta1": "0.10",
+      "dgp_id": "AC-P4",
+      "disposition": "REPORT_ONLY",
+      "disposition_reason": "Exploratory beta1=0.10, report only",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "positive",
+      "method_name": "block_wild_bootstrap_studentized_rademacher"
+    },
+    {
+      "beta1": "0.10",
+      "dgp_id": "AC-P4",
+      "disposition": "REPORT_ONLY",
+      "disposition_reason": "Exploratory beta1=0.10, report only",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "positive",
+      "method_name": "dependent_wild_bootstrap_studentized_mammen"
+    },
+    {
+      "beta1": "0.10",
+      "dgp_id": "AC-P4",
+      "disposition": "REPORT_ONLY",
+      "disposition_reason": "Exploratory beta1=0.10, report only",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "positive",
+      "method_name": "dependent_wild_bootstrap_studentized_rademacher"
+    },
+    {
+      "beta1": "0.10",
+      "dgp_id": "AC-P4",
+      "disposition": "REPORT_ONLY",
+      "disposition_reason": "Exploratory beta1=0.10, report only",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "positive",
+      "method_name": "hac_andrews"
+    },
+    {
+      "beta1": "0.10",
+      "dgp_id": "AC-P4",
+      "disposition": "REPORT_ONLY",
+      "disposition_reason": "Exploratory beta1=0.10, report only",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "positive",
+      "method_name": "hac_fixed_lag"
+    },
+    {
+      "beta1": "0.10",
+      "dgp_id": "AC-P4",
+      "disposition": "REPORT_ONLY",
+      "disposition_reason": "Exploratory beta1=0.10, report only",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "positive",
+      "method_name": "subsampling_studentized"
+    },
+    {
+      "beta1": "0.10",
+      "dgp_id": "AC-P4",
+      "disposition": "REPORT_ONLY",
+      "disposition_reason": "Exploratory beta1=0.10, report only",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "positive",
+      "method_name": "wild_bootstrap_studentized_mammen"
+    },
+    {
+      "beta1": "0.10",
+      "dgp_id": "AC-P4",
+      "disposition": "REPORT_ONLY",
+      "disposition_reason": "Exploratory beta1=0.10, report only",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "positive",
+      "method_name": "wild_bootstrap_studentized_rademacher"
+    },
+    {
+      "beta1": "0.20",
+      "dgp_id": "AC-P4",
+      "disposition": "APPLICABLE",
+      "disposition_reason": "Acceptance-bearing: HAC/bootstrap/wild-bootstrap on size-valid DGP, beta1 in {0.0, 0.2, 0.4}",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "positive",
+      "method_name": "block_wild_bootstrap_studentized_mammen"
+    },
+    {
+      "beta1": "0.20",
+      "dgp_id": "AC-P4",
+      "disposition": "APPLICABLE",
+      "disposition_reason": "Acceptance-bearing: HAC/bootstrap/wild-bootstrap on size-valid DGP, beta1 in {0.0, 0.2, 0.4}",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "positive",
+      "method_name": "block_wild_bootstrap_studentized_rademacher"
+    },
+    {
+      "beta1": "0.20",
+      "dgp_id": "AC-P4",
+      "disposition": "APPLICABLE",
+      "disposition_reason": "Acceptance-bearing: HAC/bootstrap/wild-bootstrap on size-valid DGP, beta1 in {0.0, 0.2, 0.4}",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "positive",
+      "method_name": "dependent_wild_bootstrap_studentized_mammen"
+    },
+    {
+      "beta1": "0.20",
+      "dgp_id": "AC-P4",
+      "disposition": "APPLICABLE",
+      "disposition_reason": "Acceptance-bearing: HAC/bootstrap/wild-bootstrap on size-valid DGP, beta1 in {0.0, 0.2, 0.4}",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "positive",
+      "method_name": "dependent_wild_bootstrap_studentized_rademacher"
+    },
+    {
+      "beta1": "0.20",
+      "dgp_id": "AC-P4",
+      "disposition": "APPLICABLE",
+      "disposition_reason": "Acceptance-bearing: HAC/bootstrap/wild-bootstrap on size-valid DGP, beta1 in {0.0, 0.2, 0.4}",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "positive",
+      "method_name": "hac_andrews"
+    },
+    {
+      "beta1": "0.20",
+      "dgp_id": "AC-P4",
+      "disposition": "APPLICABLE",
+      "disposition_reason": "Acceptance-bearing: HAC/bootstrap/wild-bootstrap on size-valid DGP, beta1 in {0.0, 0.2, 0.4}",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "positive",
+      "method_name": "hac_fixed_lag"
+    },
+    {
+      "beta1": "0.20",
+      "dgp_id": "AC-P4",
+      "disposition": "BLOCKER_REPORTING",
+      "disposition_reason": "Subsampling at n=300: family cannot be met, blocker documented not forced to PASS",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "positive",
+      "method_name": "subsampling_studentized"
+    },
+    {
+      "beta1": "0.20",
+      "dgp_id": "AC-P4",
+      "disposition": "APPLICABLE",
+      "disposition_reason": "Acceptance-bearing: HAC/bootstrap/wild-bootstrap on size-valid DGP, beta1 in {0.0, 0.2, 0.4}",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "positive",
+      "method_name": "wild_bootstrap_studentized_mammen"
+    },
+    {
+      "beta1": "0.20",
+      "dgp_id": "AC-P4",
+      "disposition": "APPLICABLE",
+      "disposition_reason": "Acceptance-bearing: HAC/bootstrap/wild-bootstrap on size-valid DGP, beta1 in {0.0, 0.2, 0.4}",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "positive",
+      "method_name": "wild_bootstrap_studentized_rademacher"
+    },
+    {
+      "beta1": "0.40",
+      "dgp_id": "AC-P4",
+      "disposition": "APPLICABLE",
+      "disposition_reason": "Acceptance-bearing: HAC/bootstrap/wild-bootstrap on size-valid DGP, beta1 in {0.0, 0.2, 0.4}",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "positive",
+      "method_name": "block_wild_bootstrap_studentized_mammen"
+    },
+    {
+      "beta1": "0.40",
+      "dgp_id": "AC-P4",
+      "disposition": "APPLICABLE",
+      "disposition_reason": "Acceptance-bearing: HAC/bootstrap/wild-bootstrap on size-valid DGP, beta1 in {0.0, 0.2, 0.4}",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "positive",
+      "method_name": "block_wild_bootstrap_studentized_rademacher"
+    },
+    {
+      "beta1": "0.40",
+      "dgp_id": "AC-P4",
+      "disposition": "APPLICABLE",
+      "disposition_reason": "Acceptance-bearing: HAC/bootstrap/wild-bootstrap on size-valid DGP, beta1 in {0.0, 0.2, 0.4}",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "positive",
+      "method_name": "dependent_wild_bootstrap_studentized_mammen"
+    },
+    {
+      "beta1": "0.40",
+      "dgp_id": "AC-P4",
+      "disposition": "APPLICABLE",
+      "disposition_reason": "Acceptance-bearing: HAC/bootstrap/wild-bootstrap on size-valid DGP, beta1 in {0.0, 0.2, 0.4}",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "positive",
+      "method_name": "dependent_wild_bootstrap_studentized_rademacher"
+    },
+    {
+      "beta1": "0.40",
+      "dgp_id": "AC-P4",
+      "disposition": "APPLICABLE",
+      "disposition_reason": "Acceptance-bearing: HAC/bootstrap/wild-bootstrap on size-valid DGP, beta1 in {0.0, 0.2, 0.4}",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "positive",
+      "method_name": "hac_andrews"
+    },
+    {
+      "beta1": "0.40",
+      "dgp_id": "AC-P4",
+      "disposition": "APPLICABLE",
+      "disposition_reason": "Acceptance-bearing: HAC/bootstrap/wild-bootstrap on size-valid DGP, beta1 in {0.0, 0.2, 0.4}",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "positive",
+      "method_name": "hac_fixed_lag"
+    },
+    {
+      "beta1": "0.40",
+      "dgp_id": "AC-P4",
+      "disposition": "BLOCKER_REPORTING",
+      "disposition_reason": "Subsampling at n=300: family cannot be met, blocker documented not forced to PASS",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "positive",
+      "method_name": "subsampling_studentized"
+    },
+    {
+      "beta1": "0.40",
+      "dgp_id": "AC-P4",
+      "disposition": "APPLICABLE",
+      "disposition_reason": "Acceptance-bearing: HAC/bootstrap/wild-bootstrap on size-valid DGP, beta1 in {0.0, 0.2, 0.4}",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "positive",
+      "method_name": "wild_bootstrap_studentized_mammen"
+    },
+    {
+      "beta1": "0.40",
+      "dgp_id": "AC-P4",
+      "disposition": "APPLICABLE",
+      "disposition_reason": "Acceptance-bearing: HAC/bootstrap/wild-bootstrap on size-valid DGP, beta1 in {0.0, 0.2, 0.4}",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "positive",
+      "method_name": "wild_bootstrap_studentized_rademacher"
+    },
+    {
+      "beta1": "0.10",
+      "dgp_id": "AC-P5",
+      "disposition": "REPORT_ONLY",
+      "disposition_reason": "Exploratory beta1=0.10, report only",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "positive",
+      "method_name": "block_wild_bootstrap_studentized_mammen"
+    },
+    {
+      "beta1": "0.10",
+      "dgp_id": "AC-P5",
+      "disposition": "REPORT_ONLY",
+      "disposition_reason": "Exploratory beta1=0.10, report only",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "positive",
+      "method_name": "block_wild_bootstrap_studentized_rademacher"
+    },
+    {
+      "beta1": "0.10",
+      "dgp_id": "AC-P5",
+      "disposition": "REPORT_ONLY",
+      "disposition_reason": "Exploratory beta1=0.10, report only",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "positive",
+      "method_name": "dependent_wild_bootstrap_studentized_mammen"
+    },
+    {
+      "beta1": "0.10",
+      "dgp_id": "AC-P5",
+      "disposition": "REPORT_ONLY",
+      "disposition_reason": "Exploratory beta1=0.10, report only",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "positive",
+      "method_name": "dependent_wild_bootstrap_studentized_rademacher"
+    },
+    {
+      "beta1": "0.10",
+      "dgp_id": "AC-P5",
+      "disposition": "REPORT_ONLY",
+      "disposition_reason": "Exploratory beta1=0.10, report only",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "positive",
+      "method_name": "hac_andrews"
+    },
+    {
+      "beta1": "0.10",
+      "dgp_id": "AC-P5",
+      "disposition": "REPORT_ONLY",
+      "disposition_reason": "Exploratory beta1=0.10, report only",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "positive",
+      "method_name": "hac_fixed_lag"
+    },
+    {
+      "beta1": "0.10",
+      "dgp_id": "AC-P5",
+      "disposition": "REPORT_ONLY",
+      "disposition_reason": "Exploratory beta1=0.10, report only",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "positive",
+      "method_name": "subsampling_studentized"
+    },
+    {
+      "beta1": "0.10",
+      "dgp_id": "AC-P5",
+      "disposition": "REPORT_ONLY",
+      "disposition_reason": "Exploratory beta1=0.10, report only",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "positive",
+      "method_name": "wild_bootstrap_studentized_mammen"
+    },
+    {
+      "beta1": "0.10",
+      "dgp_id": "AC-P5",
+      "disposition": "REPORT_ONLY",
+      "disposition_reason": "Exploratory beta1=0.10, report only",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "positive",
+      "method_name": "wild_bootstrap_studentized_rademacher"
+    },
+    {
+      "beta1": "0.20",
+      "dgp_id": "AC-P5",
+      "disposition": "APPLICABLE",
+      "disposition_reason": "Acceptance-bearing: HAC/bootstrap/wild-bootstrap on size-valid DGP, beta1 in {0.0, 0.2, 0.4}",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "positive",
+      "method_name": "block_wild_bootstrap_studentized_mammen"
+    },
+    {
+      "beta1": "0.20",
+      "dgp_id": "AC-P5",
+      "disposition": "APPLICABLE",
+      "disposition_reason": "Acceptance-bearing: HAC/bootstrap/wild-bootstrap on size-valid DGP, beta1 in {0.0, 0.2, 0.4}",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "positive",
+      "method_name": "block_wild_bootstrap_studentized_rademacher"
+    },
+    {
+      "beta1": "0.20",
+      "dgp_id": "AC-P5",
+      "disposition": "APPLICABLE",
+      "disposition_reason": "Acceptance-bearing: HAC/bootstrap/wild-bootstrap on size-valid DGP, beta1 in {0.0, 0.2, 0.4}",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "positive",
+      "method_name": "dependent_wild_bootstrap_studentized_mammen"
+    },
+    {
+      "beta1": "0.20",
+      "dgp_id": "AC-P5",
+      "disposition": "APPLICABLE",
+      "disposition_reason": "Acceptance-bearing: HAC/bootstrap/wild-bootstrap on size-valid DGP, beta1 in {0.0, 0.2, 0.4}",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "positive",
+      "method_name": "dependent_wild_bootstrap_studentized_rademacher"
+    },
+    {
+      "beta1": "0.20",
+      "dgp_id": "AC-P5",
+      "disposition": "APPLICABLE",
+      "disposition_reason": "Acceptance-bearing: HAC/bootstrap/wild-bootstrap on size-valid DGP, beta1 in {0.0, 0.2, 0.4}",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "positive",
+      "method_name": "hac_andrews"
+    },
+    {
+      "beta1": "0.20",
+      "dgp_id": "AC-P5",
+      "disposition": "APPLICABLE",
+      "disposition_reason": "Acceptance-bearing: HAC/bootstrap/wild-bootstrap on size-valid DGP, beta1 in {0.0, 0.2, 0.4}",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "positive",
+      "method_name": "hac_fixed_lag"
+    },
+    {
+      "beta1": "0.20",
+      "dgp_id": "AC-P5",
+      "disposition": "BLOCKER_REPORTING",
+      "disposition_reason": "Subsampling at n=300: family cannot be met, blocker documented not forced to PASS",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "positive",
+      "method_name": "subsampling_studentized"
+    },
+    {
+      "beta1": "0.20",
+      "dgp_id": "AC-P5",
+      "disposition": "APPLICABLE",
+      "disposition_reason": "Acceptance-bearing: HAC/bootstrap/wild-bootstrap on size-valid DGP, beta1 in {0.0, 0.2, 0.4}",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "positive",
+      "method_name": "wild_bootstrap_studentized_mammen"
+    },
+    {
+      "beta1": "0.20",
+      "dgp_id": "AC-P5",
+      "disposition": "APPLICABLE",
+      "disposition_reason": "Acceptance-bearing: HAC/bootstrap/wild-bootstrap on size-valid DGP, beta1 in {0.0, 0.2, 0.4}",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "positive",
+      "method_name": "wild_bootstrap_studentized_rademacher"
+    },
+    {
+      "beta1": "0.40",
+      "dgp_id": "AC-P5",
+      "disposition": "APPLICABLE",
+      "disposition_reason": "Acceptance-bearing: HAC/bootstrap/wild-bootstrap on size-valid DGP, beta1 in {0.0, 0.2, 0.4}",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "positive",
+      "method_name": "block_wild_bootstrap_studentized_mammen"
+    },
+    {
+      "beta1": "0.40",
+      "dgp_id": "AC-P5",
+      "disposition": "APPLICABLE",
+      "disposition_reason": "Acceptance-bearing: HAC/bootstrap/wild-bootstrap on size-valid DGP, beta1 in {0.0, 0.2, 0.4}",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "positive",
+      "method_name": "block_wild_bootstrap_studentized_rademacher"
+    },
+    {
+      "beta1": "0.40",
+      "dgp_id": "AC-P5",
+      "disposition": "APPLICABLE",
+      "disposition_reason": "Acceptance-bearing: HAC/bootstrap/wild-bootstrap on size-valid DGP, beta1 in {0.0, 0.2, 0.4}",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "positive",
+      "method_name": "dependent_wild_bootstrap_studentized_mammen"
+    },
+    {
+      "beta1": "0.40",
+      "dgp_id": "AC-P5",
+      "disposition": "APPLICABLE",
+      "disposition_reason": "Acceptance-bearing: HAC/bootstrap/wild-bootstrap on size-valid DGP, beta1 in {0.0, 0.2, 0.4}",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "positive",
+      "method_name": "dependent_wild_bootstrap_studentized_rademacher"
+    },
+    {
+      "beta1": "0.40",
+      "dgp_id": "AC-P5",
+      "disposition": "APPLICABLE",
+      "disposition_reason": "Acceptance-bearing: HAC/bootstrap/wild-bootstrap on size-valid DGP, beta1 in {0.0, 0.2, 0.4}",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "positive",
+      "method_name": "hac_andrews"
+    },
+    {
+      "beta1": "0.40",
+      "dgp_id": "AC-P5",
+      "disposition": "APPLICABLE",
+      "disposition_reason": "Acceptance-bearing: HAC/bootstrap/wild-bootstrap on size-valid DGP, beta1 in {0.0, 0.2, 0.4}",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "positive",
+      "method_name": "hac_fixed_lag"
+    },
+    {
+      "beta1": "0.40",
+      "dgp_id": "AC-P5",
+      "disposition": "BLOCKER_REPORTING",
+      "disposition_reason": "Subsampling at n=300: family cannot be met, blocker documented not forced to PASS",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "positive",
+      "method_name": "subsampling_studentized"
+    },
+    {
+      "beta1": "0.40",
+      "dgp_id": "AC-P5",
+      "disposition": "APPLICABLE",
+      "disposition_reason": "Acceptance-bearing: HAC/bootstrap/wild-bootstrap on size-valid DGP, beta1 in {0.0, 0.2, 0.4}",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "positive",
+      "method_name": "wild_bootstrap_studentized_mammen"
+    },
+    {
+      "beta1": "0.40",
+      "dgp_id": "AC-P5",
+      "disposition": "APPLICABLE",
+      "disposition_reason": "Acceptance-bearing: HAC/bootstrap/wild-bootstrap on size-valid DGP, beta1 in {0.0, 0.2, 0.4}",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "positive",
+      "method_name": "wild_bootstrap_studentized_rademacher"
+    },
+    {
+      "beta1": "0.10",
+      "dgp_id": "AC-P6",
+      "disposition": "REPORT_ONLY",
+      "disposition_reason": "Exploratory beta1=0.10, report only",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "positive",
+      "method_name": "block_wild_bootstrap_studentized_mammen"
+    },
+    {
+      "beta1": "0.10",
+      "dgp_id": "AC-P6",
+      "disposition": "REPORT_ONLY",
+      "disposition_reason": "Exploratory beta1=0.10, report only",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "positive",
+      "method_name": "block_wild_bootstrap_studentized_rademacher"
+    },
+    {
+      "beta1": "0.10",
+      "dgp_id": "AC-P6",
+      "disposition": "REPORT_ONLY",
+      "disposition_reason": "Exploratory beta1=0.10, report only",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "positive",
+      "method_name": "dependent_wild_bootstrap_studentized_mammen"
+    },
+    {
+      "beta1": "0.10",
+      "dgp_id": "AC-P6",
+      "disposition": "REPORT_ONLY",
+      "disposition_reason": "Exploratory beta1=0.10, report only",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "positive",
+      "method_name": "dependent_wild_bootstrap_studentized_rademacher"
+    },
+    {
+      "beta1": "0.10",
+      "dgp_id": "AC-P6",
+      "disposition": "REPORT_ONLY",
+      "disposition_reason": "Exploratory beta1=0.10, report only",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "positive",
+      "method_name": "hac_andrews"
+    },
+    {
+      "beta1": "0.10",
+      "dgp_id": "AC-P6",
+      "disposition": "REPORT_ONLY",
+      "disposition_reason": "Exploratory beta1=0.10, report only",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "positive",
+      "method_name": "hac_fixed_lag"
+    },
+    {
+      "beta1": "0.10",
+      "dgp_id": "AC-P6",
+      "disposition": "METHOD_INAPPLICABLE",
+      "disposition_reason": "AC-P6 x subsampling: METHOD_INAPPLICABLE per M-04 Option 1 (D10)",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "positive",
+      "method_name": "subsampling_studentized"
+    },
+    {
+      "beta1": "0.10",
+      "dgp_id": "AC-P6",
+      "disposition": "REPORT_ONLY",
+      "disposition_reason": "Exploratory beta1=0.10, report only",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "positive",
+      "method_name": "wild_bootstrap_studentized_mammen"
+    },
+    {
+      "beta1": "0.10",
+      "dgp_id": "AC-P6",
+      "disposition": "REPORT_ONLY",
+      "disposition_reason": "Exploratory beta1=0.10, report only",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "positive",
+      "method_name": "wild_bootstrap_studentized_rademacher"
+    },
+    {
+      "beta1": "0.20",
+      "dgp_id": "AC-P6",
+      "disposition": "APPLICABLE",
+      "disposition_reason": "Acceptance-bearing: HAC/bootstrap/wild-bootstrap on size-valid DGP, beta1 in {0.0, 0.2, 0.4}",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "positive",
+      "method_name": "block_wild_bootstrap_studentized_mammen"
+    },
+    {
+      "beta1": "0.20",
+      "dgp_id": "AC-P6",
+      "disposition": "APPLICABLE",
+      "disposition_reason": "Acceptance-bearing: HAC/bootstrap/wild-bootstrap on size-valid DGP, beta1 in {0.0, 0.2, 0.4}",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "positive",
+      "method_name": "block_wild_bootstrap_studentized_rademacher"
+    },
+    {
+      "beta1": "0.20",
+      "dgp_id": "AC-P6",
+      "disposition": "APPLICABLE",
+      "disposition_reason": "Acceptance-bearing: HAC/bootstrap/wild-bootstrap on size-valid DGP, beta1 in {0.0, 0.2, 0.4}",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "positive",
+      "method_name": "dependent_wild_bootstrap_studentized_mammen"
+    },
+    {
+      "beta1": "0.20",
+      "dgp_id": "AC-P6",
+      "disposition": "APPLICABLE",
+      "disposition_reason": "Acceptance-bearing: HAC/bootstrap/wild-bootstrap on size-valid DGP, beta1 in {0.0, 0.2, 0.4}",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "positive",
+      "method_name": "dependent_wild_bootstrap_studentized_rademacher"
+    },
+    {
+      "beta1": "0.20",
+      "dgp_id": "AC-P6",
+      "disposition": "APPLICABLE",
+      "disposition_reason": "Acceptance-bearing: HAC/bootstrap/wild-bootstrap on size-valid DGP, beta1 in {0.0, 0.2, 0.4}",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "positive",
+      "method_name": "hac_andrews"
+    },
+    {
+      "beta1": "0.20",
+      "dgp_id": "AC-P6",
+      "disposition": "APPLICABLE",
+      "disposition_reason": "Acceptance-bearing: HAC/bootstrap/wild-bootstrap on size-valid DGP, beta1 in {0.0, 0.2, 0.4}",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "positive",
+      "method_name": "hac_fixed_lag"
+    },
+    {
+      "beta1": "0.20",
+      "dgp_id": "AC-P6",
+      "disposition": "METHOD_INAPPLICABLE",
+      "disposition_reason": "AC-P6 x subsampling: METHOD_INAPPLICABLE per M-04 Option 1 (D10)",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "positive",
+      "method_name": "subsampling_studentized"
+    },
+    {
+      "beta1": "0.20",
+      "dgp_id": "AC-P6",
+      "disposition": "APPLICABLE",
+      "disposition_reason": "Acceptance-bearing: HAC/bootstrap/wild-bootstrap on size-valid DGP, beta1 in {0.0, 0.2, 0.4}",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "positive",
+      "method_name": "wild_bootstrap_studentized_mammen"
+    },
+    {
+      "beta1": "0.20",
+      "dgp_id": "AC-P6",
+      "disposition": "APPLICABLE",
+      "disposition_reason": "Acceptance-bearing: HAC/bootstrap/wild-bootstrap on size-valid DGP, beta1 in {0.0, 0.2, 0.4}",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "positive",
+      "method_name": "wild_bootstrap_studentized_rademacher"
+    },
+    {
+      "beta1": "0.40",
+      "dgp_id": "AC-P6",
+      "disposition": "APPLICABLE",
+      "disposition_reason": "Acceptance-bearing: HAC/bootstrap/wild-bootstrap on size-valid DGP, beta1 in {0.0, 0.2, 0.4}",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "positive",
+      "method_name": "block_wild_bootstrap_studentized_mammen"
+    },
+    {
+      "beta1": "0.40",
+      "dgp_id": "AC-P6",
+      "disposition": "APPLICABLE",
+      "disposition_reason": "Acceptance-bearing: HAC/bootstrap/wild-bootstrap on size-valid DGP, beta1 in {0.0, 0.2, 0.4}",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "positive",
+      "method_name": "block_wild_bootstrap_studentized_rademacher"
+    },
+    {
+      "beta1": "0.40",
+      "dgp_id": "AC-P6",
+      "disposition": "APPLICABLE",
+      "disposition_reason": "Acceptance-bearing: HAC/bootstrap/wild-bootstrap on size-valid DGP, beta1 in {0.0, 0.2, 0.4}",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "positive",
+      "method_name": "dependent_wild_bootstrap_studentized_mammen"
+    },
+    {
+      "beta1": "0.40",
+      "dgp_id": "AC-P6",
+      "disposition": "APPLICABLE",
+      "disposition_reason": "Acceptance-bearing: HAC/bootstrap/wild-bootstrap on size-valid DGP, beta1 in {0.0, 0.2, 0.4}",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "positive",
+      "method_name": "dependent_wild_bootstrap_studentized_rademacher"
+    },
+    {
+      "beta1": "0.40",
+      "dgp_id": "AC-P6",
+      "disposition": "APPLICABLE",
+      "disposition_reason": "Acceptance-bearing: HAC/bootstrap/wild-bootstrap on size-valid DGP, beta1 in {0.0, 0.2, 0.4}",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "positive",
+      "method_name": "hac_andrews"
+    },
+    {
+      "beta1": "0.40",
+      "dgp_id": "AC-P6",
+      "disposition": "APPLICABLE",
+      "disposition_reason": "Acceptance-bearing: HAC/bootstrap/wild-bootstrap on size-valid DGP, beta1 in {0.0, 0.2, 0.4}",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "positive",
+      "method_name": "hac_fixed_lag"
+    },
+    {
+      "beta1": "0.40",
+      "dgp_id": "AC-P6",
+      "disposition": "METHOD_INAPPLICABLE",
+      "disposition_reason": "AC-P6 x subsampling: METHOD_INAPPLICABLE per M-04 Option 1 (D10)",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "positive",
+      "method_name": "subsampling_studentized"
+    },
+    {
+      "beta1": "0.40",
+      "dgp_id": "AC-P6",
+      "disposition": "APPLICABLE",
+      "disposition_reason": "Acceptance-bearing: HAC/bootstrap/wild-bootstrap on size-valid DGP, beta1 in {0.0, 0.2, 0.4}",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "positive",
+      "method_name": "wild_bootstrap_studentized_mammen"
+    },
+    {
+      "beta1": "0.40",
+      "dgp_id": "AC-P6",
+      "disposition": "APPLICABLE",
+      "disposition_reason": "Acceptance-bearing: HAC/bootstrap/wild-bootstrap on size-valid DGP, beta1 in {0.0, 0.2, 0.4}",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "positive",
+      "method_name": "wild_bootstrap_studentized_rademacher"
+    },
+    {
+      "beta1": "0.10",
+      "dgp_id": "AC-P7",
+      "disposition": "REPORT_ONLY",
+      "disposition_reason": "Exploratory beta1=0.10, report only",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "positive",
+      "method_name": "block_wild_bootstrap_studentized_mammen"
+    },
+    {
+      "beta1": "0.10",
+      "dgp_id": "AC-P7",
+      "disposition": "REPORT_ONLY",
+      "disposition_reason": "Exploratory beta1=0.10, report only",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "positive",
+      "method_name": "block_wild_bootstrap_studentized_rademacher"
+    },
+    {
+      "beta1": "0.10",
+      "dgp_id": "AC-P7",
+      "disposition": "REPORT_ONLY",
+      "disposition_reason": "Exploratory beta1=0.10, report only",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "positive",
+      "method_name": "dependent_wild_bootstrap_studentized_mammen"
+    },
+    {
+      "beta1": "0.10",
+      "dgp_id": "AC-P7",
+      "disposition": "REPORT_ONLY",
+      "disposition_reason": "Exploratory beta1=0.10, report only",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "positive",
+      "method_name": "dependent_wild_bootstrap_studentized_rademacher"
+    },
+    {
+      "beta1": "0.10",
+      "dgp_id": "AC-P7",
+      "disposition": "REPORT_ONLY",
+      "disposition_reason": "Exploratory beta1=0.10, report only",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "positive",
+      "method_name": "hac_andrews"
+    },
+    {
+      "beta1": "0.10",
+      "dgp_id": "AC-P7",
+      "disposition": "REPORT_ONLY",
+      "disposition_reason": "Exploratory beta1=0.10, report only",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "positive",
+      "method_name": "hac_fixed_lag"
+    },
+    {
+      "beta1": "0.10",
+      "dgp_id": "AC-P7",
+      "disposition": "REPORT_ONLY",
+      "disposition_reason": "Exploratory beta1=0.10, report only",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "positive",
+      "method_name": "subsampling_studentized"
+    },
+    {
+      "beta1": "0.10",
+      "dgp_id": "AC-P7",
+      "disposition": "REPORT_ONLY",
+      "disposition_reason": "Exploratory beta1=0.10, report only",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "positive",
+      "method_name": "wild_bootstrap_studentized_mammen"
+    },
+    {
+      "beta1": "0.10",
+      "dgp_id": "AC-P7",
+      "disposition": "REPORT_ONLY",
+      "disposition_reason": "Exploratory beta1=0.10, report only",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "positive",
+      "method_name": "wild_bootstrap_studentized_rademacher"
+    },
+    {
+      "beta1": "0.20",
+      "dgp_id": "AC-P7",
+      "disposition": "APPLICABLE",
+      "disposition_reason": "Acceptance-bearing: HAC/bootstrap/wild-bootstrap on size-valid DGP, beta1 in {0.0, 0.2, 0.4}",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "positive",
+      "method_name": "block_wild_bootstrap_studentized_mammen"
+    },
+    {
+      "beta1": "0.20",
+      "dgp_id": "AC-P7",
+      "disposition": "APPLICABLE",
+      "disposition_reason": "Acceptance-bearing: HAC/bootstrap/wild-bootstrap on size-valid DGP, beta1 in {0.0, 0.2, 0.4}",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "positive",
+      "method_name": "block_wild_bootstrap_studentized_rademacher"
+    },
+    {
+      "beta1": "0.20",
+      "dgp_id": "AC-P7",
+      "disposition": "APPLICABLE",
+      "disposition_reason": "Acceptance-bearing: HAC/bootstrap/wild-bootstrap on size-valid DGP, beta1 in {0.0, 0.2, 0.4}",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "positive",
+      "method_name": "dependent_wild_bootstrap_studentized_mammen"
+    },
+    {
+      "beta1": "0.20",
+      "dgp_id": "AC-P7",
+      "disposition": "APPLICABLE",
+      "disposition_reason": "Acceptance-bearing: HAC/bootstrap/wild-bootstrap on size-valid DGP, beta1 in {0.0, 0.2, 0.4}",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "positive",
+      "method_name": "dependent_wild_bootstrap_studentized_rademacher"
+    },
+    {
+      "beta1": "0.20",
+      "dgp_id": "AC-P7",
+      "disposition": "APPLICABLE",
+      "disposition_reason": "Acceptance-bearing: HAC/bootstrap/wild-bootstrap on size-valid DGP, beta1 in {0.0, 0.2, 0.4}",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "positive",
+      "method_name": "hac_andrews"
+    },
+    {
+      "beta1": "0.20",
+      "dgp_id": "AC-P7",
+      "disposition": "APPLICABLE",
+      "disposition_reason": "Acceptance-bearing: HAC/bootstrap/wild-bootstrap on size-valid DGP, beta1 in {0.0, 0.2, 0.4}",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "positive",
+      "method_name": "hac_fixed_lag"
+    },
+    {
+      "beta1": "0.20",
+      "dgp_id": "AC-P7",
+      "disposition": "BLOCKER_REPORTING",
+      "disposition_reason": "Subsampling at n=300: family cannot be met, blocker documented not forced to PASS",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "positive",
+      "method_name": "subsampling_studentized"
+    },
+    {
+      "beta1": "0.20",
+      "dgp_id": "AC-P7",
+      "disposition": "APPLICABLE",
+      "disposition_reason": "Acceptance-bearing: HAC/bootstrap/wild-bootstrap on size-valid DGP, beta1 in {0.0, 0.2, 0.4}",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "positive",
+      "method_name": "wild_bootstrap_studentized_mammen"
+    },
+    {
+      "beta1": "0.20",
+      "dgp_id": "AC-P7",
+      "disposition": "APPLICABLE",
+      "disposition_reason": "Acceptance-bearing: HAC/bootstrap/wild-bootstrap on size-valid DGP, beta1 in {0.0, 0.2, 0.4}",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "positive",
+      "method_name": "wild_bootstrap_studentized_rademacher"
+    },
+    {
+      "beta1": "0.40",
+      "dgp_id": "AC-P7",
+      "disposition": "APPLICABLE",
+      "disposition_reason": "Acceptance-bearing: HAC/bootstrap/wild-bootstrap on size-valid DGP, beta1 in {0.0, 0.2, 0.4}",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "positive",
+      "method_name": "block_wild_bootstrap_studentized_mammen"
+    },
+    {
+      "beta1": "0.40",
+      "dgp_id": "AC-P7",
+      "disposition": "APPLICABLE",
+      "disposition_reason": "Acceptance-bearing: HAC/bootstrap/wild-bootstrap on size-valid DGP, beta1 in {0.0, 0.2, 0.4}",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "positive",
+      "method_name": "block_wild_bootstrap_studentized_rademacher"
+    },
+    {
+      "beta1": "0.40",
+      "dgp_id": "AC-P7",
+      "disposition": "APPLICABLE",
+      "disposition_reason": "Acceptance-bearing: HAC/bootstrap/wild-bootstrap on size-valid DGP, beta1 in {0.0, 0.2, 0.4}",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "positive",
+      "method_name": "dependent_wild_bootstrap_studentized_mammen"
+    },
+    {
+      "beta1": "0.40",
+      "dgp_id": "AC-P7",
+      "disposition": "APPLICABLE",
+      "disposition_reason": "Acceptance-bearing: HAC/bootstrap/wild-bootstrap on size-valid DGP, beta1 in {0.0, 0.2, 0.4}",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "positive",
+      "method_name": "dependent_wild_bootstrap_studentized_rademacher"
+    },
+    {
+      "beta1": "0.40",
+      "dgp_id": "AC-P7",
+      "disposition": "APPLICABLE",
+      "disposition_reason": "Acceptance-bearing: HAC/bootstrap/wild-bootstrap on size-valid DGP, beta1 in {0.0, 0.2, 0.4}",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "positive",
+      "method_name": "hac_andrews"
+    },
+    {
+      "beta1": "0.40",
+      "dgp_id": "AC-P7",
+      "disposition": "APPLICABLE",
+      "disposition_reason": "Acceptance-bearing: HAC/bootstrap/wild-bootstrap on size-valid DGP, beta1 in {0.0, 0.2, 0.4}",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "positive",
+      "method_name": "hac_fixed_lag"
+    },
+    {
+      "beta1": "0.40",
+      "dgp_id": "AC-P7",
+      "disposition": "BLOCKER_REPORTING",
+      "disposition_reason": "Subsampling at n=300: family cannot be met, blocker documented not forced to PASS",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "positive",
+      "method_name": "subsampling_studentized"
+    },
+    {
+      "beta1": "0.40",
+      "dgp_id": "AC-P7",
+      "disposition": "APPLICABLE",
+      "disposition_reason": "Acceptance-bearing: HAC/bootstrap/wild-bootstrap on size-valid DGP, beta1 in {0.0, 0.2, 0.4}",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "positive",
+      "method_name": "wild_bootstrap_studentized_mammen"
+    },
+    {
+      "beta1": "0.40",
+      "dgp_id": "AC-P7",
+      "disposition": "APPLICABLE",
+      "disposition_reason": "Acceptance-bearing: HAC/bootstrap/wild-bootstrap on size-valid DGP, beta1 in {0.0, 0.2, 0.4}",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "positive",
+      "method_name": "wild_bootstrap_studentized_rademacher"
+    },
+    {
+      "beta1": "0.10",
+      "dgp_id": "AC-P8",
+      "disposition": "REPORT_ONLY",
+      "disposition_reason": "Exploratory beta1=0.10, report only",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "positive",
+      "method_name": "block_wild_bootstrap_studentized_mammen"
+    },
+    {
+      "beta1": "0.10",
+      "dgp_id": "AC-P8",
+      "disposition": "REPORT_ONLY",
+      "disposition_reason": "Exploratory beta1=0.10, report only",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "positive",
+      "method_name": "block_wild_bootstrap_studentized_rademacher"
+    },
+    {
+      "beta1": "0.10",
+      "dgp_id": "AC-P8",
+      "disposition": "REPORT_ONLY",
+      "disposition_reason": "Exploratory beta1=0.10, report only",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "positive",
+      "method_name": "dependent_wild_bootstrap_studentized_mammen"
+    },
+    {
+      "beta1": "0.10",
+      "dgp_id": "AC-P8",
+      "disposition": "REPORT_ONLY",
+      "disposition_reason": "Exploratory beta1=0.10, report only",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "positive",
+      "method_name": "dependent_wild_bootstrap_studentized_rademacher"
+    },
+    {
+      "beta1": "0.10",
+      "dgp_id": "AC-P8",
+      "disposition": "REPORT_ONLY",
+      "disposition_reason": "Exploratory beta1=0.10, report only",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "positive",
+      "method_name": "hac_prewhiten"
+    },
+    {
+      "beta1": "0.10",
+      "dgp_id": "AC-P8",
+      "disposition": "REPORT_ONLY",
+      "disposition_reason": "Exploratory beta1=0.10, report only",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "positive",
+      "method_name": "subsampling_studentized"
+    },
+    {
+      "beta1": "0.20",
+      "dgp_id": "AC-P8",
+      "disposition": "APPLICABLE",
+      "disposition_reason": "Acceptance-bearing: HAC/bootstrap/wild-bootstrap on size-valid DGP, beta1 in {0.0, 0.2, 0.4}",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "positive",
+      "method_name": "block_wild_bootstrap_studentized_mammen"
+    },
+    {
+      "beta1": "0.20",
+      "dgp_id": "AC-P8",
+      "disposition": "APPLICABLE",
+      "disposition_reason": "Acceptance-bearing: HAC/bootstrap/wild-bootstrap on size-valid DGP, beta1 in {0.0, 0.2, 0.4}",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "positive",
+      "method_name": "block_wild_bootstrap_studentized_rademacher"
+    },
+    {
+      "beta1": "0.20",
+      "dgp_id": "AC-P8",
+      "disposition": "APPLICABLE",
+      "disposition_reason": "Acceptance-bearing: HAC/bootstrap/wild-bootstrap on size-valid DGP, beta1 in {0.0, 0.2, 0.4}",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "positive",
+      "method_name": "dependent_wild_bootstrap_studentized_mammen"
+    },
+    {
+      "beta1": "0.20",
+      "dgp_id": "AC-P8",
+      "disposition": "APPLICABLE",
+      "disposition_reason": "Acceptance-bearing: HAC/bootstrap/wild-bootstrap on size-valid DGP, beta1 in {0.0, 0.2, 0.4}",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "positive",
+      "method_name": "dependent_wild_bootstrap_studentized_rademacher"
+    },
+    {
+      "beta1": "0.20",
+      "dgp_id": "AC-P8",
+      "disposition": "APPLICABLE",
+      "disposition_reason": "Acceptance-bearing: HAC/bootstrap/wild-bootstrap on size-valid DGP, beta1 in {0.0, 0.2, 0.4}",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "positive",
+      "method_name": "hac_prewhiten"
+    },
+    {
+      "beta1": "0.20",
+      "dgp_id": "AC-P8",
+      "disposition": "BLOCKER_REPORTING",
+      "disposition_reason": "Subsampling at n=300: family cannot be met, blocker documented not forced to PASS",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "positive",
+      "method_name": "subsampling_studentized"
+    },
+    {
+      "beta1": "0.40",
+      "dgp_id": "AC-P8",
+      "disposition": "APPLICABLE",
+      "disposition_reason": "Acceptance-bearing: HAC/bootstrap/wild-bootstrap on size-valid DGP, beta1 in {0.0, 0.2, 0.4}",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "positive",
+      "method_name": "block_wild_bootstrap_studentized_mammen"
+    },
+    {
+      "beta1": "0.40",
+      "dgp_id": "AC-P8",
+      "disposition": "APPLICABLE",
+      "disposition_reason": "Acceptance-bearing: HAC/bootstrap/wild-bootstrap on size-valid DGP, beta1 in {0.0, 0.2, 0.4}",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "positive",
+      "method_name": "block_wild_bootstrap_studentized_rademacher"
+    },
+    {
+      "beta1": "0.40",
+      "dgp_id": "AC-P8",
+      "disposition": "APPLICABLE",
+      "disposition_reason": "Acceptance-bearing: HAC/bootstrap/wild-bootstrap on size-valid DGP, beta1 in {0.0, 0.2, 0.4}",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "positive",
+      "method_name": "dependent_wild_bootstrap_studentized_mammen"
+    },
+    {
+      "beta1": "0.40",
+      "dgp_id": "AC-P8",
+      "disposition": "APPLICABLE",
+      "disposition_reason": "Acceptance-bearing: HAC/bootstrap/wild-bootstrap on size-valid DGP, beta1 in {0.0, 0.2, 0.4}",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "positive",
+      "method_name": "dependent_wild_bootstrap_studentized_rademacher"
+    },
+    {
+      "beta1": "0.40",
+      "dgp_id": "AC-P8",
+      "disposition": "APPLICABLE",
+      "disposition_reason": "Acceptance-bearing: HAC/bootstrap/wild-bootstrap on size-valid DGP, beta1 in {0.0, 0.2, 0.4}",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "positive",
+      "method_name": "hac_prewhiten"
+    },
+    {
+      "beta1": "0.40",
+      "dgp_id": "AC-P8",
+      "disposition": "BLOCKER_REPORTING",
+      "disposition_reason": "Subsampling at n=300: family cannot be met, blocker documented not forced to PASS",
+      "disposition_source": "proposal-only-per-preregistration-v1.4.0-AC11; NOT owner-authorized; does not resolve DQ-1",
+      "kind": "positive",
+      "method_name": "subsampling_studentized"
+    }
+  ]
+}
