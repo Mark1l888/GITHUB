@@ -1,0 +1,12 @@
+# Scoped EOL policy for the AC-11 Stage 1 remediation package ONLY.
+# The repository-wide default remains '* text=auto' (see root .gitattributes).
+*.py text eol=lf
+*.md text eol=lf
+*.json text eol=lf
+*.txt text eol=lf
+*.csv text eol=lf
+
+# Verbatim frozen-source copies: byte-identical to the historical baseline by
+# design, including their pre-existing whitespace. Do not flag it as new.
+corrected_candidate/*.py -whitespace
+docs/AC11_PREREGISTRATION_V1_4_0_AC11.md -whitespace

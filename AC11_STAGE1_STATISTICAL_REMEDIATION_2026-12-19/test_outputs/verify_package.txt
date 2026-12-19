@@ -1,0 +1,16 @@
+PASS  preregistration SHA-256 frozen value
+PASS  candidate source_files complete
+PASS  candidate source hashes match bytes
+PASS  runtime pin set exactly six modules
+PASS  runtime pins match bytes
+PASS  candidate _manifest_hash reproducible
+PASS  runtime pin _manifest_hash reproducible
+PASS  runtime pin mirrored next to runner
+PASS  release lock bound to candidate _manifest_hash
+PASS  release lock bound to manifest file bytes
+PASS  release lock bound to task manifest bytes
+PASS  release lock is prospective draft only
+PASS  frozen V2 baseline unchanged
+PASS  SHA256SUMS covers all files with correct hashes
+
+14 checks, 0 failures

@@ -1,0 +1,7 @@
+total entries: 278
+mismatch (either series pass_primary=false): 153
+by beta: {'0.0': 36, '0.1': 63, '0.2': 29, '0.4': 25}
+A/B pass_primary disagreements: 18
+A/B size_valid disagreements: 22
+missing primary files/records: 0
+first 6 A/B disagreements: [('AC-N1', 0.0, 'hac_andrews', False, True), ('AC-N11', 0.0, 'hac_fixed_lag', True, False), ('AC-N11', 0.0, 'hac_andrews', True, False), ('AC-N11', 0.0, 'hac_prewhiten', True, False), ('AC-N2', 0.0, 'block_wild_bootstrap_studentized_rademacher', True, False), ('AC-N2', 0.0, 'block_wild_bootstrap_studentized_mammen', True, False)]

@@ -1,0 +1,33 @@
+{
+  "code_version": "v1.4.0-AC11",
+  "created_utc": "2026-12-19T00:00:00Z",
+  "lock_schema": "AC11_RELEASE_LOCK_v2",
+  "lock_version": "v1.4.0-AC11-PROSPECTIVE-REMEDIATION-DRAFT",
+  "notes": "PROSPECTIVE DRAFT ONLY. NOT owner-approved, NOT confirmatory-authorizing. Binds frozen v1.4.0-AC11 preregistration, byte-identical frozen source mirror, and corrected source manifests. Statistical sign-off remains BLOCKED.",
+  "preregistration": {
+    "filename": "AC11_PREREGISTRATION_V1_4_0_AC11.md",
+    "sha256": "f79afaf692e0b11a449174bf6eaf541941f69d08855794eb987de9ce05a5ea2e"
+  },
+  "protocol_version": "v1.4.0-AC11",
+  "runtime_pin_manifest": {
+    "_manifest_hash": "c2a053c4265934111e98aae89f02834525372b0467c203788e4ede5d3e0f8574",
+    "file_sha256": "891ad499787a5bfe6b2cdb5d06bf2263b1fe058cbddfd9a1f7d4a8b5f16cd2ca",
+    "filename": "AC11_SOURCE_MANIFEST_SHA256.json"
+  },
+  "seed_allocation": {
+    "confirm_A": 555774268,
+    "confirm_B": 2026112704,
+    "consumed_prohibited": [
+      2026112703
+    ]
+  },
+  "source_manifest": {
+    "file_sha256": "f3af304b4051be6f933a04d40138ada87003f82871a86694c72c164fb3c35948",
+    "filename": "candidate_source_manifest.json",
+    "sha256": "c056a9192aa4dec5a583056fec475c7a11d93860f1c32902419c74649bf902cb"
+  },
+  "task_count": 278,
+  "task_manifest_file_sha256": "fc9d7e909a590bfe3dc8ad9f431095cd71d32f0807d5e5e588ff330f54624cc6",
+  "task_manifest_hash": "65137700747d99aa0e78b44ffd2612384e392fd070b551afa17cafbd8bd02a6a",
+  "task_manifest_semantic_hash": "941143d60a8b9c12bfed84e8c0fa59a596747c069d8e2cea1183a84d67942b62"
+}
