@@ -30,9 +30,9 @@ as historical evidence.
    safeguards *already required by the frozen preregistration* (invalid-fraction
    stop, full denominator, exact descriptive reporting) and transparent
    family/series acceptance logic. It implements **no new statistical method**.
-4. **Deterministic tests** (`tests/`) — 38 new tests, no RNG, no Monte Carlo,
-   no confirmatory pipeline, no seed consumption. The 13 frozen Stage 8 V2 tests
-   are re-run unchanged as regression evidence.
+4. **Deterministic tests** (`tests/`) — 67 new deterministic tests, no RNG, no
+   Monte Carlo, no confirmatory pipeline, no seed consumption. The 13 frozen
+   Stage 8 V2 tests are re-run unchanged as regression evidence.
 5. **Evidence and analysis documents** (`docs/`, root `*.md`) including the full
    eligibility crosswalk (278 rows), disposition crosswalk, F-07 derivation,
    HAC/DWB/block-wild analysis, owner-decision registers, and the independent
@@ -50,7 +50,7 @@ as historical evidence.
 
 | Status | Value |
 |---|---|
-| Implementation / test-evidence | PASS (38 new + 13 regression tests) |
+| Implementation / test-evidence | PASS (67 new deterministic + 13 regression tests) |
 | Source provenance | PASS for the new candidate manifests; FAIL for frozen V2 baseline (documented, not retro-fixed) |
 | Protocol conformance | PARTIAL — code conforms to frozen safeguards; statistical method defects require prospective change |
 | Statistical sign-off | **BLOCKED — owner decisions required** |

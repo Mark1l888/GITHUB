@@ -17,8 +17,10 @@ PKG = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CAND = os.path.join(PKG, "corrected_candidate")
 sys.path.insert(0, CAND)
 sys.path.insert(0, PKG)
+sys.path.insert(0, os.path.join(PKG, "scripts"))
 
 from remediation import guardrails as G  # noqa: E402
+import verify_package as VP  # noqa: E402  production checksum-manifest verifier (H4)
 import ac11_common  # noqa: E402
 import ac11_inventory  # noqa: E402
 import stats_ac  # noqa: E402
@@ -205,6 +207,29 @@ def test_C03c_non_bool_executable_and_pass_counted_rejected():
         G.assert_no_pending_executable([{"disposition": "APPLICABLE", "pass_counted": "true"}])
     with pytest.raises(G.GuardrailError):
         G.assert_no_pending_executable([{"disposition": "APPLICABLE", "executable": None, "pass_counted": 0}])
+
+
+def test_C03d_explicit_none_executable_rejected():
+    # H1: explicit JSON/Python null is not the same as an absent field.
+    with pytest.raises(G.GuardrailError):
+        G.assert_no_pending_executable([{"disposition": "APPLICABLE", "executable": None}])
+
+
+def test_C03e_explicit_none_pass_counted_rejected():
+    # H1: explicit JSON/Python null is not the same as an absent field.
+    with pytest.raises(G.GuardrailError):
+        G.assert_no_pending_executable([{"disposition": "APPLICABLE", "pass_counted": None}])
+
+
+def test_C03f_absent_bool_fields_are_not_set():
+    # H1: fields that are simply absent are treated as not set (no error).
+    G.assert_no_pending_executable([{"disposition": "APPLICABLE"}])
+
+
+def test_C03g_explicit_false_bool_fields_are_accepted():
+    # H1: explicit False is a valid bool and is accepted.
+    G.assert_no_pending_executable([{"disposition": "APPLICABLE",
+                                     "executable": False, "pass_counted": False}])
 
 
 def test_C04_report_only_and_blocker_are_not_acceptance_bearing():
@@ -736,3 +761,156 @@ def test_J07_no_paths_outside_package():
         assert not os.path.isabs(rel), f"absolute path: {rel}"
         assert not rel.startswith(".."), f"parent path: {rel}"
         assert not rel.startswith("/"), f"root path: {rel}"
+
+
+# ---------------------------------------------------------------------------
+# K. H4 — checksum-manifest completeness exercised through the production
+# verifier (isolated temporary fixtures; the real verify_checksum_manifest is
+# invoked, never a re-implemented copy of its logic).
+# ---------------------------------------------------------------------------
+
+def _write_file(base, rel, content=""):
+    full = os.path.join(base, rel.replace("/", os.sep))
+    os.makedirs(os.path.dirname(full), exist_ok=True) if os.path.dirname(full) else None
+    with open(full, "w", encoding="utf-8") as f:
+        f.write(content)
+    return full
+
+
+def _manifest_text(entries):
+    # entries: iterable of (rel, digest). sha256sum-style: "<digest>  <rel>".
+    return "\n".join(f"{digest}  {rel}" for rel, digest in entries) + "\n"
+
+
+def _make_pkg(tmp_path, files):
+    """files: dict rel -> content. Returns (pkg_dir, manifest_path)."""
+    pkg = os.path.join(str(tmp_path), "pkg")
+    for rel, content in files.items():
+        _write_file(pkg, rel, content)
+    manifest = os.path.join(pkg, "manifest.txt")
+    return pkg, manifest
+
+
+def test_K01_correct_complete_manifest_passes(tmp_path):
+    pkg, manifest = _make_pkg(tmp_path, {
+        "alpha.txt": "alpha content",
+        "sub/beta.txt": "beta content",
+    })
+    entries = [(rel, sha(os.path.join(pkg, rel.replace("/", os.sep))))
+               for rel in ("alpha.txt", "sub/beta.txt")]
+    with open(manifest, "w", encoding="utf-8") as f:
+        f.write(_manifest_text(entries))
+    result = VP.verify_checksum_manifest(pkg, manifest)
+    assert result["ok"] is True
+    assert result["manifest_entries"] == 2
+    assert result["controlled_files"] == 2
+
+
+def test_K02_missing_entry_fails(tmp_path):
+    """Manifest omits a controlled file -> production verifier fails."""
+    pkg, manifest = _make_pkg(tmp_path, {
+        "alpha.txt": "alpha content",
+        "beta.txt": "beta content",
+    })
+    digest_a = sha(os.path.join(pkg, "alpha.txt"))
+    with open(manifest, "w", encoding="utf-8") as f:
+        f.write(_manifest_text([("alpha.txt", digest_a)]))  # beta.txt omitted
+    with pytest.raises(VP.ChecksumManifestError):
+        VP.verify_checksum_manifest(pkg, manifest)
+
+
+def test_K03_extra_nonexistent_entry_fails(tmp_path):
+    """Manifest lists a file that does not exist -> production verifier fails."""
+    pkg, manifest = _make_pkg(tmp_path, {"alpha.txt": "alpha content"})
+    with open(manifest, "w", encoding="utf-8") as f:
+        f.write(_manifest_text([("alpha.txt", sha(os.path.join(pkg, "alpha.txt"))),
+                                ("nonexistent/file.txt", "0" * 64)]))
+    with pytest.raises(VP.ChecksumManifestError):
+        VP.verify_checksum_manifest(pkg, manifest)
+
+
+def test_K04_duplicate_entry_fails(tmp_path):
+    """Duplicate path in manifest -> production verifier fails."""
+    pkg, manifest = _make_pkg(tmp_path, {"alpha.txt": "alpha content"})
+    digest_a = sha(os.path.join(pkg, "alpha.txt"))
+    with open(manifest, "w", encoding="utf-8") as f:
+        f.write(_manifest_text([("alpha.txt", digest_a), ("alpha.txt", digest_a)]))
+    with pytest.raises(VP.ChecksumManifestError):
+        VP.verify_checksum_manifest(pkg, manifest)
+
+
+def test_K05_incorrect_digest_fails(tmp_path):
+    """Incorrect digest in manifest -> production verifier fails."""
+    pkg, manifest = _make_pkg(tmp_path, {"alpha.txt": "alpha content"})
+    with open(manifest, "w", encoding="utf-8") as f:
+        f.write(_manifest_text([("alpha.txt", "0" * 64)]))
+    with pytest.raises(VP.ChecksumManifestError):
+        VP.verify_checksum_manifest(pkg, manifest)
+
+
+def test_K06_controlled_file_missing_from_manifest_fails(tmp_path):
+    """A file present on disk but absent from the manifest -> fail."""
+    pkg, manifest = _make_pkg(tmp_path, {"alpha.txt": "alpha content", "beta.txt": "beta content"})
+    digest_a = sha(os.path.join(pkg, "alpha.txt"))
+    with open(manifest, "w", encoding="utf-8") as f:
+        f.write(_manifest_text([("alpha.txt", digest_a)]))  # beta.txt on disk, not in manifest
+    with pytest.raises(VP.ChecksumManifestError):
+        VP.verify_checksum_manifest(pkg, manifest)
+
+
+def test_K07_absolute_path_fails(tmp_path):
+    """Absolute path in manifest -> production verifier fails."""
+    pkg, manifest = _make_pkg(tmp_path, {"alpha.txt": "alpha content"})
+    digest_a = sha(os.path.join(pkg, "alpha.txt"))
+    abs_path = os.path.join(pkg, "alpha.txt").replace("\\", "/")
+    with open(manifest, "w", encoding="utf-8") as f:
+        f.write(_manifest_text([("alpha.txt", digest_a), (abs_path, "0" * 64)]))
+    with pytest.raises(VP.ChecksumManifestError):
+        VP.verify_checksum_manifest(pkg, manifest)
+
+
+def test_K08_parent_directory_traversal_fails(tmp_path):
+    """Embedded '..' traversal in manifest -> production verifier fails."""
+    pkg, manifest = _make_pkg(tmp_path, {"alpha.txt": "alpha content"})
+    digest_a = sha(os.path.join(pkg, "alpha.txt"))
+    with open(manifest, "w", encoding="utf-8") as f:
+        f.write(_manifest_text([("alpha.txt", digest_a), ("../escape.txt", "0" * 64)]))
+    with pytest.raises(VP.ChecksumManifestError):
+        VP.verify_checksum_manifest(pkg, manifest)
+
+
+def test_K09_embedded_traversal_segment_fails(tmp_path):
+    """Embedded '..' segment (e.g. a/../../b) -> production verifier fails."""
+    pkg, manifest = _make_pkg(tmp_path, {"alpha.txt": "alpha content"})
+    digest_a = sha(os.path.join(pkg, "alpha.txt"))
+    with open(manifest, "w", encoding="utf-8") as f:
+        f.write(_manifest_text([("alpha.txt", digest_a), ("sub/../../outside.txt", "0" * 64)]))
+    with pytest.raises(VP.ChecksumManifestError):
+        VP.verify_checksum_manifest(pkg, manifest)
+
+
+def test_K10_self_reference_fails(tmp_path):
+    """Manifest listing itself -> production verifier fails (self-excluded)."""
+    pkg, manifest = _make_pkg(tmp_path, {"alpha.txt": "alpha content"})
+    digest_a = sha(os.path.join(pkg, "alpha.txt"))
+    digest_m = "0" * 64
+    with open(manifest, "w", encoding="utf-8") as f:
+        f.write(_manifest_text([("alpha.txt", digest_a), ("manifest.txt", digest_m)]))
+    with pytest.raises(VP.ChecksumManifestError):
+        VP.verify_checksum_manifest(pkg, manifest)
+
+
+def test_K11_excluded_temporary_artifacts_pass(tmp_path):
+    """Explicitly allowed temporary artifacts are excluded; manifest without them passes."""
+    pkg, manifest = _make_pkg(tmp_path, {
+        "real.txt": "real content",
+        "_gen_scratch.txt": "temporary artifact",
+        "_debug_node.txt": "temporary artifact",
+    })
+    digest_r = sha(os.path.join(pkg, "real.txt"))
+    with open(manifest, "w", encoding="utf-8") as f:
+        f.write(_manifest_text([("real.txt", digest_r)]))
+    result = VP.verify_checksum_manifest(pkg, manifest)
+    assert result["ok"] is True
+    assert result["manifest_entries"] == 1
+    assert result["controlled_files"] == 1

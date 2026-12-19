@@ -77,7 +77,7 @@ statistical algorithm in the frozen mirror was changed. See
 
 ## 7. Tests passed
 
-38 new deterministic tests + 13 frozen Stage 8 regression tests. No RNG, no
+67 new deterministic tests + 13 frozen Stage 8 regression tests. No RNG, no
 confirmatory run, no seed use. Full raw output to be attached in `test_outputs/`.
 
 ## 8. Owner decisions still open

@@ -95,9 +95,10 @@ were separated by root cause rather than merged:
    The repository-wide default (`* text=auto`) is untouched; no global
    `* text=auto eol=lf` was introduced.
 
-5. **Test base.** 38 deterministic tests covering provenance, eligibility,
+5. **Test base.** 67 deterministic tests covering provenance, eligibility,
    disposition, HAC defects, bootstrap moments/covariance, F-07 arithmetic,
-   invalid handling, acceptance logic, protected seeds and N11 static structure.
+   invalid handling, acceptance logic, protected seeds and N11 static structure,
+   plus checksum-manifest completeness exercised through the production verifier.
    No test constructs a confirmatory RNG or runs a coverage experiment.
 
 ## 4. What was deliberately NOT changed

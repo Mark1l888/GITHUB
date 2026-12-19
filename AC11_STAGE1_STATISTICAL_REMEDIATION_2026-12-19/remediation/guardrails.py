@@ -178,12 +178,23 @@ def evaluate_cell(per_level_reports: Mapping[str, Mapping[str, Any]]) -> bool:
     (fail-closed, never a PASS on incomplete records).
     Each level's in_band_descriptive must be a strict bool; non-bool => GuardrailError.
     """
+    if not isinstance(per_level_reports, Mapping):
+        raise GuardrailError(
+            "evaluate_cell: per_level_reports must be a mapping of level -> report, "
+            f"got {per_level_reports!r} ({type(per_level_reports).__name__})"
+        )
     expected = {f"{int(l*100)}%" for l in FROZEN_LEVELS}
     if set(per_level_reports) != expected:
         return False
     results = []
     for k in expected:
-        v = per_level_reports[k].get("in_band_descriptive")
+        level = per_level_reports[k]
+        if not isinstance(level, Mapping):
+            raise GuardrailError(
+                f"evaluate_cell: level {k!r} report must be a mapping, got {level!r} "
+                f"({type(level).__name__})"
+            )
+        v = level.get("in_band_descriptive")
         results.append(_strict_bool(v, "in_band_descriptive", "evaluate_cell"))
     return all(results)
 
@@ -194,6 +205,11 @@ def evaluate_family(cell_witnesses: Mapping[Any, bool], eligible: Iterable[Any])
     Each cell witness value must be a strict bool; non-bool => GuardrailError.
     Missing key defaults to False (not executed), never to True.
     """
+    if not isinstance(cell_witnesses, Mapping):
+        raise GuardrailError(
+            "evaluate_family: cell_witnesses must be a mapping of cell -> bool witness, "
+            f"got {cell_witnesses!r} ({type(cell_witnesses).__name__})"
+        )
     elig = list(eligible)
     if not elig:
         return False
@@ -209,6 +225,11 @@ def evaluate_series(family_results: Mapping[str, bool]) -> bool:
     Each family result must be a strict bool; non-bool => GuardrailError.
     Missing family defaults to False (not complete), never to True.
     """
+    if not isinstance(family_results, Mapping):
+        raise GuardrailError(
+            "evaluate_series: family_results must be a mapping of family -> bool result, "
+            f"got {family_results!r} ({type(family_results).__name__})"
+        )
     required = ("HAC", "bootstrap", "wild-bootstrap")
     for f in required:
         v = family_results.get(f, False)
@@ -295,10 +316,20 @@ def _bool_field(record: Mapping[str, Any], field: str) -> bool | None:
 
     ``1``, ``"true"``, ``None`` and other truthy non-bool values are rejected.
     Absent field returns None (treated as not set).
+
+    Membership testing (``field in record``) is used so that an explicitly
+    present field whose value is ``None`` (JSON/Python null) is DISTINGUISHED
+    from an absent field and rejected: an explicit null is not the same as an
+    unset field and must not be silently treated as permission.
     """
-    value = record.get(field)
-    if value is None:
+    if field not in record:
         return None
+    value = record[field]
+    if value is None:
+        raise GuardrailError(
+            f"{field} must be bool (True/False) or absent, got None; "
+            f"explicit null is not the same as an unset field: {record!r}"
+        )
     if not isinstance(value, bool):
         raise GuardrailError(
             f"{field} must be bool (True/False) or absent, got {value!r} "
