@@ -1,0 +1,26 @@
+{
+  "code_version": "v1.4.0-AC11",
+  "created_utc": "2026-12-19T00:00:00Z",
+  "lock_schema": "AC11_RELEASE_LOCK_v1",
+  "lock_version": "v1.4.0-AC11",
+  "notes": "AC-11 release lock binding frozen v1.4.0-AC11 preregistration, source manifest, task manifest, and seed allocation. NOT part of the hashable source-module set. Fail-closed verification by verify_release_lock().",
+  "preregistration": {
+    "filename": "AC11_PREREGISTRATION_V1_4_0_AC11.md",
+    "sha256": "f79afaf692e0b11a449174bf6eaf541941f69d08855794eb987de9ce05a5ea2e"
+  },
+  "protocol_version": "v1.4.0-AC11",
+  "seed_allocation": {
+    "confirm_A": 555774268,
+    "confirm_B": 2026112704,
+    "consumed_prohibited": [
+      2026112703
+    ]
+  },
+  "source_manifest": {
+    "filename": "candidate_source_manifest.json",
+    "sha256": "6faf660072448dfe782a43c419454c5b8f71f1abf9f637fa4e540970560b294c",
+    "file_sha256": "c709cddff9d1565aa1df68e42ed0e6e4f28eeebae0769c9f3f872f2768901a2d"
+  },
+  "task_count": 278,
+  "task_manifest_hash": "65137700747d99aa0e78b44ffd2612384e392fd070b551afa17cafbd8bd02a6a"
+}
