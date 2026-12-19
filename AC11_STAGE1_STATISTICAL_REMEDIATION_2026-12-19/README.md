@@ -11,11 +11,11 @@ as historical evidence.
 
 | Item | Value |
 |---|---|
-| Base commit | `58e224ee59a01d877eaf2438bef0c7c075389fc7` |
+| Base commit | `58e224ee59a01d877eaf2438bef0c7c075339fc7` |
 | Previous commit | `161d201d58dea6c6252594d1f9f69d29721dcbd7` |
 | Frozen preregistration | v1.4.0-AC11, SHA-256 `f79afaf692e0b11a449174bf6eaf541941f69d08855794eb987de9ce05a5ea2e` |
 | Branch | `ac11-stage1-statistical-remediation-2026-12-19` |
-| Publication commits | `177782ed…` (Stage 1.1 initial), `024b9200…` (EOL checksum correction), `ea81c744…` (Stage 1.2 final evidence closure and verifier hardening); final HEAD via branch ref |
+| Publication commits | `177782ed…` (Stage 1.1 initial), `024b9200…` (EOL checksum correction), `ea81c744…` (Stage 1.2 functional/evidence), `084ddaae…` (Stage 1.2 documentation identity correction); Stage 1.3 checksum/evidence correction = current tip; final HEAD via branch ref |
 | Governance | Research Status PAUSED; STOP files unchanged; confirmatory execution PROHIBITED |
 
 ## What this package is

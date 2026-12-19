@@ -21,8 +21,10 @@ claims are correct. Try to refute each one.
 | New branch | `ac11-stage1-statistical-remediation-2026-12-19` |
 | Publication commit | `177782ed82108f823b6b90326112d9e5601bd47a` (Stage 1.1 initial) |
 | EOL/checksum correction commit | `024b92008b994c79b2b4a8a9ae44d69fb1c66f63` (Stage 1.1 EOL) |
-| Stage 1.2 final-evidence commit | `ea81c744f663d10b3faaa8690cfb2d770ef70356` |
-| Final remote HEAD | `ea81c744f663d10b3faaa8690cfb2d770ef70356` (descends from `8fa79e4911f507bd58076f86490d59ea40261bca`); verify via `git ls-remote origin ac11-stage1-statistical-remediation-2026-12-19` |
+| Stage 1.2 functional/evidence commit | `ea81c744f663d10b3faaa8690cfb2d770ef70356` |
+| Stage 1.2 documentation identity correction | `084ddaae2d6f60808b3931f35dc822bf8a561a07` |
+| Stage 1.3 checksum/evidence correction | new tip commit produced by this task; resolve via `git ls-remote origin ac11-stage1-statistical-remediation-2026-12-19` |
+| Final remote HEAD | do not hardcode — resolve from the live branch reference at audit time: `git ls-remote origin ac11-stage1-statistical-remediation-2026-12-19` (or the GitHub API). Historical commits: Stage 1.2 functional/evidence `ea81c744…`; Stage 1.2 documentation identity correction `084ddaae…`; Stage 1.3 checksum/evidence correction = current tip. |
 | Frozen preregistration SHA-256 | `f79afaf692e0b11a449174bf6eaf541941f69d08855794eb987de9ce05a5ea2e` |
 | Frozen baseline | `AC11_STAGE8_FINAL_TEST_CORRECTION_V2_2026-12-19/` (unchanged) |
 | New package | `AC11_STAGE1_STATISTICAL_REMEDIATION_2026-12-19/` |

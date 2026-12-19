@@ -10,3 +10,9 @@
 # design, including their pre-existing whitespace. Do not flag it as new.
 corrected_candidate/*.py -whitespace
 docs/AC11_PREREGISTRATION_V1_4_0_AC11.md -whitespace
+
+# Self-rule: this file is listed in SHA256SUMS.txt, so it must check out with
+# the committed LF bytes on every client, including clients where
+# core.autocrlf converts text to CRLF. This keeps the package reproducible
+# from a fresh clone.
+.gitattributes text eol=lf
