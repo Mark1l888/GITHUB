@@ -1,0 +1,22 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.10, pytest-9.2.0, pluggy-1.7.0 -- C:\Program Files\Python312\python.exe
+cachedir: .pytest_cache
+rootdir: D:\ft_userdata\gh_mark1l888_github\AC11_STAGE8_FINAL_TEST_CORRECTION_V2_2026-12-19
+plugins: platformdirs-4.14.8
+collecting ... collected 13 items
+
+tests/test_ac11_remediation.py::test_tested_source_identity_is_explicit PASSED [  7%]
+tests/test_ac11_remediation.py::test_correct_manifest_passes_structural_integrity PASSED [ 15%]
+tests/test_ac11_remediation.py::test_changed_task_record_preserving_embedded_hash_is_rejected PASSED [ 23%]
+tests/test_ac11_remediation.py::test_changed_embedded_hash_preserving_records_is_rejected PASSED [ 30%]
+tests/test_ac11_remediation.py::test_removing_a_task_is_rejected PASSED  [ 38%]
+tests/test_ac11_remediation.py::test_adding_duplicate_task_is_rejected PASSED [ 46%]
+tests/test_ac11_remediation.py::test_changing_a_disposition_is_rejected_without_authorized_decision PASSED [ 53%]
+tests/test_ac11_remediation.py::test_reordering_records_preserves_semantic_identity PASSED [ 61%]
+tests/test_ac11_remediation.py::test_whitespace_only_change_affects_raw_not_semantic_identity PASSED [ 69%]
+tests/test_ac11_remediation.py::test_stale_release_lock_is_rejected PASSED [ 76%]
+tests/test_ac11_remediation.py::test_series_a_and_b_share_validated_manifest_identity_with_non_interchangeable_contexts PASSED [ 84%]
+tests/test_ac11_remediation.py::test_checkpoint_resume_rejects_task_set_hash_mismatch PASSED [ 92%]
+tests/test_ac11_remediation.py::test_runner_fails_closed_before_rng_under_stop_dq1_governance_paused PASSED [100%]
+
+============================= 13 passed in 2.14s ==============================
