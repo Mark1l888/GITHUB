@@ -15,6 +15,7 @@ as historical evidence.
 | Previous commit | `161d201d58dea6c6252594d1f9f69d29721dcbd7` |
 | Frozen preregistration | v1.4.0-AC11, SHA-256 `f79afaf692e0b11a449174bf6eaf541941f69d08855794eb987de9ce05a5ea2e` |
 | Branch | `ac11-stage1-statistical-remediation-2026-12-19` |
+| Publication commits | `177782ed…` (initial), `024b9200…` (EOL checksum correction); final HEAD via branch ref |
 | Governance | Research Status PAUSED; STOP files unchanged; confirmatory execution PROHIBITED |
 
 ## What this package is

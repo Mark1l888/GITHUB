@@ -17,6 +17,7 @@ Repository: `https://github.com/Mark1l888/GITHUB.git`
 Branch: `ac11-stage1-statistical-remediation-2026-12-19`
 New package: `AC11_STAGE1_STATISTICAL_REMEDIATION_2026-12-19/`
 Base commit: `58e224ee59a01d877eaf2434bef0c7c075339fc7`
+Publication commits: `177782ed82108f823b6b90326112d9e5601bd47a`, `024b92008b994c79b2b4a8a9ae44d69fb1c66f63`; final HEAD via branch ref.
 Frozen baseline (do not modify): `AC11_STAGE8_FINAL_TEST_CORRECTION_V2_2026-12-19/`
 Frozen preregistration: `AC11_STAGE1_STATISTICAL_REMEDIATION_2026-12-19/docs/AC11_PREREGISTRATION_V1_4_0_AC11.md` (SHA-256 must equal `f79afaf692e0b11a449174bf6eaf541941f69d08855794eb987de9ce05a5ea2e`)
 Primary Validation A/B: `AC11_PASS_RECOVERY_AUDIT_PACKAGE/C_statistical_evidence/validation_A/` and `.../validation_B/`

@@ -19,7 +19,9 @@ claims are correct. Try to refute each one.
 | Base commit | `58e224ee59a01d877eaf2434bef0c7c075339fc7` |
 | Previous commit | `161d201d58dea6c6252594d1f9f69d29721dcbd7` |
 | New branch | `ac11-stage1-statistical-remediation-2026-12-19` |
-| New commit / remote HEAD | see final OpenCode report (filled after push) |
+| Publication commit | `177782ed82108f823b6b90326112d9e5601bd47a` |
+| EOL/checksum correction commit | `024b92008b994c79b2b4a8a9ae44d69fb1c66f63` |
+| Final remote HEAD | read from the branch ref via `git ls-remote` / GitHub API; also stated in the final OpenCode report |
 | Frozen preregistration SHA-256 | `f79afaf692e0b11a449174bf6eaf541941f69d08855794eb987de9ce05a5ea2e` |
 | Frozen baseline | `AC11_STAGE8_FINAL_TEST_CORRECTION_V2_2026-12-19/` (unchanged) |
 | New package | `AC11_STAGE1_STATISTICAL_REMEDIATION_2026-12-19/` |
