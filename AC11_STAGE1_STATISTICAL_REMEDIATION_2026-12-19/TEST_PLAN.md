@@ -19,7 +19,7 @@ arrays, or analytic formulas.
 | E Bootstrap | E01–E04 | Type-7 order-statistic formula; ΔC and exact binomial acceptance; independent multipliers ⇒ zero cross-products; `np.quantile` default is Type-7 |
 | F Coverage/quality | F01–F05 | invalid non-covered in full denominator; >50% invalid stop; descriptive fields and no validity claim; count-identity enforcement; band arithmetic |
 | G Acceptance | G01–G05 | all three levels; existential family; missing family/levels false; unresolved A/B predicate blocked; same-witness requires real set intersection; descriptive witness ≠ statistical PASS |
-| H Regression | H01–H02 | protected seeds rejected without use; cross-series disjointness; N11 pooled 600 structure (static source inspection) |
+| H Regression | H01–H02 | protected seeds are passed only to the rejection guard (never into a computation); cross-series disjointness tested with dummy seeds 1 and 2; N11 pooled 600 structure (static source inspection) |
 
 ## 2. Commands and recorded results
 

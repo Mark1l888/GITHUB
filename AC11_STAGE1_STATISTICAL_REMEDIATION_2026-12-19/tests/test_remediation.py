@@ -417,10 +417,13 @@ def test_H01_protected_seeds_are_rejected_without_being_used():
     for s in (555774268, 2026112704, 2026112703):
         with pytest.raises(Exception):
             ac11_common.validate_seed_not_protected(s, "test-only")
+    # Disjointness of the derivation formula is tested with harmless dummy
+    # seeds only. Protected confirmatory seeds are NEVER used in computation;
+    # above they are passed solely to the rejection guard (fail-closed check).
     dtag = ac11_common.dgp_tag_for("AC-N1")
     mtag = ac11_common.method_tag_for("hac_fixed_lag")
-    assert ac11_common.comp_seed(555774268, dtag, mtag) != \
-        ac11_common.comp_seed(2026112704, dtag, mtag)
+    assert ac11_common.comp_seed(1, dtag, mtag) != \
+        ac11_common.comp_seed(2, dtag, mtag)
 
 
 def test_H02_n11_pools_to_2n_observations():

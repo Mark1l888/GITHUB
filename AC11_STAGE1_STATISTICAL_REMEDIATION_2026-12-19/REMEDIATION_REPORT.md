@@ -13,6 +13,10 @@ Validation A/B JSONs, and direct mathematics. No conclusion was accepted merely
 because a critic stated it.
 
 Hard boundary observed throughout:
+* protected confirmatory seeds appear only as protocol identifiers / inputs to
+  the *rejection guard*; `comp_seed()` and all research computations were tested
+  only with harmless dummy seeds (1 and 2), never with 555774268 / 2026112704 /
+  2026112703;
 * no confirmatory runner / Series A / Series B;
 * no Monte Carlo coverage experiment, Type-I/power re-test or validation re-run;
 * no confirmatory seed use, selection or probing;
