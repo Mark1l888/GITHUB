@@ -157,30 +157,63 @@ def descriptive_coverage_report(coverage_stats: Mapping[str, Any], nominal: floa
 # ---------------------------------------------------------------------------
 # 3. Family / series acceptance evaluation (exact frozen predicates).
 # ---------------------------------------------------------------------------
+def _strict_bool(value: Any, field: str, context: str) -> bool:
+    """Strict boolean gate: only Python bool True/False accepted.
+
+    Raises GuardrailError for any non-bool type (int 1, str "false", None, etc.).
+    Never coerces truthy non-bool values to True.
+    """
+    if not isinstance(value, bool):
+        raise GuardrailError(
+            f"{context}: {field} must be bool (True/False), got {value!r} "
+            f"({type(value).__name__}); truthiness coercion is disabled."
+        )
+    return value
+
+
 def evaluate_cell(per_level_reports: Mapping[str, Mapping[str, Any]]) -> bool:
     """W = AND over required levels of descriptive in-band flags.
 
     Input keys must cover exactly FROZEN_LEVELS; missing level => False
     (fail-closed, never a PASS on incomplete records).
+    Each level's in_band_descriptive must be a strict bool; non-bool => GuardrailError.
     """
     expected = {f"{int(l*100)}%" for l in FROZEN_LEVELS}
     if set(per_level_reports) != expected:
         return False
-    return all(bool(per_level_reports[k].get("in_band_descriptive")) for k in expected)
+    results = []
+    for k in expected:
+        v = per_level_reports[k].get("in_band_descriptive")
+        results.append(_strict_bool(v, "in_band_descriptive", "evaluate_cell"))
+    return all(results)
 
 
 def evaluate_family(cell_witnesses: Mapping[Any, bool], eligible: Iterable[Any]) -> bool:
-    """G_f = OR over eligible j of W_j. Empty eligible => False."""
+    """G_f = OR over eligible j of W_j. Empty eligible => False.
+
+    Each cell witness value must be a strict bool; non-bool => GuardrailError.
+    Missing key defaults to False (not executed), never to True.
+    """
     elig = list(eligible)
     if not elig:
         return False
-    return any(bool(cell_witnesses.get(j, False)) for j in elig)
+    for j in elig:
+        v = cell_witnesses.get(j, False)
+        _strict_bool(v, f"cell_witnesses[{j!r}]", "evaluate_family")
+    return any(cell_witnesses.get(j, False) for j in elig)
 
 
 def evaluate_series(family_results: Mapping[str, bool]) -> bool:
-    """Series result = AND over required families HAC/bootstrap/wild-bootstrap."""
+    """Series result = AND over required families HAC/bootstrap/wild-bootstrap.
+
+    Each family result must be a strict bool; non-bool => GuardrailError.
+    Missing family defaults to False (not complete), never to True.
+    """
     required = ("HAC", "bootstrap", "wild-bootstrap")
-    return all(bool(family_results.get(f, False)) for f in required)
+    for f in required:
+        v = family_results.get(f, False)
+        _strict_bool(v, f"family_results[{f!r}]", "evaluate_series")
+    return all(family_results.get(f, False) for f in required)
 
 
 def evaluate_series_pair(series_a: Mapping[str, bool], series_b: Mapping[str, bool],
@@ -238,24 +271,87 @@ def evaluate_series_pair(series_a: Mapping[str, bool], series_b: Mapping[str, bo
 # ---------------------------------------------------------------------------
 # 4. Disposition / execution fail-closed checks.
 # ---------------------------------------------------------------------------
-def assert_no_pending_executable(records: Iterable[Mapping[str, Any]]) -> None:
-    """Raise if any proposed APPLICABLE/BLOCKER_REPORTING record is treated as executable.
+# All dispositions recognized by the candidate manifest. Anything else is unknown
+# and must be rejected fail-closed.
+_RECOGNIZED_DISPOSITIONS = frozenset({
+    DISPOSITION_APPLICABLE,
+    DISPOSITION_BLOCKER_REPORTING,
+    DISPOSITION_REPORT_ONLY,
+    DISPOSITION_METHOD_INAPPLICABLE,
+    DISPOSITION_PENDING,
+})
 
-    Authoritative dispositions come from ac11_common.task_disposition(); a
-    manifest's own 'disposition' claim is never authority to compute or PASS.
+# Dispositions that are reporting-only and can NEVER be executable or pass-counted.
+_NONAUTHORIZING_DISPOSITIONS = frozenset({
+    DISPOSITION_BLOCKER_REPORTING,
+    DISPOSITION_REPORT_ONLY,
+    DISPOSITION_METHOD_INAPPLICABLE,
+    DISPOSITION_PENDING,
+})
+
+
+def _bool_field(record: Mapping[str, Any], field: str) -> bool | None:
+    """Return the field value only if it is a strict bool; reject non-bool types.
+
+    ``1``, ``"true"``, ``None`` and other truthy non-bool values are rejected.
+    Absent field returns None (treated as not set).
+    """
+    value = record.get(field)
+    if value is None:
+        return None
+    if not isinstance(value, bool):
+        raise GuardrailError(
+            f"{field} must be bool (True/False) or absent, got {value!r} "
+            f"({type(value).__name__}); record: {record!r}"
+        )
+    return value
+
+
+def assert_no_pending_executable(records: Iterable[Mapping[str, Any]]) -> None:
+    """Raise if any record is treated as executable or PASS-counted without authority.
+
+    Fail-closed properties:
+      * APPLICABLE alone is never owner approval; no owner decisions are
+        authorized at the current project state.
+      * A missing/unknown/invalid disposition always blocks.
+      * executable/pass_counted must be strict bools; 1/"true"/None are rejected.
+      * BLOCKER_REPORTING, REPORT_ONLY, METHOD_INAPPLICABLE, PENDING_OWNER_DECISION
+        can never be executable or pass-counted.
+      * Unverified owner_decision_ref confers no authority.
     """
     for r in records:
-        proposed = str(r.get("disposition", ""))
-        if proposed in (DISPOSITION_BLOCKER_REPORTING, DISPOSITION_PENDING,
-                        DISPOSITION_REPORT_ONLY, DISPOSITION_METHOD_INAPPLICABLE):
-            # These may be recorded, but an execution flag must never be set.
-            if r.get("executable") is True or r.get("pass_counted") is True:
-                raise GuardrailError(f"non-authorizing disposition made executable: {r!r}")
+        proposed = r.get("disposition")
+
+        # Missing or non-string disposition => fail-closed.
+        if proposed is None or not isinstance(proposed, str):
+            raise GuardrailError(
+                f"missing or invalid disposition in record: {r!r}"
+            )
+
+        # Unknown disposition => fail-closed, never silently skip.
+        if proposed not in _RECOGNIZED_DISPOSITIONS:
+            raise GuardrailError(
+                f"unknown disposition {proposed!r} cannot be authorized: {r!r}"
+            )
+
+        # Strict type validation for boolean fields.
+        executable = _bool_field(r, "executable")
+        pass_counted = _bool_field(r, "pass_counted")
+
+        # APPLICABLE: a proposal only — never owner approval, never executable,
+        # never pass-counted without separately verified owner authority (none exists).
         if proposed == DISPOSITION_APPLICABLE:
-            # APPLICABLE in a proposal is NOT approval; authority must be supplied
-            # explicitly and separately by an owner decision record.
-            if r.get("executable") is True and not r.get("owner_decision_ref"):
-                raise GuardrailError(f"proposed APPLICABLE made executable without owner authority: {r!r}")
+            if executable is True or pass_counted is True:
+                raise GuardrailError(
+                    f"APPLICABLE made executable/pass-counted without owner authority: {r!r}"
+                )
+
+        # Reporting-only / pending dispositions: can NEVER be executable or pass-counted.
+        if proposed in _NONAUTHORIZING_DISPOSITIONS:
+            if executable is True or pass_counted is True:
+                raise GuardrailError(
+                    f"non-authorizing disposition {proposed} made executable/pass-counted: {r!r}"
+                )
 
 
 def verify_source_manifest_consistency(candidate_manifest: Mapping[str, Any],

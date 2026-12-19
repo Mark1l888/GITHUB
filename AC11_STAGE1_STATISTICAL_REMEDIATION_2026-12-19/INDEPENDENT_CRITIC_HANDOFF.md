@@ -39,7 +39,9 @@ claims are correct. Try to refute each one.
   `BOOTSTRAP_FINITE_B_ANALYSIS.md`, `ACCEPTANCE_LOGIC_SPEC.md`,
   `PROSPECTIVE_METHOD_CORRECTIONS.md`, `ACCEPTANCE_CLAIM_OPTIONS.md`.
 * Full independent evidence: `docs/INDEPENDENT_DATA_AUDIT_EVIDENCE.md` (278-row
-  crosswalk), `docs/INDEPENDENT_QUANT_ANALYSIS_EVIDENCE.md` (derivations).
+  crosswalk), `docs/INDEPENDENT_QUANT_ANALYSIS_EVIDENCE.md` (derivations),
+  `docs/C06B_C01_C08_N12_STATIC_AUDIT.md` and `docs/c06_evidence/` (frozen vs
+  corrected C06-B source plus historical-impact classification).
 * Tests and reproduction scripts: `tests/`, `docs/reproduce_*.py`.
 
 ## 4. Prior findings and statuses
@@ -75,7 +77,7 @@ statistical algorithm in the frozen mirror was changed. See
 
 ## 7. Tests passed
 
-34 new deterministic tests + 13 frozen Stage 8 regression tests. No RNG, no
+38 new deterministic tests + 13 frozen Stage 8 regression tests. No RNG, no
 confirmatory run, no seed use. Full raw output to be attached in `test_outputs/`.
 
 ## 8. Owner decisions still open

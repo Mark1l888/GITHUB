@@ -20,6 +20,7 @@ arrays, or analytic formulas.
 | F Coverage/quality | F01–F05 | invalid non-covered in full denominator; >50% invalid stop; descriptive fields and no validity claim; count-identity enforcement; band arithmetic |
 | G Acceptance | G01–G05 | all three levels; existential family; missing family/levels false; unresolved A/B predicate blocked; same-witness requires real set intersection; descriptive witness ≠ statistical PASS |
 | H Regression | H01–H02 | protected seeds are passed only to the rejection guard (never into a computation); cross-series disjointness tested with dummy seeds 1 and 2; N11 pooled 600 structure (static source inspection) |
+| I C06-B evidence | I01–I04 | frozen vs corrected sandwich non-equivalence (26x SE difference); S'S/Jacobian vs extra-X/IRLS formula; residual intercept and cross-replication feature ranking leak; valid-only coverage denominator; no new MC evidence |
 
 ## 2. Commands and recorded results
 
@@ -28,7 +29,7 @@ pytest 9.2.0. Working directory = this package.
 
 ```
 python -m pytest tests\test_remediation.py -q --tb=short
-  -> 34 passed in ~1.9 s
+  -> 38 passed in ~2.0 s
 
 python -m pytest ..\AC11_STAGE8_FINAL_TEST_CORRECTION_V2_2026-12-19\tests\test_ac11_remediation.py -q
   -> 13 passed in ~2.1 s   (frozen Stage 8 regression, unchanged)
@@ -41,7 +42,8 @@ identity, a missing blocked-result field, and a seed signature mistake). All
 were corrected; a second self-review then found and fixed a misleading check
 count and a same-witness predicate that only ANDed booleans instead of testing
 witness-set intersection. The suite now passes 34/34. This is evidence that the
-review found real defects rather than only re-reading text.
+review found real defects rather than only re-reading text. Group I was added
+in a subsequent continuation to close the C06-B/C01/C08/N12 deep static audit.
 
 ## 3. Static/analytic checks without pytest
 

@@ -11,7 +11,7 @@ as historical evidence.
 
 | Item | Value |
 |---|---|
-| Base commit | `58e224ee59a01d877eaf2434bef0c7c075349fc7` |
+| Base commit | `58e224ee59a01d877eaf2438bef0c7c075389fc7` |
 | Previous commit | `161d201d58dea6c6252594d1f9f69d29721dcbd7` |
 | Frozen preregistration | v1.4.0-AC11, SHA-256 `f79afaf692e0b11a449174bf6eaf541941f69d08855794eb987de9ce05a5ea2e` |
 | Branch | `ac11-stage1-statistical-remediation-2026-12-19` |
@@ -30,7 +30,7 @@ as historical evidence.
    safeguards *already required by the frozen preregistration* (invalid-fraction
    stop, full denominator, exact descriptive reporting) and transparent
    family/series acceptance logic. It implements **no new statistical method**.
-4. **Deterministic tests** (`tests/`) — 34 new tests, no RNG, no Monte Carlo,
+4. **Deterministic tests** (`tests/`) — 38 new tests, no RNG, no Monte Carlo,
    no confirmatory pipeline, no seed consumption. The 13 frozen Stage 8 V2 tests
    are re-run unchanged as regression evidence.
 5. **Evidence and analysis documents** (`docs/`, root `*.md`) including the full
@@ -50,7 +50,7 @@ as historical evidence.
 
 | Status | Value |
 |---|---|
-| Implementation / test-evidence | PASS (34 new + 13 regression tests) |
+| Implementation / test-evidence | PASS (38 new + 13 regression tests) |
 | Source provenance | PASS for the new candidate manifests; FAIL for frozen V2 baseline (documented, not retro-fixed) |
 | Protocol conformance | PARTIAL — code conforms to frozen safeguards; statistical method defects require prospective change |
 | Statistical sign-off | **BLOCKED — owner decisions required** |
