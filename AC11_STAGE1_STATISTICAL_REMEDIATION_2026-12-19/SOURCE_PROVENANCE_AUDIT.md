@@ -108,6 +108,22 @@ SHA256SUMS, a test output, and an unrelated root-level file. Expected: `text:
 set`, `eol: lf` for package files; `text: auto`, `eol: unset` for the unrelated
 root file. This check is executed before push and recorded in the final report.
 
+## 7b. Byte verification on a clean remote checkout (post-push correction)
+
+A clean-checkout verification of the first published commit found one checksum
+mismatch: `docs/INDEPENDENT_DATA_AUDIT_EVIDENCE.md` had been hashed from CRLF
+working-tree bytes while the committed blob is LF-normalized by the package
+`.gitattributes` (`*.md text eol=lf`). All 41 other entries matched. This is a
+real local-vs-remote byte discrepancy, not a cosmetic warning.
+
+Correction (second commit, no force-push): the file was converted to LF and
+`SHA256SUMS.txt` was regenerated from LF bytes. Post-correction verification
+must confirm 42/42 entries match on a clean checkout of the remote branch, with
+preregistration SHA-256 and all source/runtime pins unchanged.
+
+This is why `SHA256SUMS.txt` must be checked against the **committed blob bytes**
+on `core.autocrlf=true` Windows systems, not only against the working tree.
+
 ## 8. Residual risk
 
 * `verify_runtime_provenance_against_manifest()` itself is unchanged and still
