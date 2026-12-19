@@ -8,7 +8,7 @@ Tests the PUBLISHED remediation package located relative to THIS test file:
   <package>/AC11_PREREGISTRATION_V1_4_0_AC11.md <- frozen preregistration
 
 where <package> is the directory two levels above this file
-(AC11_FINAL_REVIEW_REMEDIATION_2026-12-19).
+(AC11_STAGE8_FINAL_TEST_CORRECTION_V2_2026-12-19).
 
 The tested source identity is made explicit on every run: each imported module
 is resolved to <package>/corrected_candidate and its SHA-256 is checked.
@@ -632,11 +632,11 @@ def test_runner_fails_closed_before_rng_under_stop_dq1_governance_paused(
         seed_allocation=dict(runner.CONFIG["seeds"]),
     )
 
-    def expect_rejection(label):
+    def expect_rejection(label, **overrides):
         try:
-            runner.preflight_authorize(**preflight_kwargs)
-        except SystemExit:
-            return  # expected fail-closed rejection
+            runner.preflight_authorize(**{**preflight_kwargs, **overrides})
+        except SystemExit as exc:
+            return str(exc)  # return the rejection message for gate-specific assertions
         raise AssertionError(
             f"{label}: expected SystemExit (fail-closed rejection), but the "
             f"production pre-flight did not block")
@@ -664,7 +664,9 @@ def test_runner_fails_closed_before_rng_under_stop_dq1_governance_paused(
     reset_calls()
     monkeypatch.setattr(runner, "interpret_stop_file",
                         lambda path: ac.STOP_ACTIVE)
-    expect_rejection("STOP-active")
+    msg = expect_rejection("STOP-active")
+    assert "STOP ENFORCEMENT" in msg, (
+        f"STOP rejection missing gate marker: {msg!r}")
     assert_no_execution("STOP-active")
 
     # ------------------------------------------------------------------
@@ -680,23 +682,49 @@ def test_runner_fails_closed_before_rng_under_stop_dq1_governance_paused(
                                  "global Research Status not lifted: "
                                  "research_status=PAUSED"))
     reset_calls()
-    expect_rejection("research-status-paused")
+    msg = expect_rejection("research-status-paused")
+    assert "global Research Status not lifted" in msg or \
+           "research_status=PAUSED" in msg, (
+        f"Research Status rejection missing paused-state evidence: {msg!r}")
     assert_no_execution("research-status-paused")
 
     # ------------------------------------------------------------------
     # 3. DQ-1-open / unapproved manifest causes rejection.
-    #    STOP and research status pass; the real inline task-manifest
-    #    validation rejects the unapproved manifest (DQ-1 open) before any
-    #    computation.
+    #    Build a clean manifest (all dispositions set to PENDING_OWNER_DECISION,
+    #    none APPLICABLE) so inline validation passes and we reach the
+    #    owner-approval gate where DQ-1 is OPEN and the manifest is
+    #    NOT owner-approved. verify_release_lock is stubbed to pass since
+    #    the clean manifest's hash differs from the locked binding.
     # ------------------------------------------------------------------
+    clean_tm = json.loads(json.dumps(_TM_DOC))
+    from ac11_common import task_disposition, task_identity
+    for _rec in clean_tm.get("tasks", []):
+        _beta1_val = float(_rec.get("beta1", _rec.get("beta1_true")))
+        _ident = task_identity(_rec.get("dgp_id"), _rec.get("kind"),
+                               _beta1_val, _rec.get("method_name"))
+        _rec["disposition"] = task_disposition(*_ident)["disposition"]
+    clean_tm_fd, clean_tm_path = tempfile.mkstemp(suffix=".json", text=True)
+    with os.fdopen(clean_tm_fd, "w", encoding="utf-8") as _f:
+        json.dump(clean_tm, _f)
+
     monkeypatch.setattr(runner, "check_global_research_status",
                         lambda: (True, "global Research Status lifted"))
     monkeypatch.setattr(runner, "check_owner_authorization",
                         lambda: (True, "owner authorization present"))
     monkeypatch.setattr(runner, "verify_governance_state_anchor",
                         lambda: (True, "anchor OK"))
+    monkeypatch.setattr(runner, "verify_preregistration_identity",
+                        lambda p: (True, "preregistration identity OK"))
+    monkeypatch.setattr(runner, "verify_release_lock",
+                        lambda *a, **k: (True, "release-lock verified"))
     reset_calls()
-    expect_rejection("dq1-unapproved-manifest")
+    msg = expect_rejection(
+        "dq1-unapproved-manifest", task_manifest_path=clean_tm_path)
+    os.unlink(clean_tm_path)
+    assert "TASK MANIFEST GATE" in msg, (
+        f"DQ-1 rejection missing gate marker: {msg!r}")
+    assert "NOT owner-approved" in msg or "DQ-1" in msg or "OPEN" in msg, (
+        f"DQ-1 rejection missing open/unapproved evidence: {msg!r}")
     assert_no_execution("dq1-unapproved-manifest")
 
     # ------------------------------------------------------------------
@@ -709,7 +737,11 @@ def test_runner_fails_closed_before_rng_under_stop_dq1_governance_paused(
                                          "task_manifest_file_sha256 mismatch "
                                          "тАФ stale / unapproved lock"))
     reset_calls()
-    expect_rejection("release-lock-mismatch")
+    msg = expect_rejection("release-lock-mismatch")
+    assert "RELEASE-LOCK GATE" in msg, (
+        f"Release Lock rejection missing gate marker: {msg!r}")
+    assert "task_manifest_file_sha256 mismatch" in msg, (
+        f"Release Lock message missing injected-mismatch evidence: {msg!r}")
     assert_no_execution("release-lock-mismatch")
 
     # Final cumulative guarantee: no RNG or computation entry point was ever

@@ -6,7 +6,7 @@
   "notes": "AC-11 release lock binding frozen v1.4.0-AC11 preregistration, source manifest, task manifest, and seed allocation. NOT part of the hashable source-module set. Fail-closed verification by verify_release_lock().",
   "preregistration": {
     "filename": "AC11_PREREGISTRATION_V1_4_0_AC11.md",
-    "sha256": "f79afaf692e0b11a449174bf6eaf541941f69d08855794eb987de9ce05a5ea2e"
+    "sha256": "0914cd53b682ac253317a4a3b6f9a59f3354ae8db7ae6658a58bd23f08aa4e29"
   },
   "protocol_version": "v1.4.0-AC11",
   "seed_allocation": {
@@ -19,10 +19,10 @@
   "source_manifest": {
     "filename": "candidate_source_manifest.json",
     "sha256": "a3890031957f9a85fa9842a548c026a1a7aeeec234405bef29a9fe5641fcfa27",
-    "file_sha256": "925fd7243eb5eb77ce213045e5417cd989500cfe2389789cf3f4c5dcbf1911c8"
+    "file_sha256": "24a8d5c6ff9831fa02335e675ba7f936e195e63afaebe886094a36dc924eb478"
   },
   "task_count": 278,
   "task_manifest_hash": "65137700747d99aa0e78b44ffd2612384e392fd070b551afa17cafbd8bd02a6a",
-  "task_manifest_file_sha256": "fc9d7e909a590bfe3dc8ad9f431095cd71d32f0807d5e5e588ff330f54624cc6",
+  "task_manifest_file_sha256": "5fec19abecf75260d24bf9e1b9629d8de07ec4cc258bfadf3f3df6b7ef60564f",
   "task_manifest_semantic_hash": "941143d60a8b9c12bfed84e8c0fa59a596747c069d8e2cea1183a84d67942b62"
 }
