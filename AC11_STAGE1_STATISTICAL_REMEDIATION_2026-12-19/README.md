@@ -30,7 +30,7 @@ as historical evidence.
    safeguards *already required by the frozen preregistration* (invalid-fraction
    stop, full denominator, exact descriptive reporting) and transparent
    family/series acceptance logic. It implements **no new statistical method**.
-4. **Deterministic tests** (`tests/`) — 67 new deterministic tests, no RNG, no
+4. **Deterministic tests** (`tests/`) — 72 new deterministic tests, no RNG, no
    Monte Carlo, no confirmatory pipeline, no seed consumption. The 13 frozen
    Stage 8 V2 tests are re-run unchanged as regression evidence.
 5. **Evidence and analysis documents** (`docs/`, root `*.md`) including the full

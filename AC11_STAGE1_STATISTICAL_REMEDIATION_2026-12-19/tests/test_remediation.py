@@ -167,6 +167,39 @@ def test_C02_authoritative_counts_match_population_summary():
     assert s["execution_eligible"] == 0 and s["pass_eligible"] == 0
 
 
+def test_C02b_disposition_source_confers_no_owner_authority():
+    # Section 8: disposition_source is a proposal-only label. It must never be
+    # an authorized source and must never imply execution eligibility.
+    tm = json.load(open(os.path.join(MANIFESTS, "candidate_task_manifest.json"), encoding="utf-8"))
+    assert tm["task_count"] == 278
+    assert tm["task_manifest_hash"] == "NOT CERTIFIABLE"
+    for r in tm["tasks"]:
+        src = r["disposition_source"]
+        assert "NOT owner-authorized" in src, r
+        assert "does not resolve DQ-1" in src, r
+        assert src not in ac11_common.AUTHORIZED_DISPOSITION_SOURCES, r
+    # disposition_source is informational only: it is not part of the canonical
+    # structural identity (identity + disposition only), so changing it must not
+    # forge an execution set.
+    assert ac11_common.canonical_task_manifest_semantic_hash(tm["tasks"]) == \
+        "941143d60a8b9c12bfed84e8c0fa59a596747c069d8e2cea1183a84d67942b62"
+
+
+def test_C02c_task_identity_and_duplicates_validated():
+    # Section 12: every task identity present, unique, well-formed; duplicates rejected.
+    tm = json.load(open(os.path.join(MANIFESTS, "candidate_task_manifest.json"), encoding="utf-8"))
+    seen = set()
+    for r in tm["tasks"]:
+        ident = (r["dgp_id"], r["kind"], float(r["beta1"]), r["method_name"])
+        assert ident not in seen, f"duplicate task identity: {ident}"
+        seen.add(ident)
+    assert len(seen) == 278
+    # Duplicate identity must be rejected by the canonical semantic hash.
+    dup = [dict(tm["tasks"][0]), dict(tm["tasks"][0])]
+    with pytest.raises(Exception):
+        ac11_common.canonical_task_manifest_semantic_hash(dup)
+
+
 def test_C03_proposed_disposition_never_authorizes_execution():
     # H1: APPLICABLE alone is never owner approval — executable or pass_counted blocked.
     recs_reject = [
@@ -401,6 +434,33 @@ def test_F02_more_than_half_invalid_forces_stop():
         G.enforce_invalid_fraction_stop({"invalid": 1, "total": 10})
 
 
+def test_F02b_bool_count_is_rejected():
+    # H2-adjacent: bool is a subclass of int; True/False must not pass as counts.
+    for bad in [
+        {"invalid": True, "total": 10, "invalid_fraction": 0.1},
+        {"invalid": 1, "total": True, "invalid_fraction": 0.1},
+        {"invalid": False, "total": 10, "invalid_fraction": 0.0},
+    ]:
+        with pytest.raises(G.GuardrailError):
+            G.enforce_invalid_fraction_stop(bad)
+
+
+def test_F02c_nan_inf_invalid_fraction_rejected():
+    # NaN/Inf must never slip through as a "passing" fraction.
+    for bad_frac in (float("nan"), float("inf"), -float("inf")):
+        with pytest.raises(G.GuardrailError):
+            G.enforce_invalid_fraction_stop(
+                {"invalid": 0, "total": 10, "invalid_fraction": bad_frac})
+
+
+def test_F02d_threshold_one_never_trips_stop():
+    # Caller-controlled threshold: threshold=1.0 can never trip (frac <= 1).
+    # Documented diagnostic limitation; callers needing an active stop use < 1.0.
+    stats = {"invalid": 9, "total": 10, "invalid_fraction": 0.9}
+    assert G.enforce_invalid_fraction_stop(stats, threshold=1.0) == "OK"
+    assert G.enforce_invalid_fraction_stop(stats, threshold=0.5) == "FAILED"
+
+
 def test_F03_descriptive_report_has_all_fields_and_no_validity_claim():
     stats = {"covered": 9500, "valid": 10000, "invalid": 0, "total": 10000,
              "coverage": 0.95, "invalid_fraction": 0.0}
@@ -589,7 +649,9 @@ def _c06_slope_se(mod, slope, y):
     if hasattr(mod, "_hac_sandwich") and mod.__name__ == "c06_frozen_test":
         beta, u, w, score, bread = mod._t_irls_and_scores(Y, X, sigma, df)
         return np.asarray(mod._white_sandwich(X, score[:, :, 1], bread)).ravel()
-    beta, u, w, bread_irls, jac_bread, score = mod._t_irls_and_scores(Y, X, sigma, df)
+    # Corrected contract: beta, u, w_final, score, bread_irls, jac_bread.
+    # Unpack in exactly this order; do NOT reorder score/bread_irls/jac_bread.
+    beta, u, w, score, bread_irls, jac_bread = mod._t_irls_and_scores(Y, X, sigma, df)
     return np.asarray(mod._white_sandwich(X, score, jac_bread))
 
 
@@ -601,13 +663,38 @@ def test_I01_frozen_and_corrected_C06B_sandwiches_are_not_equivalent():
     sf = _c06_slope_se(f, x, y)[0]
     sc = _c06_slope_se(c, x, y)[0, 1]
     assert abs(sf - 0.03826861) < 1e-6
-    assert abs(sc - 0.98618276) < 1e-6
-    assert sc / sf > 10.0  # frozen covariance output cannot be reused
+    # Corrected helper value (independently re-derived): 0.04821106, NOT the
+    # 0.98618276 that the old swapped unpacking produced (a ×26 artifact).
+    assert abs(sc - 0.04821106) < 1e-6
+    # Frozen and corrected are different implementations but NOT 26x apart;
+    # the corrected ratio is ~1.2598 under this construction.
+    assert abs(sc / sf - 1.25980685) < 1e-4
     # Rescale BOTH x and y (beta fixed): the two implementations react differently.
     sf3 = _c06_slope_se(f, x * 3.0, y * 3.0)[0]
     sc3 = _c06_slope_se(c, x * 3.0, y * 3.0)[0, 1]
     assert abs(sf3 - 0.11007582) < 1e-6
-    assert abs(sc3 - 0.89494517) < 1e-6
+    assert abs(sc3 - 0.05009889) < 1e-6
+    # Return-order lock: corrected module returns (beta, u, w_final, score,
+    # bread_irls, jac_bread); _white_sandwich consumes (X, score, jac_bread).
+    c_mod = _load_c06("c06_contract_test", "c06_feasible_variants_dev_corrected.py")
+    Rc, nc = 2, 30
+    sigma_c = np.ones((Rc, nc))
+    df_c = np.full(Rc, 5.0)
+    Xc = np.empty((Rc, nc, 2)); Xc[:, :, 0] = 1.0; Xc[:, :, 1] = x
+    Yc = np.broadcast_to(y, (Rc, nc)).copy()
+    res = c_mod._t_irls_and_scores(Yc, Xc, sigma_c, df_c)
+    assert len(res) == 6
+    beta, u, w_final, score, bread_irls, jac_bread = res
+    assert score.shape == (Rc, nc, 2)
+    assert bread_irls.shape == (Rc, 2, 2)
+    assert jac_bread.shape == (Rc, 2, 2)
+    # score already contains x* (no second X multiplication in meat).
+    src = open(os.path.join(C06EV, "c06_feasible_variants_dev_corrected.py"),
+               encoding="utf-8").read()
+    assert "meat = np.matmul(score.transpose(0, 2, 1), score)" in src
+    # The frozen module returns (beta, u, w, score, bread): 5 values, different order.
+    res_frozen = f._t_irls_and_scores(Yc, Xc, sigma_c, df_c)
+    assert len(res_frozen) == 5
 
 
 def test_I02_sandwich_formula_static_diff():

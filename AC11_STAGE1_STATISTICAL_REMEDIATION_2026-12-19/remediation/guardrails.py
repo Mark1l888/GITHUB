@@ -58,6 +58,12 @@ def enforce_invalid_fraction_stop(coverage_stats: Mapping[str, Any],
     raises GuardrailError. This closes the V2 defect where
     quality_validate_results(stop_invalid_fraction_max=...) accepted the
     argument but never used it.
+
+    Diagnostic-only: the returned 'FAILED' string is a status flag, not an
+    enforcement action. Callers must act on it; this module never halts a
+    pipeline. The threshold is caller-supplied: threshold=1.0 never trips
+    (frac <= 1 always), so callers requiring an active stop must pass a
+    threshold strictly below 1.0 (e.g. the frozen 0.50 default).
     """
     for key in ("invalid", "total", "invalid_fraction"):
         if key not in coverage_stats:
@@ -65,8 +71,12 @@ def enforce_invalid_fraction_stop(coverage_stats: Mapping[str, Any],
     invalid = coverage_stats["invalid"]
     total = coverage_stats["total"]
     frac = coverage_stats["invalid_fraction"]
-    if not isinstance(invalid, int) or not isinstance(total, int):
-        raise GuardrailError("invalid/total must be integers")
+    # bool is a subclass of int in Python; reject it explicitly so True/False
+    # cannot be smuggled as a count.
+    if isinstance(invalid, bool) or not isinstance(invalid, int):
+        raise GuardrailError("invalid must be a non-bool integer")
+    if isinstance(total, bool) or not isinstance(total, int):
+        raise GuardrailError("total must be a non-bool integer")
     if total <= 0 or invalid < 0 or invalid > total:
         raise GuardrailError(f"invalid/total inconsistent: {invalid}/{total}")
     if isinstance(frac, bool) or not isinstance(frac, (int, float)) or not math.isfinite(frac):

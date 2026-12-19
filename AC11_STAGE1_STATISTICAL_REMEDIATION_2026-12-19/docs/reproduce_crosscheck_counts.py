@@ -1,8 +1,18 @@
 """Independent read-only cross-check of eligibility aggregate counts. No RNG."""
 import ast, json, os, collections
 
-SRC = r"D:\ft_userdata\GITHUB\AC11_STAGE8_FINAL_TEST_CORRECTION_V2_2026-12-19"
-BASE = r"D:\ft_userdata\GITHUB\AC11_PASS_RECOVERY_AUDIT_PACKAGE\C_statistical_evidence"
+# Repository-relative paths with optional environment overrides.
+# The script lives at <repo>/AC11_STAGE1_STATISTICAL_REMEDIATION_2026-12-19/docs/.
+_HERE = os.path.dirname(os.path.abspath(__file__))
+_REPO_ROOT = os.path.dirname(os.path.dirname(_HERE))
+SRC = os.environ.get(
+    "AC11_STAGE1_V2_PACKAGE",
+    os.path.join(_REPO_ROOT, "AC11_STAGE8_FINAL_TEST_CORRECTION_V2_2026-12-19"),
+)
+BASE = os.environ.get(
+    "AC11_PRIMARY_EVIDENCE",
+    os.path.join(_REPO_ROOT, "AC11_PASS_RECOVERY_AUDIT_PACKAGE", "C_statistical_evidence"),
+)
 
 # Parse DGP_SIZE_VALID_CI by AST (no execution of candidate code).
 src = open(SRC + r"\corrected_candidate\ac11_inventory.py", encoding="utf-8").read()

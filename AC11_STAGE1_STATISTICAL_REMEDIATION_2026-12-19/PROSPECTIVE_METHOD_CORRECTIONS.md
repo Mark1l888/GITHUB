@@ -8,14 +8,29 @@ authorization.
 
 ## 1. `hac_andrews` — per-replication bandwidth
 
-**Defect (VERIFIED):** `stats_ac.py:232-242` computes `lag` once from replication
-0 residuals and reuses the scalar for all R replications. The `x` argument of
-`_andrews_bandwidth()` is unused; bandwidth targets raw residuals, not the HAC
-score series.
+**Defect (VERIFIED):** `stats_ac.py:202-219` `_andrews_bandwidth()` implements
+`alpha_hat = 4*rho_hat**2 / (1.0 - rho_hat**2)**2` and then
+`L_opt = 1.1447 * (n * alpha_hat**2) ** (1.0/3.0)`. The documented Andrews
+Bartlett bandwidth is `L = 1.1447 * (T * alpha(1)) ** (1.0/3.0)` (SAS ETS
+Autoreg documentation, p. 72). The frozen mirror therefore applies an **extra
+square to `alpha_hat`**, so it is NOT a valid Andrews procedure. `hac_andrews`
+is a defective, non-validated implementation; it must not be described as a
+valid Andrews bandwidth selector.
+
+Additional defects (VERIFIED): lag is selected from **replication 0** residuals
+and reused across the entire batch; the selection is based on **raw residuals**
+rather than the regression score process; and the `x` argument of
+`_andrews_bandwidth(resid, x, n, k)` is unused.
 
 **Consequence:** bandwidth of replication r is a function of another
 replication's data; coverage indicators are unconditionally dependent,
 `Var(X) > R c(1−c)`, and the frozen binomial band premise fails.
+
+**Size-validity limitation:** any `size_valid` result obtained with this
+defective `hac_andrews` establishes nothing about the validity of a correctly
+implemented Andrews method. The frozen `size_valid` label is historical evidence
+for the defective implementation only; it cannot be transferred to a corrected
+Andrews procedure without a fresh prospective analysis and owner authorization.
 
 **Reference design:**
 ```
