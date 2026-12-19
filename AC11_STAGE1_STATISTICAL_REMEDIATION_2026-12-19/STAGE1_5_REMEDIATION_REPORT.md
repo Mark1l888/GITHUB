@@ -167,13 +167,21 @@ The final Stage 1.5 run is `test_outputs/stage1_5_final_pytest.txt` (72 passed).
 | 8 | Manifest/checksum integrity restored after all changes | DONE (51 entries; verified against working-tree bytes; re-verified against raw Git blob bytes after commit) |
 | 9 | Source mirror and frozen preregistration unchanged | DONE (test A07; frozen prereg untouched) |
 | 10 | No restricted computation, protected seed use, or governance modification | DONE |
-| 11 | Remote branch and commit evidence verified | DONE (remote feature-branch HEAD verified equals new commit; parent is `b290a66...`; `main` unchanged at remote `bb46c427...`) |
+| 11 | Remote branch and commit evidence verified | DONE (remote feature-branch HEAD verified equals committed SHA `6b5467567c2d9293ab923d84d48157918ebdae0a`; direct parent is `368e781...`; `main` unchanged at remote `bb46c427b92d36a261d03281cb3f78c845c523b3`) |
 
 ---
 
 ### 5.1 Finalization (Stage 1.5.1) — Finding B and C reconciliation
 
-This report was reconciled to the final published state through a narrowly scoped finalization commit on `ac11-stage1-statistical-remediation-2026-12-19` with parent `b290a66b0d05ed2d2a77204a27df307e588bb62d` (the Stage 1.5 publication commit). No statistical investigation was repeated and no frozen statistical source was touched.
+This report was reconciled to the final published state through narrowly scoped commits on `ac11-stage1-statistical-remediation-2026-12-19`. The publication chain is:
+
+1. Stage 1.5 publication: `b290a66b0d05ed2d2a77204a27df307e588bb62d`, parent `d412faadd6c7626db6833ecffa02302dbce6fc5f`.
+2. Stage 1.5.1 reconciliation: `368e7817e77aa18c2f0960d2d98266b2645342b4`, parent `b290a66b0d05ed2d2a77204a27df307e588bb62d`.
+3. Checksum correction follow-up: `6b5467567c2d9293ab923d84d48157918ebdae0a`, parent `368e7817e77aa18c2f0960d2d98266b2645342b4`.
+
+`6b5467567c2d9293ab923d84d48157918ebdae0a` became the verified remote feature-branch HEAD before this final documentation correction. Its direct parent is `368e781...` (not `b290a66...`). No statistical investigation was repeated and no frozen statistical source was touched.
+
+The final `main` SHA remains `bb46c427b92d36a261d03281cb3f78c845c523b3`, unchanged.
 
 **Finding B — duplicate pytest function name:** `tests/test_remediation.py` contained two definitions of `test_C04_report_only_and_blocker_are_not_acceptance_bearing`. Python shadows the earlier definition, so the earlier comprehensive body (4 dispositions: REPORT_ONLY, BLOCKER_REPORTING, METHOD_INAPPLICABLE, PENDING_OWNER_DECISION) was never collected; the redundant second definition (2 dispositions) silently omitted METHOD_INAPPLICABLE and PENDING_OWNER_DECISION coverage. The duplicate predated Stage 1.5 (present in the `d412fa` baseline). Removed the redundant second definition; retained the comprehensive 4-disposition body. No other duplicate test names exist in the file. Guardrail semantics unchanged.
 
@@ -199,4 +207,3 @@ Items left OPEN and why:
 * **DQ-1/DQ-2/DQ-3**: open per governance records; not altered.
 * **C06-B / C01 / C08 / AC-N12 / DWB / N11**: unverified; not promoted.
 * **External gate/registry/STOP state**: UNVERIFIED (external to snapshot).
-* **SHA256SUMS regeneration + remote push verification**: required to complete Section 8/11 conditions.
