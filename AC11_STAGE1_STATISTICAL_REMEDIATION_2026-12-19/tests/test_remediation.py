@@ -275,13 +275,6 @@ def test_C04_report_only_and_blocker_are_not_acceptance_bearing():
     assert all(r["disposition"] in G.AUTHORITATIVE_NONEXECUTABLE for r in recs)
 
 
-def test_C04_report_only_and_blocker_are_not_acceptance_bearing():
-    recs = [{"disposition": "REPORT_ONLY", "owner_decision_ref": None},
-            {"disposition": "BLOCKER_REPORTING", "owner_decision_ref": None}]
-    G.assert_no_pending_executable(recs)
-    assert all(r["disposition"] in G.AUTHORITATIVE_NONEXECUTABLE for r in recs)
-
-
 def test_C05_semantic_hash_reflects_authoritative_identity():
     tm = json.load(open(os.path.join(MANIFESTS, "candidate_task_manifest.json"), encoding="utf-8"))
     assert ac11_common.canonical_task_manifest_semantic_hash(tm["tasks"]) == \

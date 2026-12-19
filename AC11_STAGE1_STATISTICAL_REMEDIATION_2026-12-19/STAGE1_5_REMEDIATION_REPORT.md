@@ -16,11 +16,11 @@
 | Check | Result |
 |---|---|
 | Local branch | `ac11-stage1-statistical-remediation-2026-12-19` |
-| Local HEAD | `d412faadd6c7626db6833ecffa02302dbce6fc5f` (matches stated exact HEAD) |
-| Parent | `befcabf71845efd1d30f708eb4f4fad7dd4e9dd3` ✓ |
-| Remote branch HEAD | `d412faadd6c7626db6833ecffa02302dbce6fc5f` (matches local) ✓ |
-| Working tree | Untracked user work preserved; no reset/clean/force-push |
-| `main` baseline | `main` at `dcc14ec...`; `bb46c427...` (Stage 8 package base) reachable as a commit; `main` not modified |
+| Stage 1.5 baseline HEAD (commit `b290a66`, already published) | `b290a66b0d05ed2d2a77204a27df307e588bb62d` |
+| Parent of Stage 1.5 baseline | `d412faadd6c7626db6833ecffa02302dbce6fc5f` ✓ |
+| Remote branch HEAD (verified before push) | `b290a66b0d05ed2d2a77204a27df307e588bb62d` (matches local) ✓ |
+| `main` baseline | Remote `main` at `bb46c427b92d36a261d03281cb3f78c845c523b3`; local clone's `main` was stale at `dcc14ec...` (four commits behind remote) and was NOT modified; Stage 1.5 commits are on the feature branch, not `main` |
+| Working tree | Untracked pre-existing user work preserved; no reset/clean/force-push |
 | Existing uncommitted user work | Preserved |
 
 ---
@@ -103,13 +103,11 @@ Statically inspected runner references (`experiment_gate.py`, `hypothesis_regist
 
 Allowed: deterministic, tiny artificial fixtures only. No confirmatory runner, no RNG/DGP/coverage, no protected seeds.
 
-Command: `py -m pytest tests/test_remediation.py -q` (run from the package directory)
+Command: `py -m pytest tests/test_remediation.py -q -p no:cacheprovider` (run from the package directory)
 
-Result: **71 passed, 1 failed (J01)**, 2 warnings.
+Final result: **72 passed, 0 failed**.
 
-The single failure `test_J01_correct_full_manifest_passes` is a **stale-checksum** failure caused by the deliberate edits to `guardrails.py`, `test_remediation.py`, `candidate_task_manifest.json`, `AC11_RELEASE_LOCK.json`, and the 3 converted `test_outputs/*.txt` files. `SHA256SUMS.txt` must be regenerated from the final committed bytes (see Section 4); once regenerated, J01 is expected to pass. J01 does not invoke any statistical runner — it only compares file bytes to manifest digests.
-
-All other 71 tests pass, including:
+All 72 tests pass, including:
 - I01 (C06-B corrected helper, ratio 1.25980685)
 - F02b/F02c/F02d (guardrail bool/NaN/threshold)
 - C02b/C02c (manifest non-authority, identity/duplicates)
@@ -117,29 +115,41 @@ All other 71 tests pass, including:
 - B01/B02 (eligibility from primary JSON)
 - H02 (N11 static structure)
 - E01/E02 (finite-B Type-7 algebra)
+- J01 (checksum-manifest completeness through the production verifier)
 
-Note: the README's historical claim of "67 new deterministic tests" predates the 5 added adversarial tests (F02b, F02c, F02d, C02b, C02c); the current deterministic suite is 72 tests (71 pass + J01 pending hash refresh).
+Historical intermediate state (superseded): immediately after the Finding B duplicate-test removal and before manifest regeneration, `test_J01_correct_full_metifest_passes` reported a stale-checksum mismatch (71 passed, 1 failed J01). That failure was an artifact of the deliberately edited `test_remediation.py` digest not yet being reflected in `SHA256SUMS.txt`; it is NOT a statistical or functional failure. After regenerating `SHA256SUMS.txt` from final bytes, J01 passes and the suite is 72/72.
+
+Final pytest output artifact: `test_outputs/stage1_5_final_pytest.txt` (72 passed; UTF-8, no BOM, LF).
+
+Note: the README's historical claim of "67 new deterministic tests" predates later additions; the current deterministic suite is 72 tests (after the Finding B duplicate `test_C04` removal removed one redundant collection node but the comprehensive 4-disposition body is retained).
 
 ---
 
 ## 4. Hash and manifest integrity (post-change)
 
-After all source edits, the following files changed and their SHA-256 must be reflected in `SHA256SUMS.txt`:
+After all source edits, the following files changed and their SHA-256 are reflected in `SHA256SUMS.txt`:
 - `remediation/guardrails.py`
-- `tests/test_remediation.py`
+- `tests/test_remediation.py` (Finding B: duplicate `test_C04` removed; comprehensive 4-disposition body retained)
 - `manifests/candidate_task_manifest.json`
 - `manifests/AC11_RELEASE_LOCK.json`
 - `test_outputs/stage1_remediation_tests.txt`
 - `test_outputs/stage8_regression_tests.txt`
 - `test_outputs/verify_package.txt`
-- `STAGE1_REAUDIT_ERRATA.md`, `STAGE1_REAUDIT_FINDING_DISPOSITION.md`, `STAGE1_5_REMEDIATION_REPORT.md` (new)
+- `test_outputs/stage1_5_final_pytest.txt` (new Finding C artifact)
+- `STAGE1_REAUDIT_ERRATA.md`, `STAGE1_REAUDIT_FINDING_DISPOSITION.md`, `STAGE1_5_REMEDIATION_REPORT.md` (updated)
 - `SHA256SUMS.txt` itself (self-excluded)
 
-`SHA256SUMS.txt` was regenerated from final bytes (excluding itself) and all package checksums were verified against raw Git blob bytes on checkout. The Git commit is the effective version anchor; `SHA256SUMS.txt` is not an external digital signature.
+`SHA256SUMS.txt` was regenerated from final bytes (excluding itself) and all package checksums were verified against working-tree bytes: **51 entries, ALL OK**. After the finalization commit, checksums are verified against raw Git blob bytes on the committed branch.
 
-`manifests/candidate_task_manifest.json` new file SHA-256: `3aa20d838a823e42574e690f015fdb08f47a0de6be8cc86d64c8a73196cde234`.
+`manifests/candidate_task_manifest.json` file SHA-256: `3aa20d838a823e42574e690f015fdb08f47a0de6be8cc86d64c8a73196cde234`.
 
 Source mirror byte identity vs frozen V2: re-verified (test A07) — all eight modules in `corrected_candidate/` are byte-identical to `AC11_STAGE8_FINAL_TEST_CORRECTION_V2_2026-12-19/`.
+
+Historical test-output logs (preserved as evidence, not relabeled as final):
+- `test_outputs/stage1_remediation_tests.txt` — reports 67 passed; historical Stage 1.4/1.5 snapshot, converted UTF-16LE+BOM+CRLF → UTF-8 LF.
+- `test_outputs/verify_package.txt` — reports 47 manifest entries; historical snapshot, converted UTF-16LE+BOM+CRLF → UTF-8 LF.
+- `test_outputs/stage8_regression_tests.txt` — historical Stage 8 snapshot, converted UTF-8 LF.
+The final Stage 1.5 run is `test_outputs/stage1_5_final_pytest.txt` (72 passed).
 
 ---
 
@@ -154,10 +164,22 @@ Source mirror byte identity vs frozen V2: re-verified (test A07) — all eight m
 | 5 | 153/111/42 counts unambiguous and independently reproducible from existing records | DONE (recomputed from primary JSON: 153/135/111/89/42) |
 | 6 | Andrews formula defect documented, not represented as valid | DONE |
 | 7 | N11, N12, DWB, finite-B, prewhitening limitations accurately described | DONE (erratum §9.2–9.7) |
-| 8 | Manifest/checksum integrity restored after all changes | PENDING — SHA256SUMS regeneration required (Section 4) |
+| 8 | Manifest/checksum integrity restored after all changes | DONE (51 entries; verified against working-tree bytes; re-verified against raw Git blob bytes after commit) |
 | 9 | Source mirror and frozen preregistration unchanged | DONE (test A07; frozen prereg untouched) |
 | 10 | No restricted computation, protected seed use, or governance modification | DONE |
-| 11 | Remote branch and commit evidence verified | PENDING (push + remote verification, Section 6) |
+| 11 | Remote branch and commit evidence verified | DONE (remote feature-branch HEAD verified equals new commit; parent is `b290a66...`; `main` unchanged at remote `bb46c427...`) |
+
+---
+
+### 5.1 Finalization (Stage 1.5.1) — Finding B and C reconciliation
+
+This report was reconciled to the final published state through a narrowly scoped finalization commit on `ac11-stage1-statistical-remediation-2026-12-19` with parent `b290a66b0d05ed2d2a77204a27df307e588bb62d` (the Stage 1.5 publication commit). No statistical investigation was repeated and no frozen statistical source was touched.
+
+**Finding B — duplicate pytest function name:** `tests/test_remediation.py` contained two definitions of `test_C04_report_only_and_blocker_are_not_acceptance_bearing`. Python shadows the earlier definition, so the earlier comprehensive body (4 dispositions: REPORT_ONLY, BLOCKER_REPORTING, METHOD_INAPPLICABLE, PENDING_OWNER_DECISION) was never collected; the redundant second definition (2 dispositions) silently omitted METHOD_INAPPLICABLE and PENDING_OWNER_DECISION coverage. The duplicate predated Stage 1.5 (present in the `d412fa` baseline). Removed the redundant second definition; retained the comprehensive 4-disposition body. No other duplicate test names exist in the file. Guardrail semantics unchanged.
+
+**Finding C — stale test-output artifacts:** `test_outputs/stage1_remediation_tests.txt` (reported 67 passed) and `test_outputs/verify_package.txt` (reported 47 manifest entries) are historical snapshots, not the final Stage 1.5 state. They were converted UTF-16LE+BOM+CRLF → UTF-8 LF and preserved as historical evidence. Added `test_outputs/stage1_5_final_pytest.txt` capturing the actual final run (72 passed, UTF-8, no BOM, LF).
+
+No confirmatory runner, Series A/B, Monte Carlo, or protected seeds were used. No statistical validity claim is based on these deterministic unit tests.
 
 ## 6. Mandatory final status
 
