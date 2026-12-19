@@ -1,0 +1,7 @@
+{
+  "hash_algorithm": "sha256",
+  "file": "user_data/exploratory_only_state.json",
+  "sha256": "7483244e232333a181a8372f97b3729af53f8a96fd8df3baacfff2df65eca72a",
+  "computed_at": "2026-12-15T22:00:00Z",
+  "note": "Recomputed after B1 temporary delegation revocation: delegated signing key marked revoked, private key deleted. Public key retained in 04_GOVERNANCE/trusted_public_key.json for independent verification of VALID_LOCK signature. Anchor is NOT a cryptographic identity of the owner. Owner signature NOT forged."
+}

@@ -1,0 +1,41 @@
+{
+  "reconciliation_id": "AC11_D10_153_vs_148",
+  "date": "2026-12-04",
+  "serialization": {
+    "identity_format": "dgp_id|method_name",
+    "sort": "lexicographic ascending (Unicode code-point order)",
+    "join": "LF (\\n) between identities",
+    "trailing_newline": "Yes (one final \\n after last identity)",
+    "encoding": "UTF-8 without BOM",
+    "algorithm": "SHA-256",
+    "output_format": "Uppercase hexadecimal (64 chars)",
+    "line_ending": "LF only"
+  },
+  "source": "NEWLY RECONSTRUCTED FORENSIC HASH — not from any previously approved artifact",
+  "reproducibility": "Deterministic: parse DGP_SIZE_VALID_CI from run_ac11_confirmatory.py lines 237-550, extract unique (dgp_id, method_name) pairs ignoring beta1, sort lexicographically, join with LF, append trailing LF, encode UTF-8 no BOM, compute SHA-256 uppercase hex.",
+  "hashes": {
+    "rc2_148_set": {
+      "count": 148,
+      "sha256": "51E6E2C592512EF941D6DDE93EA3A3E43910E7505173B038CA8632D43D40AEEB",
+      "identity_format": "dgp_id|method_name",
+      "status": "NEWLY RECONSTRUCTED — NOT APPROVED",
+      "reproducible_from": "canonical RC2 source map DGP_SIZE_VALID_CI (v1.4.0)"
+    },
+    "d6_153_set": {
+      "count": 153,
+      "sha256": "NOT COMPUTABLE",
+      "identity_format": "NOT DEFINED",
+      "status": "NOT RECONSTRUCTABLE — no 153-item enumeration exists in local evidence",
+      "explanation": "D6 states '153 compute cells each' but provides no itemized list, no breakdown, and no derivation table. No hash can be computed without the exact set membership and serialization."
+    }
+  },
+  "related_hashes": {
+    "rc2_278_raw": "C5F7BD833D0C38ABDFB443399282FEE87F2EE06800F11DA5CFD797C96FAB05E2",
+    "rc2_275_protocol_applicable": "F3696979FF83D99BFA52392EAF1C7989C832FBB51B4558A7385DBF1B05BDCC2B",
+    "rc2_211_non_report_only_applicable": "C788633760497FE96E52DB89B55E09604B8FBCA05DFD0492F2BDA368FF3A073E",
+    "rc2_188_core": "3D4268386379D963A1299080B5F7228E6776CDFB5D7C20C8F19FADAAFC0E0AB3",
+    "rc2_64_report_only": "BDD425D83941721FD0C40B7A9DE1EB524D4383CAEA4ECCC1C70A8CCAECBAFA0D",
+    "rc2_23_applicable_subsampling": "8DAD5BE1C2BD8004B2B519C7E376510E9DC9B875DD90CE2BD630046AF0A65D1A",
+    "rc2_3_acp6_subsampling_inapplicable": "8BCF0D20DE6F54937242E64DDA7882FEEE27A2240E88ECF752053529B67169DA"
+  }
+}

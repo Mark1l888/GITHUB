@@ -1,0 +1,23 @@
+{
+  "_manifest_hash": "1dafa787f585821fb496a1f1eb1c2ec5fc68a54a2ebab89d8734ca0f7e4588a9",
+  "candidate": "AC11_STAGE8_DEVELOPMENT_CANDIDATE_v0.1",
+  "schema": "ac11-stage8-source-manifest-v1",
+  "source_files": [
+    "ac11_audit.py",
+    "ac11_broker.py",
+    "ac11_broker_client.py",
+    "ac11_capability.py",
+    "ac11_checkpoint.py",
+    "ac11_common.py",
+    "ac11_dispatcher.py",
+    "ac11_execution_gate.py",
+    "ac11_experiment_gate_adapter.py",
+    "ac11_governance.py",
+    "ac11_protected_entry.py",
+    "ac11_release_lock.py",
+    "dgp_ac.py",
+    "run_ac11_confirmatory_candidate.py",
+    "stats_ac.py",
+    "stats_ac_ci.py"
+  ]
+}

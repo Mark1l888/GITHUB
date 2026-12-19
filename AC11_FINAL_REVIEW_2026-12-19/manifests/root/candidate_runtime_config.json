@@ -1,0 +1,22 @@
+{
+  "alpha": 0.05,
+  "batch_size": 10,
+  "block_len": 5,
+  "ci_levels": [
+    0.95
+  ],
+  "ci_methods": [
+    "block_bootstrap_studentized"
+  ],
+  "code_version": "stage7-v0.1",
+  "dev_seed": 12345,
+  "hac_methods": [
+    "hac_fixed_lag"
+  ],
+  "n": 200,
+  "n_bootstrap": 199,
+  "n_rep": 200,
+  "parallel_workers": 1,
+  "schema_version": "v1",
+  "subsample_b": 0.7
+}

@@ -1,0 +1,54 @@
+{
+  "reconciliation_id": "AC11_D10_153_vs_148",
+  "date": "2026-12-04",
+  "source": "RC2 canonical baseline R1, file run_ac11_confirmatory.py, lines 237-550 (DGP_SIZE_VALID_CI)",
+  "source_sha256": "ddb5e58c782587e4841192a68182e6b87e19c4f616be8e967c8ac7d5543f513f",
+  "source_commit": "fb1ff3a41f49b7eb9f1ecca08c8639d648471d25",
+  "note": "The 148 set is independently reproduced from canonical RC2 source. The 153 count is documented in D6 but its exact derivation cannot be reconstructed from local evidence. The two counts are NOT directly comparable as they represent different units of analysis and possibly different source versions.",
+  "rc2_148_set": {
+    "label": "RC2_148_SET",
+    "description": "Unique DGP x method pairs from DGP_SIZE_VALID_CI, ignoring beta/effect",
+    "count": 148,
+    "identity_format": "dgp_id|method_name",
+    "sort": "lexicographic ascending",
+    "derivation": "Parsed from DGP_SIZE_VALID_CI in run_ac11_confirmatory.py lines 237-550. Each unique (dgp_id, method_name) pair counted once regardless of beta1 value. Positive DGPs (AC-P1 through AC-P8) appear at 3 beta levels each with identical method sets, so each contributes its method count once. Negative DGPs (AC-N1 through AC-N11) appear at beta1=0.0 only.",
+    "sha256": "51E6E2C592512EF941D6DDE93EA3A3E43910E7505173B038CA8632D43D40AEEB",
+    "negative_dgp_pairs": 83,
+    "positive_dgp_pairs": 65,
+    "unique_dgps": 19,
+    "unique_methods": 13
+  },
+  "d6_153_set": {
+    "label": "D6_153_SET",
+    "description": "Compute cells per series as documented in Owner Decision D6",
+    "count": 153,
+    "source": "Owner Decisions Log, D6 line 117",
+    "source_path": "D:\\ft_userdata\\tmp_ac11_verify_final_20261202_004626\\01_GOVERNANCE_PREREGISTRATION\\AC11_OWNER_DECISIONS_LOG.md",
+    "exact_quote": "New Series A seed: 555774268, generated via OS cryptographic randomness (secrets.randbelow(2^31 - 2) + 1), verified collision-free against all known base seeds, with derive_dgp_seed / comp_seed independence verified between Series A and Series B (153 compute cells each; cross-series value spaces fully disjoint).",
+    "derivation_status": "NOT reconstructable from local evidence",
+    "possible_explanations": [
+      "153 may be a v1.3.0 carry-forward: STAGE18 BLK-02 line 346 records 'v1.3.0 pins, 2026112703 in serial:126/parallel:153'; this is consistent with but does not establish 153 as a v1.3.0 parallel-execution cell count",
+      "153 - 148 = 5 unexplained units; possibly AC-N12 methods from v1.3.0 source map (AC-N12 omitted from v1.4.0 map per Reading B blocker)",
+      "Canonical comp_seed(series_seed, dgp_id, method_name, beta1_true) includes beta1 via btag, yielding 278 computation seed values per series (not 148 or 153); 148 is the unique-pair count",
+      "153 may count execution cells differently from unique DGP x method pairs (e.g., including setup/teardown cells, or counting per-series differently)"
+    ],
+    "reconstructable": false,
+    "missing_artifact": "No 153-item cell enumeration list exists in any local artifact. D6 states the count but provides no breakdown, list, or derivation table."
+  },
+  "comparison": {
+    "are_counts_comparable": false,
+    "reason": "148 = unique DGP x method pairs from v1.4.0 RC2 source map (reproducible). 153 = compute cells per series per D6 (derivation not documented, possibly from v1.3.0 or a different counting unit). The units of analysis differ.",
+    "difference_unexplained": 5,
+    "set_difference": "Cannot compute: D6_153_SET cannot be reconstructed, so no set difference is possible.",
+    "comp_seed_implication": "Canonical comp_seed(series_seed, dgp_id, method_name, beta1_true) derives one computation seed per task identity via btag = round(beta1_true × 1000), yielding 278 unique computation seed values per series. 148 is the count of unique (dgp_id, method_name) pairs (seed identities), not computation seed values. Neither 148 nor 153 is the canonical comp_seed value count. D6's 153 is unresolved legacy material."
+  },
+  "conclusion": {
+    "status": "UNRESOLVED",
+    "label": "UNRESOLVED - PRE-EXECUTION BLOCKER",
+    "blocker_type": "Seed provenance and task denominator ambiguity",
+    "blocks_layer1": false,
+    "blocks_layer2": true,
+    "blocks_layer3": false,
+    "explanation": "Layer 1 task-set approval (278/275/211/188/64/23/3) does not depend on reconciling 153 vs 148. Layer 2 implementation readiness depends on it because seed-provenance and comp_seed mapping cannot be verified until the 153 count is explained. Layer 3 is independently blocked by STOP/PAUSED/NOT ALLOW."
+  }
+}

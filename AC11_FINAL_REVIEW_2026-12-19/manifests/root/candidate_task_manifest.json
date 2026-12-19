@@ -1,0 +1,1952 @@
+{
+  "canonical_sha256": "941143d60a8b9c12bfed84e8c0fa59a596747c069d8e2cea1183a84d67942b62",
+  "schema": "ac11-stage7-task-manifest-v1",
+  "tasks": [
+    {
+      "beta1_true": 0.0,
+      "dgp_id": "AC-N1",
+      "disposition": "PENDING_OWNER_DECISION",
+      "kind": "negative",
+      "method_name": "block_bootstrap_studentized"
+    },
+    {
+      "beta1_true": 0.0,
+      "dgp_id": "AC-N1",
+      "disposition": "PENDING_OWNER_DECISION",
+      "kind": "negative",
+      "method_name": "block_wild_bootstrap_studentized_mammen"
+    },
+    {
+      "beta1_true": 0.0,
+      "dgp_id": "AC-N1",
+      "disposition": "PENDING_OWNER_DECISION",
+      "kind": "negative",
+      "method_name": "block_wild_bootstrap_studentized_rademacher"
+    },
+    {
+      "beta1_true": 0.0,
+      "dgp_id": "AC-N1",
+      "disposition": "PENDING_OWNER_DECISION",
+      "kind": "negative",
+      "method_name": "dependent_wild_bootstrap_studentized_mammen"
+    },
+    {
+      "beta1_true": 0.0,
+      "dgp_id": "AC-N1",
+      "disposition": "PENDING_OWNER_DECISION",
+      "kind": "negative",
+      "method_name": "dependent_wild_bootstrap_studentized_rademacher"
+    },
+    {
+      "beta1_true": 0.0,
+      "dgp_id": "AC-N1",
+      "disposition": "PENDING_OWNER_DECISION",
+      "kind": "negative",
+      "method_name": "hac_andrews"
+    },
+    {
+      "beta1_true": 0.0,
+      "dgp_id": "AC-N1",
+      "disposition": "PENDING_OWNER_DECISION",
+      "kind": "negative",
+      "method_name": "hac_fixed_lag"
+    },
+    {
+      "beta1_true": 0.0,
+      "dgp_id": "AC-N1",
+      "disposition": "PENDING_OWNER_DECISION",
+      "kind": "negative",
+      "method_name": "stationary_bootstrap_studentized"
+    },
+    {
+      "beta1_true": 0.0,
+      "dgp_id": "AC-N1",
+      "disposition": "PENDING_OWNER_DECISION",
+      "kind": "negative",
+      "method_name": "subsampling_studentized"
+    },
+    {
+      "beta1_true": 0.0,
+      "dgp_id": "AC-N1",
+      "disposition": "PENDING_OWNER_DECISION",
+      "kind": "negative",
+      "method_name": "wild_bootstrap_studentized_mammen"
+    },
+    {
+      "beta1_true": 0.0,
+      "dgp_id": "AC-N1",
+      "disposition": "PENDING_OWNER_DECISION",
+      "kind": "negative",
+      "method_name": "wild_bootstrap_studentized_rademacher"
+    },
+    {
+      "beta1_true": 0.0,
+      "dgp_id": "AC-N10",
+      "disposition": "PENDING_OWNER_DECISION",
+      "kind": "negative",
+      "method_name": "block_wild_bootstrap_studentized_mammen"
+    },
+    {
+      "beta1_true": 0.0,
+      "dgp_id": "AC-N10",
+      "disposition": "PENDING_OWNER_DECISION",
+      "kind": "negative",
+      "method_name": "block_wild_bootstrap_studentized_rademacher"
+    },
+    {
+      "beta1_true": 0.0,
+      "dgp_id": "AC-N10",
+      "disposition": "PENDING_OWNER_DECISION",
+      "kind": "negative",
+      "method_name": "dependent_wild_bootstrap_studentized_mammen"
+    },
+    {
+      "beta1_true": 0.0,
+      "dgp_id": "AC-N10",
+      "disposition": "PENDING_OWNER_DECISION",
+      "kind": "negative",
+      "method_name": "dependent_wild_bootstrap_studentized_rademacher"
+    },
+    {
+      "beta1_true": 0.0,
+      "dgp_id": "AC-N10",
+      "disposition": "PENDING_OWNER_DECISION",
+      "kind": "negative",
+      "method_name": "hac_prewhiten"
+    },
+    {
+      "beta1_true": 0.0,
+      "dgp_id": "AC-N10",
+      "disposition": "PENDING_OWNER_DECISION",
+      "kind": "negative",
+      "method_name": "subsampling_studentized"
+    },
+    {
+      "beta1_true": 0.0,
+      "dgp_id": "AC-N11",
+      "disposition": "PENDING_OWNER_DECISION",
+      "kind": "negative",
+      "method_name": "block_wild_bootstrap_studentized_mammen"
+    },
+    {
+      "beta1_true": 0.0,
+      "dgp_id": "AC-N11",
+      "disposition": "PENDING_OWNER_DECISION",
+      "kind": "negative",
+      "method_name": "block_wild_bootstrap_studentized_rademacher"
+    },
+    {
+      "beta1_true": 0.0,
+      "dgp_id": "AC-N11",
+      "disposition": "PENDING_OWNER_DECISION",
+      "kind": "negative",
+      "method_name": "dependent_wild_bootstrap_studentized_mammen"
+    },
+    {
+      "beta1_true": 0.0,
+      "dgp_id": "AC-N11",
+      "disposition": "PENDING_OWNER_DECISION",
+      "kind": "negative",
+      "method_name": "dependent_wild_bootstrap_studentized_rademacher"
+    },
+    {
+      "beta1_true": 0.0,
+      "dgp_id": "AC-N11",
+      "disposition": "PENDING_OWNER_DECISION",
+      "kind": "negative",
+      "method_name": "hac_andrews"
+    },
+    {
+      "beta1_true": 0.0,
+      "dgp_id": "AC-N11",
+      "disposition": "PENDING_OWNER_DECISION",
+      "kind": "negative",
+      "method_name": "hac_fixed_lag"
+    },
+    {
+      "beta1_true": 0.0,
+      "dgp_id": "AC-N11",
+      "disposition": "PENDING_OWNER_DECISION",
+      "kind": "negative",
+      "method_name": "hac_prewhiten"
+    },
+    {
+      "beta1_true": 0.0,
+      "dgp_id": "AC-N11",
+      "disposition": "PENDING_OWNER_DECISION",
+      "kind": "negative",
+      "method_name": "subsampling_studentized"
+    },
+    {
+      "beta1_true": 0.0,
+      "dgp_id": "AC-N2",
+      "disposition": "PENDING_OWNER_DECISION",
+      "kind": "negative",
+      "method_name": "block_wild_bootstrap_studentized_mammen"
+    },
+    {
+      "beta1_true": 0.0,
+      "dgp_id": "AC-N2",
+      "disposition": "PENDING_OWNER_DECISION",
+      "kind": "negative",
+      "method_name": "block_wild_bootstrap_studentized_rademacher"
+    },
+    {
+      "beta1_true": 0.0,
+      "dgp_id": "AC-N2",
+      "disposition": "PENDING_OWNER_DECISION",
+      "kind": "negative",
+      "method_name": "dependent_wild_bootstrap_studentized_mammen"
+    },
+    {
+      "beta1_true": 0.0,
+      "dgp_id": "AC-N2",
+      "disposition": "PENDING_OWNER_DECISION",
+      "kind": "negative",
+      "method_name": "dependent_wild_bootstrap_studentized_rademacher"
+    },
+    {
+      "beta1_true": 0.0,
+      "dgp_id": "AC-N2",
+      "disposition": "PENDING_OWNER_DECISION",
+      "kind": "negative",
+      "method_name": "hac_prewhiten"
+    },
+    {
+      "beta1_true": 0.0,
+      "dgp_id": "AC-N2",
+      "disposition": "PENDING_OWNER_DECISION",
+      "kind": "negative",
+      "method_name": "subsampling_studentized"
+    },
+    {
+      "beta1_true": 0.0,
+      "dgp_id": "AC-N3",
+      "disposition": "PENDING_OWNER_DECISION",
+      "kind": "negative",
+      "method_name": "block_wild_bootstrap_studentized_mammen"
+    },
+    {
+      "beta1_true": 0.0,
+      "dgp_id": "AC-N3",
+      "disposition": "PENDING_OWNER_DECISION",
+      "kind": "negative",
+      "method_name": "block_wild_bootstrap_studentized_rademacher"
+    },
+    {
+      "beta1_true": 0.0,
+      "dgp_id": "AC-N3",
+      "disposition": "PENDING_OWNER_DECISION",
+      "kind": "negative",
+      "method_name": "dependent_wild_bootstrap_studentized_mammen"
+    },
+    {
+      "beta1_true": 0.0,
+      "dgp_id": "AC-N3",
+      "disposition": "PENDING_OWNER_DECISION",
+      "kind": "negative",
+      "method_name": "dependent_wild_bootstrap_studentized_rademacher"
+    },
+    {
+      "beta1_true": 0.0,
+      "dgp_id": "AC-N3",
+      "disposition": "PENDING_OWNER_DECISION",
+      "kind": "negative",
+      "method_name": "hac_prewhiten"
+    },
+    {
+      "beta1_true": 0.0,
+      "dgp_id": "AC-N3",
+      "disposition": "PENDING_OWNER_DECISION",
+      "kind": "negative",
+      "method_name": "subsampling_studentized"
+    },
+    {
+      "beta1_true": 0.0,
+      "dgp_id": "AC-N4",
+      "disposition": "PENDING_OWNER_DECISION",
+      "kind": "negative",
+      "method_name": "block_wild_bootstrap_studentized_mammen"
+    },
+    {
+      "beta1_true": 0.0,
+      "dgp_id": "AC-N4",
+      "disposition": "PENDING_OWNER_DECISION",
+      "kind": "negative",
+      "method_name": "block_wild_bootstrap_studentized_rademacher"
+    },
+    {
+      "beta1_true": 0.0,
+      "dgp_id": "AC-N4",
+      "disposition": "PENDING_OWNER_DECISION",
+      "kind": "negative",
+      "method_name": "dependent_wild_bootstrap_studentized_mammen"
+    },
+    {
+      "beta1_true": 0.0,
+      "dgp_id": "AC-N4",
+      "disposition": "PENDING_OWNER_DECISION",
+      "kind": "negative",
+      "method_name": "dependent_wild_bootstrap_studentized_rademacher"
+    },
+    {
+      "beta1_true": 0.0,
+      "dgp_id": "AC-N4",
+      "disposition": "PENDING_OWNER_DECISION",
+      "kind": "negative",
+      "method_name": "hac_andrews"
+    },
+    {
+      "beta1_true": 0.0,
+      "dgp_id": "AC-N4",
+      "disposition": "PENDING_OWNER_DECISION",
+      "kind": "negative",
+      "method_name": "hac_fixed_lag"
+    },
+    {
+      "beta1_true": 0.0,
+      "dgp_id": "AC-N4",
+      "disposition": "PENDING_OWNER_DECISION",
+      "kind": "negative",
+      "method_name": "subsampling_studentized"
+    },
+    {
+      "beta1_true": 0.0,
+      "dgp_id": "AC-N4",
+      "disposition": "PENDING_OWNER_DECISION",
+      "kind": "negative",
+      "method_name": "wild_bootstrap_studentized_mammen"
+    },
+    {
+      "beta1_true": 0.0,
+      "dgp_id": "AC-N4",
+      "disposition": "PENDING_OWNER_DECISION",
+      "kind": "negative",
+      "method_name": "wild_bootstrap_studentized_rademacher"
+    },
+    {
+      "beta1_true": 0.0,
+      "dgp_id": "AC-N5",
+      "disposition": "PENDING_OWNER_DECISION",
+      "kind": "negative",
+      "method_name": "block_wild_bootstrap_studentized_mammen"
+    },
+    {
+      "beta1_true": 0.0,
+      "dgp_id": "AC-N5",
+      "disposition": "PENDING_OWNER_DECISION",
+      "kind": "negative",
+      "method_name": "block_wild_bootstrap_studentized_rademacher"
+    },
+    {
+      "beta1_true": 0.0,
+      "dgp_id": "AC-N5",
+      "disposition": "PENDING_OWNER_DECISION",
+      "kind": "negative",
+      "method_name": "dependent_wild_bootstrap_studentized_mammen"
+    },
+    {
+      "beta1_true": 0.0,
+      "dgp_id": "AC-N5",
+      "disposition": "PENDING_OWNER_DECISION",
+      "kind": "negative",
+      "method_name": "dependent_wild_bootstrap_studentized_rademacher"
+    },
+    {
+      "beta1_true": 0.0,
+      "dgp_id": "AC-N5",
+      "disposition": "PENDING_OWNER_DECISION",
+      "kind": "negative",
+      "method_name": "hac_andrews"
+    },
+    {
+      "beta1_true": 0.0,
+      "dgp_id": "AC-N5",
+      "disposition": "PENDING_OWNER_DECISION",
+      "kind": "negative",
+      "method_name": "hac_fixed_lag"
+    },
+    {
+      "beta1_true": 0.0,
+      "dgp_id": "AC-N5",
+      "disposition": "PENDING_OWNER_DECISION",
+      "kind": "negative",
+      "method_name": "subsampling_studentized"
+    },
+    {
+      "beta1_true": 0.0,
+      "dgp_id": "AC-N5",
+      "disposition": "PENDING_OWNER_DECISION",
+      "kind": "negative",
+      "method_name": "wild_bootstrap_studentized_mammen"
+    },
+    {
+      "beta1_true": 0.0,
+      "dgp_id": "AC-N5",
+      "disposition": "PENDING_OWNER_DECISION",
+      "kind": "negative",
+      "method_name": "wild_bootstrap_studentized_rademacher"
+    },
+    {
+      "beta1_true": 0.0,
+      "dgp_id": "AC-N6",
+      "disposition": "PENDING_OWNER_DECISION",
+      "kind": "negative",
+      "method_name": "block_wild_bootstrap_studentized_mammen"
+    },
+    {
+      "beta1_true": 0.0,
+      "dgp_id": "AC-N6",
+      "disposition": "PENDING_OWNER_DECISION",
+      "kind": "negative",
+      "method_name": "block_wild_bootstrap_studentized_rademacher"
+    },
+    {
+      "beta1_true": 0.0,
+      "dgp_id": "AC-N6",
+      "disposition": "PENDING_OWNER_DECISION",
+      "kind": "negative",
+      "method_name": "dependent_wild_bootstrap_studentized_mammen"
+    },
+    {
+      "beta1_true": 0.0,
+      "dgp_id": "AC-N6",
+      "disposition": "PENDING_OWNER_DECISION",
+      "kind": "negative",
+      "method_name": "dependent_wild_bootstrap_studentized_rademacher"
+    },
+    {
+      "beta1_true": 0.0,
+      "dgp_id": "AC-N6",
+      "disposition": "PENDING_OWNER_DECISION",
+      "kind": "negative",
+      "method_name": "hac_prewhiten"
+    },
+    {
+      "beta1_true": 0.0,
+      "dgp_id": "AC-N7",
+      "disposition": "PENDING_OWNER_DECISION",
+      "kind": "negative",
+      "method_name": "block_wild_bootstrap_studentized_mammen"
+    },
+    {
+      "beta1_true": 0.0,
+      "dgp_id": "AC-N7",
+      "disposition": "PENDING_OWNER_DECISION",
+      "kind": "negative",
+      "method_name": "block_wild_bootstrap_studentized_rademacher"
+    },
+    {
+      "beta1_true": 0.0,
+      "dgp_id": "AC-N7",
+      "disposition": "PENDING_OWNER_DECISION",
+      "kind": "negative",
+      "method_name": "dependent_wild_bootstrap_studentized_mammen"
+    },
+    {
+      "beta1_true": 0.0,
+      "dgp_id": "AC-N7",
+      "disposition": "PENDING_OWNER_DECISION",
+      "kind": "negative",
+      "method_name": "dependent_wild_bootstrap_studentized_rademacher"
+    },
+    {
+      "beta1_true": 0.0,
+      "dgp_id": "AC-N7",
+      "disposition": "PENDING_OWNER_DECISION",
+      "kind": "negative",
+      "method_name": "hac_prewhiten"
+    },
+    {
+      "beta1_true": 0.0,
+      "dgp_id": "AC-N7",
+      "disposition": "PENDING_OWNER_DECISION",
+      "kind": "negative",
+      "method_name": "subsampling_studentized"
+    },
+    {
+      "beta1_true": 0.0,
+      "dgp_id": "AC-N8",
+      "disposition": "PENDING_OWNER_DECISION",
+      "kind": "negative",
+      "method_name": "block_wild_bootstrap_studentized_mammen"
+    },
+    {
+      "beta1_true": 0.0,
+      "dgp_id": "AC-N8",
+      "disposition": "PENDING_OWNER_DECISION",
+      "kind": "negative",
+      "method_name": "block_wild_bootstrap_studentized_rademacher"
+    },
+    {
+      "beta1_true": 0.0,
+      "dgp_id": "AC-N8",
+      "disposition": "PENDING_OWNER_DECISION",
+      "kind": "negative",
+      "method_name": "dependent_wild_bootstrap_studentized_mammen"
+    },
+    {
+      "beta1_true": 0.0,
+      "dgp_id": "AC-N8",
+      "disposition": "PENDING_OWNER_DECISION",
+      "kind": "negative",
+      "method_name": "dependent_wild_bootstrap_studentized_rademacher"
+    },
+    {
+      "beta1_true": 0.0,
+      "dgp_id": "AC-N8",
+      "disposition": "PENDING_OWNER_DECISION",
+      "kind": "negative",
+      "method_name": "hac_andrews"
+    },
+    {
+      "beta1_true": 0.0,
+      "dgp_id": "AC-N8",
+      "disposition": "PENDING_OWNER_DECISION",
+      "kind": "negative",
+      "method_name": "hac_fixed_lag"
+    },
+    {
+      "beta1_true": 0.0,
+      "dgp_id": "AC-N8",
+      "disposition": "PENDING_OWNER_DECISION",
+      "kind": "negative",
+      "method_name": "wild_bootstrap_studentized_mammen"
+    },
+    {
+      "beta1_true": 0.0,
+      "dgp_id": "AC-N8",
+      "disposition": "PENDING_OWNER_DECISION",
+      "kind": "negative",
+      "method_name": "wild_bootstrap_studentized_rademacher"
+    },
+    {
+      "beta1_true": 0.0,
+      "dgp_id": "AC-N9",
+      "disposition": "PENDING_OWNER_DECISION",
+      "kind": "negative",
+      "method_name": "block_wild_bootstrap_studentized_mammen"
+    },
+    {
+      "beta1_true": 0.0,
+      "dgp_id": "AC-N9",
+      "disposition": "PENDING_OWNER_DECISION",
+      "kind": "negative",
+      "method_name": "block_wild_bootstrap_studentized_rademacher"
+    },
+    {
+      "beta1_true": 0.0,
+      "dgp_id": "AC-N9",
+      "disposition": "PENDING_OWNER_DECISION",
+      "kind": "negative",
+      "method_name": "dependent_wild_bootstrap_studentized_mammen"
+    },
+    {
+      "beta1_true": 0.0,
+      "dgp_id": "AC-N9",
+      "disposition": "PENDING_OWNER_DECISION",
+      "kind": "negative",
+      "method_name": "dependent_wild_bootstrap_studentized_rademacher"
+    },
+    {
+      "beta1_true": 0.0,
+      "dgp_id": "AC-N9",
+      "disposition": "PENDING_OWNER_DECISION",
+      "kind": "negative",
+      "method_name": "hac_andrews"
+    },
+    {
+      "beta1_true": 0.0,
+      "dgp_id": "AC-N9",
+      "disposition": "PENDING_OWNER_DECISION",
+      "kind": "negative",
+      "method_name": "hac_fixed_lag"
+    },
+    {
+      "beta1_true": 0.0,
+      "dgp_id": "AC-N9",
+      "disposition": "PENDING_OWNER_DECISION",
+      "kind": "negative",
+      "method_name": "subsampling_studentized"
+    },
+    {
+      "beta1_true": 0.0,
+      "dgp_id": "AC-N9",
+      "disposition": "PENDING_OWNER_DECISION",
+      "kind": "negative",
+      "method_name": "wild_bootstrap_studentized_mammen"
+    },
+    {
+      "beta1_true": 0.0,
+      "dgp_id": "AC-N9",
+      "disposition": "PENDING_OWNER_DECISION",
+      "kind": "negative",
+      "method_name": "wild_bootstrap_studentized_rademacher"
+    },
+    {
+      "beta1_true": 0.1,
+      "dgp_id": "AC-P1",
+      "disposition": "REPORT_ONLY",
+      "kind": "positive",
+      "method_name": "block_bootstrap_studentized"
+    },
+    {
+      "beta1_true": 0.1,
+      "dgp_id": "AC-P1",
+      "disposition": "REPORT_ONLY",
+      "kind": "positive",
+      "method_name": "block_wild_bootstrap_studentized_mammen"
+    },
+    {
+      "beta1_true": 0.1,
+      "dgp_id": "AC-P1",
+      "disposition": "REPORT_ONLY",
+      "kind": "positive",
+      "method_name": "block_wild_bootstrap_studentized_rademacher"
+    },
+    {
+      "beta1_true": 0.1,
+      "dgp_id": "AC-P1",
+      "disposition": "REPORT_ONLY",
+      "kind": "positive",
+      "method_name": "dependent_wild_bootstrap_studentized_mammen"
+    },
+    {
+      "beta1_true": 0.1,
+      "dgp_id": "AC-P1",
+      "disposition": "REPORT_ONLY",
+      "kind": "positive",
+      "method_name": "dependent_wild_bootstrap_studentized_rademacher"
+    },
+    {
+      "beta1_true": 0.1,
+      "dgp_id": "AC-P1",
+      "disposition": "REPORT_ONLY",
+      "kind": "positive",
+      "method_name": "hac_andrews"
+    },
+    {
+      "beta1_true": 0.1,
+      "dgp_id": "AC-P1",
+      "disposition": "REPORT_ONLY",
+      "kind": "positive",
+      "method_name": "hac_fixed_lag"
+    },
+    {
+      "beta1_true": 0.1,
+      "dgp_id": "AC-P1",
+      "disposition": "REPORT_ONLY",
+      "kind": "positive",
+      "method_name": "stationary_bootstrap_studentized"
+    },
+    {
+      "beta1_true": 0.1,
+      "dgp_id": "AC-P1",
+      "disposition": "REPORT_ONLY",
+      "kind": "positive",
+      "method_name": "subsampling_studentized"
+    },
+    {
+      "beta1_true": 0.1,
+      "dgp_id": "AC-P1",
+      "disposition": "REPORT_ONLY",
+      "kind": "positive",
+      "method_name": "wild_bootstrap_studentized_mammen"
+    },
+    {
+      "beta1_true": 0.1,
+      "dgp_id": "AC-P1",
+      "disposition": "REPORT_ONLY",
+      "kind": "positive",
+      "method_name": "wild_bootstrap_studentized_rademacher"
+    },
+    {
+      "beta1_true": 0.2,
+      "dgp_id": "AC-P1",
+      "disposition": "PENDING_OWNER_DECISION",
+      "kind": "positive",
+      "method_name": "block_bootstrap_studentized"
+    },
+    {
+      "beta1_true": 0.2,
+      "dgp_id": "AC-P1",
+      "disposition": "PENDING_OWNER_DECISION",
+      "kind": "positive",
+      "method_name": "block_wild_bootstrap_studentized_mammen"
+    },
+    {
+      "beta1_true": 0.2,
+      "dgp_id": "AC-P1",
+      "disposition": "PENDING_OWNER_DECISION",
+      "kind": "positive",
+      "method_name": "block_wild_bootstrap_studentized_rademacher"
+    },
+    {
+      "beta1_true": 0.2,
+      "dgp_id": "AC-P1",
+      "disposition": "PENDING_OWNER_DECISION",
+      "kind": "positive",
+      "method_name": "dependent_wild_bootstrap_studentized_mammen"
+    },
+    {
+      "beta1_true": 0.2,
+      "dgp_id": "AC-P1",
+      "disposition": "PENDING_OWNER_DECISION",
+      "kind": "positive",
+      "method_name": "dependent_wild_bootstrap_studentized_rademacher"
+    },
+    {
+      "beta1_true": 0.2,
+      "dgp_id": "AC-P1",
+      "disposition": "PENDING_OWNER_DECISION",
+      "kind": "positive",
+      "method_name": "hac_andrews"
+    },
+    {
+      "beta1_true": 0.2,
+      "dgp_id": "AC-P1",
+      "disposition": "PENDING_OWNER_DECISION",
+      "kind": "positive",
+      "method_name": "hac_fixed_lag"
+    },
+    {
+      "beta1_true": 0.2,
+      "dgp_id": "AC-P1",
+      "disposition": "PENDING_OWNER_DECISION",
+      "kind": "positive",
+      "method_name": "stationary_bootstrap_studentized"
+    },
+    {
+      "beta1_true": 0.2,
+      "dgp_id": "AC-P1",
+      "disposition": "PENDING_OWNER_DECISION",
+      "kind": "positive",
+      "method_name": "subsampling_studentized"
+    },
+    {
+      "beta1_true": 0.2,
+      "dgp_id": "AC-P1",
+      "disposition": "PENDING_OWNER_DECISION",
+      "kind": "positive",
+      "method_name": "wild_bootstrap_studentized_mammen"
+    },
+    {
+      "beta1_true": 0.2,
+      "dgp_id": "AC-P1",
+      "disposition": "PENDING_OWNER_DECISION",
+      "kind": "positive",
+      "method_name": "wild_bootstrap_studentized_rademacher"
+    },
+    {
+      "beta1_true": 0.4,
+      "dgp_id": "AC-P1",
+      "disposition": "PENDING_OWNER_DECISION",
+      "kind": "positive",
+      "method_name": "block_bootstrap_studentized"
+    },
+    {
+      "beta1_true": 0.4,
+      "dgp_id": "AC-P1",
+      "disposition": "PENDING_OWNER_DECISION",
+      "kind": "positive",
+      "method_name": "block_wild_bootstrap_studentized_mammen"
+    },
+    {
+      "beta1_true": 0.4,
+      "dgp_id": "AC-P1",
+      "disposition": "PENDING_OWNER_DECISION",
+      "kind": "positive",
+      "method_name": "block_wild_bootstrap_studentized_rademacher"
+    },
+    {
+      "beta1_true": 0.4,
+      "dgp_id": "AC-P1",
+      "disposition": "PENDING_OWNER_DECISION",
+      "kind": "positive",
+      "method_name": "dependent_wild_bootstrap_studentized_mammen"
+    },
+    {
+      "beta1_true": 0.4,
+      "dgp_id": "AC-P1",
+      "disposition": "PENDING_OWNER_DECISION",
+      "kind": "positive",
+      "method_name": "dependent_wild_bootstrap_studentized_rademacher"
+    },
+    {
+      "beta1_true": 0.4,
+      "dgp_id": "AC-P1",
+      "disposition": "PENDING_OWNER_DECISION",
+      "kind": "positive",
+      "method_name": "hac_andrews"
+    },
+    {
+      "beta1_true": 0.4,
+      "dgp_id": "AC-P1",
+      "disposition": "PENDING_OWNER_DECISION",
+      "kind": "positive",
+      "method_name": "hac_fixed_lag"
+    },
+    {
+      "beta1_true": 0.4,
+      "dgp_id": "AC-P1",
+      "disposition": "PENDING_OWNER_DECISION",
+      "kind": "positive",
+      "method_name": "stationary_bootstrap_studentized"
+    },
+    {
+      "beta1_true": 0.4,
+      "dgp_id": "AC-P1",
+      "disposition": "PENDING_OWNER_DECISION",
+      "kind": "positive",
+      "method_name": "subsampling_studentized"
+    },
+    {
+      "beta1_true": 0.4,
+      "dgp_id": "AC-P1",
+      "disposition": "PENDING_OWNER_DECISION",
+      "kind": "positive",
+      "method_name": "wild_bootstrap_studentized_mammen"
+    },
+    {
+      "beta1_true": 0.4,
+      "dgp_id": "AC-P1",
+      "disposition": "PENDING_OWNER_DECISION",
+      "kind": "positive",
+      "method_name": "wild_bootstrap_studentized_rademacher"
+    },
+    {
+      "beta1_true": 0.1,
+      "dgp_id": "AC-P2",
+      "disposition": "REPORT_ONLY",
+      "kind": "positive",
+      "method_name": "block_wild_bootstrap_studentized_mammen"
+    },
+    {
+      "beta1_true": 0.1,
+      "dgp_id": "AC-P2",
+      "disposition": "REPORT_ONLY",
+      "kind": "positive",
+      "method_name": "block_wild_bootstrap_studentized_rademacher"
+    },
+    {
+      "beta1_true": 0.1,
+      "dgp_id": "AC-P2",
+      "disposition": "REPORT_ONLY",
+      "kind": "positive",
+      "method_name": "dependent_wild_bootstrap_studentized_mammen"
+    },
+    {
+      "beta1_true": 0.1,
+      "dgp_id": "AC-P2",
+      "disposition": "REPORT_ONLY",
+      "kind": "positive",
+      "method_name": "dependent_wild_bootstrap_studentized_rademacher"
+    },
+    {
+      "beta1_true": 0.1,
+      "dgp_id": "AC-P2",
+      "disposition": "REPORT_ONLY",
+      "kind": "positive",
+      "method_name": "hac_prewhiten"
+    },
+    {
+      "beta1_true": 0.1,
+      "dgp_id": "AC-P2",
+      "disposition": "REPORT_ONLY",
+      "kind": "positive",
+      "method_name": "subsampling_studentized"
+    },
+    {
+      "beta1_true": 0.2,
+      "dgp_id": "AC-P2",
+      "disposition": "PENDING_OWNER_DECISION",
+      "kind": "positive",
+      "method_name": "block_wild_bootstrap_studentized_mammen"
+    },
+    {
+      "beta1_true": 0.2,
+      "dgp_id": "AC-P2",
+      "disposition": "PENDING_OWNER_DECISION",
+      "kind": "positive",
+      "method_name": "block_wild_bootstrap_studentized_rademacher"
+    },
+    {
+      "beta1_true": 0.2,
+      "dgp_id": "AC-P2",
+      "disposition": "PENDING_OWNER_DECISION",
+      "kind": "positive",
+      "method_name": "dependent_wild_bootstrap_studentized_mammen"
+    },
+    {
+      "beta1_true": 0.2,
+      "dgp_id": "AC-P2",
+      "disposition": "PENDING_OWNER_DECISION",
+      "kind": "positive",
+      "method_name": "dependent_wild_bootstrap_studentized_rademacher"
+    },
+    {
+      "beta1_true": 0.2,
+      "dgp_id": "AC-P2",
+      "disposition": "PENDING_OWNER_DECISION",
+      "kind": "positive",
+      "method_name": "hac_prewhiten"
+    },
+    {
+      "beta1_true": 0.2,
+      "dgp_id": "AC-P2",
+      "disposition": "PENDING_OWNER_DECISION",
+      "kind": "positive",
+      "method_name": "subsampling_studentized"
+    },
+    {
+      "beta1_true": 0.4,
+      "dgp_id": "AC-P2",
+      "disposition": "PENDING_OWNER_DECISION",
+      "kind": "positive",
+      "method_name": "block_wild_bootstrap_studentized_mammen"
+    },
+    {
+      "beta1_true": 0.4,
+      "dgp_id": "AC-P2",
+      "disposition": "PENDING_OWNER_DECISION",
+      "kind": "positive",
+      "method_name": "block_wild_bootstrap_studentized_rademacher"
+    },
+    {
+      "beta1_true": 0.4,
+      "dgp_id": "AC-P2",
+      "disposition": "PENDING_OWNER_DECISION",
+      "kind": "positive",
+      "method_name": "dependent_wild_bootstrap_studentized_mammen"
+    },
+    {
+      "beta1_true": 0.4,
+      "dgp_id": "AC-P2",
+      "disposition": "PENDING_OWNER_DECISION",
+      "kind": "positive",
+      "method_name": "dependent_wild_bootstrap_studentized_rademacher"
+    },
+    {
+      "beta1_true": 0.4,
+      "dgp_id": "AC-P2",
+      "disposition": "PENDING_OWNER_DECISION",
+      "kind": "positive",
+      "method_name": "hac_prewhiten"
+    },
+    {
+      "beta1_true": 0.4,
+      "dgp_id": "AC-P2",
+      "disposition": "PENDING_OWNER_DECISION",
+      "kind": "positive",
+      "method_name": "subsampling_studentized"
+    },
+    {
+      "beta1_true": 0.1,
+      "dgp_id": "AC-P3",
+      "disposition": "REPORT_ONLY",
+      "kind": "positive",
+      "method_name": "block_wild_bootstrap_studentized_mammen"
+    },
+    {
+      "beta1_true": 0.1,
+      "dgp_id": "AC-P3",
+      "disposition": "REPORT_ONLY",
+      "kind": "positive",
+      "method_name": "block_wild_bootstrap_studentized_rademacher"
+    },
+    {
+      "beta1_true": 0.1,
+      "dgp_id": "AC-P3",
+      "disposition": "REPORT_ONLY",
+      "kind": "positive",
+      "method_name": "dependent_wild_bootstrap_studentized_mammen"
+    },
+    {
+      "beta1_true": 0.1,
+      "dgp_id": "AC-P3",
+      "disposition": "REPORT_ONLY",
+      "kind": "positive",
+      "method_name": "dependent_wild_bootstrap_studentized_rademacher"
+    },
+    {
+      "beta1_true": 0.1,
+      "dgp_id": "AC-P3",
+      "disposition": "REPORT_ONLY",
+      "kind": "positive",
+      "method_name": "hac_prewhiten"
+    },
+    {
+      "beta1_true": 0.1,
+      "dgp_id": "AC-P3",
+      "disposition": "REPORT_ONLY",
+      "kind": "positive",
+      "method_name": "subsampling_studentized"
+    },
+    {
+      "beta1_true": 0.2,
+      "dgp_id": "AC-P3",
+      "disposition": "PENDING_OWNER_DECISION",
+      "kind": "positive",
+      "method_name": "block_wild_bootstrap_studentized_mammen"
+    },
+    {
+      "beta1_true": 0.2,
+      "dgp_id": "AC-P3",
+      "disposition": "PENDING_OWNER_DECISION",
+      "kind": "positive",
+      "method_name": "block_wild_bootstrap_studentized_rademacher"
+    },
+    {
+      "beta1_true": 0.2,
+      "dgp_id": "AC-P3",
+      "disposition": "PENDING_OWNER_DECISION",
+      "kind": "positive",
+      "method_name": "dependent_wild_bootstrap_studentized_mammen"
+    },
+    {
+      "beta1_true": 0.2,
+      "dgp_id": "AC-P3",
+      "disposition": "PENDING_OWNER_DECISION",
+      "kind": "positive",
+      "method_name": "dependent_wild_bootstrap_studentized_rademacher"
+    },
+    {
+      "beta1_true": 0.2,
+      "dgp_id": "AC-P3",
+      "disposition": "PENDING_OWNER_DECISION",
+      "kind": "positive",
+      "method_name": "hac_prewhiten"
+    },
+    {
+      "beta1_true": 0.2,
+      "dgp_id": "AC-P3",
+      "disposition": "PENDING_OWNER_DECISION",
+      "kind": "positive",
+      "method_name": "subsampling_studentized"
+    },
+    {
+      "beta1_true": 0.4,
+      "dgp_id": "AC-P3",
+      "disposition": "PENDING_OWNER_DECISION",
+      "kind": "positive",
+      "method_name": "block_wild_bootstrap_studentized_mammen"
+    },
+    {
+      "beta1_true": 0.4,
+      "dgp_id": "AC-P3",
+      "disposition": "PENDING_OWNER_DECISION",
+      "kind": "positive",
+      "method_name": "block_wild_bootstrap_studentized_rademacher"
+    },
+    {
+      "beta1_true": 0.4,
+      "dgp_id": "AC-P3",
+      "disposition": "PENDING_OWNER_DECISION",
+      "kind": "positive",
+      "method_name": "dependent_wild_bootstrap_studentized_mammen"
+    },
+    {
+      "beta1_true": 0.4,
+      "dgp_id": "AC-P3",
+      "disposition": "PENDING_OWNER_DECISION",
+      "kind": "positive",
+      "method_name": "dependent_wild_bootstrap_studentized_rademacher"
+    },
+    {
+      "beta1_true": 0.4,
+      "dgp_id": "AC-P3",
+      "disposition": "PENDING_OWNER_DECISION",
+      "kind": "positive",
+      "method_name": "hac_prewhiten"
+    },
+    {
+      "beta1_true": 0.4,
+      "dgp_id": "AC-P3",
+      "disposition": "PENDING_OWNER_DECISION",
+      "kind": "positive",
+      "method_name": "subsampling_studentized"
+    },
+    {
+      "beta1_true": 0.1,
+      "dgp_id": "AC-P4",
+      "disposition": "REPORT_ONLY",
+      "kind": "positive",
+      "method_name": "block_wild_bootstrap_studentized_mammen"
+    },
+    {
+      "beta1_true": 0.1,
+      "dgp_id": "AC-P4",
+      "disposition": "REPORT_ONLY",
+      "kind": "positive",
+      "method_name": "block_wild_bootstrap_studentized_rademacher"
+    },
+    {
+      "beta1_true": 0.1,
+      "dgp_id": "AC-P4",
+      "disposition": "REPORT_ONLY",
+      "kind": "positive",
+      "method_name": "dependent_wild_bootstrap_studentized_mammen"
+    },
+    {
+      "beta1_true": 0.1,
+      "dgp_id": "AC-P4",
+      "disposition": "REPORT_ONLY",
+      "kind": "positive",
+      "method_name": "dependent_wild_bootstrap_studentized_rademacher"
+    },
+    {
+      "beta1_true": 0.1,
+      "dgp_id": "AC-P4",
+      "disposition": "REPORT_ONLY",
+      "kind": "positive",
+      "method_name": "hac_andrews"
+    },
+    {
+      "beta1_true": 0.1,
+      "dgp_id": "AC-P4",
+      "disposition": "REPORT_ONLY",
+      "kind": "positive",
+      "method_name": "hac_fixed_lag"
+    },
+    {
+      "beta1_true": 0.1,
+      "dgp_id": "AC-P4",
+      "disposition": "REPORT_ONLY",
+      "kind": "positive",
+      "method_name": "subsampling_studentized"
+    },
+    {
+      "beta1_true": 0.1,
+      "dgp_id": "AC-P4",
+      "disposition": "REPORT_ONLY",
+      "kind": "positive",
+      "method_name": "wild_bootstrap_studentized_mammen"
+    },
+    {
+      "beta1_true": 0.1,
+      "dgp_id": "AC-P4",
+      "disposition": "REPORT_ONLY",
+      "kind": "positive",
+      "method_name": "wild_bootstrap_studentized_rademacher"
+    },
+    {
+      "beta1_true": 0.2,
+      "dgp_id": "AC-P4",
+      "disposition": "PENDING_OWNER_DECISION",
+      "kind": "positive",
+      "method_name": "block_wild_bootstrap_studentized_mammen"
+    },
+    {
+      "beta1_true": 0.2,
+      "dgp_id": "AC-P4",
+      "disposition": "PENDING_OWNER_DECISION",
+      "kind": "positive",
+      "method_name": "block_wild_bootstrap_studentized_rademacher"
+    },
+    {
+      "beta1_true": 0.2,
+      "dgp_id": "AC-P4",
+      "disposition": "PENDING_OWNER_DECISION",
+      "kind": "positive",
+      "method_name": "dependent_wild_bootstrap_studentized_mammen"
+    },
+    {
+      "beta1_true": 0.2,
+      "dgp_id": "AC-P4",
+      "disposition": "PENDING_OWNER_DECISION",
+      "kind": "positive",
+      "method_name": "dependent_wild_bootstrap_studentized_rademacher"
+    },
+    {
+      "beta1_true": 0.2,
+      "dgp_id": "AC-P4",
+      "disposition": "PENDING_OWNER_DECISION",
+      "kind": "positive",
+      "method_name": "hac_andrews"
+    },
+    {
+      "beta1_true": 0.2,
+      "dgp_id": "AC-P4",
+      "disposition": "PENDING_OWNER_DECISION",
+      "kind": "positive",
+      "method_name": "hac_fixed_lag"
+    },
+    {
+      "beta1_true": 0.2,
+      "dgp_id": "AC-P4",
+      "disposition": "PENDING_OWNER_DECISION",
+      "kind": "positive",
+      "method_name": "subsampling_studentized"
+    },
+    {
+      "beta1_true": 0.2,
+      "dgp_id": "AC-P4",
+      "disposition": "PENDING_OWNER_DECISION",
+      "kind": "positive",
+      "method_name": "wild_bootstrap_studentized_mammen"
+    },
+    {
+      "beta1_true": 0.2,
+      "dgp_id": "AC-P4",
+      "disposition": "PENDING_OWNER_DECISION",
+      "kind": "positive",
+      "method_name": "wild_bootstrap_studentized_rademacher"
+    },
+    {
+      "beta1_true": 0.4,
+      "dgp_id": "AC-P4",
+      "disposition": "PENDING_OWNER_DECISION",
+      "kind": "positive",
+      "method_name": "block_wild_bootstrap_studentized_mammen"
+    },
+    {
+      "beta1_true": 0.4,
+      "dgp_id": "AC-P4",
+      "disposition": "PENDING_OWNER_DECISION",
+      "kind": "positive",
+      "method_name": "block_wild_bootstrap_studentized_rademacher"
+    },
+    {
+      "beta1_true": 0.4,
+      "dgp_id": "AC-P4",
+      "disposition": "PENDING_OWNER_DECISION",
+      "kind": "positive",
+      "method_name": "dependent_wild_bootstrap_studentized_mammen"
+    },
+    {
+      "beta1_true": 0.4,
+      "dgp_id": "AC-P4",
+      "disposition": "PENDING_OWNER_DECISION",
+      "kind": "positive",
+      "method_name": "dependent_wild_bootstrap_studentized_rademacher"
+    },
+    {
+      "beta1_true": 0.4,
+      "dgp_id": "AC-P4",
+      "disposition": "PENDING_OWNER_DECISION",
+      "kind": "positive",
+      "method_name": "hac_andrews"
+    },
+    {
+      "beta1_true": 0.4,
+      "dgp_id": "AC-P4",
+      "disposition": "PENDING_OWNER_DECISION",
+      "kind": "positive",
+      "method_name": "hac_fixed_lag"
+    },
+    {
+      "beta1_true": 0.4,
+      "dgp_id": "AC-P4",
+      "disposition": "PENDING_OWNER_DECISION",
+      "kind": "positive",
+      "method_name": "subsampling_studentized"
+    },
+    {
+      "beta1_true": 0.4,
+      "dgp_id": "AC-P4",
+      "disposition": "PENDING_OWNER_DECISION",
+      "kind": "positive",
+      "method_name": "wild_bootstrap_studentized_mammen"
+    },
+    {
+      "beta1_true": 0.4,
+      "dgp_id": "AC-P4",
+      "disposition": "PENDING_OWNER_DECISION",
+      "kind": "positive",
+      "method_name": "wild_bootstrap_studentized_rademacher"
+    },
+    {
+      "beta1_true": 0.1,
+      "dgp_id": "AC-P5",
+      "disposition": "REPORT_ONLY",
+      "kind": "positive",
+      "method_name": "block_wild_bootstrap_studentized_mammen"
+    },
+    {
+      "beta1_true": 0.1,
+      "dgp_id": "AC-P5",
+      "disposition": "REPORT_ONLY",
+      "kind": "positive",
+      "method_name": "block_wild_bootstrap_studentized_rademacher"
+    },
+    {
+      "beta1_true": 0.1,
+      "dgp_id": "AC-P5",
+      "disposition": "REPORT_ONLY",
+      "kind": "positive",
+      "method_name": "dependent_wild_bootstrap_studentized_mammen"
+    },
+    {
+      "beta1_true": 0.1,
+      "dgp_id": "AC-P5",
+      "disposition": "REPORT_ONLY",
+      "kind": "positive",
+      "method_name": "dependent_wild_bootstrap_studentized_rademacher"
+    },
+    {
+      "beta1_true": 0.1,
+      "dgp_id": "AC-P5",
+      "disposition": "REPORT_ONLY",
+      "kind": "positive",
+      "method_name": "hac_andrews"
+    },
+    {
+      "beta1_true": 0.1,
+      "dgp_id": "AC-P5",
+      "disposition": "REPORT_ONLY",
+      "kind": "positive",
+      "method_name": "hac_fixed_lag"
+    },
+    {
+      "beta1_true": 0.1,
+      "dgp_id": "AC-P5",
+      "disposition": "REPORT_ONLY",
+      "kind": "positive",
+      "method_name": "subsampling_studentized"
+    },
+    {
+      "beta1_true": 0.1,
+      "dgp_id": "AC-P5",
+      "disposition": "REPORT_ONLY",
+      "kind": "positive",
+      "method_name": "wild_bootstrap_studentized_mammen"
+    },
+    {
+      "beta1_true": 0.1,
+      "dgp_id": "AC-P5",
+      "disposition": "REPORT_ONLY",
+      "kind": "positive",
+      "method_name": "wild_bootstrap_studentized_rademacher"
+    },
+    {
+      "beta1_true": 0.2,
+      "dgp_id": "AC-P5",
+      "disposition": "PENDING_OWNER_DECISION",
+      "kind": "positive",
+      "method_name": "block_wild_bootstrap_studentized_mammen"
+    },
+    {
+      "beta1_true": 0.2,
+      "dgp_id": "AC-P5",
+      "disposition": "PENDING_OWNER_DECISION",
+      "kind": "positive",
+      "method_name": "block_wild_bootstrap_studentized_rademacher"
+    },
+    {
+      "beta1_true": 0.2,
+      "dgp_id": "AC-P5",
+      "disposition": "PENDING_OWNER_DECISION",
+      "kind": "positive",
+      "method_name": "dependent_wild_bootstrap_studentized_mammen"
+    },
+    {
+      "beta1_true": 0.2,
+      "dgp_id": "AC-P5",
+      "disposition": "PENDING_OWNER_DECISION",
+      "kind": "positive",
+      "method_name": "dependent_wild_bootstrap_studentized_rademacher"
+    },
+    {
+      "beta1_true": 0.2,
+      "dgp_id": "AC-P5",
+      "disposition": "PENDING_OWNER_DECISION",
+      "kind": "positive",
+      "method_name": "hac_andrews"
+    },
+    {
+      "beta1_true": 0.2,
+      "dgp_id": "AC-P5",
+      "disposition": "PENDING_OWNER_DECISION",
+      "kind": "positive",
+      "method_name": "hac_fixed_lag"
+    },
+    {
+      "beta1_true": 0.2,
+      "dgp_id": "AC-P5",
+      "disposition": "PENDING_OWNER_DECISION",
+      "kind": "positive",
+      "method_name": "subsampling_studentized"
+    },
+    {
+      "beta1_true": 0.2,
+      "dgp_id": "AC-P5",
+      "disposition": "PENDING_OWNER_DECISION",
+      "kind": "positive",
+      "method_name": "wild_bootstrap_studentized_mammen"
+    },
+    {
+      "beta1_true": 0.2,
+      "dgp_id": "AC-P5",
+      "disposition": "PENDING_OWNER_DECISION",
+      "kind": "positive",
+      "method_name": "wild_bootstrap_studentized_rademacher"
+    },
+    {
+      "beta1_true": 0.4,
+      "dgp_id": "AC-P5",
+      "disposition": "PENDING_OWNER_DECISION",
+      "kind": "positive",
+      "method_name": "block_wild_bootstrap_studentized_mammen"
+    },
+    {
+      "beta1_true": 0.4,
+      "dgp_id": "AC-P5",
+      "disposition": "PENDING_OWNER_DECISION",
+      "kind": "positive",
+      "method_name": "block_wild_bootstrap_studentized_rademacher"
+    },
+    {
+      "beta1_true": 0.4,
+      "dgp_id": "AC-P5",
+      "disposition": "PENDING_OWNER_DECISION",
+      "kind": "positive",
+      "method_name": "dependent_wild_bootstrap_studentized_mammen"
+    },
+    {
+      "beta1_true": 0.4,
+      "dgp_id": "AC-P5",
+      "disposition": "PENDING_OWNER_DECISION",
+      "kind": "positive",
+      "method_name": "dependent_wild_bootstrap_studentized_rademacher"
+    },
+    {
+      "beta1_true": 0.4,
+      "dgp_id": "AC-P5",
+      "disposition": "PENDING_OWNER_DECISION",
+      "kind": "positive",
+      "method_name": "hac_andrews"
+    },
+    {
+      "beta1_true": 0.4,
+      "dgp_id": "AC-P5",
+      "disposition": "PENDING_OWNER_DECISION",
+      "kind": "positive",
+      "method_name": "hac_fixed_lag"
+    },
+    {
+      "beta1_true": 0.4,
+      "dgp_id": "AC-P5",
+      "disposition": "PENDING_OWNER_DECISION",
+      "kind": "positive",
+      "method_name": "subsampling_studentized"
+    },
+    {
+      "beta1_true": 0.4,
+      "dgp_id": "AC-P5",
+      "disposition": "PENDING_OWNER_DECISION",
+      "kind": "positive",
+      "method_name": "wild_bootstrap_studentized_mammen"
+    },
+    {
+      "beta1_true": 0.4,
+      "dgp_id": "AC-P5",
+      "disposition": "PENDING_OWNER_DECISION",
+      "kind": "positive",
+      "method_name": "wild_bootstrap_studentized_rademacher"
+    },
+    {
+      "beta1_true": 0.1,
+      "dgp_id": "AC-P6",
+      "disposition": "REPORT_ONLY",
+      "kind": "positive",
+      "method_name": "block_wild_bootstrap_studentized_mammen"
+    },
+    {
+      "beta1_true": 0.1,
+      "dgp_id": "AC-P6",
+      "disposition": "REPORT_ONLY",
+      "kind": "positive",
+      "method_name": "block_wild_bootstrap_studentized_rademacher"
+    },
+    {
+      "beta1_true": 0.1,
+      "dgp_id": "AC-P6",
+      "disposition": "REPORT_ONLY",
+      "kind": "positive",
+      "method_name": "dependent_wild_bootstrap_studentized_mammen"
+    },
+    {
+      "beta1_true": 0.1,
+      "dgp_id": "AC-P6",
+      "disposition": "REPORT_ONLY",
+      "kind": "positive",
+      "method_name": "dependent_wild_bootstrap_studentized_rademacher"
+    },
+    {
+      "beta1_true": 0.1,
+      "dgp_id": "AC-P6",
+      "disposition": "REPORT_ONLY",
+      "kind": "positive",
+      "method_name": "hac_andrews"
+    },
+    {
+      "beta1_true": 0.1,
+      "dgp_id": "AC-P6",
+      "disposition": "REPORT_ONLY",
+      "kind": "positive",
+      "method_name": "hac_fixed_lag"
+    },
+    {
+      "beta1_true": 0.1,
+      "dgp_id": "AC-P6",
+      "disposition": "METHOD_INAPPLICABLE",
+      "kind": "positive",
+      "method_name": "subsampling_studentized"
+    },
+    {
+      "beta1_true": 0.1,
+      "dgp_id": "AC-P6",
+      "disposition": "REPORT_ONLY",
+      "kind": "positive",
+      "method_name": "wild_bootstrap_studentized_mammen"
+    },
+    {
+      "beta1_true": 0.1,
+      "dgp_id": "AC-P6",
+      "disposition": "REPORT_ONLY",
+      "kind": "positive",
+      "method_name": "wild_bootstrap_studentized_rademacher"
+    },
+    {
+      "beta1_true": 0.2,
+      "dgp_id": "AC-P6",
+      "disposition": "PENDING_OWNER_DECISION",
+      "kind": "positive",
+      "method_name": "block_wild_bootstrap_studentized_mammen"
+    },
+    {
+      "beta1_true": 0.2,
+      "dgp_id": "AC-P6",
+      "disposition": "PENDING_OWNER_DECISION",
+      "kind": "positive",
+      "method_name": "block_wild_bootstrap_studentized_rademacher"
+    },
+    {
+      "beta1_true": 0.2,
+      "dgp_id": "AC-P6",
+      "disposition": "PENDING_OWNER_DECISION",
+      "kind": "positive",
+      "method_name": "dependent_wild_bootstrap_studentized_mammen"
+    },
+    {
+      "beta1_true": 0.2,
+      "dgp_id": "AC-P6",
+      "disposition": "PENDING_OWNER_DECISION",
+      "kind": "positive",
+      "method_name": "dependent_wild_bootstrap_studentized_rademacher"
+    },
+    {
+      "beta1_true": 0.2,
+      "dgp_id": "AC-P6",
+      "disposition": "PENDING_OWNER_DECISION",
+      "kind": "positive",
+      "method_name": "hac_andrews"
+    },
+    {
+      "beta1_true": 0.2,
+      "dgp_id": "AC-P6",
+      "disposition": "PENDING_OWNER_DECISION",
+      "kind": "positive",
+      "method_name": "hac_fixed_lag"
+    },
+    {
+      "beta1_true": 0.2,
+      "dgp_id": "AC-P6",
+      "disposition": "METHOD_INAPPLICABLE",
+      "kind": "positive",
+      "method_name": "subsampling_studentized"
+    },
+    {
+      "beta1_true": 0.2,
+      "dgp_id": "AC-P6",
+      "disposition": "PENDING_OWNER_DECISION",
+      "kind": "positive",
+      "method_name": "wild_bootstrap_studentized_mammen"
+    },
+    {
+      "beta1_true": 0.2,
+      "dgp_id": "AC-P6",
+      "disposition": "PENDING_OWNER_DECISION",
+      "kind": "positive",
+      "method_name": "wild_bootstrap_studentized_rademacher"
+    },
+    {
+      "beta1_true": 0.4,
+      "dgp_id": "AC-P6",
+      "disposition": "PENDING_OWNER_DECISION",
+      "kind": "positive",
+      "method_name": "block_wild_bootstrap_studentized_mammen"
+    },
+    {
+      "beta1_true": 0.4,
+      "dgp_id": "AC-P6",
+      "disposition": "PENDING_OWNER_DECISION",
+      "kind": "positive",
+      "method_name": "block_wild_bootstrap_studentized_rademacher"
+    },
+    {
+      "beta1_true": 0.4,
+      "dgp_id": "AC-P6",
+      "disposition": "PENDING_OWNER_DECISION",
+      "kind": "positive",
+      "method_name": "dependent_wild_bootstrap_studentized_mammen"
+    },
+    {
+      "beta1_true": 0.4,
+      "dgp_id": "AC-P6",
+      "disposition": "PENDING_OWNER_DECISION",
+      "kind": "positive",
+      "method_name": "dependent_wild_bootstrap_studentized_rademacher"
+    },
+    {
+      "beta1_true": 0.4,
+      "dgp_id": "AC-P6",
+      "disposition": "PENDING_OWNER_DECISION",
+      "kind": "positive",
+      "method_name": "hac_andrews"
+    },
+    {
+      "beta1_true": 0.4,
+      "dgp_id": "AC-P6",
+      "disposition": "PENDING_OWNER_DECISION",
+      "kind": "positive",
+      "method_name": "hac_fixed_lag"
+    },
+    {
+      "beta1_true": 0.4,
+      "dgp_id": "AC-P6",
+      "disposition": "METHOD_INAPPLICABLE",
+      "kind": "positive",
+      "method_name": "subsampling_studentized"
+    },
+    {
+      "beta1_true": 0.4,
+      "dgp_id": "AC-P6",
+      "disposition": "PENDING_OWNER_DECISION",
+      "kind": "positive",
+      "method_name": "wild_bootstrap_studentized_mammen"
+    },
+    {
+      "beta1_true": 0.4,
+      "dgp_id": "AC-P6",
+      "disposition": "PENDING_OWNER_DECISION",
+      "kind": "positive",
+      "method_name": "wild_bootstrap_studentized_rademacher"
+    },
+    {
+      "beta1_true": 0.1,
+      "dgp_id": "AC-P7",
+      "disposition": "REPORT_ONLY",
+      "kind": "positive",
+      "method_name": "block_wild_bootstrap_studentized_mammen"
+    },
+    {
+      "beta1_true": 0.1,
+      "dgp_id": "AC-P7",
+      "disposition": "REPORT_ONLY",
+      "kind": "positive",
+      "method_name": "block_wild_bootstrap_studentized_rademacher"
+    },
+    {
+      "beta1_true": 0.1,
+      "dgp_id": "AC-P7",
+      "disposition": "REPORT_ONLY",
+      "kind": "positive",
+      "method_name": "dependent_wild_bootstrap_studentized_mammen"
+    },
+    {
+      "beta1_true": 0.1,
+      "dgp_id": "AC-P7",
+      "disposition": "REPORT_ONLY",
+      "kind": "positive",
+      "method_name": "dependent_wild_bootstrap_studentized_rademacher"
+    },
+    {
+      "beta1_true": 0.1,
+      "dgp_id": "AC-P7",
+      "disposition": "REPORT_ONLY",
+      "kind": "positive",
+      "method_name": "hac_andrews"
+    },
+    {
+      "beta1_true": 0.1,
+      "dgp_id": "AC-P7",
+      "disposition": "REPORT_ONLY",
+      "kind": "positive",
+      "method_name": "hac_fixed_lag"
+    },
+    {
+      "beta1_true": 0.1,
+      "dgp_id": "AC-P7",
+      "disposition": "REPORT_ONLY",
+      "kind": "positive",
+      "method_name": "subsampling_studentized"
+    },
+    {
+      "beta1_true": 0.1,
+      "dgp_id": "AC-P7",
+      "disposition": "REPORT_ONLY",
+      "kind": "positive",
+      "method_name": "wild_bootstrap_studentized_mammen"
+    },
+    {
+      "beta1_true": 0.1,
+      "dgp_id": "AC-P7",
+      "disposition": "REPORT_ONLY",
+      "kind": "positive",
+      "method_name": "wild_bootstrap_studentized_rademacher"
+    },
+    {
+      "beta1_true": 0.2,
+      "dgp_id": "AC-P7",
+      "disposition": "PENDING_OWNER_DECISION",
+      "kind": "positive",
+      "method_name": "block_wild_bootstrap_studentized_mammen"
+    },
+    {
+      "beta1_true": 0.2,
+      "dgp_id": "AC-P7",
+      "disposition": "PENDING_OWNER_DECISION",
+      "kind": "positive",
+      "method_name": "block_wild_bootstrap_studentized_rademacher"
+    },
+    {
+      "beta1_true": 0.2,
+      "dgp_id": "AC-P7",
+      "disposition": "PENDING_OWNER_DECISION",
+      "kind": "positive",
+      "method_name": "dependent_wild_bootstrap_studentized_mammen"
+    },
+    {
+      "beta1_true": 0.2,
+      "dgp_id": "AC-P7",
+      "disposition": "PENDING_OWNER_DECISION",
+      "kind": "positive",
+      "method_name": "dependent_wild_bootstrap_studentized_rademacher"
+    },
+    {
+      "beta1_true": 0.2,
+      "dgp_id": "AC-P7",
+      "disposition": "PENDING_OWNER_DECISION",
+      "kind": "positive",
+      "method_name": "hac_andrews"
+    },
+    {
+      "beta1_true": 0.2,
+      "dgp_id": "AC-P7",
+      "disposition": "PENDING_OWNER_DECISION",
+      "kind": "positive",
+      "method_name": "hac_fixed_lag"
+    },
+    {
+      "beta1_true": 0.2,
+      "dgp_id": "AC-P7",
+      "disposition": "PENDING_OWNER_DECISION",
+      "kind": "positive",
+      "method_name": "subsampling_studentized"
+    },
+    {
+      "beta1_true": 0.2,
+      "dgp_id": "AC-P7",
+      "disposition": "PENDING_OWNER_DECISION",
+      "kind": "positive",
+      "method_name": "wild_bootstrap_studentized_mammen"
+    },
+    {
+      "beta1_true": 0.2,
+      "dgp_id": "AC-P7",
+      "disposition": "PENDING_OWNER_DECISION",
+      "kind": "positive",
+      "method_name": "wild_bootstrap_studentized_rademacher"
+    },
+    {
+      "beta1_true": 0.4,
+      "dgp_id": "AC-P7",
+      "disposition": "PENDING_OWNER_DECISION",
+      "kind": "positive",
+      "method_name": "block_wild_bootstrap_studentized_mammen"
+    },
+    {
+      "beta1_true": 0.4,
+      "dgp_id": "AC-P7",
+      "disposition": "PENDING_OWNER_DECISION",
+      "kind": "positive",
+      "method_name": "block_wild_bootstrap_studentized_rademacher"
+    },
+    {
+      "beta1_true": 0.4,
+      "dgp_id": "AC-P7",
+      "disposition": "PENDING_OWNER_DECISION",
+      "kind": "positive",
+      "method_name": "dependent_wild_bootstrap_studentized_mammen"
+    },
+    {
+      "beta1_true": 0.4,
+      "dgp_id": "AC-P7",
+      "disposition": "PENDING_OWNER_DECISION",
+      "kind": "positive",
+      "method_name": "dependent_wild_bootstrap_studentized_rademacher"
+    },
+    {
+      "beta1_true": 0.4,
+      "dgp_id": "AC-P7",
+      "disposition": "PENDING_OWNER_DECISION",
+      "kind": "positive",
+      "method_name": "hac_andrews"
+    },
+    {
+      "beta1_true": 0.4,
+      "dgp_id": "AC-P7",
+      "disposition": "PENDING_OWNER_DECISION",
+      "kind": "positive",
+      "method_name": "hac_fixed_lag"
+    },
+    {
+      "beta1_true": 0.4,
+      "dgp_id": "AC-P7",
+      "disposition": "PENDING_OWNER_DECISION",
+      "kind": "positive",
+      "method_name": "subsampling_studentized"
+    },
+    {
+      "beta1_true": 0.4,
+      "dgp_id": "AC-P7",
+      "disposition": "PENDING_OWNER_DECISION",
+      "kind": "positive",
+      "method_name": "wild_bootstrap_studentized_mammen"
+    },
+    {
+      "beta1_true": 0.4,
+      "dgp_id": "AC-P7",
+      "disposition": "PENDING_OWNER_DECISION",
+      "kind": "positive",
+      "method_name": "wild_bootstrap_studentized_rademacher"
+    },
+    {
+      "beta1_true": 0.1,
+      "dgp_id": "AC-P8",
+      "disposition": "REPORT_ONLY",
+      "kind": "positive",
+      "method_name": "block_wild_bootstrap_studentized_mammen"
+    },
+    {
+      "beta1_true": 0.1,
+      "dgp_id": "AC-P8",
+      "disposition": "REPORT_ONLY",
+      "kind": "positive",
+      "method_name": "block_wild_bootstrap_studentized_rademacher"
+    },
+    {
+      "beta1_true": 0.1,
+      "dgp_id": "AC-P8",
+      "disposition": "REPORT_ONLY",
+      "kind": "positive",
+      "method_name": "dependent_wild_bootstrap_studentized_mammen"
+    },
+    {
+      "beta1_true": 0.1,
+      "dgp_id": "AC-P8",
+      "disposition": "REPORT_ONLY",
+      "kind": "positive",
+      "method_name": "dependent_wild_bootstrap_studentized_rademacher"
+    },
+    {
+      "beta1_true": 0.1,
+      "dgp_id": "AC-P8",
+      "disposition": "REPORT_ONLY",
+      "kind": "positive",
+      "method_name": "hac_prewhiten"
+    },
+    {
+      "beta1_true": 0.1,
+      "dgp_id": "AC-P8",
+      "disposition": "REPORT_ONLY",
+      "kind": "positive",
+      "method_name": "subsampling_studentized"
+    },
+    {
+      "beta1_true": 0.2,
+      "dgp_id": "AC-P8",
+      "disposition": "PENDING_OWNER_DECISION",
+      "kind": "positive",
+      "method_name": "block_wild_bootstrap_studentized_mammen"
+    },
+    {
+      "beta1_true": 0.2,
+      "dgp_id": "AC-P8",
+      "disposition": "PENDING_OWNER_DECISION",
+      "kind": "positive",
+      "method_name": "block_wild_bootstrap_studentized_rademacher"
+    },
+    {
+      "beta1_true": 0.2,
+      "dgp_id": "AC-P8",
+      "disposition": "PENDING_OWNER_DECISION",
+      "kind": "positive",
+      "method_name": "dependent_wild_bootstrap_studentized_mammen"
+    },
+    {
+      "beta1_true": 0.2,
+      "dgp_id": "AC-P8",
+      "disposition": "PENDING_OWNER_DECISION",
+      "kind": "positive",
+      "method_name": "dependent_wild_bootstrap_studentized_rademacher"
+    },
+    {
+      "beta1_true": 0.2,
+      "dgp_id": "AC-P8",
+      "disposition": "PENDING_OWNER_DECISION",
+      "kind": "positive",
+      "method_name": "hac_prewhiten"
+    },
+    {
+      "beta1_true": 0.2,
+      "dgp_id": "AC-P8",
+      "disposition": "PENDING_OWNER_DECISION",
+      "kind": "positive",
+      "method_name": "subsampling_studentized"
+    },
+    {
+      "beta1_true": 0.4,
+      "dgp_id": "AC-P8",
+      "disposition": "PENDING_OWNER_DECISION",
+      "kind": "positive",
+      "method_name": "block_wild_bootstrap_studentized_mammen"
+    },
+    {
+      "beta1_true": 0.4,
+      "dgp_id": "AC-P8",
+      "disposition": "PENDING_OWNER_DECISION",
+      "kind": "positive",
+      "method_name": "block_wild_bootstrap_studentized_rademacher"
+    },
+    {
+      "beta1_true": 0.4,
+      "dgp_id": "AC-P8",
+      "disposition": "PENDING_OWNER_DECISION",
+      "kind": "positive",
+      "method_name": "dependent_wild_bootstrap_studentized_mammen"
+    },
+    {
+      "beta1_true": 0.4,
+      "dgp_id": "AC-P8",
+      "disposition": "PENDING_OWNER_DECISION",
+      "kind": "positive",
+      "method_name": "dependent_wild_bootstrap_studentized_rademacher"
+    },
+    {
+      "beta1_true": 0.4,
+      "dgp_id": "AC-P8",
+      "disposition": "PENDING_OWNER_DECISION",
+      "kind": "positive",
+      "method_name": "hac_prewhiten"
+    },
+    {
+      "beta1_true": 0.4,
+      "dgp_id": "AC-P8",
+      "disposition": "PENDING_OWNER_DECISION",
+      "kind": "positive",
+      "method_name": "subsampling_studentized"
+    }
+  ]
+}

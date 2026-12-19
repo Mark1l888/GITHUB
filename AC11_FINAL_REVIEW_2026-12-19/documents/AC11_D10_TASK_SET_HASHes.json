@@ -1,0 +1,51 @@
+﻿{
+  "serialization": {
+    "identity_format": "f\"{dgp_id}|{kind}|beta1={beta1_true}|{method_name}\"",
+    "sort": "Lexicographic ascending (Unicode code-point order), equivalent to Python sorted()",
+    "join": "LF (\n) between identities",
+    "trailing_newline": "Yes (one final \n after last identity)",
+    "encoding": "UTF-8 without BOM",
+    "algorithm": "SHA-256",
+    "output_format": "Uppercase hexadecimal (64 chars)",
+    "line_ending": "LF only"
+  },
+  "source": "NEWLY RECONSTRUCTED FORENSIC HASH — not from any previously approved artifact",
+  "reproducibility": "Deterministic: another auditor can reproduce by parsing DGP_SIZE_VALID_CI from run_ac11_confirmatory.py lines 237–550, excluding the three AC-P6 × subsampling entries, applying the same classification rules, and computing SHA-256 per the serialization above.",
+  "hashes": {
+    "278_raw": {
+      "count": 278,
+      "sha256": "C5F7BD833D0C38ABDFB443399282FEE87F2EE06800F11DA5CFD797C96FAB05E2",
+      "status": "NEWLY RECONSTRUCTED — NOT APPROVED"
+    },
+    "275_protocol_applicable": {
+      "count": 275,
+      "sha256": "F3696979FF83D99BFA52392EAF1C7989C832FBB51B4558A7385DBF1B05BDCC2B",
+      "status": "NEWLY RECONSTRUCTED — NOT APPROVED"
+    },
+    "64_report_only": {
+      "count": 64,
+      "sha256": "BDD425D83941721FD0C40B7A9DE1EB524D4383CAEA4ECCC1C70A8CCAECBAFA0D",
+      "status": "NEWLY RECONSTRUCTED — NOT APPROVED"
+    },
+    "211_non_report_only_applicable": {
+      "count": 211,
+      "sha256": "C788633760497FE96E52DB89B55E09604B8FBCA05DFD0492F2BDA368FF3A073E",
+      "status": "NEWLY RECONSTRUCTED — NOT APPROVED"
+    },
+    "23_applicable_subsampling": {
+      "count": 23,
+      "sha256": "8DAD5BE1C2BD8004B2B519C7E376510E9DC9B875DD90CE2BD630046AF0A65D1A",
+      "status": "NEWLY RECONSTRUCTED — NOT APPROVED"
+    },
+    "188_core": {
+      "count": 188,
+      "sha256": "3D4268386379D963A1299080B5F7228E6776CDFB5D7C20C8F19FADAAFC0E0AB3",
+      "status": "NEWLY RECONSTRUCTED — NOT APPROVED"
+    },
+    "3_acp6_subsampling_inapplicable": {
+      "count": 3,
+      "sha256": "8BCF0D20DE6F54937242E64DDA7882FEEE27A2240E88ECF752053529B67169DA",
+      "status": "NEWLY RECONSTRUCTED — NOT APPROVED"
+    }
+  }
+}

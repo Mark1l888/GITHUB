@@ -1,0 +1,14 @@
+{
+  "_manifest_hash": "b551b4946e90cf8440ed9b5bc3d9ce18c2d6fd613f4c819d682fd6823ef655d5",
+  "ac11_common": "003a97b5f51509ec5b9433684914e2510f779958851f7e9e0b148d5cdf615e30",
+  "ac11_inventory": "325f044fbd460e33a04882e4dcc7418cb19c5ec72a588a7186b89a1d036e015d",
+  "ac11_runner_common": "c08485fd953860632cc1766a034c78f927864f24e991ad98278496df8a5bb76c",
+  "dev_tasks": "0088ce796f4b4f25e054a6f2a92ee63cfa922b7aaa3405abde47ee3dd2e56a47",
+  "dgp_ac": "dd2aa58c279e5a5fb6c7f8c85f8513361a8f642c3d3b473340b47698d0644e82",
+  "experiment_engine/experiment_gate.py": "4126f6a68c89daefea8be8c5a107a4da351cab80098fcd64f7a3de4c72f739cd",
+  "research_platform/experiment_engine/hypothesis_registry.py": "60d679092055bcd0774fcf8864139e76799022c2912917f6403fff2cae737979",
+  "run_ac11_confirmatory_serial_candidate": "a7c237f3a82ee5e2c0b8176163ad2f988f7ed0b0a822cfb86d3a289931f73625",
+  "schema": "ac11-source-manifest-sha256-v1",
+  "stats_ac": "f04913420cf597217c52a53ecab2780c296d9304d3e9cdd827a0fcfb1ec1dace",
+  "stats_ac_ci": "a0976e56adbaccf81bc688afdaf37d0f05cb3ccd97fedaa86fd66baa687cb1ca"
+}

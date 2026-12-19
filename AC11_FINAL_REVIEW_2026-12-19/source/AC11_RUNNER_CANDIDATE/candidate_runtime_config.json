@@ -1,0 +1,35 @@
+{
+  "alpha": 0.05,
+  "batch_size": 10,
+  "block_len": 11,
+  "ci_levels": [0.90, 0.95, 0.99],
+  "ci_methods": [
+    "block_bootstrap_studentized",
+    "stationary_bootstrap_studentized",
+    "wild_bootstrap_studentized_rademacher",
+    "wild_bootstrap_studentized_mammen",
+    "dependent_wild_bootstrap_studentized_rademacher",
+    "dependent_wild_bootstrap_studentized_mammen",
+    "block_wild_bootstrap_studentized_rademacher",
+    "block_wild_bootstrap_studentized_mammen",
+    "subsampling_studentized"
+  ],
+  "code_version": "v1.4.1-serial-candidate",
+  "dev_seed": 12345,
+  "hac_methods": ["hac_fixed_lag", "hac_andrews", "hac_prewhiten"],
+  "multiplicity_method": "none",
+  "n": 300,
+  "n_bootstrap": 2000,
+  "n_rep": 10000,
+  "parallel_workers": 1,
+  "preregistration_filename": "AC11_PREREGISTRATION_V1_4_0_AC11.md",
+  "preregistration_sha256": "F79AFAF692E0B11A449174BF6EAF541941F69D08855794EB987DE9CE05A5EA2E",
+  "preregistration_version": "v1.4.0-AC11",
+  "schema_version": "v1.4.1-serial-candidate",
+  "seeds": {
+    "confirm_A": 555774268,
+    "confirm_B": 2026112704
+  },
+  "seed_formula_identity": "comp_seed(series_seed, dgp_tag, method_tag) = (series_seed * 1000003 + dgp_tag * 1000 + method_tag) mod (2^31 - 1); preregistration v1.4.0-AC11 Element 20; three arguments only; no beta1_true; no btag",
+  "subsample_b": 6
+}

@@ -1,0 +1,21 @@
+{
+  "_manifest_hash": "b3e6a322aadcdb27d898524cd25864f4056387049d39bae60acc9ececb703539",
+  "candidate": "AC11_SERIAL_TECHNICAL_CANDIDATE_v0.1",
+  "schema": "ac11-serial-candidate-source-manifest-v1",
+  "source_files": [
+    "ac11_runner_common.py",
+    "dev_tasks.py",
+    "dgp_ac.py",
+    "run_ac11_confirmatory_serial_candidate.py",
+    "stats_ac.py",
+    "stats_ac_ci.py"
+  ],
+  "source_hashes": {
+    "ac11_runner_common.py": "444338fd6741f55c0ac32a1e70df0683fed795e2a51f1de775acaf094b2b1e03",
+    "dev_tasks.py": "0088ce796f4b4f25e054a6f2a92ee63cfa922b7aaa3405abde47ee3dd2e56a47",
+    "dgp_ac.py": "dd2aa58c279e5a5fb6c7f8c85f8513361a8f642c3d3b473340b47698d0644e82",
+    "run_ac11_confirmatory_serial_candidate.py": "36337d9939b851899c5c66ec28b66efc1232140cd68432ede5e72c7caaab1907",
+    "stats_ac.py": "f04913420cf597217c52a53ecab2780c296d9304d3e9cdd827a0fcfb1ec1dace",
+    "stats_ac_ci.py": "a0976e56adbaccf81bc688afdaf37d0f05cb3ccd97fedaa86fd66baa687cb1ca"
+  }
+}

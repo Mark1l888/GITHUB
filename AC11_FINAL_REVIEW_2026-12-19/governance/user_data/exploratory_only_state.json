@@ -1,0 +1,35 @@
+{
+  "mode": "EXPLORATORY_ONLY",
+  "active": true,
+  "authorized_by": "owner",
+  "authorization_source": "AGENTS.md (lines 19-49)",
+  "authorized_at": "2026-11-20",
+  "description": "EXPLORATORY_ONLY mode is active. This file is the technical enforcement flag. It can only be changed by the owner. STOP file (autonomous_stop.txt) is NOT modified by this file — STOP continues to block trading/production/holdout independently.",
+  "stop_file_status": "STOP (unmodified, autonomous_stop.txt) — blocked pending external D9 review; STOP file itself intentionally NOT modified per project hard constraint",
+  "confirmatory_status": "BLOCKED",
+  "confirmatory_scope": "AC-11 CI Coverage Validation ONLY",
+  "confirmatory_authorized_by": "owner",
+  "confirmatory_authorized_at": "2026-12-15",
+  "confirmatory_authorization_source": "owner instruction 2026-12-15: confirmatory BLOCKED pending external D9 review; can_run_confirmatory = NOT ALLOW until critic signoff APPROVED",
+  "confirmatory_authorization_audit": "Normalized by OpenCode per owner delegation (AC-11 D9 Remediation): confirmatory_status corrected from ALLOWED to BLOCKED because D9 external critic approval is PENDING and is the sole remaining blocker. STOP file and protected governance files untouched. No owner signature forged; integrity anchor recomputed (anchor is explicitly NOT a cryptographic owner identity).",
+  "target_state": "READY_FOR_EXTERNAL_D9_REVIEW",
+  "d9_approval_status": "PENDING",
+  "d9_blocker": "external_independent_critic_approval",
+  "can_run_confirmatory": "NOT ALLOW",
+  "research_status": "PAUSED",
+  "critic_status": "PENDING",
+  "owner_actions_remaining": [],
+  "temporary_delegations": {
+    "delegated_signing_AC11_VALID_LOCK": {
+      "issued_at": "2026-12-15T21:20:50Z",
+      "expires_at": "2026-12-16T21:20:50Z",
+      "key_id": "ac11-delegated-deae9083d624dfdb",
+      "fingerprint_sha256": "deae9083d624dfdb41196d4aef3b28c46ee24de972563d860ff1ed35081e52a5",
+      "scope": "AC-11 VALID_LOCK signing only",
+      "revoked": true,
+      "revoked_at": "2026-12-15T22:00:00Z",
+      "revocation_reason": "AC-11 D9 Remediation complete — temporary delegated signing key no longer needed. Public key retained in 04_GOVERNANCE/trusted_public_key.json for independent verification of VALID_LOCK signature.",
+      "note": "Temporary delegated RSA-PSS key for VALID_LOCK signing; REVOKED after D9 critic package completion. Private key deleted. Public key retained for independent verification."
+    }
+  }
+}
