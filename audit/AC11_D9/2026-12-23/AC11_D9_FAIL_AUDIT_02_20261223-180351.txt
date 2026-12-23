@@ -1,0 +1,635 @@
+HYBRID 3.0 - INDEPENDENT D9 RE-REVIEW V2
+AC-11 Phase 2.3.2.4.2 - second technical remediation candidate (v2)
+Audit date: 2026-12-23 (sandbox clock)    Auditor role: independent, audit-only
+Nothing in the candidate or the handoff was modified. No confirmatory code was executed.
+No protected seed files or holdouts were opened.
+
+=====================================================================
+1. EXECUTIVE VERDICT
+=====================================================================
+
+OVERALL VERDICT:  D9 FAIL
+
+Finding matrix has 12 rows (F-05 and F-10 are one row):
+  CLOSED: 1 (F-08)
+  PARTIALLY CLOSED: 9 (F-03, F-04, F-05/F-10, F-06, F-07, F-09, F-11, F-12, F-13)
+  OPEN: 1 (F-01)
+  OPEN / BLOCKED (owner-dependent): 1 (F-02)
+
+Candidate v2 is NOT suitable for release review in its current form.
+
+Material defects that I REPRODUCED myself (not just read):
+  D-1  F-01 package-downgrade guard is still caller-controlled. With an extra hidden file, an
+       extra .pyc and an extra dot-file in the ZIP, omitting --package-profile or passing
+       --package-profile=bogus gives pytest "16 passed, 14 skipped", exit code 0. The implementer's
+       claim "missing/unknown profile fails" is FALSE for the shipped code (_check_profile()
+       calls pytest.skip()). Also, no production code (bootstrap_launcher.*, trust_bootstrap.py,
+       release tooling) references a package profile or expected phase at all; the options
+       exist only in tests/conftest.py. The "production release path" enforcement claimed in
+       PACKAGE_MANIFEST.json is not present in the shipped bytes.
+  D-2  F-12 dependency-closure enforcement has reproducible blind spots (section 12):
+       __import__(), importlib.import_module(), exec(open()), "from . import x", imports added
+       to shared files (run_ac11_confirmatory.py, ac11_runner_common.py, dgp_ac.py), unreadable /
+       unparsable files (fail-open -> empty set), and removal of a declared dependency are all
+       reported "OK" by validate_closure(). The module docstring promises dynamic imports are
+       "reported separately"; no such code exists.
+  D-3  The candidate ships its own verifier that FAILS: `python verify_dependency_identity.py`
+       exits 1 with 147 witness mismatches (reproduced). Yet the candidate ZIP itself contains
+       independent_verifier_current.log ("All 147 DQ2 witness implementation identities ...:
+       PASS"), full_test_suite_current.log ("432 passed, 3 skipped", RETURNCODE 0, for a
+       different archive name) and test_ac11_implementation_current.log, and the handoff
+       contains verify_dependency.log (PASS, 0 failures). These logs describe an earlier
+       state and are materially misleading for v2. The in-package "current cycle" report
+       (AC11_TECHNICAL_REMEDIATION_REPORT_2026-12-23.md) describes candidate v1 (SHA 16e7e7a8...,
+       81 members) and marks F-01 "REMEDIATED" - not v2, and contradicted by D-1.
+  D-4  The three DQ2 test failures reproduce, and they reveal a genuine cross-artifact
+       inconsistency inside the candidate: the candidate release lock
+       (AC11_RELEASE_LOCK_v1_5_CANDIDATE.json) carries the NEW method identities
+       (2b887053... / 346c91fd...), while the DQ2 file that the same lock pins by byte hash
+       carries the OLD ones (9580afd4... / f17a77ee...) and an OLD gate hash (de3a5ecb...).
+       There is no machine-readable marker in DQ2, the lock or the test suite that
+       distinguishes "intentionally stale DRAFT" from "inconsistent release candidate".
+  D-5  F-11 is only partly fixed: build_approved_lock() still hard-codes
+       approval_status="APPROVED" and owner_approval=True and embeds ANY caller-supplied
+       governance_state unvalidated (I embedded {stop: CLEARED, can_run_confirmatory: ALLOW,
+       research_status: RELEASED, release_lock: SIGNED}). Production verification still fails
+       closed (trust anchor missing), so this is not exploitable today, but the "no default
+       valid-lock creation semantics" claim is not accurate.
+  D-6  F-06: no test in the shipped tests/ tree references AC11ClaimPolicy,
+       build_ac11_production_gate or validate_p_value (grep returned zero hits), so the
+       "regression tests" claimed for F-06 do not exist in the package; the policy
+       is a frozen dataclass whose inner dict is mutable (I shrank 147 -> 137 witnesses after
+       construction).
+  D-7  Test accounting inconsistency: implementer reports Collected 436 but 429+3+3 = 435.
+       My collected count is 435.
+
+F-02 stays OPEN / BLOCKED: the package's own preregistration lists n_rep, delta (OD-12),
+null threshold as UNRESOLVED; the runner passes expected_result_artifact_hashes=None, and the
+Gate BLOCKs on that. No authoritative specification was found. I did not invent one.
+
+Why D9 FAIL and not D9 BLOCKED: F-02 alone would justify BLOCKED (missing authoritative
+specification). But concrete, reproducible technical defects exist that are independent of any
+owner decision (D-1, D-2, D-3, D-5, D-6) and that the implementer reported as CLOSED. A verdict
+of BLOCKED would hide them behind an owner dependency. Why not CONDITIONAL PASS: the contract
+allows it only for bounded, non-exploitable remainders; D-1 is a real caller-controlled bypass
+of the package-downgrade control, and the evidence logs are materially unreliable.
+Why not PASS: F-02 is open and several claimed closures are not supported.
+
+Production remains fail-closed: no owner trust material is provisioned, so
+build_verified_bootstrap_plan() cannot succeed; the Gate BLOCKs without result-artifact hashes.
+This is the correct state and is NOT counted as a defect.
+
+A technical result is not owner approval. Nothing here authorizes Confirmatory Series A/B.
+
+=====================================================================
+2. HANDOFF IDENTITY AND INTEGRITY  (REPRODUCED)
+=====================================================================
+Download: curl from the commit-pinned raw URL, HTTP 200.
+  SHA-256 (calculated): b89f65251f7e1968c5df6e82a6cc8373b624561ea5285d833eeced00b912f92d
+  Expected:             b89f65251f7e1968c5df6e82a6cc8373b624561ea5285d833eeced00b912f92d  -> MATCH
+  Size: 537,114 bytes (expected 537,114) -> MATCH
+  Members: 46 (expected 46) -> MATCH.  `unzip -t`: "No errors detected".
+  Not independently checked: Git blob id e1d104c2..., commit/parent metadata (no git clone).
+SHA256SUMS.txt: 44 entries, all 44 verified OK (hash match; FILE_SIZES.tsv sizes all match).
+  Format finding (minor): the file is NOT in the standard `sha256sum -c` format: UTF-8 BOM, CRLF
+  line endings, UPPERCASE hex, Windows backslash paths. On Linux `sha256sum -c` fails on 25
+  backslash-path entries and the BOM line until normalized. After normalization (strip BOM/CR,
+  lowercase, '\' -> '/') every entry matches. SHA256SUMS.txt and FILE_SIZES.tsv do not list
+  themselves (expected). The README says a candidate `.sha256` sidecar exists; it is NOT in
+  the handoff (46 members, none is a sidecar). I created a sidecar in a scratch directory only.
+Not provided (as the task stated): previous audit report, three dedicated traceback logs.
+README confirms "No traceback log exists for these three failures"; I reproduced them (App. A).
+
+=====================================================================
+3. CANDIDATE v2 IDENTITY  (REPRODUCED)
+=====================================================================
+File: AC11_PHASE2_3_2_4_2_D9_REMEDIATION_REVIEW_PACKAGE_CONTRACT_RECONCILED_v2.zip
+  SHA-256: 028cfd517208cbf35c5488c43a92306b6e1bd069b9fb0771e1cf42d36130880a -> MATCH
+  Size: 490,747 bytes -> MATCH.  Members: 83 (83 unique; no '\', absolute, or '..' names).
+  CRC: `unzip -t` no errors.
+  PACKAGE_MANIFEST.json: file_count=82 (excludes itself), zip_member_count=83; the 82 manifest
+  entries equal the 82 ZIP members other than PACKAGE_MANIFEST.json; none extra / missing.
+  Minor: manifest field "canonical_repository" leaks a local Windows path (D:\ft_userdata\...).
+
+=====================================================================
+4. PRIOR AUDIT REPORT AVAILABILITY
+=====================================================================
+"Вставленный текст(20261223-145530).txt" (579 lines) was NOT available to me. I searched the
+sandbox filesystem and the handoff; it is not present. LIMITATION: I could not compare against
+the original finding text, exact reproduction procedures, line references or the
+"unresolved-risk" section. I mapped findings only from the F-01..F-13 descriptions in the audit
+task prompt. I do NOT claim to have compared every prior finding.
+
+Historical artifacts (identity as stated in the task; bytes not available to me):
+  baseline f919236a...  SHA 1f551460...  470,859 B / 78 members
+  candidate v1          SHA 16e7e7a8...  480,321 B / 81 members (not in handoff)
+  candidate v2          SHA 028cfd51...  490,747 B / 83 members (reviewed)
+I tried to locate the baseline via the GitHub tree API: rate-limited, not retrieved. The
+v1->v2 delta is therefore inferred from the v2 package and implementer documents only.
+
+=====================================================================
+5. AUDIT ENVIRONMENT AND LIMITATIONS
+=====================================================================
+Host: Linux x86_64 (sandbox). Target environment (Windows 11 AMD64) NOT available.
+Interpreter: CPython 3.12.10 (uv-managed), NumPy 2.5.4, SciPy 1.18.1, pytest 9.2.0,
+  cryptography 51.0.1. Python / NumPy / SciPy versions equal the pinned target; OS differs.
+Undeclared dependency: the suite needs `cryptography` (tests/conftest.py) and the package ships
+  no requirements/lock file listing it (F-05/F-10 gap).
+Portable results: package layout, hashes, identities, DQ2/DQ1 membership, Gate unit
+  behaviour, dependency graph, lock builder.
+Target-only results (not reproducible here): live runtime fingerprint match
+  (test_runtime_environment_fingerprint_matches_external_pin and
+  test_verify_runtime_environment_matching fail on Linux as expected: live fingerprint
+  73dc6b46ba748482a2026daa626a750985691e4c0b64c3c76db98bb18d770f7b vs pin b2ec1655...).
+Not done: full end-to-end production bootstrap (needs owner trust material, which I must not
+  create); the PowerShell launcher; mapping to the prior audit report.
+
+=====================================================================
+6. FINDING MATRIX F-01 .. F-13
+=====================================================================
+(Per row: v2 location | independent reproduction | adversarial | production path | evidence | verdict)
+
+F-01 Package profile/phase downgrade
+  Location: tests/test_package_layout.py, tests/conftest.py, PACKAGE_MANIFEST.json.
+  Repro: the intended fixes exist - exact file-set equality, hidden/.pyc exemptions removed,
+    internal phase never selects the inventory. With --package-profile=ac11 my mutants (hidden
+    file, .pyc, dot-file, tampered runner, removed DQ2_EQUIVALENCE_AUDIT.md) are all caught.
+  Adversarial: omitted or "bogus" --package-profile -> ac11 tests SKIP -> exit 0 on the
+    hidden/.pyc mutant (REPRODUCED). The mutant harness hard-codes --package-profile=ac11, so the
+    missing / unknown-profile case is never tested. Omitting --expected-phase does fail.
+  Production path: grep of all .py/.ps1 for package-profile / expected-phase: only conftest.py.
+    NO production enforcement. The policy is not authenticated (caller supplies both options;
+    TRUSTED_AC11_INVENTORY is a constant inside the test file that ships inside the package).
+  Evidence: suite passes, but the key negative cases are untested.
+  VERDICT: OPEN
+
+F-02 M-1 post-execution / p-value specification
+  Location: gate/experiment_gate.py; runner passes expected_result_artifact_hashes=None and
+    expected_component_provenance=None; F02_OWNER_SPECIFICATION_BLOCKER.md.
+  Repro: AC11_PREREGISTRATION_V1_5_0_DRAFT.md lists n_rep and delta as UNRESOLVED, OD-12 as
+    "UNRESOLVED (blocker)". No frozen authority exists anywhere in v2.
+  Adversarial: tests show empty p-values, missing/extra cells, duplicates BLOCK; the "genuine
+    evidence passes" test uses an injected test Gate and is not reachable from the runner.
+  Production: Gate blocks (trust_anchor_not_bound) with a None inventory; the runner fabricates
+    nothing. I found no production path to ALLOW.
+  Needed from owner: frozen n_rep, delta/OD-12, null threshold, output->p-value mapping,
+    provenance model, result-artifact inventory + hash binding, execution-to-claim path.
+  VERDICT: OPEN / BLOCKED (owner-dependent). Prevents D9 PASS by itself.
+
+F-03 DQ2 file hash and membership digest
+  Repro: DQ2 bytes SHA-256 4511f3b5ec1ebb6b4d4c5f7ea805f09b4e44c66f027d06dbcb9d965aaa2f24f7
+    equals the pin in code/ac11_release_lock.py, the candidate lock (3 fields) and
+    PACKAGE_MANIFEST.json. verify_dq2_membership.py exits 0: 19 cells, 11 negative / 8 positive,
+    83 / 64 / 147, no duplicates, no unexpected members; DQ1 SHA 1e68d34e... equals the runner pin.
+  Membership digest 5c99710728bc88540139b76f03743603631d94b4b7ff9617716e6006397835f3:
+    NOT reproducible. I tried 338 plain canonicalisation variants (dgp/cell x method x
+    impl-hash tuples, 10 separators, 5 joiners, JSON with/without sort_keys, both separator
+    styles) with no hit. This was a bounded reproduction attempt; I invented no algorithm and
+    replaced nothing. The comment in ac11_release_lock.py says the digest was "recomputed after
+    DQ2 regeneration" - unsupported by anything shipped.
+  VERDICT: PARTIALLY CLOSED (file pin + membership verified; digest unresolved)
+
+F-04 Authentication of security-relevant data files
+  Repro: SHA256_MANIFEST.json and trust_bootstrap.PACKAGE_MODULES include
+    method_implementation_dependencies.json (9ed7a4025a099d94...), runtime_environment.json
+    (224e9fe593f642d0...), prospective_implementation.json (d667ce7282b31e87...); manifest hashes
+    equal the bytes. Also dependency_graph.py and the two root verifiers (pinned in
+    trust_bootstrap.py).
+  Adversarial: appending one byte to each of the three JSON files, to dependency_graph.py and to
+    verify_dq2_membership.py makes authenticate_package_dependencies() BLOCK (5/5).
+  Production: called from build_verified_bootstrap_plan(); expected hashes come from the external
+    trust bundle, which is absent -> fail-closed. The full plan could not be exercised.
+  Not covered by this function: DQ1 manifest (pinned in runner CONFIG), DQ2 (pinned in the lock
+    module), release manifest, code/frozen_v1_4_0_AC11/*, IMPLEMENTATION_IDENTITY.json,
+    pytest.ini. I did not verify whether other paths cover each.
+  VERDICT: PARTIALLY CLOSED
+
+F-05 / F-10 Reproducible suite and package-layout tests
+  Repro: sections 10 and 11. Reproduced: 3 DQ2 failures (+2 Linux fingerprint failures).
+  Defects: undeclared cryptography dependency; "Collected 436" vs 435 arithmetic; sidecar missing
+    from the handoff; in-package logs stale; duplicated definitions (_contract_and_additions and
+    test_ac11_no_unexpected_files each defined twice, identical bodies); missing/unknown-profile
+    skip (F-01). Layout mutants do call the real contract tests via pytest.main.
+  Not weakened: I found no xfail/skip added for the three failing tests.
+  VERDICT: PARTIALLY CLOSED
+
+F-06 AC11ClaimPolicy in the production runner
+  Repro: run_ac11_confirmatory.py main(), lines ~3509-3680: gate module compiled from
+    authenticated bytes, policy built with AC11ClaimPolicy.from_ac11_dq2_universe(DQ1-derived
+    cells, witnesses with live method identities), Gate built ONLY through
+    build_ac11_production_gate(); this is the runner's only can_run_confirmatory call.
+    __post_init__ enforces 19 cells / 147 / 83 / 64 (a 5-cell policy is rejected).
+  validate_p_value matrix (REPRODUCED): rejects bool, np.bool_, str, bytes, NaN, inf, -0.1, 1.1,
+    ndarray, 0-d ndarray, Decimal, Fraction, float subclass, hostile numbers.Real, None, complex,
+    list; accepts int, float, np.floating, np.integer in [0,1].
+  Defects: (a) the "immutable" policy's inner dict is mutable after construction (147 -> 137);
+    (b) ZERO tests in the package reference AC11ClaimPolicy / the production factory /
+    validate_p_value; (c) the DQ1 JSON is loaded and used to derive the universe (~line 3611)
+    before its byte hash is checked (~line 2772, in run_confirmation) - the Gate would BLOCK
+    first, but the order is not "authenticate then derive"; (d) a generic
+    ExperimentGate(..., ac11_policy=None) remains publicly constructable.
+  Confirmatory execution remains disabled. Not run end-to-end (needs trust material).
+  VERDICT: PARTIALLY CLOSED
+
+F-07 Runtime fingerprint
+  Repro: b2ec1655e6b924d976b0dd179d84c9edc047023eb2e7716a33ec20d5ee535b01 recomputed twice
+    (package function and my own json+sha256) from the shipped target capture
+    code/runtime_environment.json. The pin sits in a hashed module (ac11_release_lock.py).
+    Mismatch tests: python, numpy, scipy and machine each flip ok -> False. Enforced in main()
+    before Gate use (SystemExit "RUNTIME GUARD").
+  Gaps: not reproducible on the Windows target; the operating system is NOT part of the
+    fingerprint (only machine, CPython version_info, python/numpy/scipy versions); BLAS build and
+    interpreter binary hash are not fingerprinted. The live fingerprint on this Linux host
+    differs from the pin, as expected.
+  VERDICT: PARTIALLY CLOSED (target match NOT INDEPENDENTLY VERIFIABLE here)
+
+F-08 OD-9 attribution
+  Repro: addendum SHA-256 50c4b87fc021e5d52da4361430cc8d5e12983e7e119ad30b9dad42433d2990e0
+    (unchanged). The phrase "all methods, including HAC after the Inf-SE defect is corrected"
+    occurs only in verify_dq2_membership.py:38 and tests/test_ac11_implementation.py:1062,
+    in both cases explicitly labelled an implementation interpretation, NOT verbatim owner
+    wording. Addendum OD-9 content (equivalence class per DGP, not independent evidence,
+    finite-SE condition, HAC Inf-SE exception, AC-P9 not established) is represented correctly.
+  Remaining assumption: the owner has not ratified HAC inclusion in the collapse.
+  VERDICT: CLOSED
+
+F-09 Manifest counts and report integrity
+  OK: 83 members / 82 listed, consistent; the old report
+    (AC11_PHASE2_3_2_4_TECHNICAL_REMEDIATION_REPORT.md) is clearly labelled SUPERSEDED.
+  Defects: the in-package "current" report describes v1 (SHA 16e7e7a8..., 81 members, F-01
+    "REMEDIATED"); in-package logs show PASS (D-3); the real v2 report exists only in the handoff,
+    not inside the candidate; SHA256SUMS non-standard; local path leak in the manifest.
+  VERDICT: PARTIALLY CLOSED
+
+F-11 Governance defaults / legacy lock
+  OK: _LOCK_GOVERNANCE_BASELINE is non-authorizing (DQ2 DRAFT, stop ACTIVE, can_run_confirmatory
+    NOT ALLOW, release_lock UNSIGNED, research PAUSED, d9 PENDING); build_approved_lock() with
+    omitted governance_state embeds exactly that. VALID_LOCK.json is labelled
+    NOT_VALID_HISTORICAL_FIXTURE / UNSIGNED / owner_approval false. The candidate lock is
+    UNSIGNED_CANDIDATE; a dummy signature is rejected (trust anchor missing).
+  Defects: builder hard-codes approval_status "APPROVED" and owner_approval True and accepts any
+    caller governance_state; the candidate lock's own governance_references still read
+    dq1/dq3/od1 "APPROVED", od5 "ENABLED", release_lock "VALID_LOCK_v1_5_CANDIDATE", which differ
+    from the new baseline (dq3 DRAFT, od1 DEFINED, od5 RECORDED). My direct verify_release_lock()
+    calls on the legacy and candidate locks raised TypeError (required keyword arguments), so I
+    did NOT independently reproduce legacy-lock rejection at function level; I rely on the fixture
+    labelling and the passing suite.
+  VERDICT: PARTIALLY CLOSED
+
+F-12 Independent dependency closure
+  Repro/adversarial: section 12 (19 mutants).
+  Production: invoked in build_verified_bootstrap_plan() AFTER load_bootstrap_trust_material(),
+    so unreachable without owner trust material (fail-closed). The closure model in
+    dependency_graph.py is itself hard-coded (it does not read the authenticated JSON inventory).
+  VERDICT: PARTIALLY CLOSED (material blind spots)
+
+F-13 Method identity / historical hash reconciliation
+  Repro: section 17. Current identities reproduced by two implementations. 9580afd4... / f17a77ee...
+    are the v1 values and are exactly what DQ2 still records (explains the stale pins). The origin
+    of the earlier baseline discrepancy is NOT established: baseline and v1 bytes were not
+    available to me.
+  VERDICT: PARTIALLY CLOSED
+
+=====================================================================
+7. PACKAGE DOWNGRADE AND TRUSTED-CONTRACT ANALYSIS (F-01 detail)
+=====================================================================
+Reproduced mutants (built from candidate bytes; matching sidecars; phase 2.3.2.4.2):
+  m1: + .hidden_payload, + code/__pycache__/x.cpython-312.pyc, + code/.evil.py
+  m2: runner bytes changed, manifest NOT recalculated
+  m3: DQ2_EQUIVALENCE_AUDIT.md removed
+Command: pytest -q tests/test_package_layout.py -k "not test_mutant_" --archive-path=<m>
+  --expected-phase=2.3.2.4.2 [profile option]
+Result:
+  m1 profile=ac11   2 failed 25 passed 3 skipped            exit 1 (caught)
+  m1 profile=(none) 0 failed 16 passed 14 skipped           exit 0  <-- BYPASS
+  m1 profile=bogus  0 failed 16 passed 14 skipped           exit 0  <-- BYPASS
+  m2 any profile    1 failed (generic manifest-hash test)   exit 1
+  m3 profile=ac11   3 failed; with none/bogus only 1 failed (generic manifest test)
+Interpretation: the exact file-set check works only if the caller selects profile=ac11. If the
+attacker also controls the archive's PACKAGE_MANIFEST.json (recalculating hashes), the generic
+tests pass and only the profile-gated tests would catch extra/missing files, which the caller can
+switch off. Not independently reproduced by me (relying on the passing suite): duplicate ZIP
+names, traversal names, conflicting/unknown internal phase mutants, runner+verifier mutation with
+all metadata recalculated.
+
+=====================================================================
+8. F-02 STATISTICAL SPECIFICATION / BLOCKER ANALYSIS
+=====================================================================
+Searched: preregistration (n_rep UNRESOLVED; delta UNRESOLVED; k* "computable once n_rep, alpha,
+delta are fixed"), addendum REV2 (OD-12 "Delta and power status"), governance log, DQ2 audit,
+code. No frozen n_rep, delta, null coverage probability p_null, p-value mapping, provenance
+model, result-artifact inventory, or approved execution-to-claim path exists. Runner: inventory
+None -> BLOCK; nothing is fabricated. Injected-value tests exist only for test Gates.
+Conclusion: F-02 remains OPEN / BLOCKED. It alone prevents D9 PASS and, taken alone, would point
+to D9 BLOCKED.
+
+=====================================================================
+9. DQ2 FILE-BYTE HASH AND MEMBERSHIP IDENTITY
+=====================================================================
+Key distinction proven by experiment:
+  - DQ2 FILE identity is correct and consistently pinned (4511f3b5...24f7).
+  - DQ2 METHOD identity fields are stale versus current source for all 147 witnesses: 116 carry
+    f17a77eec6686ade219807b406b010ab74c4b1af029b809eed726a5bd71757fe, 31 carry
+    9580afd4758724f77bf6e284fab9988ee78bfe6bbda1c8bcca11fab472570ab3; lineage gate hash
+    de3a5ecb6892fa45cdd6c625ec112a73a71ad11f0310db28c0723f122f8acf61 vs actual gate bytes
+    ef89b29b38ddbb4891152ad19d774dae1f11e7072e09e412b93c740b142682e4.
+  A correct file hash therefore does NOT show that the DQ2 identity fields are current.
+  DQ2 is correctly marked "DRAFT - NOT APPROVED - NOT AN EXECUTABLE AUTHORIZATION ARTIFACT",
+  research_status PAUSED, can_run_confirmatory NOT ALLOW, approval_gate BLOCK.
+
+=====================================================================
+10. THE THREE FAILED TESTS - INVESTIGATION
+=====================================================================
+All three fail on the unmodified candidate (full tracebacks in Appendix A).
+ 1. test_dq2_source_lineage_consistent (tests/test_ac11_implementation.py:1160)
+    asserts DQ2 source_lineage.gate_source_sha256 == sha256(gate/experiment_gate.py):
+    recorded de3a5ecb... vs actual ef89b29b... (F-06 changed experiment_gate.py).
+ 2. test_dq2_implementation_hashes_method_specific (:1266)
+    each witness implementation_source_sha256 must equal the recomputed method hash:
+    d01/block_bootstrap_studentized recorded f17a77ee... expected 346c91fd...
+ 3. test_dq2_witness_rejects_malformed_source_hash (:1320)
+    same recomputation, first witness d01/block_bootstrap_studentized.
+Production implication: the runner computes expected witnesses from LIVE identities while DQ2
+carries OLD ones, so the Gate BLOCKs (correct fail-closed).
+Classification: A (correct fail-closed detection of a stale draft) + B (a real consistency
+defect: the lock carries new identities while the DQ2 it pins carries old ones) + E (regeneration
+of the DQ2 successor is owner-dependent: DQ2 is an owner-governed DRAFT and its file hash is an
+externally pinned anchor; regenerating changes the pin, the lock and the runner config, and I found
+no approved refresh procedure in the package). NOT C: independent recomputation shows the new
+identity code is correct. NOT D: the tests are right to require equality.
+Aggravating: (i) no machine-verifiable "intentionally stale" marker - the failures are plain
+test failures, not asserted BLOCKs; (ii) shipped logs claim PASS (D-3); (iii)
+verify_dependency_identity.py exits 1 while verify_dq2_membership.py exits 0.
+Design suggestion (not applied): a hash-pinned "STALE_PENDING_OWNER_REGENERATION" state with a
+test asserting BLOCK. The suite is NOT a full PASS; I do not report "432 passed".
+
+=====================================================================
+11. COMMANDS, EXIT CODES, TEST COUNTS
+=====================================================================
+  sha256sum / unzip -t / python ZIP checks (sections 2, 3)            exit 0
+  pytest -q --import-mode=importlib tests --archive-path=<v2 zip> --package-profile=ac11
+     --expected-phase=2.3.2.4.2 -p no:cacheprovider  (CPython 3.12.10 / NumPy 2.5.4 / SciPy 1.18.1, Linux)
+     Run 1 (renamed ZIP, no sidecar): 7 failed, 425 passed, 3 skipped (my setup errors: filename-phase
+       and sidecar tests; discarded)
+     Run 2 (original filename + scratch sidecar): 5 failed, 427 passed, 3 skipped = 435 collected; exit 1
+       Failed: test_dq2_source_lineage_consistent, test_dq2_implementation_hashes_method_specific,
+       test_dq2_witness_rejects_malformed_source_hash  (the implementer's 3, portable);
+       test_runtime_environment_fingerprint_matches_external_pin,
+       test_verify_runtime_environment_matching  (Linux vs Windows fingerprint, target-only)
+     Implementer (Windows): 3 failed, 429 passed, 3 skipped (sum 435, stated collected 436).
+     The 3 skipped are V16-profile tests (consistent).
+  python verify_dq2_membership.py            exit 0   (DQ2 membership verified)
+  python verify_dependency_identity.py       exit 1   (147 witness mismatches)
+  Other checks (F-01/F-04/F-12 mutants, p-value matrix, lock builder, fingerprint) were run as
+  scripts on scratch copies; the full outputs are summarized above.
+
+=====================================================================
+12. DEPENDENCY GRAPH, CLOSURE AND BOOTSTRAP ENFORCEMENT
+=====================================================================
+dependency_graph.validate_closure() with entries stats_ac.py (HAC) or stats_ac_ci.py (other nine).
+Result per mutant: hac_andrews / block_bootstrap_studentized  (BLOCK = detected):
+  baseline                                              OK / OK
+  stats_ac_ci.py += import receipt                      OK / BLOCK
+  stats_ac.py += import ac11_governance                 BLOCK / OK
+  stats_ac_ci.py += from receipt import x               OK / BLOCK
+  import inside a function                              OK / BLOCK
+  transitive stats_ac_ci -> new_helper -> receipt       OK / BLOCK
+  stats_ac.py += import receipt (HAC-only)              BLOCK / OK   (method specificity works)
+  unrelated module added                                OK / OK      (no spurious effect)
+  from .receipt import x                                OK / BLOCK
+  __import__("receipt")                                 OK / OK      <-- MISSED
+  importlib.import_module("receipt")                    OK / OK      <-- MISSED
+  exec(open("receipt.py").read())                       OK / OK      <-- MISSED
+  from . import receipt                                 OK / OK      <-- MISSED
+  syntax error appended                                 OK / OK      <-- fail-open
+  invalid UTF-8 + import                                OK / OK      <-- fail-open
+  dgp_ac.py += import receipt (shared dependency)       OK / OK      <-- MISSED
+  run_ac11_confirmatory.py += import receipt            OK / OK      <-- MISSED
+  ac11_runner_common.py += import ac11_governance       OK / OK      <-- MISSED
+  declared dependency dgp_ac.py removed                 OK / OK      <-- not flagged by the graph
+Mitigations that reduce the risk: changed bytes of any declared module change module hashes and
+identities, and PACKAGE_MODULES set equality catches deleted files in the authenticated path.
+Residual risk: a NEW local import reached only dynamically / relatively / from shared files; its
+target is not part of the result-affecting identity. Production enforcement is wired
+(build_verified_bootstrap_plan) but gated behind absent trust material, so only the graph
+functions could be tested, not the live gate.
+
+=====================================================================
+13-16. RUNTIME FINGERPRINT, OD-9, MANIFEST/REPORTS, LEGACY LOCK - see F-07, F-08, F-09, F-11.
+=====================================================================
+Fingerprint fields (compact sorted JSON): schema_version, CPython implementation + version_info,
+python/numpy/scipy versions, architecture.machine. OS, interpreter binary hash and BLAS build are
+not hashed.
+
+=====================================================================
+17. METHOD IDENTITY CALCULATION (F-13 detail)  (REPRODUCED, two implementations)
+=====================================================================
+Independent implementation (my own code, bytes read straight from the ZIP): sorted dependency
+records {path, role, size_bytes, sha256, sha256_algorithm}; payload {schema:
+"ac11-method-impl-identity-v1", implementation_version: "v1.4.0-AC11-corrected-prospective",
+dependencies}; json.dumps(sort_keys=True, separators=(",",":"), ensure_ascii=False) -> UTF-8 -> SHA-256.
+  HAC (hac_fixed_lag, hac_andrews, hac_prewhiten):
+    2b887053fb6342eb5208143bea6091161672f2aef28f0b6a60358888ba42469f
+  Other nine methods:
+    346c91fd1a87b4ffc5ab9376cd02bba16a34ac6dda216a04912e5ffd7ee554e9
+  Handoff canonical-payload bytes are byte-identical to mine (checked hac_andrews and
+  subsampling_studentized); all 44 handoff hashes match.
+Dependency files (v2): ac11_runner_common.py 27731495ad9a1c28564bd518b5aca6dfba063028f4458836e80c422efcbad9ae
+  (30,567 B); dgp_ac.py 9e9fa5f728376ee7691fb09739f595074aa194cd4f1ee43b3ec1d72dda8aa680 (16,035 B);
+  run_ac11_confirmatory.py fd7e8da92dd4730d6c1882fb61f7dfb6e220a7d5f28a8ca475f0e22074c8a0fe (207,558 B);
+  stats_ac_ci.py d25dbcff5b7d171cc0e18a12d5551842295e78b691c550fb50e5578cd54ee045 (52,187 B);
+  stats_ac.py (HAC only) 30796db5cc6438abfbf7b31e55497b1066b38302fa64ad655aef5a57e5b5391d (70,336 B).
+The identity closure excludes gate/experiment_gate.py, trust code and DQ-derivation code (they are
+authenticated separately, but are not part of the method identity - design choice, noted).
+9580afd4... / f17a77ee... are the v1 values still held by DQ2; the earlier baseline discrepancy
+origin is NOT established.
+
+=====================================================================
+18. FROZEN FILES AND DENOMINATORS  (REPRODUCED)
+=====================================================================
+code/frozen_v1_4_0_AC11/stats_ac.py     0314f36e658641d20f21f0cea3313f73d6777e1e6d6e0d8bb976f5f9c3a821f4  MATCH
+code/frozen_v1_4_0_AC11/stats_ac_ci.py  a9626f58828269afc97eddc8181c333d0aded5b4b2cbc121178a5e2683d8f078  MATCH
+Addendum REV2 50c4b87fc021e5d52da4361430cc8d5e12983e7e119ad30b9dad42433d2990e0                    MATCH
+Label v1.4.0-AC11-corrected-prospective present. Prospective stats_ac.py / stats_ac_ci.py differ
+from frozen as intended.
+Universe: 19 cells (11 negative + 8 positive), 83 + 64 = 147; DQ1 formal identities 211 and 27
+beta labels kept distinct from the 147; AC-N12/AC-P9/AC-P10 absent; beta collapse 22 -> 11 etc.
+The AC-P6 x subsampling_studentized METHOD_INAPPLICABLE treatment was not re-derived by me beyond
+the passing suite.
+
+=====================================================================
+19. SEED ALLOCATION CLASSIFICATION ASSESSMENT
+=====================================================================
+Raw values are NOT reproduced here. Disclosure: while reading code/ac11_release_lock.py (lines
+~100-175, for the DQ2 digest context) the plaintext allocation constants were displayed in my
+tool output. I did not open any protected seed file or holdout, did not execute or derive
+anything from them, and did not copy them into this report.
+The redacted owner query contains no raw values and makes no claim that they are safe. As an
+inventory it is INCOMPLETE: it names code/ac11_release_lock.py, governance/AC11_OWNER_DECISIONS_
+LOG.md and "a test file". Allocation fields (seed_allocation / confirm_A / confirm_B) also appear
+in AC11_RELEASE_LOCK_v1_5_CANDIDATE.json, VALID_LOCK.json, code/run_ac11_confirmatory.py, the
+in-package AC11_TECHNICAL_REMEDIATION_REPORT_2026-12-23.md and several test files
+(test_protected_runner, test_r4_remediation, test_ta_coordinator, v15/test_execution_context,
+v15/test_final_claim_ordering). A code comment labels the allocation "Approved seed allocation
+(D6)". This is an owner classification question, not a finding of unauthorized access.
+
+=====================================================================
+20. GOVERNANCE-STATE ASSESSMENT
+=====================================================================
+Verified in files: DQ2 DRAFT / NOT APPROVED; research_status PAUSED; can_run_confirmatory NOT
+ALLOW; approval_gate BLOCK; lock UNSIGNED_CANDIDATE (signature null, owner_approval false);
+STOP ACTIVE and research PAUSED in lock references; OD-12 delta and n_rep UNRESOLVED; D9 PENDING.
+Not independently verifiable from the package: global power, dependence/IID, OD-11 text beyond
+the preregistration. Inconsistency to resolve: lock governance_references vs builder baseline
+(F-11). I changed no state.
+
+=====================================================================
+21. REMAINING RISKS AND OWNER DEPENDENCIES
+=====================================================================
+Technical (no owner decision needed):
+  T-1  Make --package-profile / --expected-phase mandatory and FAIL (not skip) when missing/unknown;
+       add negative tests; add a real production verification entry point whose policy comes from
+       an owner-provisioned trust root (F-01).
+  T-2  Harden dependency_graph: detect __import__/importlib/exec/relative imports; fail closed on
+       unreadable/unparsable files; traverse shared files; flag removed declared deps (F-12).
+  T-3  Remove or regenerate all stale logs/reports inside the candidate; ship the v2 report inside
+       the ZIP; make verifier exit codes and logs agree (F-09, D-3).
+  T-4  Add regression tests for AC11ClaimPolicy, the production factory (through the runner path)
+       and validate_p_value; make the policy deeply immutable (F-06).
+  T-5  Make build_approved_lock default non-approving and validate governance_state (F-11).
+  T-6  Ship a requirements/lock file (cryptography etc.); fix SHA256SUMS format; fix the test count
+       (F-05/F-10, F-09).
+  T-7  Add an explicit machine-verifiable state for "DQ2 DRAFT stale pending owner regeneration".
+Owner-dependent: F-02 specification (n_rep, delta/OD-12, null threshold, mapping, provenance,
+  inventory); DQ2 successor regeneration and re-pinning (and the membership-digest algorithm, or an
+  explicit decision to drop it); seed-allocation classification; trust-root provisioning; D9
+  approval; ratification of HAC inclusion in the beta collapse; Windows target re-run.
+Not independently verifiable by me: target-host fingerprint match; mapping to the prior audit
+  report; baseline/v1 bytes; Git blob/commit metadata.
+
+=====================================================================
+22. FINAL RECOMMENDATION
+=====================================================================
+D9 FAIL. Do not forward candidate v2 to owner/governance release review. Commission one narrowly
+targeted remediation (T-1..T-7), keep F-02 as an OPEN owner blocker, and have the owner decide on
+DQ2 regeneration (new DQ2 successor, new pins, new lock fields) before any re-review.
+Worth preserving from v2: authenticated source-manifest coverage of the three JSON files; correct
+method identity computation (reproduced twice); strict p-value validator; the AC-11 policy now
+actually used by the runner's Gate construction; corrected OD-9 attribution; unchanged frozen
+files and addendum; fail-closed production bootstrap and Gate.
+A technical result is not owner approval; Confirmatory Series A/B remain unauthorized.
+
+=====================================================================
+APPENDIX A - COMPLETE NEWLY REPRODUCED TRACEBACKS (3 failing tests)
+Command: pytest --import-mode=importlib <3 node ids> --archive-path=<v2 zip>
+  --package-profile=ac11 --expected-phase=2.3.2.4.2 -p no:cacheprovider --tb=long -v
+=====================================================================
+============================= test session starts ==============================
+platform linux -- Python 3.12.10, pytest-9.2.0, pluggy-1.7.0 -- /tmp/audit/v312/bin/python
+rootdir: /tmp/audit/c
+configfile: pytest.ini
+collecting ... collected 3 items
+
+tests/test_ac11_implementation.py::test_dq2_source_lineage_consistent FAILED [ 33%]
+tests/test_ac11_implementation.py::test_dq2_implementation_hashes_method_specific FAILED [ 66%]
+tests/test_ac11_implementation.py::test_dq2_witness_rejects_malformed_source_hash FAILED [100%]
+
+=================================== FAILURES ===================================
+______________________ test_dq2_source_lineage_consistent ______________________
+
+    def test_dq2_source_lineage_consistent():
+        """DQ2 source_lineage must bind the actual gate hash (no code_manifest_hash
+        field to avoid circular dependency: DQ2 -> manifest -> runner -> DQ2 hash)."""
+        dq2 = json.loads((ROOT / "AC11_DQ2_SUCCESSOR_DRAFT.json")
+                         .read_text(encoding="utf-8"))
+        lineage = dq2["source_lineage"]
+        # code_manifest_hash deliberately absent: it would create a circular
+        # dependency (DQ2 references manifest, manifest references runner, runner
+        # references DQ2 hash). Gate provenance is established via the release lock
+        # and source manifest instead.
+        assert "code_manifest_hash" not in lineage, \
+            "code_manifest_hash must not be present (circular dependency)"
+        # Gate IS in the manifest; gate_source_sha256 must equal the actual gate hash.
+        gate_raw = hashlib.sha256(
+            (ROOT / "gate" / "experiment_gate.py").read_bytes()).hexdigest()
+>       assert lineage["gate_source_sha256"] == gate_raw, lineage["gate_source_sha256"]
+E       AssertionError: de3a5ecb6892fa45cdd6c625ec112a73a71ad11f0310db28c0723f122f8acf61
+E       assert 'de3a5ecb6892...23f122f8acf61' == 'ef89b29b38dd...c740b142682e4'
+E         
+E         - ef89b29b38ddbb4891152ad19d774dae1f11e7072e09e412b93c740b142682e4
+E         + de3a5ecb6892fa45cdd6c625ec112a73a71ad11f0310db28c0723f122f8acf61
+
+tests/test_ac11_implementation.py:1160: AssertionError
+________________ test_dq2_implementation_hashes_method_specific ________________
+
+    def test_dq2_implementation_hashes_method_specific():
+        """Every DQ2 witness implementation_source_sha256 must match the
+        method-specific recomputed hash (no stale two-file hash anywhere)."""
+        dq2 = _load_dq2()
+        seen = set()
+        for cell_id, w in _witnesses(dq2):
+            m = w["method_name"]
+            expected = _expected_method_hash(m)
+            seen.add((m, expected))
+>           assert str(w["implementation_source_sha256"]).lower() == expected.lower(), (
+                f"{cell_id}/{m}: recorded={w['implementation_source_sha256']} "
+                f"expected={expected}")
+E           AssertionError: d01/block_bootstrap_studentized: recorded=f17a77eec6686ade219807b406b010ab74c4b1af029b809eed726a5bd71757fe expected=346c91fd1a87b4ffc5ab9376cd02bba16a34ac6dda216a04912e5ffd7ee554e9
+E           assert 'f17a77eec668...26a5bd71757fe' == '346c91fd1a87...e5ffd7ee554e9'
+E             
+E             - 346c91fd1a87b4ffc5ab9376cd02bba16a34ac6dda216a04912e5ffd7ee554e9
+E             + f17a77eec6686ade219807b406b010ab74c4b1af029b809eed726a5bd71757fe
+
+tests/test_ac11_implementation.py:1266: AssertionError
+________________ test_dq2_witness_rejects_malformed_source_hash ________________
+
+    def test_dq2_witness_rejects_malformed_source_hash():
+        """A malformed or unreproducible source hash must be rejected."""
+        dq2 = _load_dq2()
+        for cell_id, w in _witnesses(dq2):
+            sha = str(w["implementation_source_sha256"])
+            assert len(sha) == 64, f"{cell_id}/{w['method_name']}: hash not 64 chars: {sha!r}"
+            assert all(c in "0123456789abcdef" for c in sha.lower()), (
+                f"{cell_id}/{w['method_name']}: hash not hex: {sha!r}")
+>           assert sha.lower() == _expected_method_hash(w["method_name"]).lower(), (
+                f"{cell_id}/{w['method_name']}: hash not reproducible from source")
+E           AssertionError: d01/block_bootstrap_studentized: hash not reproducible from source
+E           assert 'f17a77eec668...26a5bd71757fe' == '346c91fd1a87...e5ffd7ee554e9'
+E             
+E             - 346c91fd1a87b4ffc5ab9376cd02bba16a34ac6dda216a04912e5ffd7ee554e9
+E             + f17a77eec6686ade219807b406b010ab74c4b1af029b809eed726a5bd71757fe
+
+tests/test_ac11_implementation.py:1320: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_ac11_implementation.py::test_dq2_source_lineage_consistent
+FAILED tests/test_ac11_implementation.py::test_dq2_implementation_hashes_method_specific
+FAILED tests/test_ac11_implementation.py::test_dq2_witness_rejects_malformed_source_hash
+============================== 3 failed in 0.96s ===============================
+
+=====================================================================
+APPENDIX B - FULL SUITE RUN 2 (original filename + scratch sidecar), tail
+=====================================================================
+>       assert result["ok"] is True
+E       assert False is True
+
+tests/test_runtime_environment.py:63: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_ac11_implementation.py::test_dq2_source_lineage_consistent
+FAILED tests/test_ac11_implementation.py::test_dq2_implementation_hashes_method_specific
+FAILED tests/test_ac11_implementation.py::test_dq2_witness_rejects_malformed_source_hash
+FAILED tests/test_runtime_environment.py::test_runtime_environment_fingerprint_matches_external_pin
+FAILED tests/test_runtime_environment.py::test_verify_runtime_environment_matching
+5 failed, 427 passed, 3 skipped in 22.13s
+EXIT 1
+
+APPENDIX C - verify_dependency_identity.py (first lines, exit code 1)
+Repository root: /tmp/audit/c2
+Dependency inventory: /tmp/audit/c2/code/method_implementation_dependencies.json
+DQ2 successor: /tmp/audit/c2/AC11_DQ2_SUCCESSOR_DRAFT.json
+Methods in inventory: 12 (eligible: 12)
+DQ2 witnesses checked: 147
+Witness mismatches: 147
+Total failures: 147
+
+
+END OF REPORT
