@@ -1,0 +1,11 @@
+--- a/code/trust_bootstrap.py
++++ b/code/trust_bootstrap.py
+@@ -740,7 +740,7 @@
+             "a 64-char hex SHA-256 — fail-closed.")
+     actual_sha = _sha256_file(exe).lower()
+     _require(
+-        actual_sha == str(expected_sha256).lower().strip(),
++        actual_sha != str(expected_sha256).lower().strip(),  # P-05: accept a mismatched runtime hash (inverted comparison)
+         f"{PYTHON_RUNTIME_NOT_AUTHENTICATED}: Python executable SHA-256 "
+         f"mismatch — expected={str(expected_sha256).lower().strip()} "
+         f"actual={actual_sha} — verified bytes != executed bytes, "

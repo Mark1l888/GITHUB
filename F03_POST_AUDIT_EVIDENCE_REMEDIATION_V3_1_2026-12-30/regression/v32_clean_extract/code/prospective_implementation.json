@@ -1,0 +1,26 @@
+{
+  "implementation_version": "v1.4.0-AC11-corrected-prospective",
+  "protocol_version": "AC11_PREREGISTRATION_V1_5_0_DRAFT",
+  "status": "PROSPECTIVE — development candidate, NOT canonical, NOT approved for confirmatory execution",
+  "description": "Corrected prospective implementation of the AC-11 HAC/CI code. Differs from frozen v1.4.0-AC11 by the Inf-SE (defect B-4) validity-mask fix: every SE validity mask is now `np.isfinite(se) & (se > 0)`, rejecting NaN and +/-Inf SE, and `_coverage_from_ci` combines the caller mask with a finiteness gate so infinite CI bounds can never count as covered.",
+  "files": {
+    "stats_ac.py": {
+      "sha256": "30796db5cc6438abfbf7b31e55497b1066b38302fa64ad655aef5a57e5b5391d",
+      "size_bytes": 70336,
+      "differs_from_frozen": true,
+      "note": "Corrected: newey_west_regression, hc_robust_regression, hac_prewhiten_regression, hac_confidence_intervals all reject NaN and +/-Inf SE."
+    },
+    "stats_ac_ci.py": {
+      "sha256": "d25dbcff5b7d171cc0e18a12d5551842295e78b691c550fb50e5578cd54ee045",
+      "size_bytes": 52187,
+      "differs_from_frozen": true,
+      "note": "Corrected: _coverage_from_ci ANDs caller valid-mask with finiteness gate; hac_ci_from_stats rejects NaN and +/-Inf SE."
+    }
+  },
+  "frozen_reference": {
+    "stats_ac.py": "0314f36e658641d20f21f0cea3313f73d6777e1e6d6e0d8bb976f5f9c3a821f4",
+    "stats_ac_ci.py": "a9626f58828269afc97eddc8181c333d0aded5b4b2cbc121178a5e2683d8f078",
+    "location": "code/frozen_v1_4_0_AC11/"
+  },
+  "binding": "The runner imports the corrected prospective implementation from code/ (stats_ac, stats_ac_ci). Implementation version (v1.4.0-AC11-corrected-prospective) is distinct from protocol version (v1.4.0-AC11 runtime / AC11_PREREGISTRATION_V1_5_0_DRAFT prospective)."
+}

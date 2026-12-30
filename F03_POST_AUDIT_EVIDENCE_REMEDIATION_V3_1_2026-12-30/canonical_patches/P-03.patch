@@ -1,0 +1,15 @@
+--- a/code/trust_bootstrap.py
++++ b/code/trust_bootstrap.py
+@@ -529,10 +529,10 @@
+         raise BootstrapTrustError(
+             f"{code}: root trust signature is not valid base64: {exc} — "
+             "fail-closed.")
+-    anchor_key = _load_anchor_public_key(anchor)
++    root_key = _load_root_public_key(root)  # P-03: verify root signature against the root's OWN key (self-signed root accepted)
+     signed_root = {k: v for k, v in root.items() if k != "signature"}
+     _rsa_pkcs1_verify(
+-        anchor_key, root_signature_bytes,
++        root_key, root_signature_bytes,
+         _canonical_bytes(signed_root),
+         f"{ROOT_TRUST_NOT_PROVISIONED}: root trust signature verification")
+ 

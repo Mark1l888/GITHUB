@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="1" time="0.987" timestamp="2026-12-30T17:03:54.499793+03:00" hostname="DESKTOP-CSDV6UO"><testcase classname="tests.v17.test_trust_bootstrap_mutations.TestP02_AnchorToRootAuthentication" name="test_invalid_root_signature_rejected" time="0.721"><failure message="Failed: DID NOT RAISE BootstrapTrustError">self = &lt;tests.v17.test_trust_bootstrap_mutations.TestP02_AnchorToRootAuthentication object at 0x000001A1FE0770E0&gt;
+trust_tree = {'anchor_dir': 'C:\\Users\\HYBRID_Research\\AppData\\Local\\Temp\\pytest-of-HYBRID_Research\\pytest-517\\test_invalid_...trap', 'anchor_priv': &lt;cryptography.hazmat.bindings._rust.openssl.rsa.RSAPrivateKey object at 0x000001A1FFE03310&gt;, ...}
+
+    def test_invalid_root_signature_rejected(self, trust_tree):
+        """Control: corrupting the root trust signature causes rejection."""
+        tt = trust_tree
+        root_path = os.path.join(tt["root_dir"], "root_trust.json")
+        root_trust = _load_json(root_path)
+        root_trust["signature"] = base64.b64encode(b"invalid signature").decode("ascii")
+        _write_json(root_path, root_trust)
+        try:
+            anchor = trust_bootstrap.load_trust_anchor(
+                tt["anchor_dir"],
+                expected_anchor_fingerprint=tt["anchor_fingerprint"],
+            )
+&gt;           with pytest.raises(BootstrapTrustError):
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           Failed: DID NOT RAISE BootstrapTrustError
+
+tests\v17\test_trust_bootstrap_mutations.py:312: Failed</failure></testcase></testsuite></testsuites>

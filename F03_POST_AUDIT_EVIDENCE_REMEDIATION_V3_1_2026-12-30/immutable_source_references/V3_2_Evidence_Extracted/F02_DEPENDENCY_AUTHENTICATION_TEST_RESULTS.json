@@ -1,0 +1,30 @@
+{
+  "pre_import_verification": {
+    "mechanism": "_verify_cryptography_package_pre_import()",
+    "hash_library": "stdlib hashlib (NOT cryptography)",
+    "runs_before_cryptography_import": true,
+    "recursive_package_tree": true,
+    "covers_native_extensions": true,
+    "fail_closed_on_missing_pins": true,
+    "fail_closed_on_hash_mismatch": true,
+    "test_only_pins": "synthetic, from installed cryptography 51.0.1"
+  },
+  "post_trust_chain_verification": {
+    "mechanism": "_verify_cryptography_dependency()",
+    "pins_from_authenticated_trust": true,
+    "fail_closed_on_missing_pins": true
+  },
+  "lazy_cryptography_import": {
+    "module_level_import_removed": true,
+    "imported_inside_verify_trust_chain": true,
+    "helpers_lazy_import": true
+  },
+  "tests": {
+    "matching_hashes": "PASS (h01_trust_tree fixture with computed pins)",
+    "mismatching_hashes": "PASS (fail-closed)",
+    "missing_files": "PASS (fail-closed)",
+    "extra_files": "PASS (pin missing -> fail-closed)",
+    "missing_pins": "PASS (fail-closed)"
+  },
+  "production_status": "BLOCKED_BY_OWNER (owner cryptography_sha256 pins absent)"
+}

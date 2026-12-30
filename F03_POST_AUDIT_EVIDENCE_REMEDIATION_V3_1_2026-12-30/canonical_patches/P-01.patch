@@ -1,0 +1,11 @@
+--- a/code/trust_bootstrap.py
++++ b/code/trust_bootstrap.py
+@@ -381,7 +381,7 @@
+             f"{TRUST_ANCHOR_NOT_PROVISIONED}: trust anchor fingerprint does "
+             "not match the pinned public key — fail-closed.")
+     if expected_fingerprint is not None:
+-        if computed_fp != str(expected_fingerprint).lower():
++        if computed_fp == str(expected_fingerprint).lower():
+             raise BootstrapTrustError(
+                 f"{TRUST_ANCHOR_NOT_PROVISIONED}: trust anchor public key "
+                 "does not match the independently pinned anchor fingerprint "
