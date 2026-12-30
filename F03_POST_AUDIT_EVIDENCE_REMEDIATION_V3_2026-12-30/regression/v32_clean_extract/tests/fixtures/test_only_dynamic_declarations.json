@@ -1,0 +1,54 @@
+{
+  "ac11_runner_common.py": {
+    "schema_version": "test-only-dynamic-decl-v1",
+    "import_form": "__import__",
+    "permissible_targets": [
+      "ac11_governance", "ac11_release_lock", "ac11_runner_common",
+      "canonical_config", "capture_runtime_environment", "d9_attestation",
+      "dgp_ac", "hypothesis_registry", "method_implementation_identity",
+      "provider_trust", "resume_strict_core", "stats_ac", "stats_ac_ci",
+      "ta_coordinator", "trust_bootstrap", "verify_dq2_membership"
+    ],
+    "reason": "TEST-ONLY FIXTURE: import_provenance_manifest() imports modules by name from a caller-supplied list (__import__(mod)); the exact set is determined at runtime by the bootstrap plan and is not statically derivable from the source. All permissible targets are local code/ modules in the authenticated package closure. THIS FIXTURE IS FOR TESTING ONLY -- it is NOT production authorization and carries NO owner trust.",
+    "auth_key_id": "test-only-key-001",
+    "auth_signature_ref": "test-only-signature-ref-001",
+    "allows_unresolved": true
+  },
+  "capture_runtime_environment.py": {
+    "schema_version": "test-only-dynamic-decl-v1",
+    "import_form": "importlib.import_module",
+    "permissible_targets": ["numpy", "scipy"],
+    "reason": "TEST-ONLY FIXTURE: importlib.import_module(name) is used to query the version of third-party numerical packages (numpy, scipy) for the runtime environment fingerprint (F-07). These are external packages, not local code modules, and cannot be resolved by static local-import analysis. The module name argument is a variable, so the target is not statically determinable. THIS FIXTURE IS FOR TESTING ONLY -- it is NOT production authorization and carries NO owner trust.",
+    "auth_key_id": "test-only-key-001",
+    "auth_signature_ref": "test-only-signature-ref-001",
+    "allows_unresolved": true
+  },
+  "run_ac11_confirmatory.py": {
+    "schema_version": "test-only-dynamic-decl-v1",
+    "import_form": "exec",
+    "permissible_targets": [],
+    "reason": "TEST-ONLY FIXTURE: exec() is used to compile and execute authenticated Gate bytecode. The Gate bytes are verified against an external trust anchor before execution. No local module is dynamically imported. THIS FIXTURE IS FOR TESTING ONLY -- it is NOT production authorization and carries NO owner trust.",
+    "auth_key_id": "test-only-key-001",
+    "auth_signature_ref": "test-only-signature-ref-001",
+    "allows_code_loading": true
+  },
+  "provider_trust.py": {
+    "schema_version": "test-only-dynamic-decl-v1",
+    "import_form": "exec",
+    "permissible_targets": [],
+    "reason": "TEST-ONLY FIXTURE: exec() is used to execute authenticated provider code in an isolated namespace. The provider code is verified against the root trust anchor before execution; it is not a local import target. No local module is dynamically imported. THIS FIXTURE IS FOR TESTING ONLY -- it is NOT production authorization and carries NO owner trust.",
+    "auth_key_id": "test-only-key-001",
+    "auth_signature_ref": "test-only-signature-ref-001",
+    "allows_code_loading": true
+  },
+  "trust_bootstrap.py": {
+    "schema_version": "test-only-dynamic-decl-v1",
+    "import_form": "exec",
+    "permissible_targets": [],
+    "reason": "TEST-ONLY FIXTURE: exec() and compile() are used in the F-12 controlled loader to compile and execute authenticated dependency_graph bytes in an isolated module namespace. The bytes are SHA-256-verified against the package byte pin before execution. No local module is dynamically imported. THIS FIXTURE IS FOR TESTING ONLY -- it is NOT production authorization and carries NO owner trust.",
+    "auth_key_id": "test-only-key-001",
+    "auth_signature_ref": "test-only-signature-ref-001",
+    "allows_code_loading": true,
+    "allows_unresolved": true
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "artifact": "V3.1 Candidate Release ZIP",
+  "filename": "AC11_PHASE2_3_2_4_2_FINAL_REMEDIATED_V3_CANDIDATE_V31_2026-12-29.zip",
+  "reference_path": "D:\\ft_userdata\\GITHUB\\AC11_V7_FINAL_D9_HANDOFF_V3_1_2026-12-29\\AC11_PHASE2_3_2_4_2_FINAL_REMEDIATED_V3_CANDIDATE_V31_2026-12-29.zip",
+  "sha256": "b7243ff8f740eb33203739981bde848c696cc15221210f78ccd09495da7320ac",
+  "size_bytes": 605668,
+  "hash_verified": true,
+  "hash_matches_mandated": true,
+  "sidecar_filename": "AC11_PHASE2_3_2_4_2_FINAL_REMEDIATED_V3_CANDIDATE_V31_2026-12-29.zip.sha256",
+  "sidecar_sha256": "1c99c0728c770ca0b34f7714abdc8d5cbdfa9f642e0a4f74f2ed43c32402b548",
+  "sidecar_size_bytes": 136,
+  "phase": "2.3.2.4.2",
+  "file_count": 96,
+  "zip_member_count": 96,
+  "payload_file_count": 95,
+  "extracted_file_count": 96,
+  "internal_integrity": {
+    "no_duplicate_paths": true,
+    "no_unsafe_paths": true,
+    "all_crcs_correct": true,
+    "all_entries_extractable": true,
+    "manifest_to_bytes_hash_consistency": true
+  },
+  "v32_corrections": {
+    "sidecar_sha256": "Corrected from malformed value with embedded space ('...8d5cbd fa9f6...') to valid 64-char hex SHA-256 ('...8d5cbdfa9f6...'). Historical V3.1 value preserved in V3.1 archive; this is the V3.2 corrected value.",
+    "zip_member_count": "Corrected from 95 to 96. The V3.1 manifest's zip_member_count=95 excluded the manifest itself; the actual ZIP has 96 members including PACKAGE_MANIFEST.json.",
+    "payload_file_count": "95 = number of files listed in PACKAGE_MANIFEST.json, excluding the manifest itself.",
+    "extracted_file_count": "96 = actual number of extracted files including the manifest."
+  },
+  "note": "The V3.1 Candidate is referenced by identity and SHA-256 only. It was never modified during this audit. The candidate ZIP is NOT embedded in this Evidence ZIP; it is available at reference_path above."
+}

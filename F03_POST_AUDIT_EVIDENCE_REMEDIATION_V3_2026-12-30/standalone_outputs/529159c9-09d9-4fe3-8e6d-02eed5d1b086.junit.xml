@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="1" time="1.039" timestamp="2026-12-30T21:43:21.505631+03:00" hostname="DESKTOP-CSDV6UO"><testcase classname="tests.v17.test_trust_bootstrap_mutations.TestP04_BootstrapTrustSignatureVerification" name="test_invalid_bootstrap_signature_rejected" time="0.732"><failure message="Failed: DID NOT RAISE BootstrapTrustError">self = &lt;tests.v17.test_trust_bootstrap_mutations.TestP04_BootstrapTrustSignatureVerification object at 0x00000213165E0620&gt;
+trust_tree = {'anchor_dir': 'C:\\Users\\HYBRID_Research\\AppData\\Local\\Temp\\pytest-of-HYBRID_Research\\pytest-558\\test_invalid_...trap', 'anchor_priv': &lt;cryptography.hazmat.bindings._rust.openssl.rsa.RSAPrivateKey object at 0x0000021316762170&gt;, ...}
+
+    def test_invalid_bootstrap_signature_rejected(self, trust_tree):
+        """Control: corrupting the bootstrap trust signature causes
+        rejection at the signature verification step."""
+        tt = trust_tree
+        anchor = trust_bootstrap.load_trust_anchor(
+            tt["anchor_dir"],
+            expected_anchor_fingerprint=tt["anchor_fingerprint"],
+        )
+        root = trust_bootstrap._load_root_trust(
+            tt["root_dir"], anchor=anchor)
+        bootstrap_path = os.path.join(tt["bootstrap_dir"], "bootstrap_trust.json")
+        bt = _load_json(bootstrap_path)
+        bt["signature"] = base64.b64encode(b"invalid signature").decode("ascii")
+        _write_json(bootstrap_path, bt)
+        try:
+&gt;           with pytest.raises(BootstrapTrustError):
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           Failed: DID NOT RAISE BootstrapTrustError
+
+tests\v17\test_trust_bootstrap_mutations.py:384: Failed</failure></testcase></testsuite></testsuites>

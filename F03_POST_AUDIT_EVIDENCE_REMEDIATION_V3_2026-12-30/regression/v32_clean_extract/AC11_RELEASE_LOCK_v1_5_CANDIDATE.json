@@ -1,0 +1,161 @@
+{
+  "schema": "ac11-release-lock-v1",
+  "lock_version": "v1.5.0-candidate",
+  "lock_identity": "VALID_LOCK_v1_5_CANDIDATE",
+  "approval_status": "UNSIGNED_CANDIDATE",
+  "owner_approval": false,
+  "signer": null,
+  "signature": null,
+  "protocol_identity": "AC11_PREREGISTRATION_V1_5_0_DRAFT",
+  "protocol_hash": "1A5CCD175FB18E673E2858784070488FA590B665BCD08DF32D246F3067393F62",
+  "protocol_path": "AC11_PREREGISTRATION_V1_5_0_DRAFT.md",
+  "protocol_path_sha256": "1a5ccd175fb18e673e2858784070488fa590b665bcd08df32d246f3067393f62",
+  "implementation_identity": {
+    "note": "implementation_version is distinct from protocol_identity/protocol_version: runtime protocol remains frozen v1.4.0-AC11; code implementation is the corrected prospective version. implementation_source_sha256 per method is the aggregate hash of that method's complete result-affecting dependency closure (code/method_implementation_dependencies.json), computed from actual file bytes. Methods sharing an identical dependency closure share one hash; methods whose dependencies differ have different hashes.",
+    "implementation_version": "v1.4.0-AC11-corrected-prospective",
+    "stats_ac_sha256": "30796db5cc6438abfbf7b31e55497b1066b38302fa64ad655aef5a57e5b5391d",
+    "stats_ac_ci_sha256": "1643a674e02a7afee9d2d8cf59bac4bddfd7960a5f90dd076e0b2aa260ea14cb",
+    "frozen_v1_4_0_AC11": {
+      "stats_ac_sha256": "0314f36e658641d20f21f0cea3313f73d6777e1e6d6e0d8bb976f5f9c3a821f4",
+      "stats_ac_ci_sha256": "a9626f58828269afc97eddc8181c333d0aded5b4b2cbc121178a5e2683d8f078"
+    },
+    "schema_version": "ac11-method-impl-identity-v1",
+    "method_identities": {
+      "hac_andrews": {
+        "aggregate_sha256": "2354f023d6c69adae3ebf8f809986a56b3cd2a8fd05afa8fc887cf4c69a0fde0"
+      },
+      "hac_fixed_lag": {
+        "aggregate_sha256": "2354f023d6c69adae3ebf8f809986a56b3cd2a8fd05afa8fc887cf4c69a0fde0"
+      },
+      "hac_prewhiten": {
+        "aggregate_sha256": "2354f023d6c69adae3ebf8f809986a56b3cd2a8fd05afa8fc887cf4c69a0fde0"
+      },
+      "block_bootstrap_studentized": {
+        "aggregate_sha256": "2354f023d6c69adae3ebf8f809986a56b3cd2a8fd05afa8fc887cf4c69a0fde0"
+      },
+      "block_wild_bootstrap_studentized_mammen": {
+        "aggregate_sha256": "2354f023d6c69adae3ebf8f809986a56b3cd2a8fd05afa8fc887cf4c69a0fde0"
+      },
+      "block_wild_bootstrap_studentized_rademacher": {
+        "aggregate_sha256": "2354f023d6c69adae3ebf8f809986a56b3cd2a8fd05afa8fc887cf4c69a0fde0"
+      },
+      "dependent_wild_bootstrap_studentized_mammen": {
+        "aggregate_sha256": "2354f023d6c69adae3ebf8f809986a56b3cd2a8fd05afa8fc887cf4c69a0fde0"
+      },
+      "dependent_wild_bootstrap_studentized_rademacher": {
+        "aggregate_sha256": "2354f023d6c69adae3ebf8f809986a56b3cd2a8fd05afa8fc887cf4c69a0fde0"
+      },
+      "stationary_bootstrap_studentized": {
+        "aggregate_sha256": "2354f023d6c69adae3ebf8f809986a56b3cd2a8fd05afa8fc887cf4c69a0fde0"
+      },
+      "subsampling_studentized": {
+        "aggregate_sha256": "2354f023d6c69adae3ebf8f809986a56b3cd2a8fd05afa8fc887cf4c69a0fde0"
+      },
+      "wild_bootstrap_studentized_mammen": {
+        "aggregate_sha256": "2354f023d6c69adae3ebf8f809986a56b3cd2a8fd05afa8fc887cf4c69a0fde0"
+      },
+      "wild_bootstrap_studentized_rademacher": {
+        "aggregate_sha256": "2354f023d6c69adae3ebf8f809986a56b3cd2a8fd05afa8fc887cf4c69a0fde0"
+      }
+    },
+    "distinct_implementation_hashes": {
+      "fc334e59a12926596304b2a50c432c1ab2ad50f24731a419fbd1390505547f28": [
+        "hac_andrews",
+        "hac_fixed_lag",
+        "hac_prewhiten",
+        "block_bootstrap_studentized",
+        "block_wild_bootstrap_studentized_mammen",
+        "block_wild_bootstrap_studentized_rademacher",
+        "dependent_wild_bootstrap_studentized_mammen",
+        "dependent_wild_bootstrap_studentized_rademacher",
+        "stationary_bootstrap_studentized",
+        "subsampling_studentized",
+        "wild_bootstrap_studentized_mammen",
+        "wild_bootstrap_studentized_rademacher"
+      ]
+    }
+  },
+  "governance_references": {
+    "dq1": "RECORDED",
+    "dq2": "DRAFT",
+    "dq3": "DRAFT",
+    "dq4": "RECORDED",
+    "dq5": "RECORDED",
+    "od1": "APPROVED",
+    "od2": "APPROVED_RELEASE_MANIFEST",
+    "od3": "NOT SIGNED",
+    "od5": "RECORDED",
+    "d9": "PENDING_INDEPENDENT_REVIEW",
+    "stop": "ACTIVE",
+    "can_run_confirmatory": "NOT ALLOW",
+    "release_lock": "UNSIGNED_CANDIDATE",
+    "research_status": "PAUSED"
+  },
+  "preregistration": {
+    "identity": "AC11_PREREGISTRATION_V1_5_0_DRAFT",
+    "sha256": "1A5CCD175FB18E673E2858784070488FA590B665BCD08DF32D246F3067393F62",
+    "path": "AC11_PREREGISTRATION_V1_5_0_DRAFT.md",
+    "path_sha256": "1a5ccd175fb18e673e2858784070488fa590b665bcd08df32d246f3067393f62"
+  },
+  "dq2": {
+    "identity": "AC11_DQ2_SUCCESSOR_DRAFT",
+    "sha256": "4511f3b5ec1ebb6b4d4c5f7ea805f09b4e44c66f027d06dbcb9d965aaa2f24f7",
+    "path": "AC11_DQ2_SUCCESSOR_DRAFT.json",
+    "path_sha256": "4511f3b5ec1ebb6b4d4c5f7ea805f09b4e44c66f027d06dbcb9d965aaa2f24f7",
+    "status": "DRAFT",
+    "grand_total_E_cell": 147,
+    "negative_E_cell_sum": 83,
+    "positive_E_cell_sum": 64,
+    "unique_cells": 19
+  },
+  "runner_identity": "run_ac11_confirmatory.py",
+  "runner_sha256": "3c368fb040909a89b2b3d3b239349d08daa242f2fe9072866d9f4a7e29e5e2e1",
+  "gate_identity": "gate/experiment_gate.py",
+  "gate_sha256": "cc3d1c8d662dd9b7a053e439a5e925fc27682fcb4a0abd715bbe4436273507ea",
+  "source_manifest": {
+    "file": "code/SHA256_MANIFEST.json",
+    "file_sha256": "66963cfefddab2e76524d9d614f1219fe750951ef82345b8d1739388a6bc726b",
+    "content_sha256": "bf2f2a12255aa7e38037d0c9ec7ea4d8d2a1fcc3dcac6d204122a96656c9241a"
+  },
+  "release_manifest": {
+    "identity": "AC11_RELEASE_MANIFEST_v1.4.0-AC11",
+    "sha256": "8c2059b36862fb7455310a8b104692a7d08ea20baf7bf286ee7ddeb843577a99",
+    "file_sha256": "8c2059b36862fb7455310a8b104692a7d08ea20baf7bf286ee7ddeb843577a99"
+  },
+  "task_manifest": {
+    "algorithm": "sha256",
+    "canonical_sha256": "1E68D34E51EC762244E73B69511A3B84527BAFDB94A811DDC0EB41A2D5508D41",
+    "identity": "AC11_DQ1_TASK_MANIFEST_v1"
+  },
+  "seed_allocation": {
+    "note": "Official confirmatory seed material is obtained exclusively from the owner-provisioned authenticated seed source (AC11_SEED_PROVISION_PATH). No seed values are stored in this candidate. Production fails closed when the seed source is not provisioned. Delta (OD-12) and global power remain UNRESOLVED."
+  },
+  "seed_formula_identity": "comp_seed(series_seed, dgp_tag, method_tag) = (series_seed * 1000003 + dgp_tag * 1000 + method_tag) mod (2^31 - 1); preregistration v1.4.0-AC11 Element 20; three arguments only; no beta1_true; no btag",
+  "task_disposition_spec_identity": "M-04 Option 1: three AC-P6 x subsampling_studentized (beta1 = 0.10, 0.20, 0.40) = METHOD_INAPPLICABLE; excluded from computation and PASS; remain traceable in raw inventory",
+  "multiplicity": {
+    "procedure": "DGP-wide Option A (OD-10 / OD-11)",
+    "p_w": "max over required components of p_(w,c)  (witness-level IUT)",
+    "p_cell": "min(1, E_cell(d) * min_w p_w)  (per-cell Bonferroni)",
+    "p_global": "max over required DGP claim cells p_cell(d)  (global IUT)",
+    "alpha_correction_across_cells": "none (conjunction + max IUT)",
+    "beta_equivalence": "OD-9 (controlling AC11_OWNER_DECISIONS_ADDENDUM_2026-12-21_REV2.md, SHA-256 50c4b87fc021e5d52da4361430cc8d5e12983e7e119ad30b9dad42433d2990e0): beta=0.20 and beta=0.40 are ONE EXPLICIT EQUIVALENCE CLASS per positive-control DGP, NOT two independent pieces of evidence; basis = identical seed/X/eps and coverage invariance provided SE is finite; HAC exception/Inf-SE mask: hac_confidence_intervals (~np.isnan(se)) & (se > 0) does NOT reject Inf SE (defect; corrected in canonical source), and AC-P9 (beta_weak=0.10 / beta_strong=0.40) is a special case where equivalence is NOT established; 19 unique DGP cells, 147 beta-collapsed witnesses (83 negative + 64 positive)",
+    "family_size": 147,
+    "approach": "dgp_wide_iut",
+    "method": "bonferroni"
+  },
+  "runtime_config_identity": "computed from code/SHA256_MANIFEST.json at runtime",
+  "created_utc": null,
+  "note": "UNSIGNED CANDIDATE for AC-11 v1.5. NOT a valid lock. No signature. Owner approval NOT granted. OD-3 remains NOT SIGNED. Gate must remain BLOCK until genuine authorized signature and all governance preconditions (D9 APPROVED, STOP cleared, Research Status RELEASED, can_run_confirmatory=ALLOW, delta resolved, global power evidenced) are met by the authorized governance process. Do not fabricate a signature. Do not represent this unsigned candidate as valid.",
+  "multiplicity_family": {
+    "unit": "(m, d, ell) 3-tuple per frozen Multiple Testing Policy section 1",
+    "f_size": 147,
+    "pairs": 147,
+    "confidence_levels": [
+      "90%",
+      "95%",
+      "99%"
+    ],
+    "family_artifact_sha256": "4511f3b5ec1ebb6b4d4c5f7ea805f09b4e44c66f027d06dbcb9d965aaa2f24f7",
+    "family_membership_sha256": "5c99710728bc88540139b76f03743603631d94b4b7ff9617716e6006397835f3"
+  }
+}

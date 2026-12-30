@@ -1,0 +1,225 @@
+{
+  "total": 31,
+  "passed": 31,
+  "failed": 0,
+  "skipped": 0,
+  "tests": [
+    {
+      "classname": "tests.test_h03_powershell_51_runtime.TestH03_PowerShell51_ConvertFromJson",
+      "name": "test_convertfrom_json_without_depth_parameter",
+      "result": "passed",
+      "time": "0.910",
+      "message": ""
+    },
+    {
+      "classname": "tests.test_h03_powershell_51_runtime.TestH03_PowerShell51_ConvertFromJson",
+      "name": "test_convertfrom_json_with_depth_throws_parameter_error",
+      "result": "passed",
+      "time": "0.723",
+      "message": ""
+    },
+    {
+      "classname": "tests.test_h03_powershell_51_runtime.TestH03_PowerShell51_JsonValidation",
+      "name": "test_valid_nested_json_parses",
+      "result": "passed",
+      "time": "0.844",
+      "message": ""
+    },
+    {
+      "classname": "tests.test_h03_powershell_51_runtime.TestH03_PowerShell51_JsonValidation",
+      "name": "test_malformed_json_fails_closed",
+      "result": "passed",
+      "time": "0.762",
+      "message": ""
+    },
+    {
+      "classname": "tests.test_h03_powershell_51_runtime.TestH03_PowerShell51_JsonValidation",
+      "name": "test_duplicate_keys_use_last_value",
+      "result": "passed",
+      "time": "0.808",
+      "message": ""
+    },
+    {
+      "classname": "tests.test_h03_powershell_51_runtime.TestH03_PowerShell51_TrustBootstrap",
+      "name": "test_ps1_has_no_depth_parameter",
+      "result": "passed",
+      "time": "0.002",
+      "message": ""
+    },
+    {
+      "classname": "tests.test_h03_powershell_51_runtime.TestH03_PowerShell51_TrustBootstrap",
+      "name": "test_ps1_path_inside_candidate_not_external",
+      "result": "passed",
+      "time": "0.001",
+      "message": ""
+    },
+    {
+      "classname": "tests.test_h03_powershell_51_runtime.TestH03_PowerShell51_TrustBootstrap",
+      "name": "test_ps1_json_parsing_no_depth",
+      "result": "passed",
+      "time": "0.796",
+      "message": ""
+    },
+    {
+      "classname": "tests.test_h03_powershell_51_runtime.TestH03_PowerShell51_TrustBootstrap",
+      "name": "test_ps1_missing_trust_file_fails_closed",
+      "result": "passed",
+      "time": "0.679",
+      "message": ""
+    },
+    {
+      "classname": "tests.test_h03_powershell_51_runtime.TestH03_PowerShell51_SignatureValidation",
+      "name": "test_ps1_base64_signature_decoding",
+      "result": "passed",
+      "time": "0.574",
+      "message": ""
+    },
+    {
+      "classname": "tests.test_h03_powershell_51_runtime.TestH03_PowerShell51_SignatureValidation",
+      "name": "test_ps1_invalid_base64_fails_closed",
+      "result": "passed",
+      "time": "0.586",
+      "message": ""
+    },
+    {
+      "classname": "tests.test_h03_powershell_51_runtime",
+      "name": "test_h03_runtime_verification_conducted",
+      "result": "passed",
+      "time": "1.010",
+      "message": ""
+    },
+    {
+      "classname": "tests.test_h03_powershell_51_runtime.TestN03_PowerShell51_Detection",
+      "name": "test_n03_ps51_version_51_detected",
+      "result": "passed",
+      "time": "0.003",
+      "message": ""
+    },
+    {
+      "classname": "tests.test_h03_powershell_51_runtime.TestN03_PowerShell51_Detection",
+      "name": "test_n03_ps51_version_6_detected_as_other",
+      "result": "passed",
+      "time": "0.003",
+      "message": ""
+    },
+    {
+      "classname": "tests.test_h03_powershell_51_runtime.TestN03_PowerShell51_Detection",
+      "name": "test_n03_ps51_version_50_detected_as_other",
+      "result": "passed",
+      "time": "0.002",
+      "message": ""
+    },
+    {
+      "classname": "tests.test_h03_powershell_51_runtime.TestN03_PowerShell51_Detection",
+      "name": "test_n03_ps51_version_52_detected_as_other",
+      "result": "passed",
+      "time": "0.002",
+      "message": ""
+    },
+    {
+      "classname": "tests.test_h03_powershell_51_runtime.TestN03_PowerShell51_Detection",
+      "name": "test_n03_ps51_absent_detected",
+      "result": "passed",
+      "time": "0.001",
+      "message": ""
+    },
+    {
+      "classname": "tests.test_h03_powershell_51_runtime.TestN03_PowerShell51_Detection",
+      "name": "test_n03_ps51_timeout_detected",
+      "result": "passed",
+      "time": "0.001",
+      "message": ""
+    },
+    {
+      "classname": "tests.test_h03_powershell_51_runtime.TestN03_PowerShell51_Detection",
+      "name": "test_n03_ps51_os_error_detected",
+      "result": "passed",
+      "time": "0.001",
+      "message": ""
+    },
+    {
+      "classname": "tests.test_h03_powershell_51_runtime.TestN03_PowerShell51_Detection",
+      "name": "test_n03_ps51_malformed_output_detected",
+      "result": "passed",
+      "time": "0.003",
+      "message": ""
+    },
+    {
+      "classname": "tests.test_h03_powershell_51_runtime.TestN03_PowerShell51_Detection",
+      "name": "test_n03_ps51_malformed_partial_output_detected",
+      "result": "passed",
+      "time": "0.002",
+      "message": ""
+    },
+    {
+      "classname": "tests.test_h03_powershell_51_runtime.TestN03_PowerShell51_Detection",
+      "name": "test_n03_ps51_available_returns_true_for_51",
+      "result": "passed",
+      "time": "0.002",
+      "message": ""
+    },
+    {
+      "classname": "tests.test_h03_powershell_51_runtime.TestN03_PowerShell51_Detection",
+      "name": "test_n03_ps51_available_returns_false_for_other",
+      "result": "passed",
+      "time": "0.002",
+      "message": ""
+    },
+    {
+      "classname": "tests.test_h03_powershell_51_runtime.TestN03_PowerShell51_Detection",
+      "name": "test_n03_ps51_available_returns_false_for_absent",
+      "result": "passed",
+      "time": "0.002",
+      "message": ""
+    },
+    {
+      "classname": "tests.test_h03_powershell_51_runtime.TestN03_PowerShell51_Detection",
+      "name": "test_n03_ps51_available_returns_false_for_timeout",
+      "result": "passed",
+      "time": "0.002",
+      "message": ""
+    },
+    {
+      "classname": "tests.test_h03_powershell_51_runtime.TestN03_PowerShell51_Detection",
+      "name": "test_n03_ps51_available_returns_false_for_os_error",
+      "result": "passed",
+      "time": "0.002",
+      "message": ""
+    },
+    {
+      "classname": "tests.test_h03_powershell_51_runtime.TestN03_PowerShell51_Detection",
+      "name": "test_n03_ps51_available_returns_false_for_malformed",
+      "result": "passed",
+      "time": "0.003",
+      "message": ""
+    },
+    {
+      "classname": "tests.test_h03_powershell_51_runtime.TestN03_PowerShell51_Detection",
+      "name": "test_n03_actual_ps51_version_on_host",
+      "result": "passed",
+      "time": "0.574",
+      "message": ""
+    },
+    {
+      "classname": "tests.test_h03_powershell_51_runtime",
+      "name": "test_ac9_ps1_to_python_exe_selection_end_to_end",
+      "result": "passed",
+      "time": "1.188",
+      "message": ""
+    },
+    {
+      "classname": "tests.test_h03_powershell_51_runtime",
+      "name": "test_ac9_ps1_argument_forwarding",
+      "result": "passed",
+      "time": "1.012",
+      "message": ""
+    },
+    {
+      "classname": "tests.v15.test_trust_anchor_runtime.TestPowerShellLauncherHash",
+      "name": "test_ps_launcher_hash_mismatch_rejected",
+      "result": "passed",
+      "time": "37.631",
+      "message": ""
+    }
+  ]
+}

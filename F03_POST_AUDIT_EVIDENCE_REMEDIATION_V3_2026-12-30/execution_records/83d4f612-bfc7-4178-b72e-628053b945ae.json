@@ -1,0 +1,73 @@
+{
+  "run_id": "83d4f612-bfc7-4178-b72e-628053b945ae",
+  "timestamp_start_utc": "2026-12-30T18:51:08Z",
+  "timestamp_end_utc": "2026-12-30T18:51:11Z",
+  "pid": "P-06",
+  "variant": "mutant",
+  "attempt_index": 0,
+  "test_node_id": "tests/v17/test_trust_bootstrap_mutations.py::TestP06_RejectPathSelectedInterpreter::test_no_sys_executable_fallback",
+  "command": "C:\\Program Files\\Python312\\python.exe -m pytest -v tests/v17/test_trust_bootstrap_mutations.py::TestP06_RejectPathSelectedInterpreter::test_no_sys_executable_fallback -p no:cacheprovider --junitxml=D:\\ft_userdata\\F03_POST_AUDIT_EVIDENCE_REMEDIATION_V3_2026-12-30\\disposable_executions\\P-06_mutant\\junit_result.xml",
+  "command_args": [
+    "C:\\Program Files\\Python312\\python.exe",
+    "-m",
+    "pytest",
+    "-v",
+    "tests/v17/test_trust_bootstrap_mutations.py::TestP06_RejectPathSelectedInterpreter::test_no_sys_executable_fallback",
+    "-p",
+    "no:cacheprovider",
+    "--junitxml=D:\\ft_userdata\\F03_POST_AUDIT_EVIDENCE_REMEDIATION_V3_2026-12-30\\disposable_executions\\P-06_mutant\\junit_result.xml"
+  ],
+  "working_directory": "D:\\ft_userdata\\F03_POST_AUDIT_EVIDENCE_REMEDIATION_V3_2026-12-30\\disposable_executions\\P-06_mutant",
+  "executable_path": "C:\\Program Files\\Python312\\python.exe",
+  "python_implementation": "cpython",
+  "python_version": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+  "pytest_version": "9.2.0",
+  "dependency_versions": {
+    "pytest": "9.2.0",
+    "cryptography": "51.0.1"
+  },
+  "os": {
+    "system": "Windows",
+    "release": "11",
+    "version": "10.0.26300",
+    "machine": "AMD64",
+    "processor": "AMD64 Family 23 Model 8 Stepping 2, AuthenticAMD"
+  },
+  "dependency_manifest_sha256": "5ef52b61aa62095eb07450bab782d0c72e5e6ff98c8575a0372f88055e11e11b",
+  "baseline_source_sha256": "31ada485e9138a33d9452671a016b234809c4c31a7d30e7628dbc8735d7c3ed7",
+  "mutated_source_sha256": "3d4ba7a1225347426b8bc3c137f45036226eba8ae267624eaddf9b5e439ce226",
+  "source_sha256": "3d4ba7a1225347426b8bc3c137f45036226eba8ae267624eaddf9b5e439ce226",
+  "patch_sha256": "32c94741616d5d5c3fbb7ca30ed0483ea25fb55fc975f56975e90ad919c9a84c",
+  "junit_xml_sha256": "6f7c6ca1ec9da5c40a3a09b0e5743992bd479ee56a3fe742a0ec064cab4643f0",
+  "stdout_b64": "PT09PT09PT09PT09PT09PT09PT09PT09PT09PT0gdGVzdCBzZXNzaW9uIHN0YXJ0cyA9PT09PT09PT09PT09PT09PT09PT09PT09PT09PQ0KcGxhdGZvcm0gd2luMzIgLS0gUHl0aG9uIDMuMTIuMTAsIHB5dGVzdC05LjIuMCwgcGx1Z2d5LTEuNy4wIC0tIEM6XFByb2dyYW0gRmlsZXNcUHl0aG9uMzEyXHB5dGhvbi5leGUNCnJvb3RkaXI6IEQ6XGZ0X3VzZXJkYXRhXEYwM19QT1NUX0FVRElUX0VWSURFTkNFX1JFTUVESUFUSU9OX1YzXzIwMjYtMTItMzBcZGlzcG9zYWJsZV9leGVjdXRpb25zXFAtMDZfbXV0YW50DQpjb25maWdmaWxlOiBweXRlc3QuaW5pDQpwbHVnaW5zOiBwbGF0Zm9ybWRpcnMtNC4xNC44DQpjb2xsZWN0aW5nIC4uLiBjb2xsZWN0ZWQgMSBpdGVtDQoNCnRlc3RzL3YxNy90ZXN0X3RydXN0X2Jvb3RzdHJhcF9tdXRhdGlvbnMucHk6OlRlc3RQMDZfUmVqZWN0UGF0aFNlbGVjdGVkSW50ZXJwcmV0ZXI6OnRlc3Rfbm9fc3lzX2V4ZWN1dGFibGVfZmFsbGJhY2sgRkFJTEVEIFsxMDAlXQ0KDQo9PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09IEZBSUxVUkVTID09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09DQpfX19fIFRlc3RQMDZfUmVqZWN0UGF0aFNlbGVjdGVkSW50ZXJwcmV0ZXIudGVzdF9ub19zeXNfZXhlY3V0YWJsZV9mYWxsYmFjayBfX19fDQoNCnNlbGYgPSA8dGVzdHMudjE3LnRlc3RfdHJ1c3RfYm9vdHN0cmFwX211dGF0aW9ucy5UZXN0UDA2X1JlamVjdFBhdGhTZWxlY3RlZEludGVycHJldGVyIG9iamVjdCBhdCAweDAwMDAwMjI4NkUzRDNENzA+DQp0cnVzdF90cmVlID0geydhbmNob3JfZGlyJzogJ0M6XFxVc2Vyc1xcSFlCUklEX1Jlc2VhcmNoXFxBcHBEYXRhXFxMb2NhbFxcVGVtcFxccHl0ZXN0LW9mLUhZQlJJRF9SZXNlYXJjaFxccHl0ZXN0LTU5MVxcdGVzdF9ub19zeXNfZS4uLnRyYXAnLCAnYW5jaG9yX3ByaXYnOiA8Y3J5cHRvZ3JhcGh5Lmhhem1hdC5iaW5kaW5ncy5fcnVzdC5vcGVuc3NsLnJzYS5SU0FQcml2YXRlS2V5IG9iamVjdCBhdCAweDAwMDAwMjI4NkU0MDFFMTA+LCAuLi59DQoNCiAgICBkZWYgdGVzdF9ub19zeXNfZXhlY3V0YWJsZV9mYWxsYmFjayhzZWxmLCB0cnVzdF90cmVlKToNCiAgICAgICAgIiIiQ29udHJvbDogX2RlZmF1bHRfcHl0aG9uX2V4ZSByZXR1cm5zIE5vbmUgd2hlbiBBQzExX1BZVEhPTl9FWEUNCiAgICAgICAgaXMgbm90IHNldCCXIG5vIGZhbGxiYWNrIHRvIHN5cy5leGVjdXRhYmxlLiIiIg0KICAgICAgICBvbGRfZW52ID0gb3MuZW52aXJvbi5wb3AoIkFDMTFfUFlUSE9OX0VYRSIsIE5vbmUpDQogICAgICAgIHRyeToNCiAgICAgICAgICAgIHJlc3VsdCA9IHRydXN0X2Jvb3RzdHJhcC5fZGVmYXVsdF9weXRob25fZXhlKCkNCj4gICAgICAgICAgIGFzc2VydCByZXN1bHQgaXMgTm9uZQ0KRSAgICAgICAgICAgQXNzZXJ0aW9uRXJyb3I6IGFzc2VydCAnQzpcXFByb2dyYW0gRmlsZXNcXFB5dGhvbjMxMlxccHl0aG9uLmV4ZScgaXMgTm9uZQ0KDQp0ZXN0c1x2MTdcdGVzdF90cnVzdF9ib290c3RyYXBfbXV0YXRpb25zLnB5OjQ1ODogQXNzZXJ0aW9uRXJyb3INCi0gZ2VuZXJhdGVkIHhtbCBmaWxlOiBEOlxmdF91c2VyZGF0YVxGMDNfUE9TVF9BVURJVF9FVklERU5DRV9SRU1FRElBVElPTl9WM18yMDI2LTEyLTMwXGRpc3Bvc2FibGVfZXhlY3V0aW9uc1xQLTA2X211dGFudFxqdW5pdF9yZXN1bHQueG1sIC0NCj09PT09PT09PT09PT09PT09PT09PT09PT09PSBzaG9ydCB0ZXN0IHN1bW1hcnkgaW5mbyA9PT09PT09PT09PT09PT09PT09PT09PT09PT0NCkZBSUxFRCB0ZXN0cy92MTcvdGVzdF90cnVzdF9ib290c3RyYXBfbXV0YXRpb25zLnB5OjpUZXN0UDA2X1JlamVjdFBhdGhTZWxlY3RlZEludGVycHJldGVyOjp0ZXN0X25vX3N5c19leGVjdXRhYmxlX2ZhbGxiYWNrDQo9PT09PT09PT09PT09PT09PT09PT09PT09PT09PT0gMSBmYWlsZWQgaW4gMS4xNXMgPT09PT09PT09PT09PT09PT09PT09PT09PT09PT09DQo=",
+  "stderr_b64": "",
+  "junit_xml_b64": "PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz48dGVzdHN1aXRlcyBuYW1lPSJweXRlc3QgdGVzdHMiPjx0ZXN0c3VpdGUgbmFtZT0icHl0ZXN0IiBlcnJvcnM9IjAiIGZhaWx1cmVzPSIxIiBza2lwcGVkPSIwIiB0ZXN0cz0iMSIgdGltZT0iMS4wNDciIHRpbWVzdGFtcD0iMjAyNi0xMi0zMFQyMTo1MToxMC4yNTE3OTArMDM6MDAiIGhvc3RuYW1lPSJERVNLVE9QLUNTRFY2VU8iPjx0ZXN0Y2FzZSBjbGFzc25hbWU9InRlc3RzLnYxNy50ZXN0X3RydXN0X2Jvb3RzdHJhcF9tdXRhdGlvbnMuVGVzdFAwNl9SZWplY3RQYXRoU2VsZWN0ZWRJbnRlcnByZXRlciIgbmFtZT0idGVzdF9ub19zeXNfZXhlY3V0YWJsZV9mYWxsYmFjayIgdGltZT0iMC43MTciPjxmYWlsdXJlIG1lc3NhZ2U9IkFzc2VydGlvbkVycm9yOiBhc3NlcnQgJ0M6XFxQcm9ncmFtIEZpbGVzXFxQeXRob24zMTJcXHB5dGhvbi5leGUnIGlzIE5vbmUiPnNlbGYgPSAmbHQ7dGVzdHMudjE3LnRlc3RfdHJ1c3RfYm9vdHN0cmFwX211dGF0aW9ucy5UZXN0UDA2X1JlamVjdFBhdGhTZWxlY3RlZEludGVycHJldGVyIG9iamVjdCBhdCAweDAwMDAwMjI4NkUzRDNENzAmZ3Q7DQp0cnVzdF90cmVlID0geydhbmNob3JfZGlyJzogJ0M6XFxVc2Vyc1xcSFlCUklEX1Jlc2VhcmNoXFxBcHBEYXRhXFxMb2NhbFxcVGVtcFxccHl0ZXN0LW9mLUhZQlJJRF9SZXNlYXJjaFxccHl0ZXN0LTU5MVxcdGVzdF9ub19zeXNfZS4uLnRyYXAnLCAnYW5jaG9yX3ByaXYnOiAmbHQ7Y3J5cHRvZ3JhcGh5Lmhhem1hdC5iaW5kaW5ncy5fcnVzdC5vcGVuc3NsLnJzYS5SU0FQcml2YXRlS2V5IG9iamVjdCBhdCAweDAwMDAwMjI4NkU0MDFFMTAmZ3Q7LCAuLi59DQoNCiAgICBkZWYgdGVzdF9ub19zeXNfZXhlY3V0YWJsZV9mYWxsYmFjayhzZWxmLCB0cnVzdF90cmVlKToNCiAgICAgICAgIiIiQ29udHJvbDogX2RlZmF1bHRfcHl0aG9uX2V4ZSByZXR1cm5zIE5vbmUgd2hlbiBBQzExX1BZVEhPTl9FWEUNCiAgICAgICAgaXMgbm90IHNldCDigJQgbm8gZmFsbGJhY2sgdG8gc3lzLmV4ZWN1dGFibGUuIiIiDQogICAgICAgIG9sZF9lbnYgPSBvcy5lbnZpcm9uLnBvcCgiQUMxMV9QWVRIT05fRVhFIiwgTm9uZSkNCiAgICAgICAgdHJ5Og0KICAgICAgICAgICAgcmVzdWx0ID0gdHJ1c3RfYm9vdHN0cmFwLl9kZWZhdWx0X3B5dGhvbl9leGUoKQ0KJmd0OyAgICAgICAgICAgYXNzZXJ0IHJlc3VsdCBpcyBOb25lDQpFICAgICAgICAgICBBc3NlcnRpb25FcnJvcjogYXNzZXJ0ICdDOlxcUHJvZ3JhbSBGaWxlc1xcUHl0aG9uMzEyXFxweXRob24uZXhlJyBpcyBOb25lDQoNCnRlc3RzXHYxN1x0ZXN0X3RydXN0X2Jvb3RzdHJhcF9tdXRhdGlvbnMucHk6NDU4OiBBc3NlcnRpb25FcnJvcjwvZmFpbHVyZT48L3Rlc3RjYXNlPjwvdGVzdHN1aXRlPjwvdGVzdHN1aXRlcz4=",
+  "stdout_sha256": "6b78ba8a8695a86f07f73bd2c674863f94a72d29a3fe0fe4770c39c614cc69c4",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "process_return_code": 1,
+  "collection_status": "collected",
+  "test_outcome": "FAIL",
+  "junit": {
+    "tests": null,
+    "failures": null,
+    "errors": null,
+    "skipped": null,
+    "testcases": [
+      {
+        "name": "test_no_sys_executable_fallback",
+        "classname": "tests.v17.test_trust_bootstrap_mutations.TestP06_RejectPathSelectedInterpreter",
+        "file": null,
+        "line": null,
+        "time": "0.717",
+        "failure_message": "AssertionError: assert 'C:\\\\Program Files\\\\Python312\\\\python.exe' is None",
+        "failure_text": "self = <tests.v17.test_trust_bootstrap_mutations.TestP06_RejectPathSelectedInterpreter object at 0x000002286E3D3D70>\ntrust_tree = {'anchor_dir': 'C:\\\\Users\\\\HYBRID_Research\\\\AppData\\\\Local\\\\Temp\\\\pytest-of-HYBRID_Research\\\\pytest-591\\\\test_no_sys_e...trap', 'anchor_priv': <cryptography.hazmat.bindings._rust.openssl.rsa.RSAPrivateKey object at 0x000002286E401E10>, ...}\n\n    def test_no_sys_executable_fallback(self, trust_tree):\n        \"\"\"Control: _default_python_exe returns None when AC11_PYTHON_EXE\n        is not set — no fallback to sys.executable.\"\"\"\n        old_env = os.environ.pop(\"AC11_PYTHON_EXE\", None)\n        try:\n            result = trust_bootstrap._default_python_exe()\n>           assert result is None\nE           AssertionError: assert 'C:\\\\Program Files\\\\Python312\\\\python.exe' is None\n\ntests\\v17\\test_trust_bootstrap_mutations.py:458: AssertionError",
+        "failure_type": null
+      }
+    ]
+  },
+  "standalone_stdout_path": "D:\\ft_userdata\\F03_POST_AUDIT_EVIDENCE_REMEDIATION_V3_2026-12-30\\standalone_outputs\\cfe79e96-04fb-4c28-9788-8a73148fcb71.stdout",
+  "standalone_stderr_path": "D:\\ft_userdata\\F03_POST_AUDIT_EVIDENCE_REMEDIATION_V3_2026-12-30\\standalone_outputs\\cfe79e96-04fb-4c28-9788-8a73148fcb71.stderr",
+  "standalone_junit_path": "D:\\ft_userdata\\F03_POST_AUDIT_EVIDENCE_REMEDIATION_V3_2026-12-30\\standalone_outputs\\cfe79e96-04fb-4c28-9788-8a73148fcb71.junit.xml",
+  "classification": null,
+  "record_sha256": "99c29d342c68f420d409aaa3c89a7abfc33de81a1da0e442ef62e7a5164654e8"
+}

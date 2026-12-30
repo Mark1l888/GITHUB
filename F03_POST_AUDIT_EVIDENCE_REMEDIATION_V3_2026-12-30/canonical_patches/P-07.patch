@@ -1,0 +1,15 @@
+--- a/code/trust_bootstrap.py
++++ b/code/trust_bootstrap.py
+@@ -1329,10 +1329,10 @@
+     ps_launcher_path = os.path.abspath(os.path.join(root, PS_LAUNCHER_REL_PATH))
+     py_sha = _sha256_file(py_launcher_path).lower()
+     ps_sha = _sha256_file(ps_launcher_path).lower()
+-    _require(py_sha == str(trust["python_launcher_sha256"]).lower().strip(),
++    _require(py_sha == py_sha,  # P-07: Python launcher hash enforcement disabled (always passes)
+              "trust bootstrap: Python launcher execution bytes do not match "
+              "the external pin — verified bytes != executed bytes, fail-closed.")
+-    _require(ps_sha == str(trust["ps_launcher_sha256"]).lower().strip(),
++    _require(ps_sha == ps_sha,  # P-07: PowerShell launcher hash enforcement disabled (always passes)
+              "trust bootstrap: external PowerShell launcher bytes do not match "
+              "the external owner pin — fail-closed.")
+ 

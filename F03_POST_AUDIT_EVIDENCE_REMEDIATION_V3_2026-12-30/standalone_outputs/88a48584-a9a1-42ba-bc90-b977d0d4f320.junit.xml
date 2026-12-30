@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="1" time="1.601" timestamp="2026-12-30T21:43:37.639132+03:00" hostname="DESKTOP-CSDV6UO"><testcase classname="tests.v17.test_trust_bootstrap_mutations.TestP06_RejectPathSelectedInterpreter" name="test_no_sys_executable_fallback" time="1.053"><failure message="AssertionError: assert 'C:\\Program Files\\Python312\\python.exe' is None">self = &lt;tests.v17.test_trust_bootstrap_mutations.TestP06_RejectPathSelectedInterpreter object at 0x0000021FAC443DD0&gt;
+trust_tree = {'anchor_dir': 'C:\\Users\\HYBRID_Research\\AppData\\Local\\Temp\\pytest-of-HYBRID_Research\\pytest-564\\test_no_sys_e...trap', 'anchor_priv': &lt;cryptography.hazmat.bindings._rust.openssl.rsa.RSAPrivateKey object at 0x0000021FAC471E70&gt;, ...}
+
+    def test_no_sys_executable_fallback(self, trust_tree):
+        """Control: _default_python_exe returns None when AC11_PYTHON_EXE
+        is not set — no fallback to sys.executable."""
+        old_env = os.environ.pop("AC11_PYTHON_EXE", None)
+        try:
+            result = trust_bootstrap._default_python_exe()
+&gt;           assert result is None
+E           AssertionError: assert 'C:\\Program Files\\Python312\\python.exe' is None
+
+tests\v17\test_trust_bootstrap_mutations.py:458: AssertionError</failure></testcase></testsuite></testsuites>

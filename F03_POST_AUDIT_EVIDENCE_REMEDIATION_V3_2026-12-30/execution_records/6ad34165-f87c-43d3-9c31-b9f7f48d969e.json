@@ -1,0 +1,73 @@
+{
+  "run_id": "6ad34165-f87c-43d3-9c31-b9f7f48d969e",
+  "timestamp_start_utc": "2026-12-30T18:56:36Z",
+  "timestamp_end_utc": "2026-12-30T18:57:21Z",
+  "pid": "P-07",
+  "variant": "mutant_ps_launcher_file_hash",
+  "attempt_index": 0,
+  "test_node_id": "tests/v17/test_trust_bootstrap_mutations.py::TestP07_LauncherHashVerification::test_ps_launcher_hash_mismatch_rejected",
+  "command": "C:\\Program Files\\Python312\\python.exe -m pytest -v tests/v17/test_trust_bootstrap_mutations.py::TestP07_LauncherHashVerification::test_ps_launcher_hash_mismatch_rejected -p no:cacheprovider --junitxml=D:\\ft_userdata\\F03_POST_AUDIT_EVIDENCE_REMEDIATION_V3_2026-12-30\\disposable_executions\\P-07_mutant_ps_launcher_file_hash\\junit_result.xml",
+  "command_args": [
+    "C:\\Program Files\\Python312\\python.exe",
+    "-m",
+    "pytest",
+    "-v",
+    "tests/v17/test_trust_bootstrap_mutations.py::TestP07_LauncherHashVerification::test_ps_launcher_hash_mismatch_rejected",
+    "-p",
+    "no:cacheprovider",
+    "--junitxml=D:\\ft_userdata\\F03_POST_AUDIT_EVIDENCE_REMEDIATION_V3_2026-12-30\\disposable_executions\\P-07_mutant_ps_launcher_file_hash\\junit_result.xml"
+  ],
+  "working_directory": "D:\\ft_userdata\\F03_POST_AUDIT_EVIDENCE_REMEDIATION_V3_2026-12-30\\disposable_executions\\P-07_mutant_ps_launcher_file_hash",
+  "executable_path": "C:\\Program Files\\Python312\\python.exe",
+  "python_implementation": "cpython",
+  "python_version": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+  "pytest_version": "9.2.0",
+  "dependency_versions": {
+    "pytest": "9.2.0",
+    "cryptography": "51.0.1"
+  },
+  "os": {
+    "system": "Windows",
+    "release": "11",
+    "version": "10.0.26300",
+    "machine": "AMD64",
+    "processor": "AMD64 Family 23 Model 8 Stepping 2, AuthenticAMD"
+  },
+  "dependency_manifest_sha256": "5ef52b61aa62095eb07450bab782d0c72e5e6ff98c8575a0372f88055e11e11b",
+  "baseline_source_sha256": "31ada485e9138a33d9452671a016b234809c4c31a7d30e7628dbc8735d7c3ed7",
+  "mutated_source_sha256": "ff014b3048fb527ec97633ee5542d9657c55df59d00c5b955d902da156e22d5e",
+  "source_sha256": "ff014b3048fb527ec97633ee5542d9657c55df59d00c5b955d902da156e22d5e",
+  "patch_sha256": "2c9afd306225574d88da3d6492a90f02b1165831428f245c47eab9c74c54b8ee",
+  "junit_xml_sha256": "14a4fffe9a3a4eb9fc2c545d9244b71750cdc228df128f8fe667db7786810774",
+  "stdout_b64": "PT09PT09PT09PT09PT09PT09PT09PT09PT09PT0gdGVzdCBzZXNzaW9uIHN0YXJ0cyA9PT09PT09PT09PT09PT09PT09PT09PT09PT09PQ0KcGxhdGZvcm0gd2luMzIgLS0gUHl0aG9uIDMuMTIuMTAsIHB5dGVzdC05LjIuMCwgcGx1Z2d5LTEuNy4wIC0tIEM6XFByb2dyYW0gRmlsZXNcUHl0aG9uMzEyXHB5dGhvbi5leGUNCnJvb3RkaXI6IEQ6XGZ0X3VzZXJkYXRhXEYwM19QT1NUX0FVRElUX0VWSURFTkNFX1JFTUVESUFUSU9OX1YzXzIwMjYtMTItMzBcZGlzcG9zYWJsZV9leGVjdXRpb25zXFAtMDdfbXV0YW50X3BzX2xhdW5jaGVyX2ZpbGVfaGFzaA0KY29uZmlnZmlsZTogcHl0ZXN0LmluaQ0KcGx1Z2luczogcGxhdGZvcm1kaXJzLTQuMTQuOA0KY29sbGVjdGluZyAuLi4gY29sbGVjdGVkIDEgaXRlbQ0KDQp0ZXN0cy92MTcvdGVzdF90cnVzdF9ib290c3RyYXBfbXV0YXRpb25zLnB5OjpUZXN0UDA3X0xhdW5jaGVySGFzaFZlcmlmaWNhdGlvbjo6dGVzdF9wc19sYXVuY2hlcl9oYXNoX21pc21hdGNoX3JlamVjdGVkIEZBSUxFRCBbMTAwJV0NCg0KPT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PSBGQUlMVVJFUyA9PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PQ0KX18gVGVzdFAwN19MYXVuY2hlckhhc2hWZXJpZmljYXRpb24udGVzdF9wc19sYXVuY2hlcl9oYXNoX21pc21hdGNoX3JlamVjdGVkIF9fXw0KDQpzZWxmID0gPHRlc3RzLnYxNy50ZXN0X3RydXN0X2Jvb3RzdHJhcF9tdXRhdGlvbnMuVGVzdFAwN19MYXVuY2hlckhhc2hWZXJpZmljYXRpb24gb2JqZWN0IGF0IDB4MDAwMDAxQ0IwOUFCODFEMD4NCnRydXN0X3RyZWUgPSB7J2FuY2hvcl9kaXInOiAnQzpcXFVzZXJzXFxIWUJSSURfUmVzZWFyY2hcXEFwcERhdGFcXExvY2FsXFxUZW1wXFxweXRlc3Qtb2YtSFlCUklEX1Jlc2VhcmNoXFxweXRlc3QtNjAwXFx0ZXN0X3BzX2xhdW5jLi4udHJhcCcsICdhbmNob3JfcHJpdic6IDxjcnlwdG9ncmFwaHkuaGF6bWF0LmJpbmRpbmdzLl9ydXN0Lm9wZW5zc2wucnNhLlJTQVByaXZhdGVLZXkgb2JqZWN0IGF0IDB4MDAwMDAxQ0IwOUE4QzdGMD4sIC4uLn0NCg0KICAgIGRlZiB0ZXN0X3BzX2xhdW5jaGVyX2hhc2hfbWlzbWF0Y2hfcmVqZWN0ZWQoc2VsZiwgdHJ1c3RfdHJlZSk6DQogICAgICAgICIiIkNvbnRyb2w6IGJ1aWxkX3ZlcmlmaWVkX2Jvb3RzdHJhcF9wbGFuIHJlamVjdHMgYSB3cm9uZw0KICAgICAgICBwc19sYXVuY2hlcl9zaGEyNTYgcGluLiIiIg0KICAgICAgICB0dCA9IHRydXN0X3RyZWUNCiAgICAgICAgYm9vdHN0cmFwX3BhdGggPSBvcy5wYXRoLmpvaW4odHRbImJvb3RzdHJhcF9kaXIiXSwgImJvb3RzdHJhcF90cnVzdC5qc29uIikNCiAgICAgICAgYnQgPSBfbG9hZF9qc29uKGJvb3RzdHJhcF9wYXRoKQ0KICAgICAgICBidFsicHNfbGF1bmNoZXJfc2hhMjU2Il0gPSAiMDAiICogMzINCiAgICAgICAgYnRfbm9fc2lnID0ge2s6IHYgZm9yIGssIHYgaW4gYnQuaXRlbXMoKSBpZiBrICE9ICJzaWduYXR1cmUifQ0KICAgICAgICBzaWcgPSBfc2lnbl9wa2NzMXYxNSh0dFsicm9vdF9wcml2Il0sIF9jYW5vbmljYWxfYnl0ZXMoYnRfbm9fc2lnKSkNCiAgICAgICAgYnRbInNpZ25hdHVyZSJdID0gc2lnDQogICAgICAgIF93cml0ZV9qc29uKGJvb3RzdHJhcF9wYXRoLCBidCkNCiAgICAgICAgdHJ5Og0KICAgICAgICAgICAgYW5jaG9yID0gdHJ1c3RfYm9vdHN0cmFwLmxvYWRfdHJ1c3RfYW5jaG9yKA0KICAgICAgICAgICAgICAgIHR0WyJhbmNob3JfZGlyIl0sDQogICAgICAgICAgICAgICAgZXhwZWN0ZWRfYW5jaG9yX2ZpbmdlcnByaW50PXR0WyJhbmNob3JfZmluZ2VycHJpbnQiXSwNCiAgICAgICAgICAgICkNCj4gICAgICAgICAgIHdpdGggcHl0ZXN0LnJhaXNlcyhCb290c3RyYXBUcnVzdEVycm9yKToNCiAgICAgICAgICAgICAgICAgXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXg0KRSAgICAgICAgICAgRmFpbGVkOiBESUQgTk9UIFJBSVNFIEJvb3RzdHJhcFRydXN0RXJyb3INCg0KdGVzdHNcdjE3XHRlc3RfdHJ1c3RfYm9vdHN0cmFwX211dGF0aW9ucy5weTo1Mjc6IEZhaWxlZA0KLSBnZW5lcmF0ZWQgeG1sIGZpbGU6IEQ6XGZ0X3VzZXJkYXRhXEYwM19QT1NUX0FVRElUX0VWSURFTkNFX1JFTUVESUFUSU9OX1YzXzIwMjYtMTItMzBcZGlzcG9zYWJsZV9leGVjdXRpb25zXFAtMDdfbXV0YW50X3BzX2xhdW5jaGVyX2ZpbGVfaGFzaFxqdW5pdF9yZXN1bHQueG1sIC0NCj09PT09PT09PT09PT09PT09PT09PT09PT09PSBzaG9ydCB0ZXN0IHN1bW1hcnkgaW5mbyA9PT09PT09PT09PT09PT09PT09PT09PT09PT0NCkZBSUxFRCB0ZXN0cy92MTcvdGVzdF90cnVzdF9ib290c3RyYXBfbXV0YXRpb25zLnB5OjpUZXN0UDA3X0xhdW5jaGVySGFzaFZlcmlmaWNhdGlvbjo6dGVzdF9wc19sYXVuY2hlcl9oYXNoX21pc21hdGNoX3JlamVjdGVkDQo9PT09PT09PT09PT09PT09PT09PT09PT09PT09PSAxIGZhaWxlZCBpbiA0My43MXMgPT09PT09PT09PT09PT09PT09PT09PT09PT09PT09DQo=",
+  "stderr_b64": "",
+  "junit_xml_b64": "PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz48dGVzdHN1aXRlcyBuYW1lPSJweXRlc3QgdGVzdHMiPjx0ZXN0c3VpdGUgbmFtZT0icHl0ZXN0IiBlcnJvcnM9IjAiIGZhaWx1cmVzPSIxIiBza2lwcGVkPSIwIiB0ZXN0cz0iMSIgdGltZT0iNDMuNTc1IiB0aW1lc3RhbXA9IjIwMjYtMTItMzBUMjE6NTY6MzcuNTI4Mzc3KzAzOjAwIiBob3N0bmFtZT0iREVTS1RPUC1DU0RWNlVPIj48dGVzdGNhc2UgY2xhc3NuYW1lPSJ0ZXN0cy52MTcudGVzdF90cnVzdF9ib290c3RyYXBfbXV0YXRpb25zLlRlc3RQMDdfTGF1bmNoZXJIYXNoVmVyaWZpY2F0aW9uIiBuYW1lPSJ0ZXN0X3BzX2xhdW5jaGVyX2hhc2hfbWlzbWF0Y2hfcmVqZWN0ZWQiIHRpbWU9IjQzLjIyMSI+PGZhaWx1cmUgbWVzc2FnZT0iRmFpbGVkOiBESUQgTk9UIFJBSVNFIEJvb3RzdHJhcFRydXN0RXJyb3IiPnNlbGYgPSAmbHQ7dGVzdHMudjE3LnRlc3RfdHJ1c3RfYm9vdHN0cmFwX211dGF0aW9ucy5UZXN0UDA3X0xhdW5jaGVySGFzaFZlcmlmaWNhdGlvbiBvYmplY3QgYXQgMHgwMDAwMDFDQjA5QUI4MUQwJmd0Ow0KdHJ1c3RfdHJlZSA9IHsnYW5jaG9yX2Rpcic6ICdDOlxcVXNlcnNcXEhZQlJJRF9SZXNlYXJjaFxcQXBwRGF0YVxcTG9jYWxcXFRlbXBcXHB5dGVzdC1vZi1IWUJSSURfUmVzZWFyY2hcXHB5dGVzdC02MDBcXHRlc3RfcHNfbGF1bmMuLi50cmFwJywgJ2FuY2hvcl9wcml2JzogJmx0O2NyeXB0b2dyYXBoeS5oYXptYXQuYmluZGluZ3MuX3J1c3Qub3BlbnNzbC5yc2EuUlNBUHJpdmF0ZUtleSBvYmplY3QgYXQgMHgwMDAwMDFDQjA5QThDN0YwJmd0OywgLi4ufQ0KDQogICAgZGVmIHRlc3RfcHNfbGF1bmNoZXJfaGFzaF9taXNtYXRjaF9yZWplY3RlZChzZWxmLCB0cnVzdF90cmVlKToNCiAgICAgICAgIiIiQ29udHJvbDogYnVpbGRfdmVyaWZpZWRfYm9vdHN0cmFwX3BsYW4gcmVqZWN0cyBhIHdyb25nDQogICAgICAgIHBzX2xhdW5jaGVyX3NoYTI1NiBwaW4uIiIiDQogICAgICAgIHR0ID0gdHJ1c3RfdHJlZQ0KICAgICAgICBib290c3RyYXBfcGF0aCA9IG9zLnBhdGguam9pbih0dFsiYm9vdHN0cmFwX2RpciJdLCAiYm9vdHN0cmFwX3RydXN0Lmpzb24iKQ0KICAgICAgICBidCA9IF9sb2FkX2pzb24oYm9vdHN0cmFwX3BhdGgpDQogICAgICAgIGJ0WyJwc19sYXVuY2hlcl9zaGEyNTYiXSA9ICIwMCIgKiAzMg0KICAgICAgICBidF9ub19zaWcgPSB7azogdiBmb3IgaywgdiBpbiBidC5pdGVtcygpIGlmIGsgIT0gInNpZ25hdHVyZSJ9DQogICAgICAgIHNpZyA9IF9zaWduX3BrY3MxdjE1KHR0WyJyb290X3ByaXYiXSwgX2Nhbm9uaWNhbF9ieXRlcyhidF9ub19zaWcpKQ0KICAgICAgICBidFsic2lnbmF0dXJlIl0gPSBzaWcNCiAgICAgICAgX3dyaXRlX2pzb24oYm9vdHN0cmFwX3BhdGgsIGJ0KQ0KICAgICAgICB0cnk6DQogICAgICAgICAgICBhbmNob3IgPSB0cnVzdF9ib290c3RyYXAubG9hZF90cnVzdF9hbmNob3IoDQogICAgICAgICAgICAgICAgdHRbImFuY2hvcl9kaXIiXSwNCiAgICAgICAgICAgICAgICBleHBlY3RlZF9hbmNob3JfZmluZ2VycHJpbnQ9dHRbImFuY2hvcl9maW5nZXJwcmludCJdLA0KICAgICAgICAgICAgKQ0KJmd0OyAgICAgICAgICAgd2l0aCBweXRlc3QucmFpc2VzKEJvb3RzdHJhcFRydXN0RXJyb3IpOg0KICAgICAgICAgICAgICAgICBeXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eDQpFICAgICAgICAgICBGYWlsZWQ6IERJRCBOT1QgUkFJU0UgQm9vdHN0cmFwVHJ1c3RFcnJvcg0KDQp0ZXN0c1x2MTdcdGVzdF90cnVzdF9ib290c3RyYXBfbXV0YXRpb25zLnB5OjUyNzogRmFpbGVkPC9mYWlsdXJlPjwvdGVzdGNhc2U+PC90ZXN0c3VpdGU+PC90ZXN0c3VpdGVzPg==",
+  "stdout_sha256": "95d0ef9f4a636f582b9012f00b96646838918c67a7937ea60e518984a58750cd",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "process_return_code": 1,
+  "collection_status": "collected",
+  "test_outcome": "FAIL",
+  "junit": {
+    "tests": null,
+    "failures": null,
+    "errors": null,
+    "skipped": null,
+    "testcases": [
+      {
+        "name": "test_ps_launcher_hash_mismatch_rejected",
+        "classname": "tests.v17.test_trust_bootstrap_mutations.TestP07_LauncherHashVerification",
+        "file": null,
+        "line": null,
+        "time": "43.221",
+        "failure_message": "Failed: DID NOT RAISE BootstrapTrustError",
+        "failure_text": "self = <tests.v17.test_trust_bootstrap_mutations.TestP07_LauncherHashVerification object at 0x000001CB09AB81D0>\ntrust_tree = {'anchor_dir': 'C:\\\\Users\\\\HYBRID_Research\\\\AppData\\\\Local\\\\Temp\\\\pytest-of-HYBRID_Research\\\\pytest-600\\\\test_ps_launc...trap', 'anchor_priv': <cryptography.hazmat.bindings._rust.openssl.rsa.RSAPrivateKey object at 0x000001CB09A8C7F0>, ...}\n\n    def test_ps_launcher_hash_mismatch_rejected(self, trust_tree):\n        \"\"\"Control: build_verified_bootstrap_plan rejects a wrong\n        ps_launcher_sha256 pin.\"\"\"\n        tt = trust_tree\n        bootstrap_path = os.path.join(tt[\"bootstrap_dir\"], \"bootstrap_trust.json\")\n        bt = _load_json(bootstrap_path)\n        bt[\"ps_launcher_sha256\"] = \"00\" * 32\n        bt_no_sig = {k: v for k, v in bt.items() if k != \"signature\"}\n        sig = _sign_pkcs1v15(tt[\"root_priv\"], _canonical_bytes(bt_no_sig))\n        bt[\"signature\"] = sig\n        _write_json(bootstrap_path, bt)\n        try:\n            anchor = trust_bootstrap.load_trust_anchor(\n                tt[\"anchor_dir\"],\n                expected_anchor_fingerprint=tt[\"anchor_fingerprint\"],\n            )\n>           with pytest.raises(BootstrapTrustError):\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE           Failed: DID NOT RAISE BootstrapTrustError\n\ntests\\v17\\test_trust_bootstrap_mutations.py:527: Failed",
+        "failure_type": null
+      }
+    ]
+  },
+  "standalone_stdout_path": "D:\\ft_userdata\\F03_POST_AUDIT_EVIDENCE_REMEDIATION_V3_2026-12-30\\standalone_outputs\\c78058b7-7ccc-462d-864b-f3d6b6cd479a.stdout",
+  "standalone_stderr_path": "D:\\ft_userdata\\F03_POST_AUDIT_EVIDENCE_REMEDIATION_V3_2026-12-30\\standalone_outputs\\c78058b7-7ccc-462d-864b-f3d6b6cd479a.stderr",
+  "standalone_junit_path": "D:\\ft_userdata\\F03_POST_AUDIT_EVIDENCE_REMEDIATION_V3_2026-12-30\\standalone_outputs\\c78058b7-7ccc-462d-864b-f3d6b6cd479a.junit.xml",
+  "classification": null,
+  "record_sha256": "2a5288f424aa44e8636d7f2ffef86cb4d4d6d1a0204b62390e53261212e9fbb2"
+}
