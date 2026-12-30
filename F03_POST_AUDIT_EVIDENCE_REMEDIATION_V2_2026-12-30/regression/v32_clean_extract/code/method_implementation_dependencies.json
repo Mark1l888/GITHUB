@@ -1,0 +1,1572 @@
+{
+  "schema_version": "ac11-method-impl-identity-v1",
+  "implementation_version": "v1.4.0-AC11-corrected-prospective",
+  "description": "Method-specific implementation dependency closures computed from actual source bytes. Each dependency record binds canonical repository-relative path, role, byte size and raw-byte SHA-256. The aggregate hash is the SHA-256 of the compact sorted-JSON payload {schema, implementation_version, dependencies}.",
+  "eligible_method_count": 12,
+  "hac_methods": [
+    "hac_andrews",
+    "hac_fixed_lag",
+    "hac_prewhiten"
+  ],
+  "bootstrap_methods": [
+    "block_bootstrap_studentized",
+    "block_wild_bootstrap_studentized_mammen",
+    "block_wild_bootstrap_studentized_rademacher",
+    "dependent_wild_bootstrap_studentized_mammen",
+    "dependent_wild_bootstrap_studentized_rademacher",
+    "stationary_bootstrap_studentized",
+    "subsampling_studentized",
+    "wild_bootstrap_studentized_mammen",
+    "wild_bootstrap_studentized_rademacher"
+  ],
+  "methods": {
+    "hac_fixed_lag": {
+      "method_id": "hac_fixed_lag",
+      "implementation_version": "v1.4.0-AC11-corrected-prospective",
+      "actual_entrypoint": "code/run_ac11_confirmatory.py:compute_ci_coverage_for_dgp_method",
+      "runner_dispatch_identity": "code/run_ac11_confirmatory.py — method_name dispatch inside compute_ci_coverage_for_dgp_method: selects the per-method callable (stats_ac HAC regression for hac_*; stats_ac_ci bootstrap/studentized CI for the bootstrap/wild/dependent-wild/block-wild/subsampling methods), applies comp_seed (DGP_TAGS / METHOD_TAGS), coverage_pass / mc_ci_coverage, and _fill_bootstrap_results; drives generate_confirmatory_data (dgp_ac.py).",
+      "schema_version": "ac11-method-impl-identity-v1",
+      "dependencies": [
+        {
+          "path": "code/ac11_governance.py",
+          "role": "shared_computation",
+          "size_bytes": 63040,
+          "sha256": "bbf286dd90d54c5cb3ee06b19a53a5a8af249b3296617572a07cb2d9f81007da",
+          "sha256_algorithm": "sha256"
+        },
+        {
+          "path": "code/ac11_release_lock.py",
+          "role": "shared_computation",
+          "size_bytes": 76712,
+          "sha256": "1ac021ba186ad221131fa7f83468a32e6f9b3af16058bca2f96c7537f865d098",
+          "sha256_algorithm": "sha256"
+        },
+        {
+          "path": "code/ac11_runner_common.py",
+          "role": "shared_computation",
+          "size_bytes": 30567,
+          "sha256": "27731495ad9a1c28564bd518b5aca6dfba063028f4458836e80c422efcbad9ae",
+          "sha256_algorithm": "sha256"
+        },
+        {
+          "path": "code/canonical_config.py",
+          "role": "shared_computation",
+          "size_bytes": 5098,
+          "sha256": "e4299e51da41cab3a4a30c9cbd46158333f55852fad0e8ba6a0c4c6ddd199260",
+          "sha256_algorithm": "sha256"
+        },
+        {
+          "path": "code/capture_runtime_environment.py",
+          "role": "shared_computation",
+          "size_bytes": 6761,
+          "sha256": "9019b86d37bbedd26d29866dbb7fc6e96d23dab8e1875e091b27134311e78c50",
+          "sha256_algorithm": "sha256"
+        },
+        {
+          "path": "code/d9_attestation.py",
+          "role": "shared_computation",
+          "size_bytes": 99887,
+          "sha256": "59d434135222073919ae16b786a403deb01a2481982eb006474af5ec060c0e34",
+          "sha256_algorithm": "sha256"
+        },
+        {
+          "path": "code/dependency_graph.py",
+          "role": "shared_computation",
+          "size_bytes": 60319,
+          "sha256": "52b668b5adec6aa1df06554338f040f12d9eca6afb1e7d0d37ec3a7ed7a19250",
+          "sha256_algorithm": "sha256"
+        },
+        {
+          "path": "code/dgp_ac.py",
+          "role": "dgp_data_generation",
+          "size_bytes": 16035,
+          "sha256": "9e9fa5f728376ee7691fb09739f595074aa194cd4f1ee43b3ec1d72dda8aa680",
+          "sha256_algorithm": "sha256"
+        },
+        {
+          "path": "code/hypothesis_registry.py",
+          "role": "shared_computation",
+          "size_bytes": 15120,
+          "sha256": "c18e7c7acfa07cfe1774546712a6943eaca3e1bf28d12f39b01d86cf446eb67e",
+          "sha256_algorithm": "sha256"
+        },
+        {
+          "path": "code/method_implementation_identity.py",
+          "role": "shared_computation",
+          "size_bytes": 22582,
+          "sha256": "6ca455dba3b852cc821d5ee1e8035d5c2ee649548fee896778568853fba701f5",
+          "sha256_algorithm": "sha256"
+        },
+        {
+          "path": "code/provider_trust.py",
+          "role": "shared_computation",
+          "size_bytes": 22524,
+          "sha256": "2a4ce3ab65b7b046b7553d3d533cc8d5e8db87c5f636b182d5c9a8392cc40cfb",
+          "sha256_algorithm": "sha256"
+        },
+        {
+          "path": "code/resume_strict_core.py",
+          "role": "shared_computation",
+          "size_bytes": 26163,
+          "sha256": "555d04026036d4e78d1527079a38ffb97b8eae2bb6d88c3c890540646349c453",
+          "sha256_algorithm": "sha256"
+        },
+        {
+          "path": "code/run_ac11_confirmatory.py",
+          "role": "shared_computation",
+          "size_bytes": 208860,
+          "sha256": "3c368fb040909a89b2b3d3b239349d08daa242f2fe9072866d9f4a7e29e5e2e1",
+          "sha256_algorithm": "sha256"
+        },
+        {
+          "path": "code/stats_ac.py",
+          "role": "method_implementation",
+          "size_bytes": 70336,
+          "sha256": "30796db5cc6438abfbf7b31e55497b1066b38302fa64ad655aef5a57e5b5391d",
+          "sha256_algorithm": "sha256"
+        },
+        {
+          "path": "code/stats_ac_ci.py",
+          "role": "method_implementation",
+          "size_bytes": 53731,
+          "sha256": "1643a674e02a7afee9d2d8cf59bac4bddfd7960a5f90dd076e0b2aa260ea14cb",
+          "sha256_algorithm": "sha256"
+        },
+        {
+          "path": "code/ta_coordinator.py",
+          "role": "shared_computation",
+          "size_bytes": 48874,
+          "sha256": "8efea7a488be131acaa24fdcf36951db6c599dbd49328f3b5e2be3156f7de9c3",
+          "sha256_algorithm": "sha256"
+        },
+        {
+          "path": "code/trust_bootstrap.py",
+          "role": "shared_computation",
+          "size_bytes": 68323,
+          "sha256": "31ada485e9138a33d9452671a016b234809c4c31a7d30e7628dbc8735d7c3ed7",
+          "sha256_algorithm": "sha256"
+        }
+      ],
+      "aggregate_sha256": "fc334e59a12926596304b2a50c432c1ab2ad50f24731a419fbd1390505547f28"
+    },
+    "hac_andrews": {
+      "method_id": "hac_andrews",
+      "implementation_version": "v1.4.0-AC11-corrected-prospective",
+      "actual_entrypoint": "code/run_ac11_confirmatory.py:compute_ci_coverage_for_dgp_method",
+      "runner_dispatch_identity": "code/run_ac11_confirmatory.py — method_name dispatch inside compute_ci_coverage_for_dgp_method: selects the per-method callable (stats_ac HAC regression for hac_*; stats_ac_ci bootstrap/studentized CI for the bootstrap/wild/dependent-wild/block-wild/subsampling methods), applies comp_seed (DGP_TAGS / METHOD_TAGS), coverage_pass / mc_ci_coverage, and _fill_bootstrap_results; drives generate_confirmatory_data (dgp_ac.py).",
+      "schema_version": "ac11-method-impl-identity-v1",
+      "dependencies": [
+        {
+          "path": "code/ac11_governance.py",
+          "role": "shared_computation",
+          "size_bytes": 63040,
+          "sha256": "bbf286dd90d54c5cb3ee06b19a53a5a8af249b3296617572a07cb2d9f81007da",
+          "sha256_algorithm": "sha256"
+        },
+        {
+          "path": "code/ac11_release_lock.py",
+          "role": "shared_computation",
+          "size_bytes": 76712,
+          "sha256": "1ac021ba186ad221131fa7f83468a32e6f9b3af16058bca2f96c7537f865d098",
+          "sha256_algorithm": "sha256"
+        },
+        {
+          "path": "code/ac11_runner_common.py",
+          "role": "shared_computation",
+          "size_bytes": 30567,
+          "sha256": "27731495ad9a1c28564bd518b5aca6dfba063028f4458836e80c422efcbad9ae",
+          "sha256_algorithm": "sha256"
+        },
+        {
+          "path": "code/canonical_config.py",
+          "role": "shared_computation",
+          "size_bytes": 5098,
+          "sha256": "e4299e51da41cab3a4a30c9cbd46158333f55852fad0e8ba6a0c4c6ddd199260",
+          "sha256_algorithm": "sha256"
+        },
+        {
+          "path": "code/capture_runtime_environment.py",
+          "role": "shared_computation",
+          "size_bytes": 6761,
+          "sha256": "9019b86d37bbedd26d29866dbb7fc6e96d23dab8e1875e091b27134311e78c50",
+          "sha256_algorithm": "sha256"
+        },
+        {
+          "path": "code/d9_attestation.py",
+          "role": "shared_computation",
+          "size_bytes": 99887,
+          "sha256": "59d434135222073919ae16b786a403deb01a2481982eb006474af5ec060c0e34",
+          "sha256_algorithm": "sha256"
+        },
+        {
+          "path": "code/dependency_graph.py",
+          "role": "shared_computation",
+          "size_bytes": 60319,
+          "sha256": "52b668b5adec6aa1df06554338f040f12d9eca6afb1e7d0d37ec3a7ed7a19250",
+          "sha256_algorithm": "sha256"
+        },
+        {
+          "path": "code/dgp_ac.py",
+          "role": "dgp_data_generation",
+          "size_bytes": 16035,
+          "sha256": "9e9fa5f728376ee7691fb09739f595074aa194cd4f1ee43b3ec1d72dda8aa680",
+          "sha256_algorithm": "sha256"
+        },
+        {
+          "path": "code/hypothesis_registry.py",
+          "role": "shared_computation",
+          "size_bytes": 15120,
+          "sha256": "c18e7c7acfa07cfe1774546712a6943eaca3e1bf28d12f39b01d86cf446eb67e",
+          "sha256_algorithm": "sha256"
+        },
+        {
+          "path": "code/method_implementation_identity.py",
+          "role": "shared_computation",
+          "size_bytes": 22582,
+          "sha256": "6ca455dba3b852cc821d5ee1e8035d5c2ee649548fee896778568853fba701f5",
+          "sha256_algorithm": "sha256"
+        },
+        {
+          "path": "code/provider_trust.py",
+          "role": "shared_computation",
+          "size_bytes": 22524,
+          "sha256": "2a4ce3ab65b7b046b7553d3d533cc8d5e8db87c5f636b182d5c9a8392cc40cfb",
+          "sha256_algorithm": "sha256"
+        },
+        {
+          "path": "code/resume_strict_core.py",
+          "role": "shared_computation",
+          "size_bytes": 26163,
+          "sha256": "555d04026036d4e78d1527079a38ffb97b8eae2bb6d88c3c890540646349c453",
+          "sha256_algorithm": "sha256"
+        },
+        {
+          "path": "code/run_ac11_confirmatory.py",
+          "role": "shared_computation",
+          "size_bytes": 208860,
+          "sha256": "3c368fb040909a89b2b3d3b239349d08daa242f2fe9072866d9f4a7e29e5e2e1",
+          "sha256_algorithm": "sha256"
+        },
+        {
+          "path": "code/stats_ac.py",
+          "role": "method_implementation",
+          "size_bytes": 70336,
+          "sha256": "30796db5cc6438abfbf7b31e55497b1066b38302fa64ad655aef5a57e5b5391d",
+          "sha256_algorithm": "sha256"
+        },
+        {
+          "path": "code/stats_ac_ci.py",
+          "role": "method_implementation",
+          "size_bytes": 53731,
+          "sha256": "1643a674e02a7afee9d2d8cf59bac4bddfd7960a5f90dd076e0b2aa260ea14cb",
+          "sha256_algorithm": "sha256"
+        },
+        {
+          "path": "code/ta_coordinator.py",
+          "role": "shared_computation",
+          "size_bytes": 48874,
+          "sha256": "8efea7a488be131acaa24fdcf36951db6c599dbd49328f3b5e2be3156f7de9c3",
+          "sha256_algorithm": "sha256"
+        },
+        {
+          "path": "code/trust_bootstrap.py",
+          "role": "shared_computation",
+          "size_bytes": 68323,
+          "sha256": "31ada485e9138a33d9452671a016b234809c4c31a7d30e7628dbc8735d7c3ed7",
+          "sha256_algorithm": "sha256"
+        }
+      ],
+      "aggregate_sha256": "fc334e59a12926596304b2a50c432c1ab2ad50f24731a419fbd1390505547f28"
+    },
+    "hac_prewhiten": {
+      "method_id": "hac_prewhiten",
+      "implementation_version": "v1.4.0-AC11-corrected-prospective",
+      "actual_entrypoint": "code/run_ac11_confirmatory.py:compute_ci_coverage_for_dgp_method",
+      "runner_dispatch_identity": "code/run_ac11_confirmatory.py — method_name dispatch inside compute_ci_coverage_for_dgp_method: selects the per-method callable (stats_ac HAC regression for hac_*; stats_ac_ci bootstrap/studentized CI for the bootstrap/wild/dependent-wild/block-wild/subsampling methods), applies comp_seed (DGP_TAGS / METHOD_TAGS), coverage_pass / mc_ci_coverage, and _fill_bootstrap_results; drives generate_confirmatory_data (dgp_ac.py).",
+      "schema_version": "ac11-method-impl-identity-v1",
+      "dependencies": [
+        {
+          "path": "code/ac11_governance.py",
+          "role": "shared_computation",
+          "size_bytes": 63040,
+          "sha256": "bbf286dd90d54c5cb3ee06b19a53a5a8af249b3296617572a07cb2d9f81007da",
+          "sha256_algorithm": "sha256"
+        },
+        {
+          "path": "code/ac11_release_lock.py",
+          "role": "shared_computation",
+          "size_bytes": 76712,
+          "sha256": "1ac021ba186ad221131fa7f83468a32e6f9b3af16058bca2f96c7537f865d098",
+          "sha256_algorithm": "sha256"
+        },
+        {
+          "path": "code/ac11_runner_common.py",
+          "role": "shared_computation",
+          "size_bytes": 30567,
+          "sha256": "27731495ad9a1c28564bd518b5aca6dfba063028f4458836e80c422efcbad9ae",
+          "sha256_algorithm": "sha256"
+        },
+        {
+          "path": "code/canonical_config.py",
+          "role": "shared_computation",
+          "size_bytes": 5098,
+          "sha256": "e4299e51da41cab3a4a30c9cbd46158333f55852fad0e8ba6a0c4c6ddd199260",
+          "sha256_algorithm": "sha256"
+        },
+        {
+          "path": "code/capture_runtime_environment.py",
+          "role": "shared_computation",
+          "size_bytes": 6761,
+          "sha256": "9019b86d37bbedd26d29866dbb7fc6e96d23dab8e1875e091b27134311e78c50",
+          "sha256_algorithm": "sha256"
+        },
+        {
+          "path": "code/d9_attestation.py",
+          "role": "shared_computation",
+          "size_bytes": 99887,
+          "sha256": "59d434135222073919ae16b786a403deb01a2481982eb006474af5ec060c0e34",
+          "sha256_algorithm": "sha256"
+        },
+        {
+          "path": "code/dependency_graph.py",
+          "role": "shared_computation",
+          "size_bytes": 60319,
+          "sha256": "52b668b5adec6aa1df06554338f040f12d9eca6afb1e7d0d37ec3a7ed7a19250",
+          "sha256_algorithm": "sha256"
+        },
+        {
+          "path": "code/dgp_ac.py",
+          "role": "dgp_data_generation",
+          "size_bytes": 16035,
+          "sha256": "9e9fa5f728376ee7691fb09739f595074aa194cd4f1ee43b3ec1d72dda8aa680",
+          "sha256_algorithm": "sha256"
+        },
+        {
+          "path": "code/hypothesis_registry.py",
+          "role": "shared_computation",
+          "size_bytes": 15120,
+          "sha256": "c18e7c7acfa07cfe1774546712a6943eaca3e1bf28d12f39b01d86cf446eb67e",
+          "sha256_algorithm": "sha256"
+        },
+        {
+          "path": "code/method_implementation_identity.py",
+          "role": "shared_computation",
+          "size_bytes": 22582,
+          "sha256": "6ca455dba3b852cc821d5ee1e8035d5c2ee649548fee896778568853fba701f5",
+          "sha256_algorithm": "sha256"
+        },
+        {
+          "path": "code/provider_trust.py",
+          "role": "shared_computation",
+          "size_bytes": 22524,
+          "sha256": "2a4ce3ab65b7b046b7553d3d533cc8d5e8db87c5f636b182d5c9a8392cc40cfb",
+          "sha256_algorithm": "sha256"
+        },
+        {
+          "path": "code/resume_strict_core.py",
+          "role": "shared_computation",
+          "size_bytes": 26163,
+          "sha256": "555d04026036d4e78d1527079a38ffb97b8eae2bb6d88c3c890540646349c453",
+          "sha256_algorithm": "sha256"
+        },
+        {
+          "path": "code/run_ac11_confirmatory.py",
+          "role": "shared_computation",
+          "size_bytes": 208860,
+          "sha256": "3c368fb040909a89b2b3d3b239349d08daa242f2fe9072866d9f4a7e29e5e2e1",
+          "sha256_algorithm": "sha256"
+        },
+        {
+          "path": "code/stats_ac.py",
+          "role": "method_implementation",
+          "size_bytes": 70336,
+          "sha256": "30796db5cc6438abfbf7b31e55497b1066b38302fa64ad655aef5a57e5b5391d",
+          "sha256_algorithm": "sha256"
+        },
+        {
+          "path": "code/stats_ac_ci.py",
+          "role": "method_implementation",
+          "size_bytes": 53731,
+          "sha256": "1643a674e02a7afee9d2d8cf59bac4bddfd7960a5f90dd076e0b2aa260ea14cb",
+          "sha256_algorithm": "sha256"
+        },
+        {
+          "path": "code/ta_coordinator.py",
+          "role": "shared_computation",
+          "size_bytes": 48874,
+          "sha256": "8efea7a488be131acaa24fdcf36951db6c599dbd49328f3b5e2be3156f7de9c3",
+          "sha256_algorithm": "sha256"
+        },
+        {
+          "path": "code/trust_bootstrap.py",
+          "role": "shared_computation",
+          "size_bytes": 68323,
+          "sha256": "31ada485e9138a33d9452671a016b234809c4c31a7d30e7628dbc8735d7c3ed7",
+          "sha256_algorithm": "sha256"
+        }
+      ],
+      "aggregate_sha256": "fc334e59a12926596304b2a50c432c1ab2ad50f24731a419fbd1390505547f28"
+    },
+    "block_bootstrap_studentized": {
+      "method_id": "block_bootstrap_studentized",
+      "implementation_version": "v1.4.0-AC11-corrected-prospective",
+      "actual_entrypoint": "code/run_ac11_confirmatory.py:compute_ci_coverage_for_dgp_method",
+      "runner_dispatch_identity": "code/run_ac11_confirmatory.py — method_name dispatch inside compute_ci_coverage_for_dgp_method: selects the per-method callable (stats_ac HAC regression for hac_*; stats_ac_ci bootstrap/studentized CI for the bootstrap/wild/dependent-wild/block-wild/subsampling methods), applies comp_seed (DGP_TAGS / METHOD_TAGS), coverage_pass / mc_ci_coverage, and _fill_bootstrap_results; drives generate_confirmatory_data (dgp_ac.py).",
+      "schema_version": "ac11-method-impl-identity-v1",
+      "dependencies": [
+        {
+          "path": "code/ac11_governance.py",
+          "role": "shared_computation",
+          "size_bytes": 63040,
+          "sha256": "bbf286dd90d54c5cb3ee06b19a53a5a8af249b3296617572a07cb2d9f81007da",
+          "sha256_algorithm": "sha256"
+        },
+        {
+          "path": "code/ac11_release_lock.py",
+          "role": "shared_computation",
+          "size_bytes": 76712,
+          "sha256": "1ac021ba186ad221131fa7f83468a32e6f9b3af16058bca2f96c7537f865d098",
+          "sha256_algorithm": "sha256"
+        },
+        {
+          "path": "code/ac11_runner_common.py",
+          "role": "shared_computation",
+          "size_bytes": 30567,
+          "sha256": "27731495ad9a1c28564bd518b5aca6dfba063028f4458836e80c422efcbad9ae",
+          "sha256_algorithm": "sha256"
+        },
+        {
+          "path": "code/canonical_config.py",
+          "role": "shared_computation",
+          "size_bytes": 5098,
+          "sha256": "e4299e51da41cab3a4a30c9cbd46158333f55852fad0e8ba6a0c4c6ddd199260",
+          "sha256_algorithm": "sha256"
+        },
+        {
+          "path": "code/capture_runtime_environment.py",
+          "role": "shared_computation",
+          "size_bytes": 6761,
+          "sha256": "9019b86d37bbedd26d29866dbb7fc6e96d23dab8e1875e091b27134311e78c50",
+          "sha256_algorithm": "sha256"
+        },
+        {
+          "path": "code/d9_attestation.py",
+          "role": "shared_computation",
+          "size_bytes": 99887,
+          "sha256": "59d434135222073919ae16b786a403deb01a2481982eb006474af5ec060c0e34",
+          "sha256_algorithm": "sha256"
+        },
+        {
+          "path": "code/dependency_graph.py",
+          "role": "shared_computation",
+          "size_bytes": 60319,
+          "sha256": "52b668b5adec6aa1df06554338f040f12d9eca6afb1e7d0d37ec3a7ed7a19250",
+          "sha256_algorithm": "sha256"
+        },
+        {
+          "path": "code/dgp_ac.py",
+          "role": "dgp_data_generation",
+          "size_bytes": 16035,
+          "sha256": "9e9fa5f728376ee7691fb09739f595074aa194cd4f1ee43b3ec1d72dda8aa680",
+          "sha256_algorithm": "sha256"
+        },
+        {
+          "path": "code/hypothesis_registry.py",
+          "role": "shared_computation",
+          "size_bytes": 15120,
+          "sha256": "c18e7c7acfa07cfe1774546712a6943eaca3e1bf28d12f39b01d86cf446eb67e",
+          "sha256_algorithm": "sha256"
+        },
+        {
+          "path": "code/method_implementation_identity.py",
+          "role": "shared_computation",
+          "size_bytes": 22582,
+          "sha256": "6ca455dba3b852cc821d5ee1e8035d5c2ee649548fee896778568853fba701f5",
+          "sha256_algorithm": "sha256"
+        },
+        {
+          "path": "code/provider_trust.py",
+          "role": "shared_computation",
+          "size_bytes": 22524,
+          "sha256": "2a4ce3ab65b7b046b7553d3d533cc8d5e8db87c5f636b182d5c9a8392cc40cfb",
+          "sha256_algorithm": "sha256"
+        },
+        {
+          "path": "code/resume_strict_core.py",
+          "role": "shared_computation",
+          "size_bytes": 26163,
+          "sha256": "555d04026036d4e78d1527079a38ffb97b8eae2bb6d88c3c890540646349c453",
+          "sha256_algorithm": "sha256"
+        },
+        {
+          "path": "code/run_ac11_confirmatory.py",
+          "role": "shared_computation",
+          "size_bytes": 208860,
+          "sha256": "3c368fb040909a89b2b3d3b239349d08daa242f2fe9072866d9f4a7e29e5e2e1",
+          "sha256_algorithm": "sha256"
+        },
+        {
+          "path": "code/stats_ac_ci.py",
+          "role": "method_implementation",
+          "size_bytes": 53731,
+          "sha256": "1643a674e02a7afee9d2d8cf59bac4bddfd7960a5f90dd076e0b2aa260ea14cb",
+          "sha256_algorithm": "sha256"
+        },
+        {
+          "path": "code/ta_coordinator.py",
+          "role": "shared_computation",
+          "size_bytes": 48874,
+          "sha256": "8efea7a488be131acaa24fdcf36951db6c599dbd49328f3b5e2be3156f7de9c3",
+          "sha256_algorithm": "sha256"
+        },
+        {
+          "path": "code/trust_bootstrap.py",
+          "role": "shared_computation",
+          "size_bytes": 68323,
+          "sha256": "31ada485e9138a33d9452671a016b234809c4c31a7d30e7628dbc8735d7c3ed7",
+          "sha256_algorithm": "sha256"
+        },
+        {
+          "path": "code/stats_ac.py",
+          "role": "method_implementation",
+          "size_bytes": 70336,
+          "sha256": "30796db5cc6438abfbf7b31e55497b1066b38302fa64ad655aef5a57e5b5391d",
+          "sha256_algorithm": "sha256"
+        }
+      ],
+      "aggregate_sha256": "fc334e59a12926596304b2a50c432c1ab2ad50f24731a419fbd1390505547f28"
+    },
+    "stationary_bootstrap_studentized": {
+      "method_id": "stationary_bootstrap_studentized",
+      "implementation_version": "v1.4.0-AC11-corrected-prospective",
+      "actual_entrypoint": "code/run_ac11_confirmatory.py:compute_ci_coverage_for_dgp_method",
+      "runner_dispatch_identity": "code/run_ac11_confirmatory.py — method_name dispatch inside compute_ci_coverage_for_dgp_method: selects the per-method callable (stats_ac HAC regression for hac_*; stats_ac_ci bootstrap/studentized CI for the bootstrap/wild/dependent-wild/block-wild/subsampling methods), applies comp_seed (DGP_TAGS / METHOD_TAGS), coverage_pass / mc_ci_coverage, and _fill_bootstrap_results; drives generate_confirmatory_data (dgp_ac.py).",
+      "schema_version": "ac11-method-impl-identity-v1",
+      "dependencies": [
+        {
+          "path": "code/ac11_governance.py",
+          "role": "shared_computation",
+          "size_bytes": 63040,
+          "sha256": "bbf286dd90d54c5cb3ee06b19a53a5a8af249b3296617572a07cb2d9f81007da",
+          "sha256_algorithm": "sha256"
+        },
+        {
+          "path": "code/ac11_release_lock.py",
+          "role": "shared_computation",
+          "size_bytes": 76712,
+          "sha256": "1ac021ba186ad221131fa7f83468a32e6f9b3af16058bca2f96c7537f865d098",
+          "sha256_algorithm": "sha256"
+        },
+        {
+          "path": "code/ac11_runner_common.py",
+          "role": "shared_computation",
+          "size_bytes": 30567,
+          "sha256": "27731495ad9a1c28564bd518b5aca6dfba063028f4458836e80c422efcbad9ae",
+          "sha256_algorithm": "sha256"
+        },
+        {
+          "path": "code/canonical_config.py",
+          "role": "shared_computation",
+          "size_bytes": 5098,
+          "sha256": "e4299e51da41cab3a4a30c9cbd46158333f55852fad0e8ba6a0c4c6ddd199260",
+          "sha256_algorithm": "sha256"
+        },
+        {
+          "path": "code/capture_runtime_environment.py",
+          "role": "shared_computation",
+          "size_bytes": 6761,
+          "sha256": "9019b86d37bbedd26d29866dbb7fc6e96d23dab8e1875e091b27134311e78c50",
+          "sha256_algorithm": "sha256"
+        },
+        {
+          "path": "code/d9_attestation.py",
+          "role": "shared_computation",
+          "size_bytes": 99887,
+          "sha256": "59d434135222073919ae16b786a403deb01a2481982eb006474af5ec060c0e34",
+          "sha256_algorithm": "sha256"
+        },
+        {
+          "path": "code/dependency_graph.py",
+          "role": "shared_computation",
+          "size_bytes": 60319,
+          "sha256": "52b668b5adec6aa1df06554338f040f12d9eca6afb1e7d0d37ec3a7ed7a19250",
+          "sha256_algorithm": "sha256"
+        },
+        {
+          "path": "code/dgp_ac.py",
+          "role": "dgp_data_generation",
+          "size_bytes": 16035,
+          "sha256": "9e9fa5f728376ee7691fb09739f595074aa194cd4f1ee43b3ec1d72dda8aa680",
+          "sha256_algorithm": "sha256"
+        },
+        {
+          "path": "code/hypothesis_registry.py",
+          "role": "shared_computation",
+          "size_bytes": 15120,
+          "sha256": "c18e7c7acfa07cfe1774546712a6943eaca3e1bf28d12f39b01d86cf446eb67e",
+          "sha256_algorithm": "sha256"
+        },
+        {
+          "path": "code/method_implementation_identity.py",
+          "role": "shared_computation",
+          "size_bytes": 22582,
+          "sha256": "6ca455dba3b852cc821d5ee1e8035d5c2ee649548fee896778568853fba701f5",
+          "sha256_algorithm": "sha256"
+        },
+        {
+          "path": "code/provider_trust.py",
+          "role": "shared_computation",
+          "size_bytes": 22524,
+          "sha256": "2a4ce3ab65b7b046b7553d3d533cc8d5e8db87c5f636b182d5c9a8392cc40cfb",
+          "sha256_algorithm": "sha256"
+        },
+        {
+          "path": "code/resume_strict_core.py",
+          "role": "shared_computation",
+          "size_bytes": 26163,
+          "sha256": "555d04026036d4e78d1527079a38ffb97b8eae2bb6d88c3c890540646349c453",
+          "sha256_algorithm": "sha256"
+        },
+        {
+          "path": "code/run_ac11_confirmatory.py",
+          "role": "shared_computation",
+          "size_bytes": 208860,
+          "sha256": "3c368fb040909a89b2b3d3b239349d08daa242f2fe9072866d9f4a7e29e5e2e1",
+          "sha256_algorithm": "sha256"
+        },
+        {
+          "path": "code/stats_ac_ci.py",
+          "role": "method_implementation",
+          "size_bytes": 53731,
+          "sha256": "1643a674e02a7afee9d2d8cf59bac4bddfd7960a5f90dd076e0b2aa260ea14cb",
+          "sha256_algorithm": "sha256"
+        },
+        {
+          "path": "code/ta_coordinator.py",
+          "role": "shared_computation",
+          "size_bytes": 48874,
+          "sha256": "8efea7a488be131acaa24fdcf36951db6c599dbd49328f3b5e2be3156f7de9c3",
+          "sha256_algorithm": "sha256"
+        },
+        {
+          "path": "code/trust_bootstrap.py",
+          "role": "shared_computation",
+          "size_bytes": 68323,
+          "sha256": "31ada485e9138a33d9452671a016b234809c4c31a7d30e7628dbc8735d7c3ed7",
+          "sha256_algorithm": "sha256"
+        },
+        {
+          "path": "code/stats_ac.py",
+          "role": "method_implementation",
+          "size_bytes": 70336,
+          "sha256": "30796db5cc6438abfbf7b31e55497b1066b38302fa64ad655aef5a57e5b5391d",
+          "sha256_algorithm": "sha256"
+        }
+      ],
+      "aggregate_sha256": "fc334e59a12926596304b2a50c432c1ab2ad50f24731a419fbd1390505547f28"
+    },
+    "wild_bootstrap_studentized_rademacher": {
+      "method_id": "wild_bootstrap_studentized_rademacher",
+      "implementation_version": "v1.4.0-AC11-corrected-prospective",
+      "actual_entrypoint": "code/run_ac11_confirmatory.py:compute_ci_coverage_for_dgp_method",
+      "runner_dispatch_identity": "code/run_ac11_confirmatory.py — method_name dispatch inside compute_ci_coverage_for_dgp_method: selects the per-method callable (stats_ac HAC regression for hac_*; stats_ac_ci bootstrap/studentized CI for the bootstrap/wild/dependent-wild/block-wild/subsampling methods), applies comp_seed (DGP_TAGS / METHOD_TAGS), coverage_pass / mc_ci_coverage, and _fill_bootstrap_results; drives generate_confirmatory_data (dgp_ac.py).",
+      "schema_version": "ac11-method-impl-identity-v1",
+      "dependencies": [
+        {
+          "path": "code/ac11_governance.py",
+          "role": "shared_computation",
+          "size_bytes": 63040,
+          "sha256": "bbf286dd90d54c5cb3ee06b19a53a5a8af249b3296617572a07cb2d9f81007da",
+          "sha256_algorithm": "sha256"
+        },
+        {
+          "path": "code/ac11_release_lock.py",
+          "role": "shared_computation",
+          "size_bytes": 76712,
+          "sha256": "1ac021ba186ad221131fa7f83468a32e6f9b3af16058bca2f96c7537f865d098",
+          "sha256_algorithm": "sha256"
+        },
+        {
+          "path": "code/ac11_runner_common.py",
+          "role": "shared_computation",
+          "size_bytes": 30567,
+          "sha256": "27731495ad9a1c28564bd518b5aca6dfba063028f4458836e80c422efcbad9ae",
+          "sha256_algorithm": "sha256"
+        },
+        {
+          "path": "code/canonical_config.py",
+          "role": "shared_computation",
+          "size_bytes": 5098,
+          "sha256": "e4299e51da41cab3a4a30c9cbd46158333f55852fad0e8ba6a0c4c6ddd199260",
+          "sha256_algorithm": "sha256"
+        },
+        {
+          "path": "code/capture_runtime_environment.py",
+          "role": "shared_computation",
+          "size_bytes": 6761,
+          "sha256": "9019b86d37bbedd26d29866dbb7fc6e96d23dab8e1875e091b27134311e78c50",
+          "sha256_algorithm": "sha256"
+        },
+        {
+          "path": "code/d9_attestation.py",
+          "role": "shared_computation",
+          "size_bytes": 99887,
+          "sha256": "59d434135222073919ae16b786a403deb01a2481982eb006474af5ec060c0e34",
+          "sha256_algorithm": "sha256"
+        },
+        {
+          "path": "code/dependency_graph.py",
+          "role": "shared_computation",
+          "size_bytes": 60319,
+          "sha256": "52b668b5adec6aa1df06554338f040f12d9eca6afb1e7d0d37ec3a7ed7a19250",
+          "sha256_algorithm": "sha256"
+        },
+        {
+          "path": "code/dgp_ac.py",
+          "role": "dgp_data_generation",
+          "size_bytes": 16035,
+          "sha256": "9e9fa5f728376ee7691fb09739f595074aa194cd4f1ee43b3ec1d72dda8aa680",
+          "sha256_algorithm": "sha256"
+        },
+        {
+          "path": "code/hypothesis_registry.py",
+          "role": "shared_computation",
+          "size_bytes": 15120,
+          "sha256": "c18e7c7acfa07cfe1774546712a6943eaca3e1bf28d12f39b01d86cf446eb67e",
+          "sha256_algorithm": "sha256"
+        },
+        {
+          "path": "code/method_implementation_identity.py",
+          "role": "shared_computation",
+          "size_bytes": 22582,
+          "sha256": "6ca455dba3b852cc821d5ee1e8035d5c2ee649548fee896778568853fba701f5",
+          "sha256_algorithm": "sha256"
+        },
+        {
+          "path": "code/provider_trust.py",
+          "role": "shared_computation",
+          "size_bytes": 22524,
+          "sha256": "2a4ce3ab65b7b046b7553d3d533cc8d5e8db87c5f636b182d5c9a8392cc40cfb",
+          "sha256_algorithm": "sha256"
+        },
+        {
+          "path": "code/resume_strict_core.py",
+          "role": "shared_computation",
+          "size_bytes": 26163,
+          "sha256": "555d04026036d4e78d1527079a38ffb97b8eae2bb6d88c3c890540646349c453",
+          "sha256_algorithm": "sha256"
+        },
+        {
+          "path": "code/run_ac11_confirmatory.py",
+          "role": "shared_computation",
+          "size_bytes": 208860,
+          "sha256": "3c368fb040909a89b2b3d3b239349d08daa242f2fe9072866d9f4a7e29e5e2e1",
+          "sha256_algorithm": "sha256"
+        },
+        {
+          "path": "code/stats_ac_ci.py",
+          "role": "method_implementation",
+          "size_bytes": 53731,
+          "sha256": "1643a674e02a7afee9d2d8cf59bac4bddfd7960a5f90dd076e0b2aa260ea14cb",
+          "sha256_algorithm": "sha256"
+        },
+        {
+          "path": "code/ta_coordinator.py",
+          "role": "shared_computation",
+          "size_bytes": 48874,
+          "sha256": "8efea7a488be131acaa24fdcf36951db6c599dbd49328f3b5e2be3156f7de9c3",
+          "sha256_algorithm": "sha256"
+        },
+        {
+          "path": "code/trust_bootstrap.py",
+          "role": "shared_computation",
+          "size_bytes": 68323,
+          "sha256": "31ada485e9138a33d9452671a016b234809c4c31a7d30e7628dbc8735d7c3ed7",
+          "sha256_algorithm": "sha256"
+        },
+        {
+          "path": "code/stats_ac.py",
+          "role": "method_implementation",
+          "size_bytes": 70336,
+          "sha256": "30796db5cc6438abfbf7b31e55497b1066b38302fa64ad655aef5a57e5b5391d",
+          "sha256_algorithm": "sha256"
+        }
+      ],
+      "aggregate_sha256": "fc334e59a12926596304b2a50c432c1ab2ad50f24731a419fbd1390505547f28"
+    },
+    "wild_bootstrap_studentized_mammen": {
+      "method_id": "wild_bootstrap_studentized_mammen",
+      "implementation_version": "v1.4.0-AC11-corrected-prospective",
+      "actual_entrypoint": "code/run_ac11_confirmatory.py:compute_ci_coverage_for_dgp_method",
+      "runner_dispatch_identity": "code/run_ac11_confirmatory.py — method_name dispatch inside compute_ci_coverage_for_dgp_method: selects the per-method callable (stats_ac HAC regression for hac_*; stats_ac_ci bootstrap/studentized CI for the bootstrap/wild/dependent-wild/block-wild/subsampling methods), applies comp_seed (DGP_TAGS / METHOD_TAGS), coverage_pass / mc_ci_coverage, and _fill_bootstrap_results; drives generate_confirmatory_data (dgp_ac.py).",
+      "schema_version": "ac11-method-impl-identity-v1",
+      "dependencies": [
+        {
+          "path": "code/ac11_governance.py",
+          "role": "shared_computation",
+          "size_bytes": 63040,
+          "sha256": "bbf286dd90d54c5cb3ee06b19a53a5a8af249b3296617572a07cb2d9f81007da",
+          "sha256_algorithm": "sha256"
+        },
+        {
+          "path": "code/ac11_release_lock.py",
+          "role": "shared_computation",
+          "size_bytes": 76712,
+          "sha256": "1ac021ba186ad221131fa7f83468a32e6f9b3af16058bca2f96c7537f865d098",
+          "sha256_algorithm": "sha256"
+        },
+        {
+          "path": "code/ac11_runner_common.py",
+          "role": "shared_computation",
+          "size_bytes": 30567,
+          "sha256": "27731495ad9a1c28564bd518b5aca6dfba063028f4458836e80c422efcbad9ae",
+          "sha256_algorithm": "sha256"
+        },
+        {
+          "path": "code/canonical_config.py",
+          "role": "shared_computation",
+          "size_bytes": 5098,
+          "sha256": "e4299e51da41cab3a4a30c9cbd46158333f55852fad0e8ba6a0c4c6ddd199260",
+          "sha256_algorithm": "sha256"
+        },
+        {
+          "path": "code/capture_runtime_environment.py",
+          "role": "shared_computation",
+          "size_bytes": 6761,
+          "sha256": "9019b86d37bbedd26d29866dbb7fc6e96d23dab8e1875e091b27134311e78c50",
+          "sha256_algorithm": "sha256"
+        },
+        {
+          "path": "code/d9_attestation.py",
+          "role": "shared_computation",
+          "size_bytes": 99887,
+          "sha256": "59d434135222073919ae16b786a403deb01a2481982eb006474af5ec060c0e34",
+          "sha256_algorithm": "sha256"
+        },
+        {
+          "path": "code/dependency_graph.py",
+          "role": "shared_computation",
+          "size_bytes": 60319,
+          "sha256": "52b668b5adec6aa1df06554338f040f12d9eca6afb1e7d0d37ec3a7ed7a19250",
+          "sha256_algorithm": "sha256"
+        },
+        {
+          "path": "code/dgp_ac.py",
+          "role": "dgp_data_generation",
+          "size_bytes": 16035,
+          "sha256": "9e9fa5f728376ee7691fb09739f595074aa194cd4f1ee43b3ec1d72dda8aa680",
+          "sha256_algorithm": "sha256"
+        },
+        {
+          "path": "code/hypothesis_registry.py",
+          "role": "shared_computation",
+          "size_bytes": 15120,
+          "sha256": "c18e7c7acfa07cfe1774546712a6943eaca3e1bf28d12f39b01d86cf446eb67e",
+          "sha256_algorithm": "sha256"
+        },
+        {
+          "path": "code/method_implementation_identity.py",
+          "role": "shared_computation",
+          "size_bytes": 22582,
+          "sha256": "6ca455dba3b852cc821d5ee1e8035d5c2ee649548fee896778568853fba701f5",
+          "sha256_algorithm": "sha256"
+        },
+        {
+          "path": "code/provider_trust.py",
+          "role": "shared_computation",
+          "size_bytes": 22524,
+          "sha256": "2a4ce3ab65b7b046b7553d3d533cc8d5e8db87c5f636b182d5c9a8392cc40cfb",
+          "sha256_algorithm": "sha256"
+        },
+        {
+          "path": "code/resume_strict_core.py",
+          "role": "shared_computation",
+          "size_bytes": 26163,
+          "sha256": "555d04026036d4e78d1527079a38ffb97b8eae2bb6d88c3c890540646349c453",
+          "sha256_algorithm": "sha256"
+        },
+        {
+          "path": "code/run_ac11_confirmatory.py",
+          "role": "shared_computation",
+          "size_bytes": 208860,
+          "sha256": "3c368fb040909a89b2b3d3b239349d08daa242f2fe9072866d9f4a7e29e5e2e1",
+          "sha256_algorithm": "sha256"
+        },
+        {
+          "path": "code/stats_ac_ci.py",
+          "role": "method_implementation",
+          "size_bytes": 53731,
+          "sha256": "1643a674e02a7afee9d2d8cf59bac4bddfd7960a5f90dd076e0b2aa260ea14cb",
+          "sha256_algorithm": "sha256"
+        },
+        {
+          "path": "code/ta_coordinator.py",
+          "role": "shared_computation",
+          "size_bytes": 48874,
+          "sha256": "8efea7a488be131acaa24fdcf36951db6c599dbd49328f3b5e2be3156f7de9c3",
+          "sha256_algorithm": "sha256"
+        },
+        {
+          "path": "code/trust_bootstrap.py",
+          "role": "shared_computation",
+          "size_bytes": 68323,
+          "sha256": "31ada485e9138a33d9452671a016b234809c4c31a7d30e7628dbc8735d7c3ed7",
+          "sha256_algorithm": "sha256"
+        },
+        {
+          "path": "code/stats_ac.py",
+          "role": "method_implementation",
+          "size_bytes": 70336,
+          "sha256": "30796db5cc6438abfbf7b31e55497b1066b38302fa64ad655aef5a57e5b5391d",
+          "sha256_algorithm": "sha256"
+        }
+      ],
+      "aggregate_sha256": "fc334e59a12926596304b2a50c432c1ab2ad50f24731a419fbd1390505547f28"
+    },
+    "dependent_wild_bootstrap_studentized_rademacher": {
+      "method_id": "dependent_wild_bootstrap_studentized_rademacher",
+      "implementation_version": "v1.4.0-AC11-corrected-prospective",
+      "actual_entrypoint": "code/run_ac11_confirmatory.py:compute_ci_coverage_for_dgp_method",
+      "runner_dispatch_identity": "code/run_ac11_confirmatory.py — method_name dispatch inside compute_ci_coverage_for_dgp_method: selects the per-method callable (stats_ac HAC regression for hac_*; stats_ac_ci bootstrap/studentized CI for the bootstrap/wild/dependent-wild/block-wild/subsampling methods), applies comp_seed (DGP_TAGS / METHOD_TAGS), coverage_pass / mc_ci_coverage, and _fill_bootstrap_results; drives generate_confirmatory_data (dgp_ac.py).",
+      "schema_version": "ac11-method-impl-identity-v1",
+      "dependencies": [
+        {
+          "path": "code/ac11_governance.py",
+          "role": "shared_computation",
+          "size_bytes": 63040,
+          "sha256": "bbf286dd90d54c5cb3ee06b19a53a5a8af249b3296617572a07cb2d9f81007da",
+          "sha256_algorithm": "sha256"
+        },
+        {
+          "path": "code/ac11_release_lock.py",
+          "role": "shared_computation",
+          "size_bytes": 76712,
+          "sha256": "1ac021ba186ad221131fa7f83468a32e6f9b3af16058bca2f96c7537f865d098",
+          "sha256_algorithm": "sha256"
+        },
+        {
+          "path": "code/ac11_runner_common.py",
+          "role": "shared_computation",
+          "size_bytes": 30567,
+          "sha256": "27731495ad9a1c28564bd518b5aca6dfba063028f4458836e80c422efcbad9ae",
+          "sha256_algorithm": "sha256"
+        },
+        {
+          "path": "code/canonical_config.py",
+          "role": "shared_computation",
+          "size_bytes": 5098,
+          "sha256": "e4299e51da41cab3a4a30c9cbd46158333f55852fad0e8ba6a0c4c6ddd199260",
+          "sha256_algorithm": "sha256"
+        },
+        {
+          "path": "code/capture_runtime_environment.py",
+          "role": "shared_computation",
+          "size_bytes": 6761,
+          "sha256": "9019b86d37bbedd26d29866dbb7fc6e96d23dab8e1875e091b27134311e78c50",
+          "sha256_algorithm": "sha256"
+        },
+        {
+          "path": "code/d9_attestation.py",
+          "role": "shared_computation",
+          "size_bytes": 99887,
+          "sha256": "59d434135222073919ae16b786a403deb01a2481982eb006474af5ec060c0e34",
+          "sha256_algorithm": "sha256"
+        },
+        {
+          "path": "code/dependency_graph.py",
+          "role": "shared_computation",
+          "size_bytes": 60319,
+          "sha256": "52b668b5adec6aa1df06554338f040f12d9eca6afb1e7d0d37ec3a7ed7a19250",
+          "sha256_algorithm": "sha256"
+        },
+        {
+          "path": "code/dgp_ac.py",
+          "role": "dgp_data_generation",
+          "size_bytes": 16035,
+          "sha256": "9e9fa5f728376ee7691fb09739f595074aa194cd4f1ee43b3ec1d72dda8aa680",
+          "sha256_algorithm": "sha256"
+        },
+        {
+          "path": "code/hypothesis_registry.py",
+          "role": "shared_computation",
+          "size_bytes": 15120,
+          "sha256": "c18e7c7acfa07cfe1774546712a6943eaca3e1bf28d12f39b01d86cf446eb67e",
+          "sha256_algorithm": "sha256"
+        },
+        {
+          "path": "code/method_implementation_identity.py",
+          "role": "shared_computation",
+          "size_bytes": 22582,
+          "sha256": "6ca455dba3b852cc821d5ee1e8035d5c2ee649548fee896778568853fba701f5",
+          "sha256_algorithm": "sha256"
+        },
+        {
+          "path": "code/provider_trust.py",
+          "role": "shared_computation",
+          "size_bytes": 22524,
+          "sha256": "2a4ce3ab65b7b046b7553d3d533cc8d5e8db87c5f636b182d5c9a8392cc40cfb",
+          "sha256_algorithm": "sha256"
+        },
+        {
+          "path": "code/resume_strict_core.py",
+          "role": "shared_computation",
+          "size_bytes": 26163,
+          "sha256": "555d04026036d4e78d1527079a38ffb97b8eae2bb6d88c3c890540646349c453",
+          "sha256_algorithm": "sha256"
+        },
+        {
+          "path": "code/run_ac11_confirmatory.py",
+          "role": "shared_computation",
+          "size_bytes": 208860,
+          "sha256": "3c368fb040909a89b2b3d3b239349d08daa242f2fe9072866d9f4a7e29e5e2e1",
+          "sha256_algorithm": "sha256"
+        },
+        {
+          "path": "code/stats_ac_ci.py",
+          "role": "method_implementation",
+          "size_bytes": 53731,
+          "sha256": "1643a674e02a7afee9d2d8cf59bac4bddfd7960a5f90dd076e0b2aa260ea14cb",
+          "sha256_algorithm": "sha256"
+        },
+        {
+          "path": "code/ta_coordinator.py",
+          "role": "shared_computation",
+          "size_bytes": 48874,
+          "sha256": "8efea7a488be131acaa24fdcf36951db6c599dbd49328f3b5e2be3156f7de9c3",
+          "sha256_algorithm": "sha256"
+        },
+        {
+          "path": "code/trust_bootstrap.py",
+          "role": "shared_computation",
+          "size_bytes": 68323,
+          "sha256": "31ada485e9138a33d9452671a016b234809c4c31a7d30e7628dbc8735d7c3ed7",
+          "sha256_algorithm": "sha256"
+        },
+        {
+          "path": "code/stats_ac.py",
+          "role": "method_implementation",
+          "size_bytes": 70336,
+          "sha256": "30796db5cc6438abfbf7b31e55497b1066b38302fa64ad655aef5a57e5b5391d",
+          "sha256_algorithm": "sha256"
+        }
+      ],
+      "aggregate_sha256": "fc334e59a12926596304b2a50c432c1ab2ad50f24731a419fbd1390505547f28"
+    },
+    "dependent_wild_bootstrap_studentized_mammen": {
+      "method_id": "dependent_wild_bootstrap_studentized_mammen",
+      "implementation_version": "v1.4.0-AC11-corrected-prospective",
+      "actual_entrypoint": "code/run_ac11_confirmatory.py:compute_ci_coverage_for_dgp_method",
+      "runner_dispatch_identity": "code/run_ac11_confirmatory.py — method_name dispatch inside compute_ci_coverage_for_dgp_method: selects the per-method callable (stats_ac HAC regression for hac_*; stats_ac_ci bootstrap/studentized CI for the bootstrap/wild/dependent-wild/block-wild/subsampling methods), applies comp_seed (DGP_TAGS / METHOD_TAGS), coverage_pass / mc_ci_coverage, and _fill_bootstrap_results; drives generate_confirmatory_data (dgp_ac.py).",
+      "schema_version": "ac11-method-impl-identity-v1",
+      "dependencies": [
+        {
+          "path": "code/ac11_governance.py",
+          "role": "shared_computation",
+          "size_bytes": 63040,
+          "sha256": "bbf286dd90d54c5cb3ee06b19a53a5a8af249b3296617572a07cb2d9f81007da",
+          "sha256_algorithm": "sha256"
+        },
+        {
+          "path": "code/ac11_release_lock.py",
+          "role": "shared_computation",
+          "size_bytes": 76712,
+          "sha256": "1ac021ba186ad221131fa7f83468a32e6f9b3af16058bca2f96c7537f865d098",
+          "sha256_algorithm": "sha256"
+        },
+        {
+          "path": "code/ac11_runner_common.py",
+          "role": "shared_computation",
+          "size_bytes": 30567,
+          "sha256": "27731495ad9a1c28564bd518b5aca6dfba063028f4458836e80c422efcbad9ae",
+          "sha256_algorithm": "sha256"
+        },
+        {
+          "path": "code/canonical_config.py",
+          "role": "shared_computation",
+          "size_bytes": 5098,
+          "sha256": "e4299e51da41cab3a4a30c9cbd46158333f55852fad0e8ba6a0c4c6ddd199260",
+          "sha256_algorithm": "sha256"
+        },
+        {
+          "path": "code/capture_runtime_environment.py",
+          "role": "shared_computation",
+          "size_bytes": 6761,
+          "sha256": "9019b86d37bbedd26d29866dbb7fc6e96d23dab8e1875e091b27134311e78c50",
+          "sha256_algorithm": "sha256"
+        },
+        {
+          "path": "code/d9_attestation.py",
+          "role": "shared_computation",
+          "size_bytes": 99887,
+          "sha256": "59d434135222073919ae16b786a403deb01a2481982eb006474af5ec060c0e34",
+          "sha256_algorithm": "sha256"
+        },
+        {
+          "path": "code/dependency_graph.py",
+          "role": "shared_computation",
+          "size_bytes": 60319,
+          "sha256": "52b668b5adec6aa1df06554338f040f12d9eca6afb1e7d0d37ec3a7ed7a19250",
+          "sha256_algorithm": "sha256"
+        },
+        {
+          "path": "code/dgp_ac.py",
+          "role": "dgp_data_generation",
+          "size_bytes": 16035,
+          "sha256": "9e9fa5f728376ee7691fb09739f595074aa194cd4f1ee43b3ec1d72dda8aa680",
+          "sha256_algorithm": "sha256"
+        },
+        {
+          "path": "code/hypothesis_registry.py",
+          "role": "shared_computation",
+          "size_bytes": 15120,
+          "sha256": "c18e7c7acfa07cfe1774546712a6943eaca3e1bf28d12f39b01d86cf446eb67e",
+          "sha256_algorithm": "sha256"
+        },
+        {
+          "path": "code/method_implementation_identity.py",
+          "role": "shared_computation",
+          "size_bytes": 22582,
+          "sha256": "6ca455dba3b852cc821d5ee1e8035d5c2ee649548fee896778568853fba701f5",
+          "sha256_algorithm": "sha256"
+        },
+        {
+          "path": "code/provider_trust.py",
+          "role": "shared_computation",
+          "size_bytes": 22524,
+          "sha256": "2a4ce3ab65b7b046b7553d3d533cc8d5e8db87c5f636b182d5c9a8392cc40cfb",
+          "sha256_algorithm": "sha256"
+        },
+        {
+          "path": "code/resume_strict_core.py",
+          "role": "shared_computation",
+          "size_bytes": 26163,
+          "sha256": "555d04026036d4e78d1527079a38ffb97b8eae2bb6d88c3c890540646349c453",
+          "sha256_algorithm": "sha256"
+        },
+        {
+          "path": "code/run_ac11_confirmatory.py",
+          "role": "shared_computation",
+          "size_bytes": 208860,
+          "sha256": "3c368fb040909a89b2b3d3b239349d08daa242f2fe9072866d9f4a7e29e5e2e1",
+          "sha256_algorithm": "sha256"
+        },
+        {
+          "path": "code/stats_ac_ci.py",
+          "role": "method_implementation",
+          "size_bytes": 53731,
+          "sha256": "1643a674e02a7afee9d2d8cf59bac4bddfd7960a5f90dd076e0b2aa260ea14cb",
+          "sha256_algorithm": "sha256"
+        },
+        {
+          "path": "code/ta_coordinator.py",
+          "role": "shared_computation",
+          "size_bytes": 48874,
+          "sha256": "8efea7a488be131acaa24fdcf36951db6c599dbd49328f3b5e2be3156f7de9c3",
+          "sha256_algorithm": "sha256"
+        },
+        {
+          "path": "code/trust_bootstrap.py",
+          "role": "shared_computation",
+          "size_bytes": 68323,
+          "sha256": "31ada485e9138a33d9452671a016b234809c4c31a7d30e7628dbc8735d7c3ed7",
+          "sha256_algorithm": "sha256"
+        },
+        {
+          "path": "code/stats_ac.py",
+          "role": "method_implementation",
+          "size_bytes": 70336,
+          "sha256": "30796db5cc6438abfbf7b31e55497b1066b38302fa64ad655aef5a57e5b5391d",
+          "sha256_algorithm": "sha256"
+        }
+      ],
+      "aggregate_sha256": "fc334e59a12926596304b2a50c432c1ab2ad50f24731a419fbd1390505547f28"
+    },
+    "block_wild_bootstrap_studentized_rademacher": {
+      "method_id": "block_wild_bootstrap_studentized_rademacher",
+      "implementation_version": "v1.4.0-AC11-corrected-prospective",
+      "actual_entrypoint": "code/run_ac11_confirmatory.py:compute_ci_coverage_for_dgp_method",
+      "runner_dispatch_identity": "code/run_ac11_confirmatory.py — method_name dispatch inside compute_ci_coverage_for_dgp_method: selects the per-method callable (stats_ac HAC regression for hac_*; stats_ac_ci bootstrap/studentized CI for the bootstrap/wild/dependent-wild/block-wild/subsampling methods), applies comp_seed (DGP_TAGS / METHOD_TAGS), coverage_pass / mc_ci_coverage, and _fill_bootstrap_results; drives generate_confirmatory_data (dgp_ac.py).",
+      "schema_version": "ac11-method-impl-identity-v1",
+      "dependencies": [
+        {
+          "path": "code/ac11_governance.py",
+          "role": "shared_computation",
+          "size_bytes": 63040,
+          "sha256": "bbf286dd90d54c5cb3ee06b19a53a5a8af249b3296617572a07cb2d9f81007da",
+          "sha256_algorithm": "sha256"
+        },
+        {
+          "path": "code/ac11_release_lock.py",
+          "role": "shared_computation",
+          "size_bytes": 76712,
+          "sha256": "1ac021ba186ad221131fa7f83468a32e6f9b3af16058bca2f96c7537f865d098",
+          "sha256_algorithm": "sha256"
+        },
+        {
+          "path": "code/ac11_runner_common.py",
+          "role": "shared_computation",
+          "size_bytes": 30567,
+          "sha256": "27731495ad9a1c28564bd518b5aca6dfba063028f4458836e80c422efcbad9ae",
+          "sha256_algorithm": "sha256"
+        },
+        {
+          "path": "code/canonical_config.py",
+          "role": "shared_computation",
+          "size_bytes": 5098,
+          "sha256": "e4299e51da41cab3a4a30c9cbd46158333f55852fad0e8ba6a0c4c6ddd199260",
+          "sha256_algorithm": "sha256"
+        },
+        {
+          "path": "code/capture_runtime_environment.py",
+          "role": "shared_computation",
+          "size_bytes": 6761,
+          "sha256": "9019b86d37bbedd26d29866dbb7fc6e96d23dab8e1875e091b27134311e78c50",
+          "sha256_algorithm": "sha256"
+        },
+        {
+          "path": "code/d9_attestation.py",
+          "role": "shared_computation",
+          "size_bytes": 99887,
+          "sha256": "59d434135222073919ae16b786a403deb01a2481982eb006474af5ec060c0e34",
+          "sha256_algorithm": "sha256"
+        },
+        {
+          "path": "code/dependency_graph.py",
+          "role": "shared_computation",
+          "size_bytes": 60319,
+          "sha256": "52b668b5adec6aa1df06554338f040f12d9eca6afb1e7d0d37ec3a7ed7a19250",
+          "sha256_algorithm": "sha256"
+        },
+        {
+          "path": "code/dgp_ac.py",
+          "role": "dgp_data_generation",
+          "size_bytes": 16035,
+          "sha256": "9e9fa5f728376ee7691fb09739f595074aa194cd4f1ee43b3ec1d72dda8aa680",
+          "sha256_algorithm": "sha256"
+        },
+        {
+          "path": "code/hypothesis_registry.py",
+          "role": "shared_computation",
+          "size_bytes": 15120,
+          "sha256": "c18e7c7acfa07cfe1774546712a6943eaca3e1bf28d12f39b01d86cf446eb67e",
+          "sha256_algorithm": "sha256"
+        },
+        {
+          "path": "code/method_implementation_identity.py",
+          "role": "shared_computation",
+          "size_bytes": 22582,
+          "sha256": "6ca455dba3b852cc821d5ee1e8035d5c2ee649548fee896778568853fba701f5",
+          "sha256_algorithm": "sha256"
+        },
+        {
+          "path": "code/provider_trust.py",
+          "role": "shared_computation",
+          "size_bytes": 22524,
+          "sha256": "2a4ce3ab65b7b046b7553d3d533cc8d5e8db87c5f636b182d5c9a8392cc40cfb",
+          "sha256_algorithm": "sha256"
+        },
+        {
+          "path": "code/resume_strict_core.py",
+          "role": "shared_computation",
+          "size_bytes": 26163,
+          "sha256": "555d04026036d4e78d1527079a38ffb97b8eae2bb6d88c3c890540646349c453",
+          "sha256_algorithm": "sha256"
+        },
+        {
+          "path": "code/run_ac11_confirmatory.py",
+          "role": "shared_computation",
+          "size_bytes": 208860,
+          "sha256": "3c368fb040909a89b2b3d3b239349d08daa242f2fe9072866d9f4a7e29e5e2e1",
+          "sha256_algorithm": "sha256"
+        },
+        {
+          "path": "code/stats_ac_ci.py",
+          "role": "method_implementation",
+          "size_bytes": 53731,
+          "sha256": "1643a674e02a7afee9d2d8cf59bac4bddfd7960a5f90dd076e0b2aa260ea14cb",
+          "sha256_algorithm": "sha256"
+        },
+        {
+          "path": "code/ta_coordinator.py",
+          "role": "shared_computation",
+          "size_bytes": 48874,
+          "sha256": "8efea7a488be131acaa24fdcf36951db6c599dbd49328f3b5e2be3156f7de9c3",
+          "sha256_algorithm": "sha256"
+        },
+        {
+          "path": "code/trust_bootstrap.py",
+          "role": "shared_computation",
+          "size_bytes": 68323,
+          "sha256": "31ada485e9138a33d9452671a016b234809c4c31a7d30e7628dbc8735d7c3ed7",
+          "sha256_algorithm": "sha256"
+        },
+        {
+          "path": "code/stats_ac.py",
+          "role": "method_implementation",
+          "size_bytes": 70336,
+          "sha256": "30796db5cc6438abfbf7b31e55497b1066b38302fa64ad655aef5a57e5b5391d",
+          "sha256_algorithm": "sha256"
+        }
+      ],
+      "aggregate_sha256": "fc334e59a12926596304b2a50c432c1ab2ad50f24731a419fbd1390505547f28"
+    },
+    "block_wild_bootstrap_studentized_mammen": {
+      "method_id": "block_wild_bootstrap_studentized_mammen",
+      "implementation_version": "v1.4.0-AC11-corrected-prospective",
+      "actual_entrypoint": "code/run_ac11_confirmatory.py:compute_ci_coverage_for_dgp_method",
+      "runner_dispatch_identity": "code/run_ac11_confirmatory.py — method_name dispatch inside compute_ci_coverage_for_dgp_method: selects the per-method callable (stats_ac HAC regression for hac_*; stats_ac_ci bootstrap/studentized CI for the bootstrap/wild/dependent-wild/block-wild/subsampling methods), applies comp_seed (DGP_TAGS / METHOD_TAGS), coverage_pass / mc_ci_coverage, and _fill_bootstrap_results; drives generate_confirmatory_data (dgp_ac.py).",
+      "schema_version": "ac11-method-impl-identity-v1",
+      "dependencies": [
+        {
+          "path": "code/ac11_governance.py",
+          "role": "shared_computation",
+          "size_bytes": 63040,
+          "sha256": "bbf286dd90d54c5cb3ee06b19a53a5a8af249b3296617572a07cb2d9f81007da",
+          "sha256_algorithm": "sha256"
+        },
+        {
+          "path": "code/ac11_release_lock.py",
+          "role": "shared_computation",
+          "size_bytes": 76712,
+          "sha256": "1ac021ba186ad221131fa7f83468a32e6f9b3af16058bca2f96c7537f865d098",
+          "sha256_algorithm": "sha256"
+        },
+        {
+          "path": "code/ac11_runner_common.py",
+          "role": "shared_computation",
+          "size_bytes": 30567,
+          "sha256": "27731495ad9a1c28564bd518b5aca6dfba063028f4458836e80c422efcbad9ae",
+          "sha256_algorithm": "sha256"
+        },
+        {
+          "path": "code/canonical_config.py",
+          "role": "shared_computation",
+          "size_bytes": 5098,
+          "sha256": "e4299e51da41cab3a4a30c9cbd46158333f55852fad0e8ba6a0c4c6ddd199260",
+          "sha256_algorithm": "sha256"
+        },
+        {
+          "path": "code/capture_runtime_environment.py",
+          "role": "shared_computation",
+          "size_bytes": 6761,
+          "sha256": "9019b86d37bbedd26d29866dbb7fc6e96d23dab8e1875e091b27134311e78c50",
+          "sha256_algorithm": "sha256"
+        },
+        {
+          "path": "code/d9_attestation.py",
+          "role": "shared_computation",
+          "size_bytes": 99887,
+          "sha256": "59d434135222073919ae16b786a403deb01a2481982eb006474af5ec060c0e34",
+          "sha256_algorithm": "sha256"
+        },
+        {
+          "path": "code/dependency_graph.py",
+          "role": "shared_computation",
+          "size_bytes": 60319,
+          "sha256": "52b668b5adec6aa1df06554338f040f12d9eca6afb1e7d0d37ec3a7ed7a19250",
+          "sha256_algorithm": "sha256"
+        },
+        {
+          "path": "code/dgp_ac.py",
+          "role": "dgp_data_generation",
+          "size_bytes": 16035,
+          "sha256": "9e9fa5f728376ee7691fb09739f595074aa194cd4f1ee43b3ec1d72dda8aa680",
+          "sha256_algorithm": "sha256"
+        },
+        {
+          "path": "code/hypothesis_registry.py",
+          "role": "shared_computation",
+          "size_bytes": 15120,
+          "sha256": "c18e7c7acfa07cfe1774546712a6943eaca3e1bf28d12f39b01d86cf446eb67e",
+          "sha256_algorithm": "sha256"
+        },
+        {
+          "path": "code/method_implementation_identity.py",
+          "role": "shared_computation",
+          "size_bytes": 22582,
+          "sha256": "6ca455dba3b852cc821d5ee1e8035d5c2ee649548fee896778568853fba701f5",
+          "sha256_algorithm": "sha256"
+        },
+        {
+          "path": "code/provider_trust.py",
+          "role": "shared_computation",
+          "size_bytes": 22524,
+          "sha256": "2a4ce3ab65b7b046b7553d3d533cc8d5e8db87c5f636b182d5c9a8392cc40cfb",
+          "sha256_algorithm": "sha256"
+        },
+        {
+          "path": "code/resume_strict_core.py",
+          "role": "shared_computation",
+          "size_bytes": 26163,
+          "sha256": "555d04026036d4e78d1527079a38ffb97b8eae2bb6d88c3c890540646349c453",
+          "sha256_algorithm": "sha256"
+        },
+        {
+          "path": "code/run_ac11_confirmatory.py",
+          "role": "shared_computation",
+          "size_bytes": 208860,
+          "sha256": "3c368fb040909a89b2b3d3b239349d08daa242f2fe9072866d9f4a7e29e5e2e1",
+          "sha256_algorithm": "sha256"
+        },
+        {
+          "path": "code/stats_ac_ci.py",
+          "role": "method_implementation",
+          "size_bytes": 53731,
+          "sha256": "1643a674e02a7afee9d2d8cf59bac4bddfd7960a5f90dd076e0b2aa260ea14cb",
+          "sha256_algorithm": "sha256"
+        },
+        {
+          "path": "code/ta_coordinator.py",
+          "role": "shared_computation",
+          "size_bytes": 48874,
+          "sha256": "8efea7a488be131acaa24fdcf36951db6c599dbd49328f3b5e2be3156f7de9c3",
+          "sha256_algorithm": "sha256"
+        },
+        {
+          "path": "code/trust_bootstrap.py",
+          "role": "shared_computation",
+          "size_bytes": 68323,
+          "sha256": "31ada485e9138a33d9452671a016b234809c4c31a7d30e7628dbc8735d7c3ed7",
+          "sha256_algorithm": "sha256"
+        },
+        {
+          "path": "code/stats_ac.py",
+          "role": "method_implementation",
+          "size_bytes": 70336,
+          "sha256": "30796db5cc6438abfbf7b31e55497b1066b38302fa64ad655aef5a57e5b5391d",
+          "sha256_algorithm": "sha256"
+        }
+      ],
+      "aggregate_sha256": "fc334e59a12926596304b2a50c432c1ab2ad50f24731a419fbd1390505547f28"
+    },
+    "subsampling_studentized": {
+      "method_id": "subsampling_studentized",
+      "implementation_version": "v1.4.0-AC11-corrected-prospective",
+      "actual_entrypoint": "code/run_ac11_confirmatory.py:compute_ci_coverage_for_dgp_method",
+      "runner_dispatch_identity": "code/run_ac11_confirmatory.py — method_name dispatch inside compute_ci_coverage_for_dgp_method: selects the per-method callable (stats_ac HAC regression for hac_*; stats_ac_ci bootstrap/studentized CI for the bootstrap/wild/dependent-wild/block-wild/subsampling methods), applies comp_seed (DGP_TAGS / METHOD_TAGS), coverage_pass / mc_ci_coverage, and _fill_bootstrap_results; drives generate_confirmatory_data (dgp_ac.py).",
+      "schema_version": "ac11-method-impl-identity-v1",
+      "dependencies": [
+        {
+          "path": "code/ac11_governance.py",
+          "role": "shared_computation",
+          "size_bytes": 63040,
+          "sha256": "bbf286dd90d54c5cb3ee06b19a53a5a8af249b3296617572a07cb2d9f81007da",
+          "sha256_algorithm": "sha256"
+        },
+        {
+          "path": "code/ac11_release_lock.py",
+          "role": "shared_computation",
+          "size_bytes": 76712,
+          "sha256": "1ac021ba186ad221131fa7f83468a32e6f9b3af16058bca2f96c7537f865d098",
+          "sha256_algorithm": "sha256"
+        },
+        {
+          "path": "code/ac11_runner_common.py",
+          "role": "shared_computation",
+          "size_bytes": 30567,
+          "sha256": "27731495ad9a1c28564bd518b5aca6dfba063028f4458836e80c422efcbad9ae",
+          "sha256_algorithm": "sha256"
+        },
+        {
+          "path": "code/canonical_config.py",
+          "role": "shared_computation",
+          "size_bytes": 5098,
+          "sha256": "e4299e51da41cab3a4a30c9cbd46158333f55852fad0e8ba6a0c4c6ddd199260",
+          "sha256_algorithm": "sha256"
+        },
+        {
+          "path": "code/capture_runtime_environment.py",
+          "role": "shared_computation",
+          "size_bytes": 6761,
+          "sha256": "9019b86d37bbedd26d29866dbb7fc6e96d23dab8e1875e091b27134311e78c50",
+          "sha256_algorithm": "sha256"
+        },
+        {
+          "path": "code/d9_attestation.py",
+          "role": "shared_computation",
+          "size_bytes": 99887,
+          "sha256": "59d434135222073919ae16b786a403deb01a2481982eb006474af5ec060c0e34",
+          "sha256_algorithm": "sha256"
+        },
+        {
+          "path": "code/dependency_graph.py",
+          "role": "shared_computation",
+          "size_bytes": 60319,
+          "sha256": "52b668b5adec6aa1df06554338f040f12d9eca6afb1e7d0d37ec3a7ed7a19250",
+          "sha256_algorithm": "sha256"
+        },
+        {
+          "path": "code/dgp_ac.py",
+          "role": "dgp_data_generation",
+          "size_bytes": 16035,
+          "sha256": "9e9fa5f728376ee7691fb09739f595074aa194cd4f1ee43b3ec1d72dda8aa680",
+          "sha256_algorithm": "sha256"
+        },
+        {
+          "path": "code/hypothesis_registry.py",
+          "role": "shared_computation",
+          "size_bytes": 15120,
+          "sha256": "c18e7c7acfa07cfe1774546712a6943eaca3e1bf28d12f39b01d86cf446eb67e",
+          "sha256_algorithm": "sha256"
+        },
+        {
+          "path": "code/method_implementation_identity.py",
+          "role": "shared_computation",
+          "size_bytes": 22582,
+          "sha256": "6ca455dba3b852cc821d5ee1e8035d5c2ee649548fee896778568853fba701f5",
+          "sha256_algorithm": "sha256"
+        },
+        {
+          "path": "code/provider_trust.py",
+          "role": "shared_computation",
+          "size_bytes": 22524,
+          "sha256": "2a4ce3ab65b7b046b7553d3d533cc8d5e8db87c5f636b182d5c9a8392cc40cfb",
+          "sha256_algorithm": "sha256"
+        },
+        {
+          "path": "code/resume_strict_core.py",
+          "role": "shared_computation",
+          "size_bytes": 26163,
+          "sha256": "555d04026036d4e78d1527079a38ffb97b8eae2bb6d88c3c890540646349c453",
+          "sha256_algorithm": "sha256"
+        },
+        {
+          "path": "code/run_ac11_confirmatory.py",
+          "role": "shared_computation",
+          "size_bytes": 208860,
+          "sha256": "3c368fb040909a89b2b3d3b239349d08daa242f2fe9072866d9f4a7e29e5e2e1",
+          "sha256_algorithm": "sha256"
+        },
+        {
+          "path": "code/stats_ac_ci.py",
+          "role": "method_implementation",
+          "size_bytes": 53731,
+          "sha256": "1643a674e02a7afee9d2d8cf59bac4bddfd7960a5f90dd076e0b2aa260ea14cb",
+          "sha256_algorithm": "sha256"
+        },
+        {
+          "path": "code/ta_coordinator.py",
+          "role": "shared_computation",
+          "size_bytes": 48874,
+          "sha256": "8efea7a488be131acaa24fdcf36951db6c599dbd49328f3b5e2be3156f7de9c3",
+          "sha256_algorithm": "sha256"
+        },
+        {
+          "path": "code/trust_bootstrap.py",
+          "role": "shared_computation",
+          "size_bytes": 68323,
+          "sha256": "31ada485e9138a33d9452671a016b234809c4c31a7d30e7628dbc8735d7c3ed7",
+          "sha256_algorithm": "sha256"
+        },
+        {
+          "path": "code/stats_ac.py",
+          "role": "method_implementation",
+          "size_bytes": 70336,
+          "sha256": "30796db5cc6438abfbf7b31e55497b1066b38302fa64ad655aef5a57e5b5391d",
+          "sha256_algorithm": "sha256"
+        }
+      ],
+      "aggregate_sha256": "fc334e59a12926596304b2a50c432c1ab2ad50f24731a419fbd1390505547f28"
+    }
+  }
+}

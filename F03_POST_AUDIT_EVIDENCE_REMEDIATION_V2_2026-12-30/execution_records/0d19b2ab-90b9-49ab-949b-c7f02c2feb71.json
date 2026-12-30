@@ -1,0 +1,70 @@
+{
+  "run_id": "0d19b2ab-90b9-49ab-949b-c7f02c2feb71",
+  "timestamp_start_utc": "2026-12-30T14:04:00Z",
+  "timestamp_end_utc": "2026-12-30T14:04:02Z",
+  "pid": "P-03",
+  "variant": "mutant",
+  "attempt_index": 0,
+  "test_node_id": "tests/v17/test_trust_bootstrap_mutations.py::TestP03_RejectSelfSignedRootTrust::test_self_signed_root_trust_rejected",
+  "command": "C:\\Program Files\\Python312\\python.exe -m pytest -v tests/v17/test_trust_bootstrap_mutations.py::TestP03_RejectSelfSignedRootTrust::test_self_signed_root_trust_rejected -p no:cacheprovider --junitxml=D:\\ft_userdata\\F03_POST_AUDIT_EVIDENCE_REMEDIATION_V2_2026-12-30\\disposable_executions\\P-03_mutant\\junit_result.xml",
+  "command_args": [
+    "C:\\Program Files\\Python312\\python.exe",
+    "-m",
+    "pytest",
+    "-v",
+    "tests/v17/test_trust_bootstrap_mutations.py::TestP03_RejectSelfSignedRootTrust::test_self_signed_root_trust_rejected",
+    "-p",
+    "no:cacheprovider",
+    "--junitxml=D:\\ft_userdata\\F03_POST_AUDIT_EVIDENCE_REMEDIATION_V2_2026-12-30\\disposable_executions\\P-03_mutant\\junit_result.xml"
+  ],
+  "working_directory": "D:\\ft_userdata\\F03_POST_AUDIT_EVIDENCE_REMEDIATION_V2_2026-12-30\\disposable_executions\\P-03_mutant",
+  "executable_path": "C:\\Program Files\\Python312\\python.exe",
+  "python_implementation": "cpython",
+  "python_version": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+  "pytest_version": "9.2.0",
+  "dependency_versions": {
+    "pytest": "9.2.0",
+    "cryptography": "51.0.1"
+  },
+  "os": {
+    "system": "Windows",
+    "release": "11",
+    "version": "10.0.26300",
+    "machine": "AMD64",
+    "processor": "AMD64 Family 23 Model 8 Stepping 2, AuthenticAMD"
+  },
+  "dependency_manifest_sha256": "5ef52b61aa62095eb07450bab782d0c72e5e6ff98c8575a0372f88055e11e11b",
+  "baseline_source_sha256": "31ada485e9138a33d9452671a016b234809c4c31a7d30e7628dbc8735d7c3ed7",
+  "mutated_source_sha256": "fb88b8a0be06bec0a1ddfbd896a5c7db02ad8380a168699b8b09b95ceceaaa12",
+  "source_sha256": "fb88b8a0be06bec0a1ddfbd896a5c7db02ad8380a168699b8b09b95ceceaaa12",
+  "patch_sha256": "f90f62409c2577319d35844414e4b7d91684ce6317d864643d9820a676925341",
+  "junit_xml_sha256": "0dd0f610190e2dafc4de311f8df61ef1ddac5943a33e873b63fc2b5eb296b41a",
+  "junit_xml": "<?xml version=\"1.0\" encoding=\"utf-8\"?><testsuites name=\"pytest tests\"><testsuite name=\"pytest\" errors=\"0\" failures=\"1\" skipped=\"0\" tests=\"1\" time=\"1.044\" timestamp=\"2026-12-30T17:04:01.489688+03:00\" hostname=\"DESKTOP-CSDV6UO\"><testcase classname=\"tests.v17.test_trust_bootstrap_mutations.TestP03_RejectSelfSignedRootTrust\" name=\"test_self_signed_root_trust_rejected\" time=\"0.776\"><failure message=\"Failed: DID NOT RAISE BootstrapTrustError\">self = &lt;tests.v17.test_trust_bootstrap_mutations.TestP03_RejectSelfSignedRootTrust object at 0x0000020BFC5749E0&gt;\r\ntrust_tree = {'anchor_dir': 'C:\\\\Users\\\\HYBRID_Research\\\\AppData\\\\Local\\\\Temp\\\\pytest-of-HYBRID_Research\\\\pytest-520\\\\test_self_sig...trap', 'anchor_priv': &lt;cryptography.hazmat.bindings._rust.openssl.rsa.RSAPrivateKey object at 0x0000020BFF3C3700&gt;, ...}\r\n\r\n    def test_self_signed_root_trust_rejected(self, trust_tree):\r\n        \"\"\"Control: a root trust that signs itself is rejected because\r\n        its signature cannot verify against the anchor key.\"\"\"\r\n        tt = trust_tree\r\n        root_path = os.path.join(tt[\"root_dir\"], \"root_trust.json\")\r\n        self_signed = _make_self_signed_root_trust(tt[\"root_priv\"])\r\n        _write_json(root_path, self_signed)\r\n        try:\r\n            anchor = trust_bootstrap.load_trust_anchor(\r\n                tt[\"anchor_dir\"],\r\n                expected_anchor_fingerprint=tt[\"anchor_fingerprint\"],\r\n            )\r\n&gt;           with pytest.raises(BootstrapTrustError):\r\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\nE           Failed: DID NOT RAISE BootstrapTrustError\r\n\r\ntests\\v17\\test_trust_bootstrap_mutations.py:352: Failed</failure></testcase></testsuite></testsuites>",
+  "stdout": "============================= test session starts =============================\nplatform win32 -- Python 3.12.10, pytest-9.2.0, pluggy-1.7.0 -- C:\\Program Files\\Python312\\python.exe\nrootdir: D:\\ft_userdata\\F03_POST_AUDIT_EVIDENCE_REMEDIATION_V2_2026-12-30\\disposable_executions\\P-03_mutant\nconfigfile: pytest.ini\nplugins: platformdirs-4.14.8\ncollecting ... collected 1 item\n\ntests/v17/test_trust_bootstrap_mutations.py::TestP03_RejectSelfSignedRootTrust::test_self_signed_root_trust_rejected FAILED [100%]\n\n================================== FAILURES ===================================\n___ TestP03_RejectSelfSignedRootTrust.test_self_signed_root_trust_rejected ____\n\nself = <tests.v17.test_trust_bootstrap_mutations.TestP03_RejectSelfSignedRootTrust object at 0x0000020BFC5749E0>\ntrust_tree = {'anchor_dir': 'C:\\\\Users\\\\HYBRID_Research\\\\AppData\\\\Local\\\\Temp\\\\pytest-of-HYBRID_Research\\\\pytest-520\\\\test_self_sig...trap', 'anchor_priv': <cryptography.hazmat.bindings._rust.openssl.rsa.RSAPrivateKey object at 0x0000020BFF3C3700>, ...}\n\n    def test_self_signed_root_trust_rejected(self, trust_tree):\n        \"\"\"Control: a root trust that signs itself is rejected because\n        its signature cannot verify against the anchor key.\"\"\"\n        tt = trust_tree\n        root_path = os.path.join(tt[\"root_dir\"], \"root_trust.json\")\n        self_signed = _make_self_signed_root_trust(tt[\"root_priv\"])\n        _write_json(root_path, self_signed)\n        try:\n            anchor = trust_bootstrap.load_trust_anchor(\n                tt[\"anchor_dir\"],\n                expected_anchor_fingerprint=tt[\"anchor_fingerprint\"],\n            )\n>           with pytest.raises(BootstrapTrustError):\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE           Failed: DID NOT RAISE BootstrapTrustError\n\ntests\\v17\\test_trust_bootstrap_mutations.py:352: Failed\n- generated xml file: D:\\ft_userdata\\F03_POST_AUDIT_EVIDENCE_REMEDIATION_V2_2026-12-30\\disposable_executions\\P-03_mutant\\junit_result.xml -\n=========================== short test summary info ===========================\nFAILED tests/v17/test_trust_bootstrap_mutations.py::TestP03_RejectSelfSignedRootTrust::test_self_signed_root_trust_rejected\n============================== 1 failed in 1.12s ==============================\n",
+  "stderr": "",
+  "stdout_sha256": "eda573488e808a8a06ff285f410ea2fbaddbe17a95391ca5b7191a87a08fa5f2",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "process_return_code": 1,
+  "collection_status": "collected",
+  "test_outcome": "FAIL",
+  "junit": {
+    "tests": null,
+    "failures": null,
+    "errors": null,
+    "skipped": null,
+    "testcases": [
+      {
+        "name": "test_self_signed_root_trust_rejected",
+        "classname": "tests.v17.test_trust_bootstrap_mutations.TestP03_RejectSelfSignedRootTrust",
+        "file": null,
+        "line": null,
+        "time": "0.776",
+        "failure_message": "Failed: DID NOT RAISE BootstrapTrustError",
+        "failure_text": "self = <tests.v17.test_trust_bootstrap_mutations.TestP03_RejectSelfSignedRootTrust object at 0x0000020BFC5749E0>\ntrust_tree = {'anchor_dir': 'C:\\\\Users\\\\HYBRID_Research\\\\AppData\\\\Local\\\\Temp\\\\pytest-of-HYBRID_Research\\\\pytest-520\\\\test_self_sig...trap', 'anchor_priv': <cryptography.hazmat.bindings._rust.openssl.rsa.RSAPrivateKey object at 0x0000020BFF3C3700>, ...}\n\n    def test_self_signed_root_trust_rejected(self, trust_tree):\n        \"\"\"Control: a root trust that signs itself is rejected because\n        its signature cannot verify against the anchor key.\"\"\"\n        tt = trust_tree\n        root_path = os.path.join(tt[\"root_dir\"], \"root_trust.json\")\n        self_signed = _make_self_signed_root_trust(tt[\"root_priv\"])\n        _write_json(root_path, self_signed)\n        try:\n            anchor = trust_bootstrap.load_trust_anchor(\n                tt[\"anchor_dir\"],\n                expected_anchor_fingerprint=tt[\"anchor_fingerprint\"],\n            )\n>           with pytest.raises(BootstrapTrustError):\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE           Failed: DID NOT RAISE BootstrapTrustError\n\ntests\\v17\\test_trust_bootstrap_mutations.py:352: Failed",
+        "failure_type": null
+      }
+    ]
+  },
+  "classification": null,
+  "record_sha256": "d9f46e139040e5318156ed89dcb1c24e2ca0130e0a3a00197e1ce6928e6dd9ef"
+}

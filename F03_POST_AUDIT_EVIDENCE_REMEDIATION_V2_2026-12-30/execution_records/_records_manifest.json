@@ -1,0 +1,277 @@
+{
+  "generated_utc": "2026-12-30T14:09:45Z",
+  "workspace_root": "D:\\ft_userdata\\F03_POST_AUDIT_EVIDENCE_REMEDIATION_V2_2026-12-30",
+  "total_records": 27,
+  "records": [
+    {
+      "run_id": "ae71ac77-0db4-4887-a958-1091ef570fee",
+      "pid": "P-01",
+      "variant": "baseline",
+      "attempt_index": 0,
+      "test_node_id": "tests/v17/test_trust_bootstrap_mutations.py::TestP01_IndependentlyPinnedTrustAnchor::test_anchor_fingerprint_mismatch_rejected",
+      "record_sha256": "ace163cf651d3fdf1e7cdbe33d7c227405f76d652f00500fbc81fd46f1743952",
+      "process_return_code": 0,
+      "test_outcome": "PASS"
+    },
+    {
+      "run_id": "8cd6c4d7-ab37-460c-8f20-7e2d16d17b80",
+      "pid": "P-01",
+      "variant": "mutant",
+      "attempt_index": 0,
+      "test_node_id": "tests/v17/test_trust_bootstrap_mutations.py::TestP01_IndependentlyPinnedTrustAnchor::test_anchor_fingerprint_mismatch_rejected",
+      "record_sha256": "ff1997b10fcfb79e9f3413510e9e2ef96f8afe3285e7ecc21d2abd686a4841c8",
+      "process_return_code": 1,
+      "test_outcome": "FAIL"
+    },
+    {
+      "run_id": "cf40ae01-c442-4730-a4ad-b8475d7fba09",
+      "pid": "P-01",
+      "variant": "neutral_control",
+      "attempt_index": 0,
+      "test_node_id": "tests/v17/test_trust_bootstrap_mutations.py::TestP01_IndependentlyPinnedTrustAnchor::test_anchor_fingerprint_mismatch_rejected",
+      "record_sha256": "d9f37f5680aeee97842142a99e1345337195e3b30cbe7a1ec45d1b08d9785813",
+      "process_return_code": 0,
+      "test_outcome": "PASS"
+    },
+    {
+      "run_id": "408688c4-679b-4fb7-890b-29584416e11c",
+      "pid": "P-02",
+      "variant": "baseline",
+      "attempt_index": 0,
+      "test_node_id": "tests/v17/test_trust_bootstrap_mutations.py::TestP02_AnchorToRootAuthentication::test_invalid_root_signature_rejected",
+      "record_sha256": "c10eb02949fe48b10033a9fae2a4fa914651dc1ff42a3e8219dbfafd1cfd49a9",
+      "process_return_code": 0,
+      "test_outcome": "PASS"
+    },
+    {
+      "run_id": "81bdac5c-7cb0-43b0-afe7-021d2740b3cb",
+      "pid": "P-02",
+      "variant": "mutant",
+      "attempt_index": 0,
+      "test_node_id": "tests/v17/test_trust_bootstrap_mutations.py::TestP02_AnchorToRootAuthentication::test_invalid_root_signature_rejected",
+      "record_sha256": "fb285ce24de3ea0d7c53ff0f12c61514b0530020148b75af7a17c5ed2c8fe8b6",
+      "process_return_code": 1,
+      "test_outcome": "FAIL"
+    },
+    {
+      "run_id": "450a73c8-810e-4c8d-8a2f-6e9fbab515ef",
+      "pid": "P-02",
+      "variant": "neutral_control",
+      "attempt_index": 0,
+      "test_node_id": "tests/v17/test_trust_bootstrap_mutations.py::TestP02_AnchorToRootAuthentication::test_invalid_root_signature_rejected",
+      "record_sha256": "91d85d1310a5620f71cc18c6ef1a3d2004153b667dd724293016936a84aa90ca",
+      "process_return_code": 0,
+      "test_outcome": "PASS"
+    },
+    {
+      "run_id": "018152f1-da08-48b7-8228-c8e2c80a23b2",
+      "pid": "P-03",
+      "variant": "baseline",
+      "attempt_index": 0,
+      "test_node_id": "tests/v17/test_trust_bootstrap_mutations.py::TestP03_RejectSelfSignedRootTrust::test_self_signed_root_trust_rejected",
+      "record_sha256": "5c3ec84d37fafb9c5d0e2a847f51ffc8ba77edbcd067cbe05ca0bb738701910d",
+      "process_return_code": 0,
+      "test_outcome": "PASS"
+    },
+    {
+      "run_id": "0d19b2ab-90b9-49ab-949b-c7f02c2feb71",
+      "pid": "P-03",
+      "variant": "mutant",
+      "attempt_index": 0,
+      "test_node_id": "tests/v17/test_trust_bootstrap_mutations.py::TestP03_RejectSelfSignedRootTrust::test_self_signed_root_trust_rejected",
+      "record_sha256": "d9f46e139040e5318156ed89dcb1c24e2ca0130e0a3a00197e1ce6928e6dd9ef",
+      "process_return_code": 1,
+      "test_outcome": "FAIL"
+    },
+    {
+      "run_id": "e0f41fd5-3170-4ae5-b559-6236cc5ac62c",
+      "pid": "P-03",
+      "variant": "neutral_control",
+      "attempt_index": 0,
+      "test_node_id": "tests/v17/test_trust_bootstrap_mutations.py::TestP03_RejectSelfSignedRootTrust::test_self_signed_root_trust_rejected",
+      "record_sha256": "7e6d3f88d16db340ff78f3a59041fa00038eb56b286dec945d0a68311af6cae2",
+      "process_return_code": 0,
+      "test_outcome": "PASS"
+    },
+    {
+      "run_id": "f0cc1907-d04d-44af-963f-bc522a26403c",
+      "pid": "P-04",
+      "variant": "baseline",
+      "attempt_index": 0,
+      "test_node_id": "tests/v17/test_trust_bootstrap_mutations.py::TestP04_BootstrapTrustSignatureVerification::test_invalid_bootstrap_signature_rejected",
+      "record_sha256": "996b9bda59ea5f1593cadd62a4241d4f6504edb6db427339144b72954b2afbba",
+      "process_return_code": 0,
+      "test_outcome": "PASS"
+    },
+    {
+      "run_id": "147b3bfe-7f45-46a6-ac76-7263a70cbb2f",
+      "pid": "P-04",
+      "variant": "mutant",
+      "attempt_index": 0,
+      "test_node_id": "tests/v17/test_trust_bootstrap_mutations.py::TestP04_BootstrapTrustSignatureVerification::test_invalid_bootstrap_signature_rejected",
+      "record_sha256": "e29a3204953c12662746bfd676bd8aae2a3a632df185b7d267ce0146bc3e84bc",
+      "process_return_code": 1,
+      "test_outcome": "FAIL"
+    },
+    {
+      "run_id": "87c6d278-c306-4323-b468-ea4b0463f0fa",
+      "pid": "P-04",
+      "variant": "neutral_control",
+      "attempt_index": 0,
+      "test_node_id": "tests/v17/test_trust_bootstrap_mutations.py::TestP04_BootstrapTrustSignatureVerification::test_invalid_bootstrap_signature_rejected",
+      "record_sha256": "0519f7d4e28a1079015d0cbaf065d9d3447af8231c06700fe34ff491afc25bbd",
+      "process_return_code": 0,
+      "test_outcome": "PASS"
+    },
+    {
+      "run_id": "9257f7d6-d3fe-413f-97e7-e203cfeb8bb0",
+      "pid": "P-05",
+      "variant": "baseline",
+      "attempt_index": 0,
+      "test_node_id": "tests/v17/test_trust_bootstrap_mutations.py::TestP05_ExactPythonRuntimeHashPin::test_runtime_hash_mismatch_rejected",
+      "record_sha256": "b1b7b9949d077ec952af69160fd2dcdc97d5e11347da7b82e232ba09b09e36ca",
+      "process_return_code": 0,
+      "test_outcome": "PASS"
+    },
+    {
+      "run_id": "942a3b46-d2df-4c5f-a92d-e5762ca311a6",
+      "pid": "P-05",
+      "variant": "mutant",
+      "attempt_index": 0,
+      "test_node_id": "tests/v17/test_trust_bootstrap_mutations.py::TestP05_ExactPythonRuntimeHashPin::test_runtime_hash_mismatch_rejected",
+      "record_sha256": "b31595b590de887e3446f2557f1ab8fb27b0910867cc53a51a7c9f1ff7555afc",
+      "process_return_code": 1,
+      "test_outcome": "FAIL"
+    },
+    {
+      "run_id": "16abb734-34b1-4c7a-b9e2-4b42b75d1061",
+      "pid": "P-05",
+      "variant": "neutral_control",
+      "attempt_index": 0,
+      "test_node_id": "tests/v17/test_trust_bootstrap_mutations.py::TestP05_ExactPythonRuntimeHashPin::test_runtime_hash_mismatch_rejected",
+      "record_sha256": "db8b757a438d1727580131203339d3d9bd6ccf9865e05442dc174465b1ba8b7f",
+      "process_return_code": 0,
+      "test_outcome": "PASS"
+    },
+    {
+      "run_id": "bc40717c-14ff-4cc6-a22e-79cfa2f12556",
+      "pid": "P-06",
+      "variant": "baseline",
+      "attempt_index": 0,
+      "test_node_id": "tests/v17/test_trust_bootstrap_mutations.py::TestP06_RejectPathSelectedInterpreter::test_no_sys_executable_fallback",
+      "record_sha256": "170454a92f08fcfc935f6a6d857547cf5d112faf256fd72a056c1a011d2e9275",
+      "process_return_code": 0,
+      "test_outcome": "PASS"
+    },
+    {
+      "run_id": "129f30c3-dbbc-4ac6-803e-f1f22f6810fb",
+      "pid": "P-06",
+      "variant": "mutant",
+      "attempt_index": 0,
+      "test_node_id": "tests/v17/test_trust_bootstrap_mutations.py::TestP06_RejectPathSelectedInterpreter::test_no_sys_executable_fallback",
+      "record_sha256": "65fe30a49ea141aea94058d1d7edb13d40a3abf971bbd9b0accdb8eb0a21b51e",
+      "process_return_code": 1,
+      "test_outcome": "FAIL"
+    },
+    {
+      "run_id": "53e6bc61-5d59-48c8-9f72-d35915946a35",
+      "pid": "P-06",
+      "variant": "neutral_control",
+      "attempt_index": 0,
+      "test_node_id": "tests/v17/test_trust_bootstrap_mutations.py::TestP06_RejectPathSelectedInterpreter::test_no_sys_executable_fallback",
+      "record_sha256": "d96b876f10257e21e5e30ffc64c89eca399a4677e32ccb94d530479a703c7498",
+      "process_return_code": 0,
+      "test_outcome": "PASS"
+    },
+    {
+      "run_id": "7221f6ad-4fb0-46bb-8bb6-8847ceb9788e",
+      "pid": "P-11",
+      "variant": "baseline",
+      "attempt_index": 0,
+      "test_node_id": "tests/v17/test_trust_bootstrap_mutations.py::TestP11_ImportShadowingProtection::test_import_shadowing_detected",
+      "record_sha256": "9233a18774e1af2c14a0a7d2d9cf90484f16debd592025e8079a3fde9207c0ce",
+      "process_return_code": 0,
+      "test_outcome": "PASS"
+    },
+    {
+      "run_id": "6af0cd8d-9715-4871-915e-515c09299a39",
+      "pid": "P-11",
+      "variant": "mutant",
+      "attempt_index": 0,
+      "test_node_id": "tests/v17/test_trust_bootstrap_mutations.py::TestP11_ImportShadowingProtection::test_import_shadowing_detected",
+      "record_sha256": "abf3a3ee2dc92fe3e6747ec08984b3e84c9d7b1b94a2bdcf46da28087d8a3d1b",
+      "process_return_code": 1,
+      "test_outcome": "FAIL"
+    },
+    {
+      "run_id": "d5b32378-0ac5-4d5b-9d0e-c0f495919e42",
+      "pid": "P-11",
+      "variant": "neutral_control",
+      "attempt_index": 0,
+      "test_node_id": "tests/v17/test_trust_bootstrap_mutations.py::TestP11_ImportShadowingProtection::test_import_shadowing_detected",
+      "record_sha256": "7e7f374e3a9f7dbe107b63759aa9f653a2fc05c2dc5f34ee4045798156868a78",
+      "process_return_code": 0,
+      "test_outcome": "PASS"
+    },
+    {
+      "run_id": "b2eb4412-8990-4074-b04b-bdd9e24d64b7",
+      "pid": "P-07",
+      "variant": "baseline_python_launcher_hash",
+      "attempt_index": 0,
+      "test_node_id": "tests/v17/test_trust_bootstrap_mutations.py::TestP07_LauncherHashVerification::test_python_launcher_hash_mismatch_rejected",
+      "record_sha256": "9f11c253fb55a3e70edf6c1b6cbaf961e36260cd260870739babf0643c080a4b",
+      "process_return_code": 0,
+      "test_outcome": "PASS"
+    },
+    {
+      "run_id": "4fef2ac5-5898-4abe-80ad-4e09a845feea",
+      "pid": "P-07",
+      "variant": "mutant_python_launcher_hash",
+      "attempt_index": 0,
+      "test_node_id": "tests/v17/test_trust_bootstrap_mutations.py::TestP07_LauncherHashVerification::test_python_launcher_hash_mismatch_rejected",
+      "record_sha256": "b7e8186fd37909e91b079f637923d28032c06a524cd34a70eab6d8d886e8284f",
+      "process_return_code": 0,
+      "test_outcome": "PASS"
+    },
+    {
+      "run_id": "517e173d-db22-4132-803d-2d48140c8cea",
+      "pid": "P-07",
+      "variant": "neutral_control_python_launcher_hash",
+      "attempt_index": 0,
+      "test_node_id": "tests/v17/test_trust_bootstrap_mutations.py::TestP07_LauncherHashVerification::test_python_launcher_hash_mismatch_rejected",
+      "record_sha256": "d1ea5c5e51d7c0fb46ccec7ec51a1f3b0f6d5031ef47a5d25d07df3d9f5bb4a6",
+      "process_return_code": 0,
+      "test_outcome": "PASS"
+    },
+    {
+      "run_id": "f5427328-da06-478b-8f87-599b0b5e6b75",
+      "pid": "P-07",
+      "variant": "baseline_ps_launcher_file_hash",
+      "attempt_index": 0,
+      "test_node_id": "tests/v17/test_trust_bootstrap_mutations.py::TestP07_LauncherHashVerification::test_ps_launcher_hash_mismatch_rejected",
+      "record_sha256": "8e6fcc4337c593df7367a23f5b3c110c33380bc0e3fb5b17af486da8f9c9cea1",
+      "process_return_code": 0,
+      "test_outcome": "PASS"
+    },
+    {
+      "run_id": "c52f0d64-26fc-43cc-b98c-a9bc37372ddc",
+      "pid": "P-07",
+      "variant": "mutant_ps_launcher_file_hash",
+      "attempt_index": 0,
+      "test_node_id": "tests/v17/test_trust_bootstrap_mutations.py::TestP07_LauncherHashVerification::test_ps_launcher_hash_mismatch_rejected",
+      "record_sha256": "4415513c6570a9bdbd124fe3594c19b4ae8e4f8ba55853989826b06f92cee390",
+      "process_return_code": 0,
+      "test_outcome": "PASS"
+    },
+    {
+      "run_id": "77ed31ff-af5f-40c9-bc53-bd471c4da2b3",
+      "pid": "P-07",
+      "variant": "neutral_control_ps_launcher_file_hash",
+      "attempt_index": 0,
+      "test_node_id": "tests/v17/test_trust_bootstrap_mutations.py::TestP07_LauncherHashVerification::test_ps_launcher_hash_mismatch_rejected",
+      "record_sha256": "6d51a89392375c33e6544bf3dfeafc1cd45801435fc0bc686e46d09a659392b5",
+      "process_return_code": 0,
+      "test_outcome": "PASS"
+    }
+  ]
+}

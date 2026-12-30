@@ -1,0 +1,67 @@
+{
+  "run_id": "b2eb4412-8990-4074-b04b-bdd9e24d64b7",
+  "timestamp_start_utc": "2026-12-30T14:06:16Z",
+  "timestamp_end_utc": "2026-12-30T14:06:49Z",
+  "pid": "P-07",
+  "variant": "baseline_python_launcher_hash",
+  "attempt_index": 0,
+  "test_node_id": "tests/v17/test_trust_bootstrap_mutations.py::TestP07_LauncherHashVerification::test_python_launcher_hash_mismatch_rejected",
+  "command": "C:\\Program Files\\Python312\\python.exe -m pytest -v tests/v17/test_trust_bootstrap_mutations.py::TestP07_LauncherHashVerification::test_python_launcher_hash_mismatch_rejected -p no:cacheprovider --junitxml=D:\\ft_userdata\\F03_POST_AUDIT_EVIDENCE_REMEDIATION_V2_2026-12-30\\disposable_executions\\P-07_baseline_python_launcher_hash\\junit_result.xml",
+  "command_args": [
+    "C:\\Program Files\\Python312\\python.exe",
+    "-m",
+    "pytest",
+    "-v",
+    "tests/v17/test_trust_bootstrap_mutations.py::TestP07_LauncherHashVerification::test_python_launcher_hash_mismatch_rejected",
+    "-p",
+    "no:cacheprovider",
+    "--junitxml=D:\\ft_userdata\\F03_POST_AUDIT_EVIDENCE_REMEDIATION_V2_2026-12-30\\disposable_executions\\P-07_baseline_python_launcher_hash\\junit_result.xml"
+  ],
+  "working_directory": "D:\\ft_userdata\\F03_POST_AUDIT_EVIDENCE_REMEDIATION_V2_2026-12-30\\disposable_executions\\P-07_baseline_python_launcher_hash",
+  "executable_path": "C:\\Program Files\\Python312\\python.exe",
+  "python_implementation": "cpython",
+  "python_version": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+  "pytest_version": "9.2.0",
+  "dependency_versions": {
+    "pytest": "9.2.0",
+    "cryptography": "51.0.1"
+  },
+  "os": {
+    "system": "Windows",
+    "release": "11",
+    "version": "10.0.26300",
+    "machine": "AMD64",
+    "processor": "AMD64 Family 23 Model 8 Stepping 2, AuthenticAMD"
+  },
+  "dependency_manifest_sha256": "5ef52b61aa62095eb07450bab782d0c72e5e6ff98c8575a0372f88055e11e11b",
+  "baseline_source_sha256": "31ada485e9138a33d9452671a016b234809c4c31a7d30e7628dbc8735d7c3ed7",
+  "mutated_source_sha256": null,
+  "source_sha256": "31ada485e9138a33d9452671a016b234809c4c31a7d30e7628dbc8735d7c3ed7",
+  "patch_sha256": null,
+  "junit_xml_sha256": "6529660df0f88ed2f37f8582044ad46c3acb8edfc2b12eb93fbc7386abf3e94a",
+  "junit_xml": "<?xml version=\"1.0\" encoding=\"utf-8\"?><testsuites name=\"pytest tests\"><testsuite name=\"pytest\" errors=\"0\" failures=\"0\" skipped=\"0\" tests=\"1\" time=\"31.980\" timestamp=\"2026-12-30T17:06:17.706872+03:00\" hostname=\"DESKTOP-CSDV6UO\"><testcase classname=\"tests.v17.test_trust_bootstrap_mutations.TestP07_LauncherHashVerification\" name=\"test_python_launcher_hash_mismatch_rejected\" time=\"31.872\" /></testsuite></testsuites>",
+  "stdout": "============================= test session starts =============================\nplatform win32 -- Python 3.12.10, pytest-9.2.0, pluggy-1.7.0 -- C:\\Program Files\\Python312\\python.exe\nrootdir: D:\\ft_userdata\\F03_POST_AUDIT_EVIDENCE_REMEDIATION_V2_2026-12-30\\disposable_executions\\P-07_baseline_python_launcher_hash\nconfigfile: pytest.ini\nplugins: platformdirs-4.14.8\ncollecting ... collected 1 item\n\ntests/v17/test_trust_bootstrap_mutations.py::TestP07_LauncherHashVerification::test_python_launcher_hash_mismatch_rejected PASSED [100%]\n\n- generated xml file: D:\\ft_userdata\\F03_POST_AUDIT_EVIDENCE_REMEDIATION_V2_2026-12-30\\disposable_executions\\P-07_baseline_python_launcher_hash\\junit_result.xml -\n============================= 1 passed in 32.05s ==============================\n",
+  "stderr": "",
+  "stdout_sha256": "76babca8597bb8c2c45e16e974dad886254a5e9431a31032fc7a0e11833bc726",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "process_return_code": 0,
+  "collection_status": "collected",
+  "test_outcome": "PASS",
+  "junit": {
+    "tests": null,
+    "failures": null,
+    "errors": null,
+    "skipped": null,
+    "testcases": [
+      {
+        "name": "test_python_launcher_hash_mismatch_rejected",
+        "classname": "tests.v17.test_trust_bootstrap_mutations.TestP07_LauncherHashVerification",
+        "file": null,
+        "line": null,
+        "time": "31.872"
+      }
+    ]
+  },
+  "classification": null,
+  "record_sha256": "9f11c253fb55a3e70edf6c1b6cbaf961e36260cd260870739babf0643c080a4b"
+}

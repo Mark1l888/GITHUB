@@ -1,0 +1,67 @@
+{
+  "run_id": "408688c4-679b-4fb7-890b-29584416e11c",
+  "timestamp_start_utc": "2026-12-30T14:03:51Z",
+  "timestamp_end_utc": "2026-12-30T14:03:52Z",
+  "pid": "P-02",
+  "variant": "baseline",
+  "attempt_index": 0,
+  "test_node_id": "tests/v17/test_trust_bootstrap_mutations.py::TestP02_AnchorToRootAuthentication::test_invalid_root_signature_rejected",
+  "command": "C:\\Program Files\\Python312\\python.exe -m pytest -v tests/v17/test_trust_bootstrap_mutations.py::TestP02_AnchorToRootAuthentication::test_invalid_root_signature_rejected -p no:cacheprovider --junitxml=D:\\ft_userdata\\F03_POST_AUDIT_EVIDENCE_REMEDIATION_V2_2026-12-30\\disposable_executions\\P-02_baseline\\junit_result.xml",
+  "command_args": [
+    "C:\\Program Files\\Python312\\python.exe",
+    "-m",
+    "pytest",
+    "-v",
+    "tests/v17/test_trust_bootstrap_mutations.py::TestP02_AnchorToRootAuthentication::test_invalid_root_signature_rejected",
+    "-p",
+    "no:cacheprovider",
+    "--junitxml=D:\\ft_userdata\\F03_POST_AUDIT_EVIDENCE_REMEDIATION_V2_2026-12-30\\disposable_executions\\P-02_baseline\\junit_result.xml"
+  ],
+  "working_directory": "D:\\ft_userdata\\F03_POST_AUDIT_EVIDENCE_REMEDIATION_V2_2026-12-30\\disposable_executions\\P-02_baseline",
+  "executable_path": "C:\\Program Files\\Python312\\python.exe",
+  "python_implementation": "cpython",
+  "python_version": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+  "pytest_version": "9.2.0",
+  "dependency_versions": {
+    "pytest": "9.2.0",
+    "cryptography": "51.0.1"
+  },
+  "os": {
+    "system": "Windows",
+    "release": "11",
+    "version": "10.0.26300",
+    "machine": "AMD64",
+    "processor": "AMD64 Family 23 Model 8 Stepping 2, AuthenticAMD"
+  },
+  "dependency_manifest_sha256": "5ef52b61aa62095eb07450bab782d0c72e5e6ff98c8575a0372f88055e11e11b",
+  "baseline_source_sha256": "31ada485e9138a33d9452671a016b234809c4c31a7d30e7628dbc8735d7c3ed7",
+  "mutated_source_sha256": null,
+  "source_sha256": "31ada485e9138a33d9452671a016b234809c4c31a7d30e7628dbc8735d7c3ed7",
+  "patch_sha256": null,
+  "junit_xml_sha256": "d08b67af1f9501983b9d3822116d2e8c3b02abc77a1de603ee506519401260de",
+  "junit_xml": "<?xml version=\"1.0\" encoding=\"utf-8\"?><testsuites name=\"pytest tests\"><testsuite name=\"pytest\" errors=\"0\" failures=\"0\" skipped=\"0\" tests=\"1\" time=\"0.720\" timestamp=\"2026-12-30T17:03:52.010177+03:00\" hostname=\"DESKTOP-CSDV6UO\"><testcase classname=\"tests.v17.test_trust_bootstrap_mutations.TestP02_AnchorToRootAuthentication\" name=\"test_invalid_root_signature_rejected\" time=\"0.603\" /></testsuite></testsuites>",
+  "stdout": "============================= test session starts =============================\nplatform win32 -- Python 3.12.10, pytest-9.2.0, pluggy-1.7.0 -- C:\\Program Files\\Python312\\python.exe\nrootdir: D:\\ft_userdata\\F03_POST_AUDIT_EVIDENCE_REMEDIATION_V2_2026-12-30\\disposable_executions\\P-02_baseline\nconfigfile: pytest.ini\nplugins: platformdirs-4.14.8\ncollecting ... collected 1 item\n\ntests/v17/test_trust_bootstrap_mutations.py::TestP02_AnchorToRootAuthentication::test_invalid_root_signature_rejected PASSED [100%]\n\n- generated xml file: D:\\ft_userdata\\F03_POST_AUDIT_EVIDENCE_REMEDIATION_V2_2026-12-30\\disposable_executions\\P-02_baseline\\junit_result.xml -\n============================== 1 passed in 0.80s ==============================\n",
+  "stderr": "",
+  "stdout_sha256": "77353b83905bf006626661e1d74876ada4c3557fea64a068121f5b0bbea8bcfd",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "process_return_code": 0,
+  "collection_status": "collected",
+  "test_outcome": "PASS",
+  "junit": {
+    "tests": null,
+    "failures": null,
+    "errors": null,
+    "skipped": null,
+    "testcases": [
+      {
+        "name": "test_invalid_root_signature_rejected",
+        "classname": "tests.v17.test_trust_bootstrap_mutations.TestP02_AnchorToRootAuthentication",
+        "file": null,
+        "line": null,
+        "time": "0.603"
+      }
+    ]
+  },
+  "classification": null,
+  "record_sha256": "c10eb02949fe48b10033a9fae2a4fa914651dc1ff42a3e8219dbfafd1cfd49a9"
+}

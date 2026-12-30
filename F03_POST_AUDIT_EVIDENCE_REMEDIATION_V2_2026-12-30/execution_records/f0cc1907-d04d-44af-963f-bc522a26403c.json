@@ -1,0 +1,67 @@
+{
+  "run_id": "f0cc1907-d04d-44af-963f-bc522a26403c",
+  "timestamp_start_utc": "2026-12-30T14:04:05Z",
+  "timestamp_end_utc": "2026-12-30T14:04:07Z",
+  "pid": "P-04",
+  "variant": "baseline",
+  "attempt_index": 0,
+  "test_node_id": "tests/v17/test_trust_bootstrap_mutations.py::TestP04_BootstrapTrustSignatureVerification::test_invalid_bootstrap_signature_rejected",
+  "command": "C:\\Program Files\\Python312\\python.exe -m pytest -v tests/v17/test_trust_bootstrap_mutations.py::TestP04_BootstrapTrustSignatureVerification::test_invalid_bootstrap_signature_rejected -p no:cacheprovider --junitxml=D:\\ft_userdata\\F03_POST_AUDIT_EVIDENCE_REMEDIATION_V2_2026-12-30\\disposable_executions\\P-04_baseline\\junit_result.xml",
+  "command_args": [
+    "C:\\Program Files\\Python312\\python.exe",
+    "-m",
+    "pytest",
+    "-v",
+    "tests/v17/test_trust_bootstrap_mutations.py::TestP04_BootstrapTrustSignatureVerification::test_invalid_bootstrap_signature_rejected",
+    "-p",
+    "no:cacheprovider",
+    "--junitxml=D:\\ft_userdata\\F03_POST_AUDIT_EVIDENCE_REMEDIATION_V2_2026-12-30\\disposable_executions\\P-04_baseline\\junit_result.xml"
+  ],
+  "working_directory": "D:\\ft_userdata\\F03_POST_AUDIT_EVIDENCE_REMEDIATION_V2_2026-12-30\\disposable_executions\\P-04_baseline",
+  "executable_path": "C:\\Program Files\\Python312\\python.exe",
+  "python_implementation": "cpython",
+  "python_version": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+  "pytest_version": "9.2.0",
+  "dependency_versions": {
+    "pytest": "9.2.0",
+    "cryptography": "51.0.1"
+  },
+  "os": {
+    "system": "Windows",
+    "release": "11",
+    "version": "10.0.26300",
+    "machine": "AMD64",
+    "processor": "AMD64 Family 23 Model 8 Stepping 2, AuthenticAMD"
+  },
+  "dependency_manifest_sha256": "5ef52b61aa62095eb07450bab782d0c72e5e6ff98c8575a0372f88055e11e11b",
+  "baseline_source_sha256": "31ada485e9138a33d9452671a016b234809c4c31a7d30e7628dbc8735d7c3ed7",
+  "mutated_source_sha256": null,
+  "source_sha256": "31ada485e9138a33d9452671a016b234809c4c31a7d30e7628dbc8735d7c3ed7",
+  "patch_sha256": null,
+  "junit_xml_sha256": "de8d057c5b8052e920c7351c26d60854ce9f78f39c2333f87b9ad6056dafc842",
+  "junit_xml": "<?xml version=\"1.0\" encoding=\"utf-8\"?><testsuites name=\"pytest tests\"><testsuite name=\"pytest\" errors=\"0\" failures=\"0\" skipped=\"0\" tests=\"1\" time=\"0.840\" timestamp=\"2026-12-30T17:04:06.027875+03:00\" hostname=\"DESKTOP-CSDV6UO\"><testcase classname=\"tests.v17.test_trust_bootstrap_mutations.TestP04_BootstrapTrustSignatureVerification\" name=\"test_invalid_bootstrap_signature_rejected\" time=\"0.729\" /></testsuite></testsuites>",
+  "stdout": "============================= test session starts =============================\nplatform win32 -- Python 3.12.10, pytest-9.2.0, pluggy-1.7.0 -- C:\\Program Files\\Python312\\python.exe\nrootdir: D:\\ft_userdata\\F03_POST_AUDIT_EVIDENCE_REMEDIATION_V2_2026-12-30\\disposable_executions\\P-04_baseline\nconfigfile: pytest.ini\nplugins: platformdirs-4.14.8\ncollecting ... collected 1 item\n\ntests/v17/test_trust_bootstrap_mutations.py::TestP04_BootstrapTrustSignatureVerification::test_invalid_bootstrap_signature_rejected PASSED [100%]\n\n- generated xml file: D:\\ft_userdata\\F03_POST_AUDIT_EVIDENCE_REMEDIATION_V2_2026-12-30\\disposable_executions\\P-04_baseline\\junit_result.xml -\n============================== 1 passed in 0.92s ==============================\n",
+  "stderr": "",
+  "stdout_sha256": "c1e076ecfbf1af2e63625161920f658a82d32eaa9eb781d745295675226f1fd4",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "process_return_code": 0,
+  "collection_status": "collected",
+  "test_outcome": "PASS",
+  "junit": {
+    "tests": null,
+    "failures": null,
+    "errors": null,
+    "skipped": null,
+    "testcases": [
+      {
+        "name": "test_invalid_bootstrap_signature_rejected",
+        "classname": "tests.v17.test_trust_bootstrap_mutations.TestP04_BootstrapTrustSignatureVerification",
+        "file": null,
+        "line": null,
+        "time": "0.729"
+      }
+    ]
+  },
+  "classification": null,
+  "record_sha256": "996b9bda59ea5f1593cadd62a4241d4f6504edb6db427339144b72954b2afbba"
+}

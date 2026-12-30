@@ -1,0 +1,17 @@
+COMMAND: py verify_dq2_membership.py
+CWD: D:\ft_userdata\ac11-d9-third-targeted-remediation-2026-12-23\work
+RETURNCODE: 0
+--- STDOUT --->
+DQ2 MEMBERSHIP VERIFICATION (independent from DQ1 primary source)
+
+DQ1 source: DQ1_OWNER_APPROVAL/AC11_DQ1_TASK_MANIFEST.json (1e68d34e...)
+DQ2 draft:  AC11_DQ2_SUCCESSOR_DRAFT.json (4511f3b5ec1ebb6b4d4c5f7ea805f09b4e44c66f027d06dbcb9d965aaa2f24f7)
+
+DQ2 file-byte identity: VERIFIED (matches pinned DQ2_FAMILY_ARTIFACT_SHA256)
+DQ2 method identities: STALE (do not match recomputed current source bytes)
+DQ2 successor status: DRAFT — STALE_PENDING_OWNER_REGENERATION
+DQ2 bytes: UNCHANGED pending owner authority
+DQ2 pins: UNCHANGED pending owner authority
+
+This is NOT a release PASS. DQ2 remains DRAFT and non-authorizing.
+Release verification BLOCKs. Claim authorization BLOCKs.

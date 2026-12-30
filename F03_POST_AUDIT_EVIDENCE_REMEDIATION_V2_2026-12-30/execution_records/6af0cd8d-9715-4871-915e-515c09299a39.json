@@ -1,0 +1,70 @@
+{
+  "run_id": "6af0cd8d-9715-4871-915e-515c09299a39",
+  "timestamp_start_utc": "2026-12-30T14:05:02Z",
+  "timestamp_end_utc": "2026-12-30T14:05:40Z",
+  "pid": "P-11",
+  "variant": "mutant",
+  "attempt_index": 0,
+  "test_node_id": "tests/v17/test_trust_bootstrap_mutations.py::TestP11_ImportShadowingProtection::test_import_shadowing_detected",
+  "command": "C:\\Program Files\\Python312\\python.exe -m pytest -v tests/v17/test_trust_bootstrap_mutations.py::TestP11_ImportShadowingProtection::test_import_shadowing_detected -p no:cacheprovider --junitxml=D:\\ft_userdata\\F03_POST_AUDIT_EVIDENCE_REMEDIATION_V2_2026-12-30\\disposable_executions\\P-11_mutant\\junit_result.xml",
+  "command_args": [
+    "C:\\Program Files\\Python312\\python.exe",
+    "-m",
+    "pytest",
+    "-v",
+    "tests/v17/test_trust_bootstrap_mutations.py::TestP11_ImportShadowingProtection::test_import_shadowing_detected",
+    "-p",
+    "no:cacheprovider",
+    "--junitxml=D:\\ft_userdata\\F03_POST_AUDIT_EVIDENCE_REMEDIATION_V2_2026-12-30\\disposable_executions\\P-11_mutant\\junit_result.xml"
+  ],
+  "working_directory": "D:\\ft_userdata\\F03_POST_AUDIT_EVIDENCE_REMEDIATION_V2_2026-12-30\\disposable_executions\\P-11_mutant",
+  "executable_path": "C:\\Program Files\\Python312\\python.exe",
+  "python_implementation": "cpython",
+  "python_version": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+  "pytest_version": "9.2.0",
+  "dependency_versions": {
+    "pytest": "9.2.0",
+    "cryptography": "51.0.1"
+  },
+  "os": {
+    "system": "Windows",
+    "release": "11",
+    "version": "10.0.26300",
+    "machine": "AMD64",
+    "processor": "AMD64 Family 23 Model 8 Stepping 2, AuthenticAMD"
+  },
+  "dependency_manifest_sha256": "5ef52b61aa62095eb07450bab782d0c72e5e6ff98c8575a0372f88055e11e11b",
+  "baseline_source_sha256": "31ada485e9138a33d9452671a016b234809c4c31a7d30e7628dbc8735d7c3ed7",
+  "mutated_source_sha256": "05e78b4ba89aff0015efffc5789bfb4815fa232182ab514a9b53439ce0ff3f21",
+  "source_sha256": "05e78b4ba89aff0015efffc5789bfb4815fa232182ab514a9b53439ce0ff3f21",
+  "patch_sha256": "7a17cc3dd1446ed61a02a81e2853a973c3d4bbb8e16b620d7cbbec4d19a8d661",
+  "junit_xml_sha256": "cbdc4ded3968a554f43501acf4089569a1e323f82ce17842ea84c2997021e452",
+  "junit_xml": "<?xml version=\"1.0\" encoding=\"utf-8\"?><testsuites name=\"pytest tests\"><testsuite name=\"pytest\" errors=\"0\" failures=\"1\" skipped=\"0\" tests=\"1\" time=\"36.713\" timestamp=\"2026-12-30T17:05:03.219821+03:00\" hostname=\"DESKTOP-CSDV6UO\"><testcase classname=\"tests.v17.test_trust_bootstrap_mutations.TestP11_ImportShadowingProtection\" name=\"test_import_shadowing_detected\" time=\"36.447\"><failure message=\"Failed: DID NOT RAISE BootstrapTrustError\">self = &lt;tests.v17.test_trust_bootstrap_mutations.TestP11_ImportShadowingProtection object at 0x000001E727A93A70&gt;\r\ntrust_tree = {'anchor_dir': 'C:\\\\Users\\\\HYBRID_Research\\\\AppData\\\\Local\\\\Temp\\\\pytest-of-HYBRID_Research\\\\pytest-532\\\\test_import_s...trap', 'anchor_priv': &lt;cryptography.hazmat.bindings._rust.openssl.rsa.RSAPrivateKey object at 0x000001E727A93A00&gt;, ...}\r\n\r\n    def test_import_shadowing_detected(self, trust_tree):\r\n        \"\"\"Control: placing a shadowing trust_bootstrap.py at the package\r\n        root causes build_verified_bootstrap_plan to fail closed.\"\"\"\r\n        tt = trust_tree\r\n        package_root = tt[\"package_root\"]\r\n        shadow_path = os.path.join(package_root, \"trust_bootstrap.py\")\r\n        # Write a shadow module that is NOT the verified bytes\r\n        with open(shadow_path, \"w\", encoding=\"utf-8\") as f:\r\n            f.write(\"# SHADOW MODULE - not the verified trust_bootstrap.py\\n\")\r\n        try:\r\n            anchor = trust_bootstrap.load_trust_anchor(\r\n                tt[\"anchor_dir\"],\r\n                expected_anchor_fingerprint=tt[\"anchor_fingerprint\"],\r\n            )\r\n&gt;           with pytest.raises(BootstrapTrustError):\r\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\nE           Failed: DID NOT RAISE BootstrapTrustError\r\n\r\ntests\\v17\\test_trust_bootstrap_mutations.py:566: Failed</failure></testcase></testsuite></testsuites>",
+  "stdout": "============================= test session starts =============================\nplatform win32 -- Python 3.12.10, pytest-9.2.0, pluggy-1.7.0 -- C:\\Program Files\\Python312\\python.exe\nrootdir: D:\\ft_userdata\\F03_POST_AUDIT_EVIDENCE_REMEDIATION_V2_2026-12-30\\disposable_executions\\P-11_mutant\nconfigfile: pytest.ini\nplugins: platformdirs-4.14.8\ncollecting ... collected 1 item\n\ntests/v17/test_trust_bootstrap_mutations.py::TestP11_ImportShadowingProtection::test_import_shadowing_detected FAILED [100%]\n\n================================== FAILURES ===================================\n______ TestP11_ImportShadowingProtection.test_import_shadowing_detected _______\n\nself = <tests.v17.test_trust_bootstrap_mutations.TestP11_ImportShadowingProtection object at 0x000001E727A93A70>\ntrust_tree = {'anchor_dir': 'C:\\\\Users\\\\HYBRID_Research\\\\AppData\\\\Local\\\\Temp\\\\pytest-of-HYBRID_Research\\\\pytest-532\\\\test_import_s...trap', 'anchor_priv': <cryptography.hazmat.bindings._rust.openssl.rsa.RSAPrivateKey object at 0x000001E727A93A00>, ...}\n\n    def test_import_shadowing_detected(self, trust_tree):\n        \"\"\"Control: placing a shadowing trust_bootstrap.py at the package\n        root causes build_verified_bootstrap_plan to fail closed.\"\"\"\n        tt = trust_tree\n        package_root = tt[\"package_root\"]\n        shadow_path = os.path.join(package_root, \"trust_bootstrap.py\")\n        # Write a shadow module that is NOT the verified bytes\n        with open(shadow_path, \"w\", encoding=\"utf-8\") as f:\n            f.write(\"# SHADOW MODULE - not the verified trust_bootstrap.py\\n\")\n        try:\n            anchor = trust_bootstrap.load_trust_anchor(\n                tt[\"anchor_dir\"],\n                expected_anchor_fingerprint=tt[\"anchor_fingerprint\"],\n            )\n>           with pytest.raises(BootstrapTrustError):\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE           Failed: DID NOT RAISE BootstrapTrustError\n\ntests\\v17\\test_trust_bootstrap_mutations.py:566: Failed\n- generated xml file: D:\\ft_userdata\\F03_POST_AUDIT_EVIDENCE_REMEDIATION_V2_2026-12-30\\disposable_executions\\P-11_mutant\\junit_result.xml -\n=========================== short test summary info ===========================\nFAILED tests/v17/test_trust_bootstrap_mutations.py::TestP11_ImportShadowingProtection::test_import_shadowing_detected\n============================= 1 failed in 36.79s ==============================\n",
+  "stderr": "",
+  "stdout_sha256": "64da792227730df35fe76ab153b09da5b173c08f179d714a988d0a8cb212a624",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "process_return_code": 1,
+  "collection_status": "collected",
+  "test_outcome": "FAIL",
+  "junit": {
+    "tests": null,
+    "failures": null,
+    "errors": null,
+    "skipped": null,
+    "testcases": [
+      {
+        "name": "test_import_shadowing_detected",
+        "classname": "tests.v17.test_trust_bootstrap_mutations.TestP11_ImportShadowingProtection",
+        "file": null,
+        "line": null,
+        "time": "36.447",
+        "failure_message": "Failed: DID NOT RAISE BootstrapTrustError",
+        "failure_text": "self = <tests.v17.test_trust_bootstrap_mutations.TestP11_ImportShadowingProtection object at 0x000001E727A93A70>\ntrust_tree = {'anchor_dir': 'C:\\\\Users\\\\HYBRID_Research\\\\AppData\\\\Local\\\\Temp\\\\pytest-of-HYBRID_Research\\\\pytest-532\\\\test_import_s...trap', 'anchor_priv': <cryptography.hazmat.bindings._rust.openssl.rsa.RSAPrivateKey object at 0x000001E727A93A00>, ...}\n\n    def test_import_shadowing_detected(self, trust_tree):\n        \"\"\"Control: placing a shadowing trust_bootstrap.py at the package\n        root causes build_verified_bootstrap_plan to fail closed.\"\"\"\n        tt = trust_tree\n        package_root = tt[\"package_root\"]\n        shadow_path = os.path.join(package_root, \"trust_bootstrap.py\")\n        # Write a shadow module that is NOT the verified bytes\n        with open(shadow_path, \"w\", encoding=\"utf-8\") as f:\n            f.write(\"# SHADOW MODULE - not the verified trust_bootstrap.py\\n\")\n        try:\n            anchor = trust_bootstrap.load_trust_anchor(\n                tt[\"anchor_dir\"],\n                expected_anchor_fingerprint=tt[\"anchor_fingerprint\"],\n            )\n>           with pytest.raises(BootstrapTrustError):\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE           Failed: DID NOT RAISE BootstrapTrustError\n\ntests\\v17\\test_trust_bootstrap_mutations.py:566: Failed",
+        "failure_type": null
+      }
+    ]
+  },
+  "classification": null,
+  "record_sha256": "abf3a3ee2dc92fe3e6747ec08984b3e84c9d7b1b94a2bdcf46da28087d8a3d1b"
+}

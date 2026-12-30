@@ -1,0 +1,70 @@
+{
+  "run_id": "8cd6c4d7-ab37-460c-8f20-7e2d16d17b80",
+  "timestamp_start_utc": "2026-12-30T14:03:46Z",
+  "timestamp_end_utc": "2026-12-30T14:03:48Z",
+  "pid": "P-01",
+  "variant": "mutant",
+  "attempt_index": 0,
+  "test_node_id": "tests/v17/test_trust_bootstrap_mutations.py::TestP01_IndependentlyPinnedTrustAnchor::test_anchor_fingerprint_mismatch_rejected",
+  "command": "C:\\Program Files\\Python312\\python.exe -m pytest -v tests/v17/test_trust_bootstrap_mutations.py::TestP01_IndependentlyPinnedTrustAnchor::test_anchor_fingerprint_mismatch_rejected -p no:cacheprovider --junitxml=D:\\ft_userdata\\F03_POST_AUDIT_EVIDENCE_REMEDIATION_V2_2026-12-30\\disposable_executions\\P-01_mutant\\junit_result.xml",
+  "command_args": [
+    "C:\\Program Files\\Python312\\python.exe",
+    "-m",
+    "pytest",
+    "-v",
+    "tests/v17/test_trust_bootstrap_mutations.py::TestP01_IndependentlyPinnedTrustAnchor::test_anchor_fingerprint_mismatch_rejected",
+    "-p",
+    "no:cacheprovider",
+    "--junitxml=D:\\ft_userdata\\F03_POST_AUDIT_EVIDENCE_REMEDIATION_V2_2026-12-30\\disposable_executions\\P-01_mutant\\junit_result.xml"
+  ],
+  "working_directory": "D:\\ft_userdata\\F03_POST_AUDIT_EVIDENCE_REMEDIATION_V2_2026-12-30\\disposable_executions\\P-01_mutant",
+  "executable_path": "C:\\Program Files\\Python312\\python.exe",
+  "python_implementation": "cpython",
+  "python_version": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+  "pytest_version": "9.2.0",
+  "dependency_versions": {
+    "pytest": "9.2.0",
+    "cryptography": "51.0.1"
+  },
+  "os": {
+    "system": "Windows",
+    "release": "11",
+    "version": "10.0.26300",
+    "machine": "AMD64",
+    "processor": "AMD64 Family 23 Model 8 Stepping 2, AuthenticAMD"
+  },
+  "dependency_manifest_sha256": "5ef52b61aa62095eb07450bab782d0c72e5e6ff98c8575a0372f88055e11e11b",
+  "baseline_source_sha256": "31ada485e9138a33d9452671a016b234809c4c31a7d30e7628dbc8735d7c3ed7",
+  "mutated_source_sha256": "ae94ad4db76ae24b6e4f5d9b6ddb78f7a57397207e035359b547759400018841",
+  "source_sha256": "ae94ad4db76ae24b6e4f5d9b6ddb78f7a57397207e035359b547759400018841",
+  "patch_sha256": "7d47a35e71380e890f8ed4668e8726018d8596a7d94bff584dac7d91f17f0aa0",
+  "junit_xml_sha256": "11dc62bec926d6c11748689b7eaea64ce20d33842b82fc6dbb728393325ab648",
+  "junit_xml": "<?xml version=\"1.0\" encoding=\"utf-8\"?><testsuites name=\"pytest tests\"><testsuite name=\"pytest\" errors=\"0\" failures=\"1\" skipped=\"0\" tests=\"1\" time=\"0.858\" timestamp=\"2026-12-30T17:03:47.474438+03:00\" hostname=\"DESKTOP-CSDV6UO\"><testcase classname=\"tests.v17.test_trust_bootstrap_mutations.TestP01_IndependentlyPinnedTrustAnchor\" name=\"test_anchor_fingerprint_mismatch_rejected\" time=\"0.572\"><failure message=\"Failed: DID NOT RAISE BootstrapTrustError\">self = &lt;tests.v17.test_trust_bootstrap_mutations.TestP01_IndependentlyPinnedTrustAnchor object at 0x000001D7CD6E7560&gt;\r\ntrust_tree = {'anchor_dir': 'C:\\\\Users\\\\HYBRID_Research\\\\AppData\\\\Local\\\\Temp\\\\pytest-of-HYBRID_Research\\\\pytest-514\\\\test_anchor_f...trap', 'anchor_priv': &lt;cryptography.hazmat.bindings._rust.openssl.rsa.RSAPrivateKey object at 0x000001D7CD715FC0&gt;, ...}\r\n\r\n    def test_anchor_fingerprint_mismatch_rejected(self, trust_tree):\r\n        \"\"\"Control: an anchor with a different key (but self-consistent\r\n        fingerprint) is rejected when the independent Layer 0 pin does\r\n        not match.\"\"\"\r\n        tt = trust_tree\r\n        other_priv, _other_pub = _make_keypair()\r\n        other_anchor = _make_trust_anchor(other_priv, key_id=\"other-key\")\r\n        other_dir = tempfile.mkdtemp(prefix=\"p01_other_anchor_\")\r\n        try:\r\n            _write_json(os.path.join(other_dir, \"trust_anchor.json\"),\r\n                        other_anchor)\r\n&gt;           with pytest.raises(BootstrapTrustError):\r\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\nE           Failed: DID NOT RAISE BootstrapTrustError\r\n\r\ntests\\v17\\test_trust_bootstrap_mutations.py:273: Failed</failure></testcase></testsuite></testsuites>",
+  "stdout": "============================= test session starts =============================\nplatform win32 -- Python 3.12.10, pytest-9.2.0, pluggy-1.7.0 -- C:\\Program Files\\Python312\\python.exe\nrootdir: D:\\ft_userdata\\F03_POST_AUDIT_EVIDENCE_REMEDIATION_V2_2026-12-30\\disposable_executions\\P-01_mutant\nconfigfile: pytest.ini\nplugins: platformdirs-4.14.8\ncollecting ... collected 1 item\n\ntests/v17/test_trust_bootstrap_mutations.py::TestP01_IndependentlyPinnedTrustAnchor::test_anchor_fingerprint_mismatch_rejected FAILED [100%]\n\n================================== FAILURES ===================================\n_ TestP01_IndependentlyPinnedTrustAnchor.test_anchor_fingerprint_mismatch_rejected _\n\nself = <tests.v17.test_trust_bootstrap_mutations.TestP01_IndependentlyPinnedTrustAnchor object at 0x000001D7CD6E7560>\ntrust_tree = {'anchor_dir': 'C:\\\\Users\\\\HYBRID_Research\\\\AppData\\\\Local\\\\Temp\\\\pytest-of-HYBRID_Research\\\\pytest-514\\\\test_anchor_f...trap', 'anchor_priv': <cryptography.hazmat.bindings._rust.openssl.rsa.RSAPrivateKey object at 0x000001D7CD715FC0>, ...}\n\n    def test_anchor_fingerprint_mismatch_rejected(self, trust_tree):\n        \"\"\"Control: an anchor with a different key (but self-consistent\n        fingerprint) is rejected when the independent Layer 0 pin does\n        not match.\"\"\"\n        tt = trust_tree\n        other_priv, _other_pub = _make_keypair()\n        other_anchor = _make_trust_anchor(other_priv, key_id=\"other-key\")\n        other_dir = tempfile.mkdtemp(prefix=\"p01_other_anchor_\")\n        try:\n            _write_json(os.path.join(other_dir, \"trust_anchor.json\"),\n                        other_anchor)\n>           with pytest.raises(BootstrapTrustError):\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE           Failed: DID NOT RAISE BootstrapTrustError\n\ntests\\v17\\test_trust_bootstrap_mutations.py:273: Failed\n- generated xml file: D:\\ft_userdata\\F03_POST_AUDIT_EVIDENCE_REMEDIATION_V2_2026-12-30\\disposable_executions\\P-01_mutant\\junit_result.xml -\n=========================== short test summary info ===========================\nFAILED tests/v17/test_trust_bootstrap_mutations.py::TestP01_IndependentlyPinnedTrustAnchor::test_anchor_fingerprint_mismatch_rejected\n============================== 1 failed in 0.93s ==============================\n",
+  "stderr": "",
+  "stdout_sha256": "3c5cebbb6553b05d9f61e81fc32a9f83453f40321942e81d92f2553bcf0a97fe",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "process_return_code": 1,
+  "collection_status": "collected",
+  "test_outcome": "FAIL",
+  "junit": {
+    "tests": null,
+    "failures": null,
+    "errors": null,
+    "skipped": null,
+    "testcases": [
+      {
+        "name": "test_anchor_fingerprint_mismatch_rejected",
+        "classname": "tests.v17.test_trust_bootstrap_mutations.TestP01_IndependentlyPinnedTrustAnchor",
+        "file": null,
+        "line": null,
+        "time": "0.572",
+        "failure_message": "Failed: DID NOT RAISE BootstrapTrustError",
+        "failure_text": "self = <tests.v17.test_trust_bootstrap_mutations.TestP01_IndependentlyPinnedTrustAnchor object at 0x000001D7CD6E7560>\ntrust_tree = {'anchor_dir': 'C:\\\\Users\\\\HYBRID_Research\\\\AppData\\\\Local\\\\Temp\\\\pytest-of-HYBRID_Research\\\\pytest-514\\\\test_anchor_f...trap', 'anchor_priv': <cryptography.hazmat.bindings._rust.openssl.rsa.RSAPrivateKey object at 0x000001D7CD715FC0>, ...}\n\n    def test_anchor_fingerprint_mismatch_rejected(self, trust_tree):\n        \"\"\"Control: an anchor with a different key (but self-consistent\n        fingerprint) is rejected when the independent Layer 0 pin does\n        not match.\"\"\"\n        tt = trust_tree\n        other_priv, _other_pub = _make_keypair()\n        other_anchor = _make_trust_anchor(other_priv, key_id=\"other-key\")\n        other_dir = tempfile.mkdtemp(prefix=\"p01_other_anchor_\")\n        try:\n            _write_json(os.path.join(other_dir, \"trust_anchor.json\"),\n                        other_anchor)\n>           with pytest.raises(BootstrapTrustError):\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE           Failed: DID NOT RAISE BootstrapTrustError\n\ntests\\v17\\test_trust_bootstrap_mutations.py:273: Failed",
+        "failure_type": null
+      }
+    ]
+  },
+  "classification": null,
+  "record_sha256": "ff1997b10fcfb79e9f3413510e9e2ef96f8afe3285e7ecc21d2abd686a4841c8"
+}

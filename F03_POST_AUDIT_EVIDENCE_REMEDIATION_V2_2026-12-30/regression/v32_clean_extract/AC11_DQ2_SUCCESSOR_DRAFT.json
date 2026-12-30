@@ -1,0 +1,1805 @@
+{
+  "document_type": "DQ2 successor candidate-universe specification",
+  "version": "1.0.0-draft",
+  "status": "DRAFT - NOT APPROVED - NOT AN EXECUTABLE AUTHORIZATION ARTIFACT",
+  "date": "2026-12-21",
+  "phase": "AC-11 Phase 1 - Post-Audit Reconciliation and Prospective Specification",
+  "protocol_version": "AC11_PREREGISTRATION_V1_5_0_DRAFT",
+  "research_status": "PAUSED",
+  "can_run_confirmatory": "NOT ALLOW",
+  "approval_gate": "BLOCK",
+  "schema": "ac11-dq2-successor-v1",
+  "candidate_universe_version": "147-beta-collapsed-od9",
+  "claim_type": "DGP-wide Option A (OD-10 / OD-11)",
+  "counts": {
+    "formal_beta_labelled_identities": 211,
+    "formal_dgp_beta_labels": 27,
+    "unique_dgp_configurations": 19,
+    "unique_dgp_method_identities_beta_collapsed": 147,
+    "negative_cells": 11,
+    "positive_cells": 8,
+    "negative_E_cell_sum": 83,
+    "positive_E_cell_sum": 64,
+    "grand_total_E_cell": 147
+  },
+  "beta_equivalence": {
+    "rule": "Positive-control beta 0.20 and 0.40 are one explicit equivalence class per DGP for ALL methods (bootstrap/wild-bootstrap/studentized/subsampling/HAC), per controlling OD-9. NOT two independent pieces of evidence.",
+    "basis": "Positive-control DGPs delegate to AC-N* counterparts with the same seed; y(0.40) = y(0.20) + 0.20*x with identical X and residuals; residual-based HAC covariance/SE and CI coverage indicator unchanged (slope shifts by c). Applies to hac_fixed_lag, hac_andrews, hac_prewhiten and all non-HAC methods.",
+    "applies_to": [
+      "AC-P1",
+      "AC-P2",
+      "AC-P3",
+      "AC-P4",
+      "AC-P5",
+      "AC-P6",
+      "AC-P7",
+      "AC-P8"
+    ],
+    "not_established_for": [
+      "AC-P9"
+    ],
+    "excluded_from_universe": [
+      "AC-N12",
+      "AC-P10",
+      "AC-P9"
+    ],
+    "result": "147 (83 negative + 64 positive)"
+  },
+  "E_cell_recomputation_note": "E_cell(d) = number of frozen witnesses in cell d, recomputed from this membership list (never from a task manifest row count). Positive beta 0.20/0.40 collapsed; HAC beta variants NOT split.",
+  "family_terminology": "Replaces ambiguous legacy 'family' / 441-cell multiplicity artifact. DGP-wide claim: every required unique DGP configuration has at least one passing eligible method.",
+  "cells": [
+    {
+      "cell_id": "d01",
+      "dgp_id": "AC-N1",
+      "dgp_kind": "negative",
+      "beta1_true": 0,
+      "series": [
+        "A",
+        "B"
+      ],
+      "E_cell": 11,
+      "witnesses": [
+        {
+          "method_name": "block_bootstrap_studentized",
+          "method_group": "Bootstrap/wild-bootstrap/studentized (descriptive)",
+          "implementation_identity": "block_bootstrap_studentized @ v1.4.0-AC11-corrected-prospective",
+          "implementation_version": "v1.4.0-AC11-corrected-prospective",
+          "implementation_source_sha256": "f17a77eec6686ade219807b406b010ab74c4b1af029b809eed726a5bd71757fe",
+          "eligibility": "eligible",
+          "exclusion_rationale": "",
+          "beta1_true": 0
+        },
+        {
+          "method_name": "block_wild_bootstrap_studentized_mammen",
+          "method_group": "Bootstrap/wild-bootstrap/studentized (descriptive)",
+          "implementation_identity": "block_wild_bootstrap_studentized_mammen @ v1.4.0-AC11-corrected-prospective",
+          "implementation_version": "v1.4.0-AC11-corrected-prospective",
+          "implementation_source_sha256": "f17a77eec6686ade219807b406b010ab74c4b1af029b809eed726a5bd71757fe",
+          "eligibility": "eligible",
+          "exclusion_rationale": "",
+          "beta1_true": 0
+        },
+        {
+          "method_name": "block_wild_bootstrap_studentized_rademacher",
+          "method_group": "Bootstrap/wild-bootstrap/studentized (descriptive)",
+          "implementation_identity": "block_wild_bootstrap_studentized_rademacher @ v1.4.0-AC11-corrected-prospective",
+          "implementation_version": "v1.4.0-AC11-corrected-prospective",
+          "implementation_source_sha256": "f17a77eec6686ade219807b406b010ab74c4b1af029b809eed726a5bd71757fe",
+          "eligibility": "eligible",
+          "exclusion_rationale": "",
+          "beta1_true": 0
+        },
+        {
+          "method_name": "dependent_wild_bootstrap_studentized_mammen",
+          "method_group": "Bootstrap/wild-bootstrap/studentized (descriptive)",
+          "implementation_identity": "dependent_wild_bootstrap_studentized_mammen @ v1.4.0-AC11-corrected-prospective",
+          "implementation_version": "v1.4.0-AC11-corrected-prospective",
+          "implementation_source_sha256": "f17a77eec6686ade219807b406b010ab74c4b1af029b809eed726a5bd71757fe",
+          "eligibility": "eligible",
+          "exclusion_rationale": "",
+          "beta1_true": 0
+        },
+        {
+          "method_name": "dependent_wild_bootstrap_studentized_rademacher",
+          "method_group": "Bootstrap/wild-bootstrap/studentized (descriptive)",
+          "implementation_identity": "dependent_wild_bootstrap_studentized_rademacher @ v1.4.0-AC11-corrected-prospective",
+          "implementation_version": "v1.4.0-AC11-corrected-prospective",
+          "implementation_source_sha256": "f17a77eec6686ade219807b406b010ab74c4b1af029b809eed726a5bd71757fe",
+          "eligibility": "eligible",
+          "exclusion_rationale": "",
+          "beta1_true": 0
+        },
+        {
+          "method_name": "hac_andrews",
+          "method_group": "HAC (Newey-West, Andrews bandwidth) (descriptive)",
+          "implementation_identity": "hac_andrews @ v1.4.0-AC11-corrected-prospective",
+          "implementation_version": "v1.4.0-AC11-corrected-prospective",
+          "implementation_source_sha256": "9580afd4758724f77bf6e284fab9988ee78bfe6bbda1c8bcca11fab472570ab3",
+          "eligibility": "eligible",
+          "exclusion_rationale": "",
+          "beta1_true": 0
+        },
+        {
+          "method_name": "hac_fixed_lag",
+          "method_group": "HAC (Newey-West, fixed-lag) (descriptive)",
+          "implementation_identity": "hac_fixed_lag @ v1.4.0-AC11-corrected-prospective",
+          "implementation_version": "v1.4.0-AC11-corrected-prospective",
+          "implementation_source_sha256": "9580afd4758724f77bf6e284fab9988ee78bfe6bbda1c8bcca11fab472570ab3",
+          "eligibility": "eligible",
+          "exclusion_rationale": "",
+          "beta1_true": 0
+        },
+        {
+          "method_name": "stationary_bootstrap_studentized",
+          "method_group": "Bootstrap/wild-bootstrap/studentized (descriptive)",
+          "implementation_identity": "stationary_bootstrap_studentized @ v1.4.0-AC11-corrected-prospective",
+          "implementation_version": "v1.4.0-AC11-corrected-prospective",
+          "implementation_source_sha256": "f17a77eec6686ade219807b406b010ab74c4b1af029b809eed726a5bd71757fe",
+          "eligibility": "eligible",
+          "exclusion_rationale": "",
+          "beta1_true": 0
+        },
+        {
+          "method_name": "subsampling_studentized",
+          "method_group": "Subsampling (descriptive)",
+          "implementation_identity": "subsampling_studentized @ v1.4.0-AC11-corrected-prospective",
+          "implementation_version": "v1.4.0-AC11-corrected-prospective",
+          "implementation_source_sha256": "f17a77eec6686ade219807b406b010ab74c4b1af029b809eed726a5bd71757fe",
+          "eligibility": "eligible",
+          "exclusion_rationale": "",
+          "beta1_true": 0
+        },
+        {
+          "method_name": "wild_bootstrap_studentized_mammen",
+          "method_group": "Bootstrap/wild-bootstrap/studentized (descriptive)",
+          "implementation_identity": "wild_bootstrap_studentized_mammen @ v1.4.0-AC11-corrected-prospective",
+          "implementation_version": "v1.4.0-AC11-corrected-prospective",
+          "implementation_source_sha256": "f17a77eec6686ade219807b406b010ab74c4b1af029b809eed726a5bd71757fe",
+          "eligibility": "eligible",
+          "exclusion_rationale": "",
+          "beta1_true": 0
+        },
+        {
+          "method_name": "wild_bootstrap_studentized_rademacher",
+          "method_group": "Bootstrap/wild-bootstrap/studentized (descriptive)",
+          "implementation_identity": "wild_bootstrap_studentized_rademacher @ v1.4.0-AC11-corrected-prospective",
+          "implementation_version": "v1.4.0-AC11-corrected-prospective",
+          "implementation_source_sha256": "f17a77eec6686ade219807b406b010ab74c4b1af029b809eed726a5bd71757fe",
+          "eligibility": "eligible",
+          "exclusion_rationale": "",
+          "beta1_true": 0
+        }
+      ]
+    },
+    {
+      "cell_id": "d02",
+      "dgp_id": "AC-N2",
+      "dgp_kind": "negative",
+      "beta1_true": 0,
+      "series": [
+        "A",
+        "B"
+      ],
+      "E_cell": 6,
+      "witnesses": [
+        {
+          "method_name": "block_wild_bootstrap_studentized_mammen",
+          "method_group": "Bootstrap/wild-bootstrap/studentized (descriptive)",
+          "implementation_identity": "block_wild_bootstrap_studentized_mammen @ v1.4.0-AC11-corrected-prospective",
+          "implementation_version": "v1.4.0-AC11-corrected-prospective",
+          "implementation_source_sha256": "f17a77eec6686ade219807b406b010ab74c4b1af029b809eed726a5bd71757fe",
+          "eligibility": "eligible",
+          "exclusion_rationale": "",
+          "beta1_true": 0
+        },
+        {
+          "method_name": "block_wild_bootstrap_studentized_rademacher",
+          "method_group": "Bootstrap/wild-bootstrap/studentized (descriptive)",
+          "implementation_identity": "block_wild_bootstrap_studentized_rademacher @ v1.4.0-AC11-corrected-prospective",
+          "implementation_version": "v1.4.0-AC11-corrected-prospective",
+          "implementation_source_sha256": "f17a77eec6686ade219807b406b010ab74c4b1af029b809eed726a5bd71757fe",
+          "eligibility": "eligible",
+          "exclusion_rationale": "",
+          "beta1_true": 0
+        },
+        {
+          "method_name": "dependent_wild_bootstrap_studentized_mammen",
+          "method_group": "Bootstrap/wild-bootstrap/studentized (descriptive)",
+          "implementation_identity": "dependent_wild_bootstrap_studentized_mammen @ v1.4.0-AC11-corrected-prospective",
+          "implementation_version": "v1.4.0-AC11-corrected-prospective",
+          "implementation_source_sha256": "f17a77eec6686ade219807b406b010ab74c4b1af029b809eed726a5bd71757fe",
+          "eligibility": "eligible",
+          "exclusion_rationale": "",
+          "beta1_true": 0
+        },
+        {
+          "method_name": "dependent_wild_bootstrap_studentized_rademacher",
+          "method_group": "Bootstrap/wild-bootstrap/studentized (descriptive)",
+          "implementation_identity": "dependent_wild_bootstrap_studentized_rademacher @ v1.4.0-AC11-corrected-prospective",
+          "implementation_version": "v1.4.0-AC11-corrected-prospective",
+          "implementation_source_sha256": "f17a77eec6686ade219807b406b010ab74c4b1af029b809eed726a5bd71757fe",
+          "eligibility": "eligible",
+          "exclusion_rationale": "",
+          "beta1_true": 0
+        },
+        {
+          "method_name": "hac_prewhiten",
+          "method_group": "HAC (pre-whitened) (descriptive)",
+          "implementation_identity": "hac_prewhiten @ v1.4.0-AC11-corrected-prospective",
+          "implementation_version": "v1.4.0-AC11-corrected-prospective",
+          "implementation_source_sha256": "9580afd4758724f77bf6e284fab9988ee78bfe6bbda1c8bcca11fab472570ab3",
+          "eligibility": "eligible",
+          "exclusion_rationale": "",
+          "beta1_true": 0
+        },
+        {
+          "method_name": "subsampling_studentized",
+          "method_group": "Subsampling (descriptive)",
+          "implementation_identity": "subsampling_studentized @ v1.4.0-AC11-corrected-prospective",
+          "implementation_version": "v1.4.0-AC11-corrected-prospective",
+          "implementation_source_sha256": "f17a77eec6686ade219807b406b010ab74c4b1af029b809eed726a5bd71757fe",
+          "eligibility": "eligible",
+          "exclusion_rationale": "",
+          "beta1_true": 0
+        }
+      ]
+    },
+    {
+      "cell_id": "d03",
+      "dgp_id": "AC-N3",
+      "dgp_kind": "negative",
+      "beta1_true": 0,
+      "series": [
+        "A",
+        "B"
+      ],
+      "E_cell": 6,
+      "witnesses": [
+        {
+          "method_name": "block_wild_bootstrap_studentized_mammen",
+          "method_group": "Bootstrap/wild-bootstrap/studentized (descriptive)",
+          "implementation_identity": "block_wild_bootstrap_studentized_mammen @ v1.4.0-AC11-corrected-prospective",
+          "implementation_version": "v1.4.0-AC11-corrected-prospective",
+          "implementation_source_sha256": "f17a77eec6686ade219807b406b010ab74c4b1af029b809eed726a5bd71757fe",
+          "eligibility": "eligible",
+          "exclusion_rationale": "",
+          "beta1_true": 0
+        },
+        {
+          "method_name": "block_wild_bootstrap_studentized_rademacher",
+          "method_group": "Bootstrap/wild-bootstrap/studentized (descriptive)",
+          "implementation_identity": "block_wild_bootstrap_studentized_rademacher @ v1.4.0-AC11-corrected-prospective",
+          "implementation_version": "v1.4.0-AC11-corrected-prospective",
+          "implementation_source_sha256": "f17a77eec6686ade219807b406b010ab74c4b1af029b809eed726a5bd71757fe",
+          "eligibility": "eligible",
+          "exclusion_rationale": "",
+          "beta1_true": 0
+        },
+        {
+          "method_name": "dependent_wild_bootstrap_studentized_mammen",
+          "method_group": "Bootstrap/wild-bootstrap/studentized (descriptive)",
+          "implementation_identity": "dependent_wild_bootstrap_studentized_mammen @ v1.4.0-AC11-corrected-prospective",
+          "implementation_version": "v1.4.0-AC11-corrected-prospective",
+          "implementation_source_sha256": "f17a77eec6686ade219807b406b010ab74c4b1af029b809eed726a5bd71757fe",
+          "eligibility": "eligible",
+          "exclusion_rationale": "",
+          "beta1_true": 0
+        },
+        {
+          "method_name": "dependent_wild_bootstrap_studentized_rademacher",
+          "method_group": "Bootstrap/wild-bootstrap/studentized (descriptive)",
+          "implementation_identity": "dependent_wild_bootstrap_studentized_rademacher @ v1.4.0-AC11-corrected-prospective",
+          "implementation_version": "v1.4.0-AC11-corrected-prospective",
+          "implementation_source_sha256": "f17a77eec6686ade219807b406b010ab74c4b1af029b809eed726a5bd71757fe",
+          "eligibility": "eligible",
+          "exclusion_rationale": "",
+          "beta1_true": 0
+        },
+        {
+          "method_name": "hac_prewhiten",
+          "method_group": "HAC (pre-whitened) (descriptive)",
+          "implementation_identity": "hac_prewhiten @ v1.4.0-AC11-corrected-prospective",
+          "implementation_version": "v1.4.0-AC11-corrected-prospective",
+          "implementation_source_sha256": "9580afd4758724f77bf6e284fab9988ee78bfe6bbda1c8bcca11fab472570ab3",
+          "eligibility": "eligible",
+          "exclusion_rationale": "",
+          "beta1_true": 0
+        },
+        {
+          "method_name": "subsampling_studentized",
+          "method_group": "Subsampling (descriptive)",
+          "implementation_identity": "subsampling_studentized @ v1.4.0-AC11-corrected-prospective",
+          "implementation_version": "v1.4.0-AC11-corrected-prospective",
+          "implementation_source_sha256": "f17a77eec6686ade219807b406b010ab74c4b1af029b809eed726a5bd71757fe",
+          "eligibility": "eligible",
+          "exclusion_rationale": "",
+          "beta1_true": 0
+        }
+      ]
+    },
+    {
+      "cell_id": "d04",
+      "dgp_id": "AC-N4",
+      "dgp_kind": "negative",
+      "beta1_true": 0,
+      "series": [
+        "A",
+        "B"
+      ],
+      "E_cell": 9,
+      "witnesses": [
+        {
+          "method_name": "block_wild_bootstrap_studentized_mammen",
+          "method_group": "Bootstrap/wild-bootstrap/studentized (descriptive)",
+          "implementation_identity": "block_wild_bootstrap_studentized_mammen @ v1.4.0-AC11-corrected-prospective",
+          "implementation_version": "v1.4.0-AC11-corrected-prospective",
+          "implementation_source_sha256": "f17a77eec6686ade219807b406b010ab74c4b1af029b809eed726a5bd71757fe",
+          "eligibility": "eligible",
+          "exclusion_rationale": "",
+          "beta1_true": 0
+        },
+        {
+          "method_name": "block_wild_bootstrap_studentized_rademacher",
+          "method_group": "Bootstrap/wild-bootstrap/studentized (descriptive)",
+          "implementation_identity": "block_wild_bootstrap_studentized_rademacher @ v1.4.0-AC11-corrected-prospective",
+          "implementation_version": "v1.4.0-AC11-corrected-prospective",
+          "implementation_source_sha256": "f17a77eec6686ade219807b406b010ab74c4b1af029b809eed726a5bd71757fe",
+          "eligibility": "eligible",
+          "exclusion_rationale": "",
+          "beta1_true": 0
+        },
+        {
+          "method_name": "dependent_wild_bootstrap_studentized_mammen",
+          "method_group": "Bootstrap/wild-bootstrap/studentized (descriptive)",
+          "implementation_identity": "dependent_wild_bootstrap_studentized_mammen @ v1.4.0-AC11-corrected-prospective",
+          "implementation_version": "v1.4.0-AC11-corrected-prospective",
+          "implementation_source_sha256": "f17a77eec6686ade219807b406b010ab74c4b1af029b809eed726a5bd71757fe",
+          "eligibility": "eligible",
+          "exclusion_rationale": "",
+          "beta1_true": 0
+        },
+        {
+          "method_name": "dependent_wild_bootstrap_studentized_rademacher",
+          "method_group": "Bootstrap/wild-bootstrap/studentized (descriptive)",
+          "implementation_identity": "dependent_wild_bootstrap_studentized_rademacher @ v1.4.0-AC11-corrected-prospective",
+          "implementation_version": "v1.4.0-AC11-corrected-prospective",
+          "implementation_source_sha256": "f17a77eec6686ade219807b406b010ab74c4b1af029b809eed726a5bd71757fe",
+          "eligibility": "eligible",
+          "exclusion_rationale": "",
+          "beta1_true": 0
+        },
+        {
+          "method_name": "hac_andrews",
+          "method_group": "HAC (Newey-West, Andrews bandwidth) (descriptive)",
+          "implementation_identity": "hac_andrews @ v1.4.0-AC11-corrected-prospective",
+          "implementation_version": "v1.4.0-AC11-corrected-prospective",
+          "implementation_source_sha256": "9580afd4758724f77bf6e284fab9988ee78bfe6bbda1c8bcca11fab472570ab3",
+          "eligibility": "eligible",
+          "exclusion_rationale": "",
+          "beta1_true": 0
+        },
+        {
+          "method_name": "hac_fixed_lag",
+          "method_group": "HAC (Newey-West, fixed-lag) (descriptive)",
+          "implementation_identity": "hac_fixed_lag @ v1.4.0-AC11-corrected-prospective",
+          "implementation_version": "v1.4.0-AC11-corrected-prospective",
+          "implementation_source_sha256": "9580afd4758724f77bf6e284fab9988ee78bfe6bbda1c8bcca11fab472570ab3",
+          "eligibility": "eligible",
+          "exclusion_rationale": "",
+          "beta1_true": 0
+        },
+        {
+          "method_name": "subsampling_studentized",
+          "method_group": "Subsampling (descriptive)",
+          "implementation_identity": "subsampling_studentized @ v1.4.0-AC11-corrected-prospective",
+          "implementation_version": "v1.4.0-AC11-corrected-prospective",
+          "implementation_source_sha256": "f17a77eec6686ade219807b406b010ab74c4b1af029b809eed726a5bd71757fe",
+          "eligibility": "eligible",
+          "exclusion_rationale": "",
+          "beta1_true": 0
+        },
+        {
+          "method_name": "wild_bootstrap_studentized_mammen",
+          "method_group": "Bootstrap/wild-bootstrap/studentized (descriptive)",
+          "implementation_identity": "wild_bootstrap_studentized_mammen @ v1.4.0-AC11-corrected-prospective",
+          "implementation_version": "v1.4.0-AC11-corrected-prospective",
+          "implementation_source_sha256": "f17a77eec6686ade219807b406b010ab74c4b1af029b809eed726a5bd71757fe",
+          "eligibility": "eligible",
+          "exclusion_rationale": "",
+          "beta1_true": 0
+        },
+        {
+          "method_name": "wild_bootstrap_studentized_rademacher",
+          "method_group": "Bootstrap/wild-bootstrap/studentized (descriptive)",
+          "implementation_identity": "wild_bootstrap_studentized_rademacher @ v1.4.0-AC11-corrected-prospective",
+          "implementation_version": "v1.4.0-AC11-corrected-prospective",
+          "implementation_source_sha256": "f17a77eec6686ade219807b406b010ab74c4b1af029b809eed726a5bd71757fe",
+          "eligibility": "eligible",
+          "exclusion_rationale": "",
+          "beta1_true": 0
+        }
+      ]
+    },
+    {
+      "cell_id": "d05",
+      "dgp_id": "AC-N5",
+      "dgp_kind": "negative",
+      "beta1_true": 0,
+      "series": [
+        "A",
+        "B"
+      ],
+      "E_cell": 9,
+      "witnesses": [
+        {
+          "method_name": "block_wild_bootstrap_studentized_mammen",
+          "method_group": "Bootstrap/wild-bootstrap/studentized (descriptive)",
+          "implementation_identity": "block_wild_bootstrap_studentized_mammen @ v1.4.0-AC11-corrected-prospective",
+          "implementation_version": "v1.4.0-AC11-corrected-prospective",
+          "implementation_source_sha256": "f17a77eec6686ade219807b406b010ab74c4b1af029b809eed726a5bd71757fe",
+          "eligibility": "eligible",
+          "exclusion_rationale": "",
+          "beta1_true": 0
+        },
+        {
+          "method_name": "block_wild_bootstrap_studentized_rademacher",
+          "method_group": "Bootstrap/wild-bootstrap/studentized (descriptive)",
+          "implementation_identity": "block_wild_bootstrap_studentized_rademacher @ v1.4.0-AC11-corrected-prospective",
+          "implementation_version": "v1.4.0-AC11-corrected-prospective",
+          "implementation_source_sha256": "f17a77eec6686ade219807b406b010ab74c4b1af029b809eed726a5bd71757fe",
+          "eligibility": "eligible",
+          "exclusion_rationale": "",
+          "beta1_true": 0
+        },
+        {
+          "method_name": "dependent_wild_bootstrap_studentized_mammen",
+          "method_group": "Bootstrap/wild-bootstrap/studentized (descriptive)",
+          "implementation_identity": "dependent_wild_bootstrap_studentized_mammen @ v1.4.0-AC11-corrected-prospective",
+          "implementation_version": "v1.4.0-AC11-corrected-prospective",
+          "implementation_source_sha256": "f17a77eec6686ade219807b406b010ab74c4b1af029b809eed726a5bd71757fe",
+          "eligibility": "eligible",
+          "exclusion_rationale": "",
+          "beta1_true": 0
+        },
+        {
+          "method_name": "dependent_wild_bootstrap_studentized_rademacher",
+          "method_group": "Bootstrap/wild-bootstrap/studentized (descriptive)",
+          "implementation_identity": "dependent_wild_bootstrap_studentized_rademacher @ v1.4.0-AC11-corrected-prospective",
+          "implementation_version": "v1.4.0-AC11-corrected-prospective",
+          "implementation_source_sha256": "f17a77eec6686ade219807b406b010ab74c4b1af029b809eed726a5bd71757fe",
+          "eligibility": "eligible",
+          "exclusion_rationale": "",
+          "beta1_true": 0
+        },
+        {
+          "method_name": "hac_andrews",
+          "method_group": "HAC (Newey-West, Andrews bandwidth) (descriptive)",
+          "implementation_identity": "hac_andrews @ v1.4.0-AC11-corrected-prospective",
+          "implementation_version": "v1.4.0-AC11-corrected-prospective",
+          "implementation_source_sha256": "9580afd4758724f77bf6e284fab9988ee78bfe6bbda1c8bcca11fab472570ab3",
+          "eligibility": "eligible",
+          "exclusion_rationale": "",
+          "beta1_true": 0
+        },
+        {
+          "method_name": "hac_fixed_lag",
+          "method_group": "HAC (Newey-West, fixed-lag) (descriptive)",
+          "implementation_identity": "hac_fixed_lag @ v1.4.0-AC11-corrected-prospective",
+          "implementation_version": "v1.4.0-AC11-corrected-prospective",
+          "implementation_source_sha256": "9580afd4758724f77bf6e284fab9988ee78bfe6bbda1c8bcca11fab472570ab3",
+          "eligibility": "eligible",
+          "exclusion_rationale": "",
+          "beta1_true": 0
+        },
+        {
+          "method_name": "subsampling_studentized",
+          "method_group": "Subsampling (descriptive)",
+          "implementation_identity": "subsampling_studentized @ v1.4.0-AC11-corrected-prospective",
+          "implementation_version": "v1.4.0-AC11-corrected-prospective",
+          "implementation_source_sha256": "f17a77eec6686ade219807b406b010ab74c4b1af029b809eed726a5bd71757fe",
+          "eligibility": "eligible",
+          "exclusion_rationale": "",
+          "beta1_true": 0
+        },
+        {
+          "method_name": "wild_bootstrap_studentized_mammen",
+          "method_group": "Bootstrap/wild-bootstrap/studentized (descriptive)",
+          "implementation_identity": "wild_bootstrap_studentized_mammen @ v1.4.0-AC11-corrected-prospective",
+          "implementation_version": "v1.4.0-AC11-corrected-prospective",
+          "implementation_source_sha256": "f17a77eec6686ade219807b406b010ab74c4b1af029b809eed726a5bd71757fe",
+          "eligibility": "eligible",
+          "exclusion_rationale": "",
+          "beta1_true": 0
+        },
+        {
+          "method_name": "wild_bootstrap_studentized_rademacher",
+          "method_group": "Bootstrap/wild-bootstrap/studentized (descriptive)",
+          "implementation_identity": "wild_bootstrap_studentized_rademacher @ v1.4.0-AC11-corrected-prospective",
+          "implementation_version": "v1.4.0-AC11-corrected-prospective",
+          "implementation_source_sha256": "f17a77eec6686ade219807b406b010ab74c4b1af029b809eed726a5bd71757fe",
+          "eligibility": "eligible",
+          "exclusion_rationale": "",
+          "beta1_true": 0
+        }
+      ]
+    },
+    {
+      "cell_id": "d06",
+      "dgp_id": "AC-N6",
+      "dgp_kind": "negative",
+      "beta1_true": 0,
+      "series": [
+        "A",
+        "B"
+      ],
+      "E_cell": 5,
+      "witnesses": [
+        {
+          "method_name": "block_wild_bootstrap_studentized_mammen",
+          "method_group": "Bootstrap/wild-bootstrap/studentized (descriptive)",
+          "implementation_identity": "block_wild_bootstrap_studentized_mammen @ v1.4.0-AC11-corrected-prospective",
+          "implementation_version": "v1.4.0-AC11-corrected-prospective",
+          "implementation_source_sha256": "f17a77eec6686ade219807b406b010ab74c4b1af029b809eed726a5bd71757fe",
+          "eligibility": "eligible",
+          "exclusion_rationale": "",
+          "beta1_true": 0
+        },
+        {
+          "method_name": "block_wild_bootstrap_studentized_rademacher",
+          "method_group": "Bootstrap/wild-bootstrap/studentized (descriptive)",
+          "implementation_identity": "block_wild_bootstrap_studentized_rademacher @ v1.4.0-AC11-corrected-prospective",
+          "implementation_version": "v1.4.0-AC11-corrected-prospective",
+          "implementation_source_sha256": "f17a77eec6686ade219807b406b010ab74c4b1af029b809eed726a5bd71757fe",
+          "eligibility": "eligible",
+          "exclusion_rationale": "",
+          "beta1_true": 0
+        },
+        {
+          "method_name": "dependent_wild_bootstrap_studentized_mammen",
+          "method_group": "Bootstrap/wild-bootstrap/studentized (descriptive)",
+          "implementation_identity": "dependent_wild_bootstrap_studentized_mammen @ v1.4.0-AC11-corrected-prospective",
+          "implementation_version": "v1.4.0-AC11-corrected-prospective",
+          "implementation_source_sha256": "f17a77eec6686ade219807b406b010ab74c4b1af029b809eed726a5bd71757fe",
+          "eligibility": "eligible",
+          "exclusion_rationale": "",
+          "beta1_true": 0
+        },
+        {
+          "method_name": "dependent_wild_bootstrap_studentized_rademacher",
+          "method_group": "Bootstrap/wild-bootstrap/studentized (descriptive)",
+          "implementation_identity": "dependent_wild_bootstrap_studentized_rademacher @ v1.4.0-AC11-corrected-prospective",
+          "implementation_version": "v1.4.0-AC11-corrected-prospective",
+          "implementation_source_sha256": "f17a77eec6686ade219807b406b010ab74c4b1af029b809eed726a5bd71757fe",
+          "eligibility": "eligible",
+          "exclusion_rationale": "",
+          "beta1_true": 0
+        },
+        {
+          "method_name": "hac_prewhiten",
+          "method_group": "HAC (pre-whitened) (descriptive)",
+          "implementation_identity": "hac_prewhiten @ v1.4.0-AC11-corrected-prospective",
+          "implementation_version": "v1.4.0-AC11-corrected-prospective",
+          "implementation_source_sha256": "9580afd4758724f77bf6e284fab9988ee78bfe6bbda1c8bcca11fab472570ab3",
+          "eligibility": "eligible",
+          "exclusion_rationale": "",
+          "beta1_true": 0
+        }
+      ]
+    },
+    {
+      "cell_id": "d07",
+      "dgp_id": "AC-N7",
+      "dgp_kind": "negative",
+      "beta1_true": 0,
+      "series": [
+        "A",
+        "B"
+      ],
+      "E_cell": 6,
+      "witnesses": [
+        {
+          "method_name": "block_wild_bootstrap_studentized_mammen",
+          "method_group": "Bootstrap/wild-bootstrap/studentized (descriptive)",
+          "implementation_identity": "block_wild_bootstrap_studentized_mammen @ v1.4.0-AC11-corrected-prospective",
+          "implementation_version": "v1.4.0-AC11-corrected-prospective",
+          "implementation_source_sha256": "f17a77eec6686ade219807b406b010ab74c4b1af029b809eed726a5bd71757fe",
+          "eligibility": "eligible",
+          "exclusion_rationale": "",
+          "beta1_true": 0
+        },
+        {
+          "method_name": "block_wild_bootstrap_studentized_rademacher",
+          "method_group": "Bootstrap/wild-bootstrap/studentized (descriptive)",
+          "implementation_identity": "block_wild_bootstrap_studentized_rademacher @ v1.4.0-AC11-corrected-prospective",
+          "implementation_version": "v1.4.0-AC11-corrected-prospective",
+          "implementation_source_sha256": "f17a77eec6686ade219807b406b010ab74c4b1af029b809eed726a5bd71757fe",
+          "eligibility": "eligible",
+          "exclusion_rationale": "",
+          "beta1_true": 0
+        },
+        {
+          "method_name": "dependent_wild_bootstrap_studentized_mammen",
+          "method_group": "Bootstrap/wild-bootstrap/studentized (descriptive)",
+          "implementation_identity": "dependent_wild_bootstrap_studentized_mammen @ v1.4.0-AC11-corrected-prospective",
+          "implementation_version": "v1.4.0-AC11-corrected-prospective",
+          "implementation_source_sha256": "f17a77eec6686ade219807b406b010ab74c4b1af029b809eed726a5bd71757fe",
+          "eligibility": "eligible",
+          "exclusion_rationale": "",
+          "beta1_true": 0
+        },
+        {
+          "method_name": "dependent_wild_bootstrap_studentized_rademacher",
+          "method_group": "Bootstrap/wild-bootstrap/studentized (descriptive)",
+          "implementation_identity": "dependent_wild_bootstrap_studentized_rademacher @ v1.4.0-AC11-corrected-prospective",
+          "implementation_version": "v1.4.0-AC11-corrected-prospective",
+          "implementation_source_sha256": "f17a77eec6686ade219807b406b010ab74c4b1af029b809eed726a5bd71757fe",
+          "eligibility": "eligible",
+          "exclusion_rationale": "",
+          "beta1_true": 0
+        },
+        {
+          "method_name": "hac_prewhiten",
+          "method_group": "HAC (pre-whitened) (descriptive)",
+          "implementation_identity": "hac_prewhiten @ v1.4.0-AC11-corrected-prospective",
+          "implementation_version": "v1.4.0-AC11-corrected-prospective",
+          "implementation_source_sha256": "9580afd4758724f77bf6e284fab9988ee78bfe6bbda1c8bcca11fab472570ab3",
+          "eligibility": "eligible",
+          "exclusion_rationale": "",
+          "beta1_true": 0
+        },
+        {
+          "method_name": "subsampling_studentized",
+          "method_group": "Subsampling (descriptive)",
+          "implementation_identity": "subsampling_studentized @ v1.4.0-AC11-corrected-prospective",
+          "implementation_version": "v1.4.0-AC11-corrected-prospective",
+          "implementation_source_sha256": "f17a77eec6686ade219807b406b010ab74c4b1af029b809eed726a5bd71757fe",
+          "eligibility": "eligible",
+          "exclusion_rationale": "",
+          "beta1_true": 0
+        }
+      ]
+    },
+    {
+      "cell_id": "d08",
+      "dgp_id": "AC-N8",
+      "dgp_kind": "negative",
+      "beta1_true": 0,
+      "series": [
+        "A",
+        "B"
+      ],
+      "E_cell": 8,
+      "witnesses": [
+        {
+          "method_name": "block_wild_bootstrap_studentized_mammen",
+          "method_group": "Bootstrap/wild-bootstrap/studentized (descriptive)",
+          "implementation_identity": "block_wild_bootstrap_studentized_mammen @ v1.4.0-AC11-corrected-prospective",
+          "implementation_version": "v1.4.0-AC11-corrected-prospective",
+          "implementation_source_sha256": "f17a77eec6686ade219807b406b010ab74c4b1af029b809eed726a5bd71757fe",
+          "eligibility": "eligible",
+          "exclusion_rationale": "",
+          "beta1_true": 0
+        },
+        {
+          "method_name": "block_wild_bootstrap_studentized_rademacher",
+          "method_group": "Bootstrap/wild-bootstrap/studentized (descriptive)",
+          "implementation_identity": "block_wild_bootstrap_studentized_rademacher @ v1.4.0-AC11-corrected-prospective",
+          "implementation_version": "v1.4.0-AC11-corrected-prospective",
+          "implementation_source_sha256": "f17a77eec6686ade219807b406b010ab74c4b1af029b809eed726a5bd71757fe",
+          "eligibility": "eligible",
+          "exclusion_rationale": "",
+          "beta1_true": 0
+        },
+        {
+          "method_name": "dependent_wild_bootstrap_studentized_mammen",
+          "method_group": "Bootstrap/wild-bootstrap/studentized (descriptive)",
+          "implementation_identity": "dependent_wild_bootstrap_studentized_mammen @ v1.4.0-AC11-corrected-prospective",
+          "implementation_version": "v1.4.0-AC11-corrected-prospective",
+          "implementation_source_sha256": "f17a77eec6686ade219807b406b010ab74c4b1af029b809eed726a5bd71757fe",
+          "eligibility": "eligible",
+          "exclusion_rationale": "",
+          "beta1_true": 0
+        },
+        {
+          "method_name": "dependent_wild_bootstrap_studentized_rademacher",
+          "method_group": "Bootstrap/wild-bootstrap/studentized (descriptive)",
+          "implementation_identity": "dependent_wild_bootstrap_studentized_rademacher @ v1.4.0-AC11-corrected-prospective",
+          "implementation_version": "v1.4.0-AC11-corrected-prospective",
+          "implementation_source_sha256": "f17a77eec6686ade219807b406b010ab74c4b1af029b809eed726a5bd71757fe",
+          "eligibility": "eligible",
+          "exclusion_rationale": "",
+          "beta1_true": 0
+        },
+        {
+          "method_name": "hac_andrews",
+          "method_group": "HAC (Newey-West, Andrews bandwidth) (descriptive)",
+          "implementation_identity": "hac_andrews @ v1.4.0-AC11-corrected-prospective",
+          "implementation_version": "v1.4.0-AC11-corrected-prospective",
+          "implementation_source_sha256": "9580afd4758724f77bf6e284fab9988ee78bfe6bbda1c8bcca11fab472570ab3",
+          "eligibility": "eligible",
+          "exclusion_rationale": "",
+          "beta1_true": 0
+        },
+        {
+          "method_name": "hac_fixed_lag",
+          "method_group": "HAC (Newey-West, fixed-lag) (descriptive)",
+          "implementation_identity": "hac_fixed_lag @ v1.4.0-AC11-corrected-prospective",
+          "implementation_version": "v1.4.0-AC11-corrected-prospective",
+          "implementation_source_sha256": "9580afd4758724f77bf6e284fab9988ee78bfe6bbda1c8bcca11fab472570ab3",
+          "eligibility": "eligible",
+          "exclusion_rationale": "",
+          "beta1_true": 0
+        },
+        {
+          "method_name": "wild_bootstrap_studentized_mammen",
+          "method_group": "Bootstrap/wild-bootstrap/studentized (descriptive)",
+          "implementation_identity": "wild_bootstrap_studentized_mammen @ v1.4.0-AC11-corrected-prospective",
+          "implementation_version": "v1.4.0-AC11-corrected-prospective",
+          "implementation_source_sha256": "f17a77eec6686ade219807b406b010ab74c4b1af029b809eed726a5bd71757fe",
+          "eligibility": "eligible",
+          "exclusion_rationale": "",
+          "beta1_true": 0
+        },
+        {
+          "method_name": "wild_bootstrap_studentized_rademacher",
+          "method_group": "Bootstrap/wild-bootstrap/studentized (descriptive)",
+          "implementation_identity": "wild_bootstrap_studentized_rademacher @ v1.4.0-AC11-corrected-prospective",
+          "implementation_version": "v1.4.0-AC11-corrected-prospective",
+          "implementation_source_sha256": "f17a77eec6686ade219807b406b010ab74c4b1af029b809eed726a5bd71757fe",
+          "eligibility": "eligible",
+          "exclusion_rationale": "",
+          "beta1_true": 0
+        }
+      ]
+    },
+    {
+      "cell_id": "d09",
+      "dgp_id": "AC-N9",
+      "dgp_kind": "negative",
+      "beta1_true": 0,
+      "series": [
+        "A",
+        "B"
+      ],
+      "E_cell": 9,
+      "witnesses": [
+        {
+          "method_name": "block_wild_bootstrap_studentized_mammen",
+          "method_group": "Bootstrap/wild-bootstrap/studentized (descriptive)",
+          "implementation_identity": "block_wild_bootstrap_studentized_mammen @ v1.4.0-AC11-corrected-prospective",
+          "implementation_version": "v1.4.0-AC11-corrected-prospective",
+          "implementation_source_sha256": "f17a77eec6686ade219807b406b010ab74c4b1af029b809eed726a5bd71757fe",
+          "eligibility": "eligible",
+          "exclusion_rationale": "",
+          "beta1_true": 0
+        },
+        {
+          "method_name": "block_wild_bootstrap_studentized_rademacher",
+          "method_group": "Bootstrap/wild-bootstrap/studentized (descriptive)",
+          "implementation_identity": "block_wild_bootstrap_studentized_rademacher @ v1.4.0-AC11-corrected-prospective",
+          "implementation_version": "v1.4.0-AC11-corrected-prospective",
+          "implementation_source_sha256": "f17a77eec6686ade219807b406b010ab74c4b1af029b809eed726a5bd71757fe",
+          "eligibility": "eligible",
+          "exclusion_rationale": "",
+          "beta1_true": 0
+        },
+        {
+          "method_name": "dependent_wild_bootstrap_studentized_mammen",
+          "method_group": "Bootstrap/wild-bootstrap/studentized (descriptive)",
+          "implementation_identity": "dependent_wild_bootstrap_studentized_mammen @ v1.4.0-AC11-corrected-prospective",
+          "implementation_version": "v1.4.0-AC11-corrected-prospective",
+          "implementation_source_sha256": "f17a77eec6686ade219807b406b010ab74c4b1af029b809eed726a5bd71757fe",
+          "eligibility": "eligible",
+          "exclusion_rationale": "",
+          "beta1_true": 0
+        },
+        {
+          "method_name": "dependent_wild_bootstrap_studentized_rademacher",
+          "method_group": "Bootstrap/wild-bootstrap/studentized (descriptive)",
+          "implementation_identity": "dependent_wild_bootstrap_studentized_rademacher @ v1.4.0-AC11-corrected-prospective",
+          "implementation_version": "v1.4.0-AC11-corrected-prospective",
+          "implementation_source_sha256": "f17a77eec6686ade219807b406b010ab74c4b1af029b809eed726a5bd71757fe",
+          "eligibility": "eligible",
+          "exclusion_rationale": "",
+          "beta1_true": 0
+        },
+        {
+          "method_name": "hac_andrews",
+          "method_group": "HAC (Newey-West, Andrews bandwidth) (descriptive)",
+          "implementation_identity": "hac_andrews @ v1.4.0-AC11-corrected-prospective",
+          "implementation_version": "v1.4.0-AC11-corrected-prospective",
+          "implementation_source_sha256": "9580afd4758724f77bf6e284fab9988ee78bfe6bbda1c8bcca11fab472570ab3",
+          "eligibility": "eligible",
+          "exclusion_rationale": "",
+          "beta1_true": 0
+        },
+        {
+          "method_name": "hac_fixed_lag",
+          "method_group": "HAC (Newey-West, fixed-lag) (descriptive)",
+          "implementation_identity": "hac_fixed_lag @ v1.4.0-AC11-corrected-prospective",
+          "implementation_version": "v1.4.0-AC11-corrected-prospective",
+          "implementation_source_sha256": "9580afd4758724f77bf6e284fab9988ee78bfe6bbda1c8bcca11fab472570ab3",
+          "eligibility": "eligible",
+          "exclusion_rationale": "",
+          "beta1_true": 0
+        },
+        {
+          "method_name": "subsampling_studentized",
+          "method_group": "Subsampling (descriptive)",
+          "implementation_identity": "subsampling_studentized @ v1.4.0-AC11-corrected-prospective",
+          "implementation_version": "v1.4.0-AC11-corrected-prospective",
+          "implementation_source_sha256": "f17a77eec6686ade219807b406b010ab74c4b1af029b809eed726a5bd71757fe",
+          "eligibility": "eligible",
+          "exclusion_rationale": "",
+          "beta1_true": 0
+        },
+        {
+          "method_name": "wild_bootstrap_studentized_mammen",
+          "method_group": "Bootstrap/wild-bootstrap/studentized (descriptive)",
+          "implementation_identity": "wild_bootstrap_studentized_mammen @ v1.4.0-AC11-corrected-prospective",
+          "implementation_version": "v1.4.0-AC11-corrected-prospective",
+          "implementation_source_sha256": "f17a77eec6686ade219807b406b010ab74c4b1af029b809eed726a5bd71757fe",
+          "eligibility": "eligible",
+          "exclusion_rationale": "",
+          "beta1_true": 0
+        },
+        {
+          "method_name": "wild_bootstrap_studentized_rademacher",
+          "method_group": "Bootstrap/wild-bootstrap/studentized (descriptive)",
+          "implementation_identity": "wild_bootstrap_studentized_rademacher @ v1.4.0-AC11-corrected-prospective",
+          "implementation_version": "v1.4.0-AC11-corrected-prospective",
+          "implementation_source_sha256": "f17a77eec6686ade219807b406b010ab74c4b1af029b809eed726a5bd71757fe",
+          "eligibility": "eligible",
+          "exclusion_rationale": "",
+          "beta1_true": 0
+        }
+      ]
+    },
+    {
+      "cell_id": "d10",
+      "dgp_id": "AC-N10",
+      "dgp_kind": "negative",
+      "beta1_true": 0,
+      "series": [
+        "A",
+        "B"
+      ],
+      "E_cell": 6,
+      "witnesses": [
+        {
+          "method_name": "block_wild_bootstrap_studentized_mammen",
+          "method_group": "Bootstrap/wild-bootstrap/studentized (descriptive)",
+          "implementation_identity": "block_wild_bootstrap_studentized_mammen @ v1.4.0-AC11-corrected-prospective",
+          "implementation_version": "v1.4.0-AC11-corrected-prospective",
+          "implementation_source_sha256": "f17a77eec6686ade219807b406b010ab74c4b1af029b809eed726a5bd71757fe",
+          "eligibility": "eligible",
+          "exclusion_rationale": "",
+          "beta1_true": 0
+        },
+        {
+          "method_name": "block_wild_bootstrap_studentized_rademacher",
+          "method_group": "Bootstrap/wild-bootstrap/studentized (descriptive)",
+          "implementation_identity": "block_wild_bootstrap_studentized_rademacher @ v1.4.0-AC11-corrected-prospective",
+          "implementation_version": "v1.4.0-AC11-corrected-prospective",
+          "implementation_source_sha256": "f17a77eec6686ade219807b406b010ab74c4b1af029b809eed726a5bd71757fe",
+          "eligibility": "eligible",
+          "exclusion_rationale": "",
+          "beta1_true": 0
+        },
+        {
+          "method_name": "dependent_wild_bootstrap_studentized_mammen",
+          "method_group": "Bootstrap/wild-bootstrap/studentized (descriptive)",
+          "implementation_identity": "dependent_wild_bootstrap_studentized_mammen @ v1.4.0-AC11-corrected-prospective",
+          "implementation_version": "v1.4.0-AC11-corrected-prospective",
+          "implementation_source_sha256": "f17a77eec6686ade219807b406b010ab74c4b1af029b809eed726a5bd71757fe",
+          "eligibility": "eligible",
+          "exclusion_rationale": "",
+          "beta1_true": 0
+        },
+        {
+          "method_name": "dependent_wild_bootstrap_studentized_rademacher",
+          "method_group": "Bootstrap/wild-bootstrap/studentized (descriptive)",
+          "implementation_identity": "dependent_wild_bootstrap_studentized_rademacher @ v1.4.0-AC11-corrected-prospective",
+          "implementation_version": "v1.4.0-AC11-corrected-prospective",
+          "implementation_source_sha256": "f17a77eec6686ade219807b406b010ab74c4b1af029b809eed726a5bd71757fe",
+          "eligibility": "eligible",
+          "exclusion_rationale": "",
+          "beta1_true": 0
+        },
+        {
+          "method_name": "hac_prewhiten",
+          "method_group": "HAC (pre-whitened) (descriptive)",
+          "implementation_identity": "hac_prewhiten @ v1.4.0-AC11-corrected-prospective",
+          "implementation_version": "v1.4.0-AC11-corrected-prospective",
+          "implementation_source_sha256": "9580afd4758724f77bf6e284fab9988ee78bfe6bbda1c8bcca11fab472570ab3",
+          "eligibility": "eligible",
+          "exclusion_rationale": "",
+          "beta1_true": 0
+        },
+        {
+          "method_name": "subsampling_studentized",
+          "method_group": "Subsampling (descriptive)",
+          "implementation_identity": "subsampling_studentized @ v1.4.0-AC11-corrected-prospective",
+          "implementation_version": "v1.4.0-AC11-corrected-prospective",
+          "implementation_source_sha256": "f17a77eec6686ade219807b406b010ab74c4b1af029b809eed726a5bd71757fe",
+          "eligibility": "eligible",
+          "exclusion_rationale": "",
+          "beta1_true": 0
+        }
+      ]
+    },
+    {
+      "cell_id": "d11",
+      "dgp_id": "AC-N11",
+      "dgp_kind": "negative",
+      "beta1_true": 0,
+      "series": [
+        "A",
+        "B"
+      ],
+      "E_cell": 8,
+      "witnesses": [
+        {
+          "method_name": "block_wild_bootstrap_studentized_mammen",
+          "method_group": "Bootstrap/wild-bootstrap/studentized (descriptive)",
+          "implementation_identity": "block_wild_bootstrap_studentized_mammen @ v1.4.0-AC11-corrected-prospective",
+          "implementation_version": "v1.4.0-AC11-corrected-prospective",
+          "implementation_source_sha256": "f17a77eec6686ade219807b406b010ab74c4b1af029b809eed726a5bd71757fe",
+          "eligibility": "eligible",
+          "exclusion_rationale": "",
+          "beta1_true": 0
+        },
+        {
+          "method_name": "block_wild_bootstrap_studentized_rademacher",
+          "method_group": "Bootstrap/wild-bootstrap/studentized (descriptive)",
+          "implementation_identity": "block_wild_bootstrap_studentized_rademacher @ v1.4.0-AC11-corrected-prospective",
+          "implementation_version": "v1.4.0-AC11-corrected-prospective",
+          "implementation_source_sha256": "f17a77eec6686ade219807b406b010ab74c4b1af029b809eed726a5bd71757fe",
+          "eligibility": "eligible",
+          "exclusion_rationale": "",
+          "beta1_true": 0
+        },
+        {
+          "method_name": "dependent_wild_bootstrap_studentized_mammen",
+          "method_group": "Bootstrap/wild-bootstrap/studentized (descriptive)",
+          "implementation_identity": "dependent_wild_bootstrap_studentized_mammen @ v1.4.0-AC11-corrected-prospective",
+          "implementation_version": "v1.4.0-AC11-corrected-prospective",
+          "implementation_source_sha256": "f17a77eec6686ade219807b406b010ab74c4b1af029b809eed726a5bd71757fe",
+          "eligibility": "eligible",
+          "exclusion_rationale": "",
+          "beta1_true": 0
+        },
+        {
+          "method_name": "dependent_wild_bootstrap_studentized_rademacher",
+          "method_group": "Bootstrap/wild-bootstrap/studentized (descriptive)",
+          "implementation_identity": "dependent_wild_bootstrap_studentized_rademacher @ v1.4.0-AC11-corrected-prospective",
+          "implementation_version": "v1.4.0-AC11-corrected-prospective",
+          "implementation_source_sha256": "f17a77eec6686ade219807b406b010ab74c4b1af029b809eed726a5bd71757fe",
+          "eligibility": "eligible",
+          "exclusion_rationale": "",
+          "beta1_true": 0
+        },
+        {
+          "method_name": "hac_andrews",
+          "method_group": "HAC (Newey-West, Andrews bandwidth) (descriptive)",
+          "implementation_identity": "hac_andrews @ v1.4.0-AC11-corrected-prospective",
+          "implementation_version": "v1.4.0-AC11-corrected-prospective",
+          "implementation_source_sha256": "9580afd4758724f77bf6e284fab9988ee78bfe6bbda1c8bcca11fab472570ab3",
+          "eligibility": "eligible",
+          "exclusion_rationale": "",
+          "beta1_true": 0
+        },
+        {
+          "method_name": "hac_fixed_lag",
+          "method_group": "HAC (Newey-West, fixed-lag) (descriptive)",
+          "implementation_identity": "hac_fixed_lag @ v1.4.0-AC11-corrected-prospective",
+          "implementation_version": "v1.4.0-AC11-corrected-prospective",
+          "implementation_source_sha256": "9580afd4758724f77bf6e284fab9988ee78bfe6bbda1c8bcca11fab472570ab3",
+          "eligibility": "eligible",
+          "exclusion_rationale": "",
+          "beta1_true": 0
+        },
+        {
+          "method_name": "hac_prewhiten",
+          "method_group": "HAC (pre-whitened) (descriptive)",
+          "implementation_identity": "hac_prewhiten @ v1.4.0-AC11-corrected-prospective",
+          "implementation_version": "v1.4.0-AC11-corrected-prospective",
+          "implementation_source_sha256": "9580afd4758724f77bf6e284fab9988ee78bfe6bbda1c8bcca11fab472570ab3",
+          "eligibility": "eligible",
+          "exclusion_rationale": "",
+          "beta1_true": 0
+        },
+        {
+          "method_name": "subsampling_studentized",
+          "method_group": "Subsampling (descriptive)",
+          "implementation_identity": "subsampling_studentized @ v1.4.0-AC11-corrected-prospective",
+          "implementation_version": "v1.4.0-AC11-corrected-prospective",
+          "implementation_source_sha256": "f17a77eec6686ade219807b406b010ab74c4b1af029b809eed726a5bd71757fe",
+          "eligibility": "eligible",
+          "exclusion_rationale": "",
+          "beta1_true": 0
+        }
+      ]
+    },
+    {
+      "cell_id": "d12",
+      "dgp_id": "AC-P1",
+      "dgp_kind": "positive",
+      "beta1_true": "0.2/0.4",
+      "series": [
+        "A",
+        "B"
+      ],
+      "E_cell": 11,
+      "witnesses": [
+        {
+          "method_name": "block_bootstrap_studentized",
+          "method_group": "Bootstrap/wild-bootstrap/studentized (descriptive)",
+          "implementation_identity": "block_bootstrap_studentized @ v1.4.0-AC11-corrected-prospective",
+          "implementation_version": "v1.4.0-AC11-corrected-prospective",
+          "implementation_source_sha256": "f17a77eec6686ade219807b406b010ab74c4b1af029b809eed726a5bd71757fe",
+          "eligibility": "eligible",
+          "exclusion_rationale": "",
+          "beta1_true": "0.2/0.4"
+        },
+        {
+          "method_name": "block_wild_bootstrap_studentized_mammen",
+          "method_group": "Bootstrap/wild-bootstrap/studentized (descriptive)",
+          "implementation_identity": "block_wild_bootstrap_studentized_mammen @ v1.4.0-AC11-corrected-prospective",
+          "implementation_version": "v1.4.0-AC11-corrected-prospective",
+          "implementation_source_sha256": "f17a77eec6686ade219807b406b010ab74c4b1af029b809eed726a5bd71757fe",
+          "eligibility": "eligible",
+          "exclusion_rationale": "",
+          "beta1_true": "0.2/0.4"
+        },
+        {
+          "method_name": "block_wild_bootstrap_studentized_rademacher",
+          "method_group": "Bootstrap/wild-bootstrap/studentized (descriptive)",
+          "implementation_identity": "block_wild_bootstrap_studentized_rademacher @ v1.4.0-AC11-corrected-prospective",
+          "implementation_version": "v1.4.0-AC11-corrected-prospective",
+          "implementation_source_sha256": "f17a77eec6686ade219807b406b010ab74c4b1af029b809eed726a5bd71757fe",
+          "eligibility": "eligible",
+          "exclusion_rationale": "",
+          "beta1_true": "0.2/0.4"
+        },
+        {
+          "method_name": "dependent_wild_bootstrap_studentized_mammen",
+          "method_group": "Bootstrap/wild-bootstrap/studentized (descriptive)",
+          "implementation_identity": "dependent_wild_bootstrap_studentized_mammen @ v1.4.0-AC11-corrected-prospective",
+          "implementation_version": "v1.4.0-AC11-corrected-prospective",
+          "implementation_source_sha256": "f17a77eec6686ade219807b406b010ab74c4b1af029b809eed726a5bd71757fe",
+          "eligibility": "eligible",
+          "exclusion_rationale": "",
+          "beta1_true": "0.2/0.4"
+        },
+        {
+          "method_name": "dependent_wild_bootstrap_studentized_rademacher",
+          "method_group": "Bootstrap/wild-bootstrap/studentized (descriptive)",
+          "implementation_identity": "dependent_wild_bootstrap_studentized_rademacher @ v1.4.0-AC11-corrected-prospective",
+          "implementation_version": "v1.4.0-AC11-corrected-prospective",
+          "implementation_source_sha256": "f17a77eec6686ade219807b406b010ab74c4b1af029b809eed726a5bd71757fe",
+          "eligibility": "eligible",
+          "exclusion_rationale": "",
+          "beta1_true": "0.2/0.4"
+        },
+        {
+          "method_name": "hac_andrews",
+          "method_group": "HAC (Newey-West, Andrews bandwidth) (descriptive)",
+          "implementation_identity": "hac_andrews @ v1.4.0-AC11-corrected-prospective",
+          "implementation_version": "v1.4.0-AC11-corrected-prospective",
+          "implementation_source_sha256": "9580afd4758724f77bf6e284fab9988ee78bfe6bbda1c8bcca11fab472570ab3",
+          "eligibility": "eligible",
+          "exclusion_rationale": "",
+          "beta1_true": "0.2/0.4"
+        },
+        {
+          "method_name": "hac_fixed_lag",
+          "method_group": "HAC (Newey-West, fixed-lag) (descriptive)",
+          "implementation_identity": "hac_fixed_lag @ v1.4.0-AC11-corrected-prospective",
+          "implementation_version": "v1.4.0-AC11-corrected-prospective",
+          "implementation_source_sha256": "9580afd4758724f77bf6e284fab9988ee78bfe6bbda1c8bcca11fab472570ab3",
+          "eligibility": "eligible",
+          "exclusion_rationale": "",
+          "beta1_true": "0.2/0.4"
+        },
+        {
+          "method_name": "stationary_bootstrap_studentized",
+          "method_group": "Bootstrap/wild-bootstrap/studentized (descriptive)",
+          "implementation_identity": "stationary_bootstrap_studentized @ v1.4.0-AC11-corrected-prospective",
+          "implementation_version": "v1.4.0-AC11-corrected-prospective",
+          "implementation_source_sha256": "f17a77eec6686ade219807b406b010ab74c4b1af029b809eed726a5bd71757fe",
+          "eligibility": "eligible",
+          "exclusion_rationale": "",
+          "beta1_true": "0.2/0.4"
+        },
+        {
+          "method_name": "subsampling_studentized",
+          "method_group": "Subsampling (descriptive)",
+          "implementation_identity": "subsampling_studentized @ v1.4.0-AC11-corrected-prospective",
+          "implementation_version": "v1.4.0-AC11-corrected-prospective",
+          "implementation_source_sha256": "f17a77eec6686ade219807b406b010ab74c4b1af029b809eed726a5bd71757fe",
+          "eligibility": "eligible",
+          "exclusion_rationale": "",
+          "beta1_true": "0.2/0.4"
+        },
+        {
+          "method_name": "wild_bootstrap_studentized_mammen",
+          "method_group": "Bootstrap/wild-bootstrap/studentized (descriptive)",
+          "implementation_identity": "wild_bootstrap_studentized_mammen @ v1.4.0-AC11-corrected-prospective",
+          "implementation_version": "v1.4.0-AC11-corrected-prospective",
+          "implementation_source_sha256": "f17a77eec6686ade219807b406b010ab74c4b1af029b809eed726a5bd71757fe",
+          "eligibility": "eligible",
+          "exclusion_rationale": "",
+          "beta1_true": "0.2/0.4"
+        },
+        {
+          "method_name": "wild_bootstrap_studentized_rademacher",
+          "method_group": "Bootstrap/wild-bootstrap/studentized (descriptive)",
+          "implementation_identity": "wild_bootstrap_studentized_rademacher @ v1.4.0-AC11-corrected-prospective",
+          "implementation_version": "v1.4.0-AC11-corrected-prospective",
+          "implementation_source_sha256": "f17a77eec6686ade219807b406b010ab74c4b1af029b809eed726a5bd71757fe",
+          "eligibility": "eligible",
+          "exclusion_rationale": "",
+          "beta1_true": "0.2/0.4"
+        }
+      ]
+    },
+    {
+      "cell_id": "d13",
+      "dgp_id": "AC-P2",
+      "dgp_kind": "positive",
+      "beta1_true": "0.2/0.4",
+      "series": [
+        "A",
+        "B"
+      ],
+      "E_cell": 6,
+      "witnesses": [
+        {
+          "method_name": "block_wild_bootstrap_studentized_mammen",
+          "method_group": "Bootstrap/wild-bootstrap/studentized (descriptive)",
+          "implementation_identity": "block_wild_bootstrap_studentized_mammen @ v1.4.0-AC11-corrected-prospective",
+          "implementation_version": "v1.4.0-AC11-corrected-prospective",
+          "implementation_source_sha256": "f17a77eec6686ade219807b406b010ab74c4b1af029b809eed726a5bd71757fe",
+          "eligibility": "eligible",
+          "exclusion_rationale": "",
+          "beta1_true": "0.2/0.4"
+        },
+        {
+          "method_name": "block_wild_bootstrap_studentized_rademacher",
+          "method_group": "Bootstrap/wild-bootstrap/studentized (descriptive)",
+          "implementation_identity": "block_wild_bootstrap_studentized_rademacher @ v1.4.0-AC11-corrected-prospective",
+          "implementation_version": "v1.4.0-AC11-corrected-prospective",
+          "implementation_source_sha256": "f17a77eec6686ade219807b406b010ab74c4b1af029b809eed726a5bd71757fe",
+          "eligibility": "eligible",
+          "exclusion_rationale": "",
+          "beta1_true": "0.2/0.4"
+        },
+        {
+          "method_name": "dependent_wild_bootstrap_studentized_mammen",
+          "method_group": "Bootstrap/wild-bootstrap/studentized (descriptive)",
+          "implementation_identity": "dependent_wild_bootstrap_studentized_mammen @ v1.4.0-AC11-corrected-prospective",
+          "implementation_version": "v1.4.0-AC11-corrected-prospective",
+          "implementation_source_sha256": "f17a77eec6686ade219807b406b010ab74c4b1af029b809eed726a5bd71757fe",
+          "eligibility": "eligible",
+          "exclusion_rationale": "",
+          "beta1_true": "0.2/0.4"
+        },
+        {
+          "method_name": "dependent_wild_bootstrap_studentized_rademacher",
+          "method_group": "Bootstrap/wild-bootstrap/studentized (descriptive)",
+          "implementation_identity": "dependent_wild_bootstrap_studentized_rademacher @ v1.4.0-AC11-corrected-prospective",
+          "implementation_version": "v1.4.0-AC11-corrected-prospective",
+          "implementation_source_sha256": "f17a77eec6686ade219807b406b010ab74c4b1af029b809eed726a5bd71757fe",
+          "eligibility": "eligible",
+          "exclusion_rationale": "",
+          "beta1_true": "0.2/0.4"
+        },
+        {
+          "method_name": "hac_prewhiten",
+          "method_group": "HAC (pre-whitened) (descriptive)",
+          "implementation_identity": "hac_prewhiten @ v1.4.0-AC11-corrected-prospective",
+          "implementation_version": "v1.4.0-AC11-corrected-prospective",
+          "implementation_source_sha256": "9580afd4758724f77bf6e284fab9988ee78bfe6bbda1c8bcca11fab472570ab3",
+          "eligibility": "eligible",
+          "exclusion_rationale": "",
+          "beta1_true": "0.2/0.4"
+        },
+        {
+          "method_name": "subsampling_studentized",
+          "method_group": "Subsampling (descriptive)",
+          "implementation_identity": "subsampling_studentized @ v1.4.0-AC11-corrected-prospective",
+          "implementation_version": "v1.4.0-AC11-corrected-prospective",
+          "implementation_source_sha256": "f17a77eec6686ade219807b406b010ab74c4b1af029b809eed726a5bd71757fe",
+          "eligibility": "eligible",
+          "exclusion_rationale": "",
+          "beta1_true": "0.2/0.4"
+        }
+      ]
+    },
+    {
+      "cell_id": "d14",
+      "dgp_id": "AC-P3",
+      "dgp_kind": "positive",
+      "beta1_true": "0.2/0.4",
+      "series": [
+        "A",
+        "B"
+      ],
+      "E_cell": 6,
+      "witnesses": [
+        {
+          "method_name": "block_wild_bootstrap_studentized_mammen",
+          "method_group": "Bootstrap/wild-bootstrap/studentized (descriptive)",
+          "implementation_identity": "block_wild_bootstrap_studentized_mammen @ v1.4.0-AC11-corrected-prospective",
+          "implementation_version": "v1.4.0-AC11-corrected-prospective",
+          "implementation_source_sha256": "f17a77eec6686ade219807b406b010ab74c4b1af029b809eed726a5bd71757fe",
+          "eligibility": "eligible",
+          "exclusion_rationale": "",
+          "beta1_true": "0.2/0.4"
+        },
+        {
+          "method_name": "block_wild_bootstrap_studentized_rademacher",
+          "method_group": "Bootstrap/wild-bootstrap/studentized (descriptive)",
+          "implementation_identity": "block_wild_bootstrap_studentized_rademacher @ v1.4.0-AC11-corrected-prospective",
+          "implementation_version": "v1.4.0-AC11-corrected-prospective",
+          "implementation_source_sha256": "f17a77eec6686ade219807b406b010ab74c4b1af029b809eed726a5bd71757fe",
+          "eligibility": "eligible",
+          "exclusion_rationale": "",
+          "beta1_true": "0.2/0.4"
+        },
+        {
+          "method_name": "dependent_wild_bootstrap_studentized_mammen",
+          "method_group": "Bootstrap/wild-bootstrap/studentized (descriptive)",
+          "implementation_identity": "dependent_wild_bootstrap_studentized_mammen @ v1.4.0-AC11-corrected-prospective",
+          "implementation_version": "v1.4.0-AC11-corrected-prospective",
+          "implementation_source_sha256": "f17a77eec6686ade219807b406b010ab74c4b1af029b809eed726a5bd71757fe",
+          "eligibility": "eligible",
+          "exclusion_rationale": "",
+          "beta1_true": "0.2/0.4"
+        },
+        {
+          "method_name": "dependent_wild_bootstrap_studentized_rademacher",
+          "method_group": "Bootstrap/wild-bootstrap/studentized (descriptive)",
+          "implementation_identity": "dependent_wild_bootstrap_studentized_rademacher @ v1.4.0-AC11-corrected-prospective",
+          "implementation_version": "v1.4.0-AC11-corrected-prospective",
+          "implementation_source_sha256": "f17a77eec6686ade219807b406b010ab74c4b1af029b809eed726a5bd71757fe",
+          "eligibility": "eligible",
+          "exclusion_rationale": "",
+          "beta1_true": "0.2/0.4"
+        },
+        {
+          "method_name": "hac_prewhiten",
+          "method_group": "HAC (pre-whitened) (descriptive)",
+          "implementation_identity": "hac_prewhiten @ v1.4.0-AC11-corrected-prospective",
+          "implementation_version": "v1.4.0-AC11-corrected-prospective",
+          "implementation_source_sha256": "9580afd4758724f77bf6e284fab9988ee78bfe6bbda1c8bcca11fab472570ab3",
+          "eligibility": "eligible",
+          "exclusion_rationale": "",
+          "beta1_true": "0.2/0.4"
+        },
+        {
+          "method_name": "subsampling_studentized",
+          "method_group": "Subsampling (descriptive)",
+          "implementation_identity": "subsampling_studentized @ v1.4.0-AC11-corrected-prospective",
+          "implementation_version": "v1.4.0-AC11-corrected-prospective",
+          "implementation_source_sha256": "f17a77eec6686ade219807b406b010ab74c4b1af029b809eed726a5bd71757fe",
+          "eligibility": "eligible",
+          "exclusion_rationale": "",
+          "beta1_true": "0.2/0.4"
+        }
+      ]
+    },
+    {
+      "cell_id": "d15",
+      "dgp_id": "AC-P4",
+      "dgp_kind": "positive",
+      "beta1_true": "0.2/0.4",
+      "series": [
+        "A",
+        "B"
+      ],
+      "E_cell": 9,
+      "witnesses": [
+        {
+          "method_name": "block_wild_bootstrap_studentized_mammen",
+          "method_group": "Bootstrap/wild-bootstrap/studentized (descriptive)",
+          "implementation_identity": "block_wild_bootstrap_studentized_mammen @ v1.4.0-AC11-corrected-prospective",
+          "implementation_version": "v1.4.0-AC11-corrected-prospective",
+          "implementation_source_sha256": "f17a77eec6686ade219807b406b010ab74c4b1af029b809eed726a5bd71757fe",
+          "eligibility": "eligible",
+          "exclusion_rationale": "",
+          "beta1_true": "0.2/0.4"
+        },
+        {
+          "method_name": "block_wild_bootstrap_studentized_rademacher",
+          "method_group": "Bootstrap/wild-bootstrap/studentized (descriptive)",
+          "implementation_identity": "block_wild_bootstrap_studentized_rademacher @ v1.4.0-AC11-corrected-prospective",
+          "implementation_version": "v1.4.0-AC11-corrected-prospective",
+          "implementation_source_sha256": "f17a77eec6686ade219807b406b010ab74c4b1af029b809eed726a5bd71757fe",
+          "eligibility": "eligible",
+          "exclusion_rationale": "",
+          "beta1_true": "0.2/0.4"
+        },
+        {
+          "method_name": "dependent_wild_bootstrap_studentized_mammen",
+          "method_group": "Bootstrap/wild-bootstrap/studentized (descriptive)",
+          "implementation_identity": "dependent_wild_bootstrap_studentized_mammen @ v1.4.0-AC11-corrected-prospective",
+          "implementation_version": "v1.4.0-AC11-corrected-prospective",
+          "implementation_source_sha256": "f17a77eec6686ade219807b406b010ab74c4b1af029b809eed726a5bd71757fe",
+          "eligibility": "eligible",
+          "exclusion_rationale": "",
+          "beta1_true": "0.2/0.4"
+        },
+        {
+          "method_name": "dependent_wild_bootstrap_studentized_rademacher",
+          "method_group": "Bootstrap/wild-bootstrap/studentized (descriptive)",
+          "implementation_identity": "dependent_wild_bootstrap_studentized_rademacher @ v1.4.0-AC11-corrected-prospective",
+          "implementation_version": "v1.4.0-AC11-corrected-prospective",
+          "implementation_source_sha256": "f17a77eec6686ade219807b406b010ab74c4b1af029b809eed726a5bd71757fe",
+          "eligibility": "eligible",
+          "exclusion_rationale": "",
+          "beta1_true": "0.2/0.4"
+        },
+        {
+          "method_name": "hac_andrews",
+          "method_group": "HAC (Newey-West, Andrews bandwidth) (descriptive)",
+          "implementation_identity": "hac_andrews @ v1.4.0-AC11-corrected-prospective",
+          "implementation_version": "v1.4.0-AC11-corrected-prospective",
+          "implementation_source_sha256": "9580afd4758724f77bf6e284fab9988ee78bfe6bbda1c8bcca11fab472570ab3",
+          "eligibility": "eligible",
+          "exclusion_rationale": "",
+          "beta1_true": "0.2/0.4"
+        },
+        {
+          "method_name": "hac_fixed_lag",
+          "method_group": "HAC (Newey-West, fixed-lag) (descriptive)",
+          "implementation_identity": "hac_fixed_lag @ v1.4.0-AC11-corrected-prospective",
+          "implementation_version": "v1.4.0-AC11-corrected-prospective",
+          "implementation_source_sha256": "9580afd4758724f77bf6e284fab9988ee78bfe6bbda1c8bcca11fab472570ab3",
+          "eligibility": "eligible",
+          "exclusion_rationale": "",
+          "beta1_true": "0.2/0.4"
+        },
+        {
+          "method_name": "subsampling_studentized",
+          "method_group": "Subsampling (descriptive)",
+          "implementation_identity": "subsampling_studentized @ v1.4.0-AC11-corrected-prospective",
+          "implementation_version": "v1.4.0-AC11-corrected-prospective",
+          "implementation_source_sha256": "f17a77eec6686ade219807b406b010ab74c4b1af029b809eed726a5bd71757fe",
+          "eligibility": "eligible",
+          "exclusion_rationale": "",
+          "beta1_true": "0.2/0.4"
+        },
+        {
+          "method_name": "wild_bootstrap_studentized_mammen",
+          "method_group": "Bootstrap/wild-bootstrap/studentized (descriptive)",
+          "implementation_identity": "wild_bootstrap_studentized_mammen @ v1.4.0-AC11-corrected-prospective",
+          "implementation_version": "v1.4.0-AC11-corrected-prospective",
+          "implementation_source_sha256": "f17a77eec6686ade219807b406b010ab74c4b1af029b809eed726a5bd71757fe",
+          "eligibility": "eligible",
+          "exclusion_rationale": "",
+          "beta1_true": "0.2/0.4"
+        },
+        {
+          "method_name": "wild_bootstrap_studentized_rademacher",
+          "method_group": "Bootstrap/wild-bootstrap/studentized (descriptive)",
+          "implementation_identity": "wild_bootstrap_studentized_rademacher @ v1.4.0-AC11-corrected-prospective",
+          "implementation_version": "v1.4.0-AC11-corrected-prospective",
+          "implementation_source_sha256": "f17a77eec6686ade219807b406b010ab74c4b1af029b809eed726a5bd71757fe",
+          "eligibility": "eligible",
+          "exclusion_rationale": "",
+          "beta1_true": "0.2/0.4"
+        }
+      ]
+    },
+    {
+      "cell_id": "d16",
+      "dgp_id": "AC-P5",
+      "dgp_kind": "positive",
+      "beta1_true": "0.2/0.4",
+      "series": [
+        "A",
+        "B"
+      ],
+      "E_cell": 9,
+      "witnesses": [
+        {
+          "method_name": "block_wild_bootstrap_studentized_mammen",
+          "method_group": "Bootstrap/wild-bootstrap/studentized (descriptive)",
+          "implementation_identity": "block_wild_bootstrap_studentized_mammen @ v1.4.0-AC11-corrected-prospective",
+          "implementation_version": "v1.4.0-AC11-corrected-prospective",
+          "implementation_source_sha256": "f17a77eec6686ade219807b406b010ab74c4b1af029b809eed726a5bd71757fe",
+          "eligibility": "eligible",
+          "exclusion_rationale": "",
+          "beta1_true": "0.2/0.4"
+        },
+        {
+          "method_name": "block_wild_bootstrap_studentized_rademacher",
+          "method_group": "Bootstrap/wild-bootstrap/studentized (descriptive)",
+          "implementation_identity": "block_wild_bootstrap_studentized_rademacher @ v1.4.0-AC11-corrected-prospective",
+          "implementation_version": "v1.4.0-AC11-corrected-prospective",
+          "implementation_source_sha256": "f17a77eec6686ade219807b406b010ab74c4b1af029b809eed726a5bd71757fe",
+          "eligibility": "eligible",
+          "exclusion_rationale": "",
+          "beta1_true": "0.2/0.4"
+        },
+        {
+          "method_name": "dependent_wild_bootstrap_studentized_mammen",
+          "method_group": "Bootstrap/wild-bootstrap/studentized (descriptive)",
+          "implementation_identity": "dependent_wild_bootstrap_studentized_mammen @ v1.4.0-AC11-corrected-prospective",
+          "implementation_version": "v1.4.0-AC11-corrected-prospective",
+          "implementation_source_sha256": "f17a77eec6686ade219807b406b010ab74c4b1af029b809eed726a5bd71757fe",
+          "eligibility": "eligible",
+          "exclusion_rationale": "",
+          "beta1_true": "0.2/0.4"
+        },
+        {
+          "method_name": "dependent_wild_bootstrap_studentized_rademacher",
+          "method_group": "Bootstrap/wild-bootstrap/studentized (descriptive)",
+          "implementation_identity": "dependent_wild_bootstrap_studentized_rademacher @ v1.4.0-AC11-corrected-prospective",
+          "implementation_version": "v1.4.0-AC11-corrected-prospective",
+          "implementation_source_sha256": "f17a77eec6686ade219807b406b010ab74c4b1af029b809eed726a5bd71757fe",
+          "eligibility": "eligible",
+          "exclusion_rationale": "",
+          "beta1_true": "0.2/0.4"
+        },
+        {
+          "method_name": "hac_andrews",
+          "method_group": "HAC (Newey-West, Andrews bandwidth) (descriptive)",
+          "implementation_identity": "hac_andrews @ v1.4.0-AC11-corrected-prospective",
+          "implementation_version": "v1.4.0-AC11-corrected-prospective",
+          "implementation_source_sha256": "9580afd4758724f77bf6e284fab9988ee78bfe6bbda1c8bcca11fab472570ab3",
+          "eligibility": "eligible",
+          "exclusion_rationale": "",
+          "beta1_true": "0.2/0.4"
+        },
+        {
+          "method_name": "hac_fixed_lag",
+          "method_group": "HAC (Newey-West, fixed-lag) (descriptive)",
+          "implementation_identity": "hac_fixed_lag @ v1.4.0-AC11-corrected-prospective",
+          "implementation_version": "v1.4.0-AC11-corrected-prospective",
+          "implementation_source_sha256": "9580afd4758724f77bf6e284fab9988ee78bfe6bbda1c8bcca11fab472570ab3",
+          "eligibility": "eligible",
+          "exclusion_rationale": "",
+          "beta1_true": "0.2/0.4"
+        },
+        {
+          "method_name": "subsampling_studentized",
+          "method_group": "Subsampling (descriptive)",
+          "implementation_identity": "subsampling_studentized @ v1.4.0-AC11-corrected-prospective",
+          "implementation_version": "v1.4.0-AC11-corrected-prospective",
+          "implementation_source_sha256": "f17a77eec6686ade219807b406b010ab74c4b1af029b809eed726a5bd71757fe",
+          "eligibility": "eligible",
+          "exclusion_rationale": "",
+          "beta1_true": "0.2/0.4"
+        },
+        {
+          "method_name": "wild_bootstrap_studentized_mammen",
+          "method_group": "Bootstrap/wild-bootstrap/studentized (descriptive)",
+          "implementation_identity": "wild_bootstrap_studentized_mammen @ v1.4.0-AC11-corrected-prospective",
+          "implementation_version": "v1.4.0-AC11-corrected-prospective",
+          "implementation_source_sha256": "f17a77eec6686ade219807b406b010ab74c4b1af029b809eed726a5bd71757fe",
+          "eligibility": "eligible",
+          "exclusion_rationale": "",
+          "beta1_true": "0.2/0.4"
+        },
+        {
+          "method_name": "wild_bootstrap_studentized_rademacher",
+          "method_group": "Bootstrap/wild-bootstrap/studentized (descriptive)",
+          "implementation_identity": "wild_bootstrap_studentized_rademacher @ v1.4.0-AC11-corrected-prospective",
+          "implementation_version": "v1.4.0-AC11-corrected-prospective",
+          "implementation_source_sha256": "f17a77eec6686ade219807b406b010ab74c4b1af029b809eed726a5bd71757fe",
+          "eligibility": "eligible",
+          "exclusion_rationale": "",
+          "beta1_true": "0.2/0.4"
+        }
+      ]
+    },
+    {
+      "cell_id": "d17",
+      "dgp_id": "AC-P6",
+      "dgp_kind": "positive",
+      "beta1_true": "0.2/0.4",
+      "series": [
+        "A",
+        "B"
+      ],
+      "E_cell": 8,
+      "witnesses": [
+        {
+          "method_name": "block_wild_bootstrap_studentized_mammen",
+          "method_group": "Bootstrap/wild-bootstrap/studentized (descriptive)",
+          "implementation_identity": "block_wild_bootstrap_studentized_mammen @ v1.4.0-AC11-corrected-prospective",
+          "implementation_version": "v1.4.0-AC11-corrected-prospective",
+          "implementation_source_sha256": "f17a77eec6686ade219807b406b010ab74c4b1af029b809eed726a5bd71757fe",
+          "eligibility": "eligible",
+          "exclusion_rationale": "",
+          "beta1_true": "0.2/0.4"
+        },
+        {
+          "method_name": "block_wild_bootstrap_studentized_rademacher",
+          "method_group": "Bootstrap/wild-bootstrap/studentized (descriptive)",
+          "implementation_identity": "block_wild_bootstrap_studentized_rademacher @ v1.4.0-AC11-corrected-prospective",
+          "implementation_version": "v1.4.0-AC11-corrected-prospective",
+          "implementation_source_sha256": "f17a77eec6686ade219807b406b010ab74c4b1af029b809eed726a5bd71757fe",
+          "eligibility": "eligible",
+          "exclusion_rationale": "",
+          "beta1_true": "0.2/0.4"
+        },
+        {
+          "method_name": "dependent_wild_bootstrap_studentized_mammen",
+          "method_group": "Bootstrap/wild-bootstrap/studentized (descriptive)",
+          "implementation_identity": "dependent_wild_bootstrap_studentized_mammen @ v1.4.0-AC11-corrected-prospective",
+          "implementation_version": "v1.4.0-AC11-corrected-prospective",
+          "implementation_source_sha256": "f17a77eec6686ade219807b406b010ab74c4b1af029b809eed726a5bd71757fe",
+          "eligibility": "eligible",
+          "exclusion_rationale": "",
+          "beta1_true": "0.2/0.4"
+        },
+        {
+          "method_name": "dependent_wild_bootstrap_studentized_rademacher",
+          "method_group": "Bootstrap/wild-bootstrap/studentized (descriptive)",
+          "implementation_identity": "dependent_wild_bootstrap_studentized_rademacher @ v1.4.0-AC11-corrected-prospective",
+          "implementation_version": "v1.4.0-AC11-corrected-prospective",
+          "implementation_source_sha256": "f17a77eec6686ade219807b406b010ab74c4b1af029b809eed726a5bd71757fe",
+          "eligibility": "eligible",
+          "exclusion_rationale": "",
+          "beta1_true": "0.2/0.4"
+        },
+        {
+          "method_name": "hac_andrews",
+          "method_group": "HAC (Newey-West, Andrews bandwidth) (descriptive)",
+          "implementation_identity": "hac_andrews @ v1.4.0-AC11-corrected-prospective",
+          "implementation_version": "v1.4.0-AC11-corrected-prospective",
+          "implementation_source_sha256": "9580afd4758724f77bf6e284fab9988ee78bfe6bbda1c8bcca11fab472570ab3",
+          "eligibility": "eligible",
+          "exclusion_rationale": "",
+          "beta1_true": "0.2/0.4"
+        },
+        {
+          "method_name": "hac_fixed_lag",
+          "method_group": "HAC (Newey-West, fixed-lag) (descriptive)",
+          "implementation_identity": "hac_fixed_lag @ v1.4.0-AC11-corrected-prospective",
+          "implementation_version": "v1.4.0-AC11-corrected-prospective",
+          "implementation_source_sha256": "9580afd4758724f77bf6e284fab9988ee78bfe6bbda1c8bcca11fab472570ab3",
+          "eligibility": "eligible",
+          "exclusion_rationale": "",
+          "beta1_true": "0.2/0.4"
+        },
+        {
+          "method_name": "wild_bootstrap_studentized_mammen",
+          "method_group": "Bootstrap/wild-bootstrap/studentized (descriptive)",
+          "implementation_identity": "wild_bootstrap_studentized_mammen @ v1.4.0-AC11-corrected-prospective",
+          "implementation_version": "v1.4.0-AC11-corrected-prospective",
+          "implementation_source_sha256": "f17a77eec6686ade219807b406b010ab74c4b1af029b809eed726a5bd71757fe",
+          "eligibility": "eligible",
+          "exclusion_rationale": "",
+          "beta1_true": "0.2/0.4"
+        },
+        {
+          "method_name": "wild_bootstrap_studentized_rademacher",
+          "method_group": "Bootstrap/wild-bootstrap/studentized (descriptive)",
+          "implementation_identity": "wild_bootstrap_studentized_rademacher @ v1.4.0-AC11-corrected-prospective",
+          "implementation_version": "v1.4.0-AC11-corrected-prospective",
+          "implementation_source_sha256": "f17a77eec6686ade219807b406b010ab74c4b1af029b809eed726a5bd71757fe",
+          "eligibility": "eligible",
+          "exclusion_rationale": "",
+          "beta1_true": "0.2/0.4"
+        }
+      ]
+    },
+    {
+      "cell_id": "d18",
+      "dgp_id": "AC-P7",
+      "dgp_kind": "positive",
+      "beta1_true": "0.2/0.4",
+      "series": [
+        "A",
+        "B"
+      ],
+      "E_cell": 9,
+      "witnesses": [
+        {
+          "method_name": "block_wild_bootstrap_studentized_mammen",
+          "method_group": "Bootstrap/wild-bootstrap/studentized (descriptive)",
+          "implementation_identity": "block_wild_bootstrap_studentized_mammen @ v1.4.0-AC11-corrected-prospective",
+          "implementation_version": "v1.4.0-AC11-corrected-prospective",
+          "implementation_source_sha256": "f17a77eec6686ade219807b406b010ab74c4b1af029b809eed726a5bd71757fe",
+          "eligibility": "eligible",
+          "exclusion_rationale": "",
+          "beta1_true": "0.2/0.4"
+        },
+        {
+          "method_name": "block_wild_bootstrap_studentized_rademacher",
+          "method_group": "Bootstrap/wild-bootstrap/studentized (descriptive)",
+          "implementation_identity": "block_wild_bootstrap_studentized_rademacher @ v1.4.0-AC11-corrected-prospective",
+          "implementation_version": "v1.4.0-AC11-corrected-prospective",
+          "implementation_source_sha256": "f17a77eec6686ade219807b406b010ab74c4b1af029b809eed726a5bd71757fe",
+          "eligibility": "eligible",
+          "exclusion_rationale": "",
+          "beta1_true": "0.2/0.4"
+        },
+        {
+          "method_name": "dependent_wild_bootstrap_studentized_mammen",
+          "method_group": "Bootstrap/wild-bootstrap/studentized (descriptive)",
+          "implementation_identity": "dependent_wild_bootstrap_studentized_mammen @ v1.4.0-AC11-corrected-prospective",
+          "implementation_version": "v1.4.0-AC11-corrected-prospective",
+          "implementation_source_sha256": "f17a77eec6686ade219807b406b010ab74c4b1af029b809eed726a5bd71757fe",
+          "eligibility": "eligible",
+          "exclusion_rationale": "",
+          "beta1_true": "0.2/0.4"
+        },
+        {
+          "method_name": "dependent_wild_bootstrap_studentized_rademacher",
+          "method_group": "Bootstrap/wild-bootstrap/studentized (descriptive)",
+          "implementation_identity": "dependent_wild_bootstrap_studentized_rademacher @ v1.4.0-AC11-corrected-prospective",
+          "implementation_version": "v1.4.0-AC11-corrected-prospective",
+          "implementation_source_sha256": "f17a77eec6686ade219807b406b010ab74c4b1af029b809eed726a5bd71757fe",
+          "eligibility": "eligible",
+          "exclusion_rationale": "",
+          "beta1_true": "0.2/0.4"
+        },
+        {
+          "method_name": "hac_andrews",
+          "method_group": "HAC (Newey-West, Andrews bandwidth) (descriptive)",
+          "implementation_identity": "hac_andrews @ v1.4.0-AC11-corrected-prospective",
+          "implementation_version": "v1.4.0-AC11-corrected-prospective",
+          "implementation_source_sha256": "9580afd4758724f77bf6e284fab9988ee78bfe6bbda1c8bcca11fab472570ab3",
+          "eligibility": "eligible",
+          "exclusion_rationale": "",
+          "beta1_true": "0.2/0.4"
+        },
+        {
+          "method_name": "hac_fixed_lag",
+          "method_group": "HAC (Newey-West, fixed-lag) (descriptive)",
+          "implementation_identity": "hac_fixed_lag @ v1.4.0-AC11-corrected-prospective",
+          "implementation_version": "v1.4.0-AC11-corrected-prospective",
+          "implementation_source_sha256": "9580afd4758724f77bf6e284fab9988ee78bfe6bbda1c8bcca11fab472570ab3",
+          "eligibility": "eligible",
+          "exclusion_rationale": "",
+          "beta1_true": "0.2/0.4"
+        },
+        {
+          "method_name": "subsampling_studentized",
+          "method_group": "Subsampling (descriptive)",
+          "implementation_identity": "subsampling_studentized @ v1.4.0-AC11-corrected-prospective",
+          "implementation_version": "v1.4.0-AC11-corrected-prospective",
+          "implementation_source_sha256": "f17a77eec6686ade219807b406b010ab74c4b1af029b809eed726a5bd71757fe",
+          "eligibility": "eligible",
+          "exclusion_rationale": "",
+          "beta1_true": "0.2/0.4"
+        },
+        {
+          "method_name": "wild_bootstrap_studentized_mammen",
+          "method_group": "Bootstrap/wild-bootstrap/studentized (descriptive)",
+          "implementation_identity": "wild_bootstrap_studentized_mammen @ v1.4.0-AC11-corrected-prospective",
+          "implementation_version": "v1.4.0-AC11-corrected-prospective",
+          "implementation_source_sha256": "f17a77eec6686ade219807b406b010ab74c4b1af029b809eed726a5bd71757fe",
+          "eligibility": "eligible",
+          "exclusion_rationale": "",
+          "beta1_true": "0.2/0.4"
+        },
+        {
+          "method_name": "wild_bootstrap_studentized_rademacher",
+          "method_group": "Bootstrap/wild-bootstrap/studentized (descriptive)",
+          "implementation_identity": "wild_bootstrap_studentized_rademacher @ v1.4.0-AC11-corrected-prospective",
+          "implementation_version": "v1.4.0-AC11-corrected-prospective",
+          "implementation_source_sha256": "f17a77eec6686ade219807b406b010ab74c4b1af029b809eed726a5bd71757fe",
+          "eligibility": "eligible",
+          "exclusion_rationale": "",
+          "beta1_true": "0.2/0.4"
+        }
+      ]
+    },
+    {
+      "cell_id": "d19",
+      "dgp_id": "AC-P8",
+      "dgp_kind": "positive",
+      "beta1_true": "0.2/0.4",
+      "series": [
+        "A",
+        "B"
+      ],
+      "E_cell": 6,
+      "witnesses": [
+        {
+          "method_name": "block_wild_bootstrap_studentized_mammen",
+          "method_group": "Bootstrap/wild-bootstrap/studentized (descriptive)",
+          "implementation_identity": "block_wild_bootstrap_studentized_mammen @ v1.4.0-AC11-corrected-prospective",
+          "implementation_version": "v1.4.0-AC11-corrected-prospective",
+          "implementation_source_sha256": "f17a77eec6686ade219807b406b010ab74c4b1af029b809eed726a5bd71757fe",
+          "eligibility": "eligible",
+          "exclusion_rationale": "",
+          "beta1_true": "0.2/0.4"
+        },
+        {
+          "method_name": "block_wild_bootstrap_studentized_rademacher",
+          "method_group": "Bootstrap/wild-bootstrap/studentized (descriptive)",
+          "implementation_identity": "block_wild_bootstrap_studentized_rademacher @ v1.4.0-AC11-corrected-prospective",
+          "implementation_version": "v1.4.0-AC11-corrected-prospective",
+          "implementation_source_sha256": "f17a77eec6686ade219807b406b010ab74c4b1af029b809eed726a5bd71757fe",
+          "eligibility": "eligible",
+          "exclusion_rationale": "",
+          "beta1_true": "0.2/0.4"
+        },
+        {
+          "method_name": "dependent_wild_bootstrap_studentized_mammen",
+          "method_group": "Bootstrap/wild-bootstrap/studentized (descriptive)",
+          "implementation_identity": "dependent_wild_bootstrap_studentized_mammen @ v1.4.0-AC11-corrected-prospective",
+          "implementation_version": "v1.4.0-AC11-corrected-prospective",
+          "implementation_source_sha256": "f17a77eec6686ade219807b406b010ab74c4b1af029b809eed726a5bd71757fe",
+          "eligibility": "eligible",
+          "exclusion_rationale": "",
+          "beta1_true": "0.2/0.4"
+        },
+        {
+          "method_name": "dependent_wild_bootstrap_studentized_rademacher",
+          "method_group": "Bootstrap/wild-bootstrap/studentized (descriptive)",
+          "implementation_identity": "dependent_wild_bootstrap_studentized_rademacher @ v1.4.0-AC11-corrected-prospective",
+          "implementation_version": "v1.4.0-AC11-corrected-prospective",
+          "implementation_source_sha256": "f17a77eec6686ade219807b406b010ab74c4b1af029b809eed726a5bd71757fe",
+          "eligibility": "eligible",
+          "exclusion_rationale": "",
+          "beta1_true": "0.2/0.4"
+        },
+        {
+          "method_name": "hac_prewhiten",
+          "method_group": "HAC (pre-whitened) (descriptive)",
+          "implementation_identity": "hac_prewhiten @ v1.4.0-AC11-corrected-prospective",
+          "implementation_version": "v1.4.0-AC11-corrected-prospective",
+          "implementation_source_sha256": "9580afd4758724f77bf6e284fab9988ee78bfe6bbda1c8bcca11fab472570ab3",
+          "eligibility": "eligible",
+          "exclusion_rationale": "",
+          "beta1_true": "0.2/0.4"
+        },
+        {
+          "method_name": "subsampling_studentized",
+          "method_group": "Subsampling (descriptive)",
+          "implementation_identity": "subsampling_studentized @ v1.4.0-AC11-corrected-prospective",
+          "implementation_version": "v1.4.0-AC11-corrected-prospective",
+          "implementation_source_sha256": "f17a77eec6686ade219807b406b010ab74c4b1af029b809eed726a5bd71757fe",
+          "eligibility": "eligible",
+          "exclusion_rationale": "",
+          "beta1_true": "0.2/0.4"
+        }
+      ]
+    }
+  ],
+  "excluded_from_universe_summary": [
+    {
+      "dgp_id": "AC-N12",
+      "kind": "negative",
+      "exclusion_rationale": "Reading B blocker (owner log D3): no CI coverage computed; documented statistical blocker."
+    },
+    {
+      "dgp_id": "AC-P10",
+      "kind": "positive",
+      "exclusion_rationale": "Not enumerated in DQ1 manifest."
+    },
+    {
+      "dgp_id": "AC-P9",
+      "kind": "positive",
+      "exclusion_rationale": "Regime-effect DGP (beta_weak=0.10 / beta_strong=0.40); beta-equivalence not established; not enumerated in manifest."
+    }
+  ],
+  "method_inapplicable_exclusions": [
+    {
+      "item": "AC-P6 x subsampling_studentized (beta1 = 0.10, 0.20, 0.40)",
+      "count": 3,
+      "rationale": "METHOD_INAPPLICABLE per owner log D10 (M-04 Option 1); excluded from computation and PASS; remain traceable in raw inventory."
+    }
+  ],
+  "report_only_exclusions": [
+    {
+      "item": "beta1 = 0.10 tasks",
+      "count": 64,
+      "rationale": "Exploratory/report-only (per manifest dispositions); not acceptance-bearing."
+    }
+  ],
+  "source_lineage": {
+    "derived_from": "DQ1_OWNER_APPROVAL/AC11_DQ1_TASK_MANIFEST.json (SHA-256 1E68D34E51EC762244E73B69511A3B84527BAFDB94A811DDC0EB41A2D5508D41)",
+    "governing_decision": "OD-9 (AC11_OWNER_DECISIONS_ADDENDUM_2026-12-21_REV2.md, SHA-256 50C4B87FC021E5D52DA4361430CC8D5E12983E7E119AD30B9DAD42433D2990E0)",
+    "gate_source_sha256": "de3a5ecb6892fa45cdd6c625ec112a73a71ad11f0310db28c0723f122f8acf61"
+  }
+}
