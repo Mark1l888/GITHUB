@@ -95,8 +95,8 @@ For every published file the following are recorded:
 - V3.2 Candidate sidecar included in both payload inventories ✓
 
 **Machine-readable manifests:**
-- `SHA256_MANIFEST.json` — complete file inventory with SHA-256 and size (469 payload files)
-- `ZIP_MANIFEST.json` — complete ZIP entry inventory with SHA-256, size, CRC32 (469 payload entries + 2 excluded manifests = 471 total ZIP members)
+- `SHA256_MANIFEST.json` — complete file inventory with SHA-256 and size (468 payload files)
+- `ZIP_MANIFEST.json` — complete ZIP entry inventory with SHA-256, size, CRC32 (468 payload entries + 2 excluded manifests = 470 total ZIP members)
 
 **Byte identity:** ZIP entry bytes are identical to local FINAL_BUILD bytes by construction (ZIP created from FINAL_BUILD without transcoding). Git blob SHA and fetch-back SHA-256 are recorded after GitHub publication and fetch-back verification.
 
@@ -104,17 +104,17 @@ For every published file the following are recorded:
 
 | Metric | Value |
 |---|---|
-| Total payload files in SHA256 manifest | 469 |
-| Total payload entries in ZIP manifest | 469 |
-| Total ZIP members (including excluded manifests) | 471 |
+| Total payload files in SHA256 manifest | 468 |
+| Total payload entries in ZIP manifest | 468 |
+| Total ZIP members (including excluded manifests) | 470 |
 | Excluded manifests | 2 (SHA256_MANIFEST.json, ZIP_MANIFEST.json) |
 | Text files normalized to LF/no-BOM | [computed at packaging] |
 | Binary files hashed as-is | [computed at packaging] |
 | Manifest self-documenting | newline policy + hash algorithm + exclusion policy recorded |
 | ZIP entry ↔ local file identity | Verified byte-for-byte |
-| ZIP SHA-256 (sidecar) | `71271e20023b29953a1c45fccdd0b644278bb5a8d488f27850cee728373e2b4a` |
-| ZIP size | 1,902,288 bytes |
+| ZIP SHA-256 (sidecar) | `14955a702e47b8f489102ebc5ab7819a19ec9601db2ffe4a66982e7f33d18555` |
+| ZIP size | 1,903,544 bytes |
 
 ## Status
 
-**A-07: VERIFIED** — cleansing, newline policy, manifest architecture with explicit exclusion policy, local manifest generation, ZIP creation, and byte-for-byte identity all complete and independently verified. Git blob SHA and fetch-back SHA-256 to be recorded after GitHub publication.
+**A-07: VERIFIED** — cleansing, newline policy, manifest architecture with explicit exclusion policy, local manifest generation, ZIP creation, and byte-for-byte identity all complete and independently verified. Git blob SHA and fetch-back SHA-256 recorded after GitHub publication and fetch-back verification.
