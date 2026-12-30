@@ -1,0 +1,39 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.10, pytest-9.2.0, pluggy-1.7.0 -- C:\Program Files\Python312\python.exe
+rootdir: D:\ft_userdata\F03_POST_AUDIT_EVIDENCE_REMEDIATION_V3_2026-12-30\disposable_executions\P-04_mutant
+configfile: pytest.ini
+plugins: platformdirs-4.14.8
+collecting ... collected 1 item
+
+tests/v17/test_trust_bootstrap_mutations.py::TestP04_BootstrapTrustSignatureVerification::test_invalid_bootstrap_signature_rejected FAILED [100%]
+
+================================== FAILURES ===================================
+_ TestP04_BootstrapTrustSignatureVerification.test_invalid_bootstrap_signature_rejected _
+
+self = <tests.v17.test_trust_bootstrap_mutations.TestP04_BootstrapTrustSignatureVerification object at 0x000001DD5E210620>
+trust_tree = {'anchor_dir': 'C:\\Users\\HYBRID_Research\\AppData\\Local\\Temp\\pytest-of-HYBRID_Research\\pytest-585\\test_invalid_...trap', 'anchor_priv': <cryptography.hazmat.bindings._rust.openssl.rsa.RSAPrivateKey object at 0x000001DD5E392110>, ...}
+
+    def test_invalid_bootstrap_signature_rejected(self, trust_tree):
+        """Control: corrupting the bootstrap trust signature causes
+        rejection at the signature verification step."""
+        tt = trust_tree
+        anchor = trust_bootstrap.load_trust_anchor(
+            tt["anchor_dir"],
+            expected_anchor_fingerprint=tt["anchor_fingerprint"],
+        )
+        root = trust_bootstrap._load_root_trust(
+            tt["root_dir"], anchor=anchor)
+        bootstrap_path = os.path.join(tt["bootstrap_dir"], "bootstrap_trust.json")
+        bt = _load_json(bootstrap_path)
+        bt["signature"] = base64.b64encode(b"invalid signature").decode("ascii")
+        _write_json(bootstrap_path, bt)
+        try:
+>           with pytest.raises(BootstrapTrustError):
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           Failed: DID NOT RAISE BootstrapTrustError
+
+tests\v17\test_trust_bootstrap_mutations.py:384: Failed
+- generated xml file: D:\ft_userdata\F03_POST_AUDIT_EVIDENCE_REMEDIATION_V3_2026-12-30\disposable_executions\P-04_mutant\junit_result.xml -
+=========================== short test summary info ===========================
+FAILED tests/v17/test_trust_bootstrap_mutations.py::TestP04_BootstrapTrustSignatureVerification::test_invalid_bootstrap_signature_rejected
+============================== 1 failed in 1.30s ==============================

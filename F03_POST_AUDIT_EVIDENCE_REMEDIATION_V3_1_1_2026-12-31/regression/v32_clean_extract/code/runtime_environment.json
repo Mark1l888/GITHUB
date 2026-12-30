@@ -1,0 +1,51 @@
+{
+  "captured_utc": null,
+  "fingerprint_sha256": "0604350b577186bac8db49e8627d00450a949beb35f745d35ea80e03e3ae5b51",
+  "informational_fields": "interpreter.executable, interpreter.version (full build string), interpreter.architecture.processor/platform, operating_system.version, operating_system.platform, python_path_first_entries, captured_utc",
+  "interpreter": {
+    "architecture": {
+      "machine": "AMD64",
+      "platform": "Windows-11-10.0.26300-SP0",
+      "processor": "AMD64 Family 23 Model 8 Stepping 2, AuthenticAMD"
+    },
+    "executable": "C:\\Program Files\\Python312\\python.exe",
+    "implementation": "CPython",
+    "version": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+    "version_info": [
+      3,
+      12,
+      10,
+      "final",
+      0
+    ]
+  },
+  "numerical_packages": {
+    "numpy": {
+      "present": true,
+      "version": "2.5.4"
+    },
+    "python": {
+      "present": true,
+      "version": "3.12.10"
+    },
+    "scipy": {
+      "present": true,
+      "version": "1.18.1"
+    }
+  },
+  "operating_system": {
+    "platform": "Windows-11-10.0.26300-SP0",
+    "release": "11",
+    "system": "Windows",
+    "version": "10.0.26300"
+  },
+  "python_path_first_entries": [
+    "D:\\ft_userdata\\ac11-v6-remediation\\workspace\\v6_base\\code",
+    "C:\\Program Files\\Python312\\python312.zip",
+    "C:\\Program Files\\Python312\\DLLs",
+    "C:\\Program Files\\Python312\\Lib",
+    "C:\\Program Files\\Python312"
+  ],
+  "reproducibility_fields": "schema_version, interpreter.implementation, interpreter.version_info, numerical_packages.python.version, numerical_packages.numpy.version, numerical_packages.scipy.version, architecture.machine, operating_system.system, operating_system.release",
+  "schema_version": "ac11-runtime-environment-v2"
+}

@@ -1,0 +1,11 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.10, pytest-9.2.0, pluggy-1.7.0 -- C:\Program Files\Python312\python.exe
+rootdir: D:\ft_userdata\F03_POST_AUDIT_EVIDENCE_REMEDIATION_V3_2026-12-30\disposable_executions\P-06_neutral_control
+configfile: pytest.ini
+plugins: platformdirs-4.14.8
+collecting ... collected 1 item
+
+tests/v17/test_trust_bootstrap_mutations.py::TestP06_RejectPathSelectedInterpreter::test_no_sys_executable_fallback PASSED [100%]
+
+- generated xml file: D:\ft_userdata\F03_POST_AUDIT_EVIDENCE_REMEDIATION_V3_2026-12-30\disposable_executions\P-06_neutral_control\junit_result.xml -
+============================== 1 passed in 0.99s ==============================

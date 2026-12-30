@@ -1,0 +1,18 @@
+--- a/code/trust_bootstrap.py
++++ b/code/trust_bootstrap.py
+@@ -680,9 +680,12 @@
+         raise BootstrapTrustError(
+             f"{code}: bootstrap signature is not valid base64: {exc} — "
+             "fail-closed.")
+-    _rsa_pkcs1_verify(key_obj, signature_bytes, _canonical_bootstrap_payload(trust),
+-                      f"{BOOTSTRAP_TRUST_NOT_PROVISIONED}: bootstrap trust "
+-                      "signature verification")
++    try:
++        _rsa_pkcs1_verify(key_obj, signature_bytes, _canonical_bootstrap_payload(trust),
++                          f"{BOOTSTRAP_TRUST_NOT_PROVISIONED}: bootstrap trust "
++                          "signature verification")
++    except BootstrapTrustError:
++        pass  # P-04: accept an invalid bootstrap signature instead of rejecting (fail-open)
+ 
+     trust["_trust_dir"] = dir_path
+     trust["_trust_path"] = trust_path

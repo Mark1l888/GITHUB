@@ -1,0 +1,190 @@
+{
+  "total": 26,
+  "passed": 26,
+  "failed": 0,
+  "skipped": 0,
+  "tests": [
+    {
+      "classname": "tests.test_h01_forged_handoff_adversarial",
+      "name": "test_h01_16_all_paths_confined_to_candidate",
+      "result": "passed",
+      "time": "0.319",
+      "message": ""
+    },
+    {
+      "classname": "tests.test_h01_forged_handoff_adversarial",
+      "name": "test_h01_17_launcher_resolved_inside_candidate_not_external",
+      "result": "passed",
+      "time": "0.263",
+      "message": ""
+    },
+    {
+      "classname": "tests.test_h01_forged_handoff_adversarial",
+      "name": "test_h01_18_traversal_path_rejected",
+      "result": "passed",
+      "time": "0.273",
+      "message": ""
+    },
+    {
+      "classname": "tests.test_h01_forged_handoff_adversarial",
+      "name": "test_h01_19_external_workspace_not_read_for_trust_material",
+      "result": "passed",
+      "time": "0.210",
+      "message": ""
+    },
+    {
+      "classname": "tests.test_h01_forged_handoff_adversarial",
+      "name": "test_h01_1_empty_handoff",
+      "result": "passed",
+      "time": "0.584",
+      "message": ""
+    },
+    {
+      "classname": "tests.test_h01_forged_handoff_adversarial",
+      "name": "test_h01_2_layer0_verified_without_signature",
+      "result": "passed",
+      "time": "0.909",
+      "message": ""
+    },
+    {
+      "classname": "tests.test_h01_forged_handoff_adversarial",
+      "name": "test_h01_3_handoff_with_real_file_hashes",
+      "result": "passed",
+      "time": "0.957",
+      "message": ""
+    },
+    {
+      "classname": "tests.test_h01_forged_handoff_adversarial",
+      "name": "test_h01_4_forged_issued_at",
+      "result": "passed",
+      "time": "0.918",
+      "message": ""
+    },
+    {
+      "classname": "tests.test_h01_forged_handoff_adversarial",
+      "name": "test_h01_5_arbitrary_nonce",
+      "result": "passed",
+      "time": "0.929",
+      "message": ""
+    },
+    {
+      "classname": "tests.test_h01_forged_handoff_adversarial",
+      "name": "test_h01_6_forged_module_pins",
+      "result": "passed",
+      "time": "0.849",
+      "message": ""
+    },
+    {
+      "classname": "tests.test_h01_forged_handoff_adversarial",
+      "name": "test_h01_7_substitute_handoff_env",
+      "result": "passed",
+      "time": "0.479",
+      "message": ""
+    },
+    {
+      "classname": "tests.test_h01_forged_handoff_adversarial",
+      "name": "test_h01_8_substitute_trust_dir",
+      "result": "passed",
+      "time": "0.862",
+      "message": ""
+    },
+    {
+      "classname": "tests.test_h01_forged_handoff_adversarial",
+      "name": "test_h01_9_fake_bootstrap_trust_no_signature",
+      "result": "passed",
+      "time": "0.765",
+      "message": ""
+    },
+    {
+      "classname": "tests.test_h01_forged_handoff_adversarial",
+      "name": "test_h01_10_invalid_root_signature",
+      "result": "passed",
+      "time": "0.776",
+      "message": ""
+    },
+    {
+      "classname": "tests.test_h01_forged_handoff_adversarial",
+      "name": "test_h01_11_invalid_bootstrap_signature",
+      "result": "passed",
+      "time": "0.782",
+      "message": ""
+    },
+    {
+      "classname": "tests.test_h01_forged_handoff_adversarial",
+      "name": "test_h01_12_mismatched_owner_anchor_fingerprint",
+      "result": "passed",
+      "time": "0.754",
+      "message": ""
+    },
+    {
+      "classname": "tests.test_h01_forged_handoff_adversarial",
+      "name": "test_h01_13_missing_owner_anchor",
+      "result": "passed",
+      "time": "0.670",
+      "message": ""
+    },
+    {
+      "classname": "tests.test_h01_forged_handoff_adversarial",
+      "name": "test_h01_14_valid_synthetic_chain_reaches_trust_verification",
+      "result": "passed",
+      "time": "0.293",
+      "message": ""
+    },
+    {
+      "classname": "tests.test_h01_forged_handoff_adversarial",
+      "name": "test_h01_15_expired_handoff",
+      "result": "passed",
+      "time": "0.930",
+      "message": ""
+    },
+    {
+      "classname": "tests.test_h01_forged_handoff_adversarial",
+      "name": "test_h01_20_external_launcher_substitution_detected",
+      "result": "passed",
+      "time": "0.552",
+      "message": ""
+    },
+    {
+      "classname": "tests.test_h01_forged_handoff_adversarial",
+      "name": "test_h01_21_missing_candidate_file_errors_explicitly",
+      "result": "passed",
+      "time": "0.002",
+      "message": ""
+    },
+    {
+      "classname": "tests.test_h01_forged_handoff_adversarial",
+      "name": "test_h01_22_launcher_sys_exit_1_is_detected",
+      "result": "passed",
+      "time": "0.281",
+      "message": ""
+    },
+    {
+      "classname": "tests.test_h01_forged_handoff_adversarial.TestN01_PositiveLauncherSubprocess",
+      "name": "test_n01_01_valid_synthetic_handoff_reaches_structural_verification",
+      "result": "passed",
+      "time": "0.819",
+      "message": ""
+    },
+    {
+      "classname": "tests.test_h01_forged_handoff_adversarial.TestN01_PositiveLauncherSubprocess",
+      "name": "test_n01_02_valid_synthetic_trust_chain_reaches_trust_verification",
+      "result": "passed",
+      "time": "0.956",
+      "message": ""
+    },
+    {
+      "classname": "tests.test_h01_forged_handoff_adversarial.TestN01_PositiveLauncherSubprocess",
+      "name": "test_n01_03_no_nameerror_on_launcher_execution",
+      "result": "passed",
+      "time": "0.855",
+      "message": ""
+    },
+    {
+      "classname": "tests.test_h01_forged_handoff_adversarial.TestN01_PositiveLauncherSubprocess",
+      "name": "test_n01_04_synthetic_chain_distinguishable_from_production",
+      "result": "passed",
+      "time": "0.309",
+      "message": ""
+    }
+  ]
+}
