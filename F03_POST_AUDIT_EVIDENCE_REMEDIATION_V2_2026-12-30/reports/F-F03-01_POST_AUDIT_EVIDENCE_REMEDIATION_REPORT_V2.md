@@ -234,22 +234,71 @@ immutable references:
 
 ## 18. GitHub commit URL and SHA
 
-[TO BE POPULATED AFTER PUBLICATION — see publication report]
+| Field | Value |
+|-------|-------|
+| Commit SHA | `a8d02509a16a251dc7d686c57d5bead461261b4b` |
+| Commit URL | https://github.com/Mark1l888/GITHUB/commit/a8d02509a16a251dc7d686c57d5bead461261b4b |
+| Commit URL (tree) | https://github.com/Mark1l888/GITHUB/tree/a8d02509a16a251dc7d686c57d5bead461261b4b |
+| Commit on GitHub | F03_POST_AUDIT_EVIDENCE_REMEDIATION_V2_2026-12-30/ |
 
 ## 19. Parent commit SHA
 
-`37a1486cec1c438c23be08f0f7b1ed2e0ce1885d` (the parent of the previously
-published commit `256b10e9...`; the V2 commit's parent will be the current
-`main` HEAD at publication time).
+`256b10e978bff2c6898da53322a13a67642d265f` (the previously published commit,
+commit `256b10e978bff2c6898da53322a13a67642d265f`).
+
+Parent URL: https://github.com/Mark1l888/GITHUB/commit/256b10e978bff2c6898da53322a13a67642d265f
 
 ## 20. Direct links to every artifact
 
-[TO BE POPULATED AFTER PUBLICATION — see publication report]
+| Artifact | GitHub URL | Raw URL |
+|----------|------------|---------|
+| Remediation ZIP | https://github.com/Mark1l888/GITHUB/tree/a8d02509a16a251dc7d686c57d5bead461261b4b#F03_POST_AUDIT_EVIDENCE_REMEDIATION_V2_2026-12-30 | https://raw.githubusercontent.com/Mark1l888/GITHUB/main/F03_POST_AUDIT_EVIDENCE_REMEDIATION_V2_2026-12-30/F03_POST_AUDIT_EVIDENCE_REMEDIATION_V2_2026-12-30.zip |
+| ZIP SHA-256 sidecar | .../tree/a8d0250...#F03_POST_AUDIT_EVIDENCE_REMEDIATION_V2_2026-12-30 | https://raw.githubusercontent.com/Mark1l888/GITHUB/main/F03_POST_AUDIT_EVIDENCE_REMEDIATION_V2_2026-12-30/F03_POST_AUDIT_EVIDENCE_REMEDIATION_V2_2026-12-30.zip.sha256 |
+| Final main report | ...#reports/F-F03-01_POST_AUDIT_EVIDENCE_REMEDIATION_REPORT_V2.md | https://raw.githubusercontent.com/Mark1l888/GITHUB/main/F03_POST_AUDIT_EVIDENCE_REMEDIATION_V2_2026-12-30/reports/F-F03-01_POST_AUDIT_EVIDENCE_REMEDIATION_REPORT_V2.md |
+| Reconciliation addendum | ...#reports/F03_RECONCILIATION_ADDENDUM_V2.md | https://raw.githubusercontent.com/Mark1l888/GITHUB/main/F03_POST_AUDIT_EVIDENCE_REMEDIATION_V2_2026-12-30/reports/F03_RECONCILIATION_ADDENDUM_V2.md |
+| F-M03 validator report | ...#reports/F-M03_VALIDATOR_REPORT_V2.md | https://raw.githubusercontent.com/Mark1l888/GITHUB/main/F03_POST_AUDIT_EVIDENCE_REMEDIATION_V2_2026-12-30/reports/F-M03_VALIDATOR_REPORT_V2.md |
+| F-M04/P-07/P-11 report | ...#reports/F-M04_P07_P11_REPORT_V2.md | https://raw.githubusercontent.com/Mark1l888/GITHUB/main/F03_POST_AUDIT_EVIDENCE_REMEDIATION_V2_2026-12-30/reports/F-M04_P07_P11_REPORT_V2.md |
+| Regression report | ...#reports/F03_REGRESSION_REPORT_V2.md | https://raw.githubusercontent.com/Mark1l888/GITHUB/main/F03_POST_AUDIT_EVIDENCE_REMEDIATION_V2_2026-12-30/reports/F03_REGRESSION_REPORT_V2.md |
+| Owner decision document | ...#owner_decision_material/F03_OWNER_DECISION_REQUIRED.md | https://raw.githubusercontent.com/Mark1l888/GITHUB/main/F03_POST_AUDIT_EVIDENCE_REMEDIATION_V2_2026-12-30/owner_decision_material/F03_OWNER_DECISION_REQUIRED.md |
+| Execution records manifest | ...#execution_records/_records_manifest.json | https://raw.githubusercontent.com/Mark1l888/GITHUB/main/F03_POST_AUDIT_EVIDENCE_REMEDIATION_V2_2026-12-30/execution_records/_records_manifest.json |
+| Final SHA-256 manifest | ...#manifests/SHA256_MANIFEST.json | https://raw.githubusercontent.com/Mark1l888/GITHUB/main/F03_POST_AUDIT_EVIDENCE_REMEDIATION_V2_2026-12-30/manifests/SHA256_MANIFEST.json |
+| Final ZIP entry manifest | ...#manifests/ZIP_MANIFEST.json | https://raw.githubusercontent.com/Mark1l888/GITHUB/main/F03_POST_AUDIT_EVIDENCE_REMEDIATION_V2_2026-12-30/manifests/ZIP_MANIFEST.json |
+| Full-suite raw log | ...#regression/FULL_TEST_RAW_LOG.txt | https://raw.githubusercontent.com/Mark1l888/GITHUB/main/F03_POST_AUDIT_EVIDENCE_REMEDIATION_V2_2026-12-30/regression/FULL_TEST_RAW_LOG.txt |
+| JUnit XML | ...#regression/JUNIT_XML.xml | https://raw.githubusercontent.com/Mark1l888/GITHUB/main/F03_POST_AUDIT_EVIDENCE_REMEDIATION_V2_2026-12-30/regression/JUNIT_XML.xml |
+| Node inventory | ...#regression/node_inventory.json | https://raw.githubusercontent.com/Mark1l888/GITHUB/main/F03_POST_AUDIT_EVIDENCE_REMEDIATION_V2_2026-12-30/regression/node_inventory.json |
 
 ## 21. Independent fetch-back verification results
 
-[TO BE POPULATED AFTER PUBLICATION — each published file verified by
-downloading raw bytes and recomputing SHA-256; see publication report]
+All 259 published files were independently fetched from GitHub (raw URLs) and
+verified against the committed content:
+
+| Check | Result |
+|-------|--------|
+| Files fetched | 259 / 259 |
+| SHA-256 + size match committed content | PASS (all 259) |
+| ZIP size | 828,038 bytes (matches) |
+| ZIP SHA-256 | `57be4698529e1f92a68e4d429d009ff8a039c7455b57efdbbdac20aeac848265` (matches) |
+| ZIP CRC integrity | PASS (all entries readable, testzip OK) |
+| ZIP entries | 260 entries, all extracted and verified in a second clean directory |
+| Commit SHA | `a8d02509a16a251dc7d686c57d5bead461261b4b` |
+| Parent commit SHA | `256b10e978bff2c6898da53322a13a67642d265f` (MATCH) |
+| Commit file count | 259 files added |
+| Added paths | 259 (all under the new directory) |
+| Removed paths | 0 |
+| Modified previous files | 0 |
+| V3.1 directory preserved | 15 files unchanged |
+| V3.2 / original audit bundle preserved | 2 files unchanged |
+
+Fetch-back verification: **PASS** — every published file was downloaded from
+GitHub and its SHA-256/size matches the committed content; the ZIP was
+downloaded, its SHA-256 and CRC verified, all 260 entries extracted and
+re-verified in a second clean directory.
+
+## 22. D9 status
+
+**D9 remains NOT VERIFIED.** No global PASS label is used, because material
+acceptance criteria remain unresolved (P-07 not a valid behavioural kill due to
+import-shadowing masking; F-M02 owner decision pending).
 
 ## 22. D9 status
 
