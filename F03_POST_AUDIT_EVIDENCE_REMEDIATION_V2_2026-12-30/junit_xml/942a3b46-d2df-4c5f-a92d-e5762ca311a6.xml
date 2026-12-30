@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="1" time="0.957" timestamp="2026-12-30T17:04:16.007996+03:00" hostname="DESKTOP-CSDV6UO"><testcase classname="tests.v17.test_trust_bootstrap_mutations.TestP05_ExactPythonRuntimeHashPin" name="test_runtime_hash_mismatch_rejected" time="0.671"><failure message="Failed: DID NOT RAISE BootstrapTrustError">self = &lt;tests.v17.test_trust_bootstrap_mutations.TestP05_ExactPythonRuntimeHashPin object at 0x0000024D77423650&gt;
+trust_tree = {'anchor_dir': 'C:\\Users\\HYBRID_Research\\AppData\\Local\\Temp\\pytest-of-HYBRID_Research\\pytest-526\\test_runtime_...trap', 'anchor_priv': &lt;cryptography.hazmat.bindings._rust.openssl.rsa.RSAPrivateKey object at 0x0000024D77451690&gt;, ...}
+
+    def test_runtime_hash_mismatch_rejected(self, trust_tree):
+        """Control: authenticate_python_runtime rejects a mismatched hash."""
+        tt = trust_tree
+&gt;       with pytest.raises(BootstrapTrustError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE BootstrapTrustError
+
+tests\v17\test_trust_bootstrap_mutations.py:417: Failed</failure></testcase></testsuite></testsuites>

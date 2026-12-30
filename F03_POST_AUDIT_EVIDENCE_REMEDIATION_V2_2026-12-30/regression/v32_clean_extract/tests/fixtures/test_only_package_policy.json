@@ -1,0 +1,123 @@
+{
+  "policy_schema": "ac11-package-policy-v1",
+  "policy_version": "1.0",
+  "profile": "ac11",
+  "expected_phase": "2.3.2.4.2",
+  "test_only": true,
+  "note": "TEST-ONLY FIXTURE — NOT PRODUCTION TRUST MATERIAL. Used only to exercise the package contract verifier's structural logic in unit tests. The production path obtains its policy from independently provisioned owner-controlled trust material and fails closed without it.",
+  "trusted_inventory": [
+    {
+      "path": "code/__init__.py",
+      "sha256": "0158b7cddced7c0f207842b465670ebb46e15e6a43f8852b25a3267ddbbf483a"
+    },
+    {
+      "path": "code/ac11_governance.py",
+      "sha256": "bbf286dd90d54c5cb3ee06b19a53a5a8af249b3296617572a07cb2d9f81007da"
+    },
+    {
+      "path": "code/ac11_release_lock.py",
+      "sha256": "1ac021ba186ad221131fa7f83468a32e6f9b3af16058bca2f96c7537f865d098"
+    },
+    {
+      "path": "code/ac11_release_tooling.py",
+      "sha256": "4365153d483f53cc3d94bba35e1dea0641a5802748cf9c696cb6a3f2a0a8f721"
+    },
+    {
+      "path": "code/ac11_runner_common.py",
+      "sha256": "27731495ad9a1c28564bd518b5aca6dfba063028f4458836e80c422efcbad9ae"
+    },
+    {
+      "path": "code/canonical_config.py",
+      "sha256": "e4299e51da41cab3a4a30c9cbd46158333f55852fad0e8ba6a0c4c6ddd199260"
+    },
+    {
+      "path": "code/capture_runtime_environment.py",
+      "sha256": "9019b86d37bbedd26d29866dbb7fc6e96d23dab8e1875e091b27134311e78c50"
+    },
+    {
+      "path": "code/d9_attestation.py",
+      "sha256": "59d434135222073919ae16b786a403deb01a2481982eb006474af5ec060c0e34"
+    },
+    {
+      "path": "code/dependency_graph.py",
+      "sha256": "52b668b5adec6aa1df06554338f040f12d9eca6afb1e7d0d37ec3a7ed7a19250"
+    },
+    {
+      "path": "code/dgp_ac.py",
+      "sha256": "9e9fa5f728376ee7691fb09739f595074aa194cd4f1ee43b3ec1d72dda8aa680"
+    },
+    {
+      "path": "code/dynamic_dependency_declarations.json",
+      "sha256": "887e89b72c980617984dcf96c3d302e0aebbca30344d704f8cf5a6ecb1ff96ba"
+    },
+    {
+      "path": "code/hypothesis_registry.py",
+      "sha256": "c18e7c7acfa07cfe1774546712a6943eaca3e1bf28d12f39b01d86cf446eb67e"
+    },
+    {
+      "path": "code/method_implementation_dependencies.json",
+      "sha256": "5ef52b61aa62095eb07450bab782d0c72e5e6ff98c8575a0372f88055e11e11b"
+    },
+    {
+      "path": "code/method_implementation_identity.py",
+      "sha256": "6ca455dba3b852cc821d5ee1e8035d5c2ee649548fee896778568853fba701f5"
+    },
+    {
+      "path": "code/package_contract_verifier.py",
+      "sha256": "053ce90b952968a295d2a754291cefaa2ecbd4b8715f3b3128b47731573ba737"
+    },
+    {
+      "path": "code/prospective_implementation.json",
+      "sha256": "d667ce7282b31e874ec28a866a266c483e0a61f3f797329552ca053b94606247"
+    },
+    {
+      "path": "code/provider_trust.py",
+      "sha256": "2a4ce3ab65b7b046b7553d3d533cc8d5e8db87c5f636b182d5c9a8392cc40cfb"
+    },
+    {
+      "path": "code/receipt.py",
+      "sha256": "17000797978036fb85510bb14cbab7ef92a723926fd4bd114a42ad0a3c2261fd"
+    },
+    {
+      "path": "code/resume_strict_core.py",
+      "sha256": "555d04026036d4e78d1527079a38ffb97b8eae2bb6d88c3c890540646349c453"
+    },
+    {
+      "path": "code/run_ac11_confirmatory.py",
+      "sha256": "3c368fb040909a89b2b3d3b239349d08daa242f2fe9072866d9f4a7e29e5e2e1"
+    },
+    {
+      "path": "code/runtime_environment.json",
+      "sha256": "3e036b82863ff75ae0e320f79c0129f71f0e01b807b5a21a47bbb4173c9b4a28"
+    },
+    {
+      "path": "code/SHA256_MANIFEST.json",
+      "sha256": "66963cfefddab2e76524d9d614f1219fe750951ef82345b8d1739388a6bc726b"
+    },
+    {
+      "path": "code/stats_ac.py",
+      "sha256": "30796db5cc6438abfbf7b31e55497b1066b38302fa64ad655aef5a57e5b5391d"
+    },
+    {
+      "path": "code/stats_ac_ci.py",
+      "sha256": "1643a674e02a7afee9d2d8cf59bac4bddfd7960a5f90dd076e0b2aa260ea14cb"
+    },
+    {
+      "path": "code/ta_coordinator.py",
+      "sha256": "8efea7a488be131acaa24fdcf36951db6c599dbd49328f3b5e2be3156f7de9c3"
+    },
+    {
+      "path": "code/trust_bootstrap.py",
+      "sha256": "31ada485e9138a33d9452671a016b234809c4c31a7d30e7628dbc8735d7c3ed7"
+    },
+    {
+      "path": "gate/experiment_gate.py",
+      "sha256": "cc3d1c8d662dd9b7a053e439a5e925fc27682fcb4a0abd715bbe4436273507ea"
+    },
+    {
+      "path": "PACKAGE_MANIFEST.json",
+      "sha256": "ac5185bb07104d7eea55a06e79bd4d8a2357b4d0eee23862460359d4a5ed7d91"
+    }
+  ],
+  "code/ac11_release_lock.py": "1ac021ba186ad221131fa7f83468a32e6f9b3af16058bca2f96c7537f865d098"
+}

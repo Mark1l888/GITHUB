@@ -1,0 +1,13 @@
+--- a/code/trust_bootstrap.py
++++ b/code/trust_bootstrap.py
+@@ -436,9 +436,7 @@
+             hashes.SHA256(),
+         )
+     except InvalidSignature:
+-        raise BootstrapTrustError(
+-            f"{ctx}: signature verification failed — signature does not match "
+-            "the pinned key — fail-closed.")
++        return  # P-02: accept an invalid signature instead of rejecting (fail-open)
+     except Exception as exc:
+         raise BootstrapTrustError(f"{ctx}: signature verification error: "
+                                   f"{exc} — fail-closed.")
