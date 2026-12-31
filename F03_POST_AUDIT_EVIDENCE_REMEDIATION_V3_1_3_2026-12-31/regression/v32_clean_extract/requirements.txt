@@ -1,0 +1,43 @@
+# HYBRID 3.0 AC-11 — Requirements Lock (T-6 / F-05 / F-10)
+#
+# Deterministic, documented lock for the test/runtime dependencies actually
+# required by the AC-11 candidate package. Every dependency is pinned to an
+# exact version. Prefer hashes for reproducible installation where practical.
+#
+# Target environment: Windows 11 AMD64, CPython 3.12.10.
+#
+# Installation:
+#   py -m pip install --no-index --find-links=./wheels -r requirements.txt
+#   (or: py -m pip install -r requirements.txt with network access)
+#
+# Lock verification:
+#   py -m pip check
+#   py -m pip freeze | sort  # compare against this lock
+#
+# Python version: CPython 3.12.10
+# Platform: Windows 11 AMD64
+
+# --- Runtime dependencies (required by production code) ---
+
+numpy==2.5.4
+scipy==1.18.1
+
+# --- Security/cryptography dependency (required by tests and production trust path) ---
+#
+# cryptography is required by:
+#   * code/ac11_release_lock.py           (RSA-PSS signature verification)
+#   * code/ac11_governance.py             (governance event signatures)
+#   * code/trust_bootstrap.py             (bootstrap trust chain)
+#   * code/run_ac11_confirmatory.py       (bootstrap receipt, authorization)
+#   * gate/experiment_gate.py             (not directly, but tests use it)
+#   * tests/conftest.py                   (RSA key generation, signing)
+#
+# This package was NOT previously declared in any requirements/lock file.
+# It is now declared and pinned here.
+cryptography==51.0.1
+
+# --- Test runner (dev dependency, not installed into production runtime) ---
+#
+# pytest is required to execute the shipped test suite. It is a development
+# dependency only; it is not imported by production code.
+pytest==9.2.0

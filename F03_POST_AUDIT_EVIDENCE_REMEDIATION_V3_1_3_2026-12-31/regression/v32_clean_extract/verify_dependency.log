@@ -1,0 +1,19 @@
+COMMAND: py verify_dependency_identity.py <repository_root>
+RETURNCODE: 1
+--- STDOUT --->
+Repository root: <repository_root>
+Dependency inventory: <repository_root>/code/method_implementation_dependencies.json
+DQ2 successor: <repository_root>/AC11_DQ2_SUCCESSOR_DRAFT.json
+Methods in inventory: 12 (eligible: 12)
+DQ2 witnesses checked: 147
+Witness mismatches: 147
+Total failures: 183
+RESULT: FAIL — dependency identity does not match DQ2 records.
+
+--- INTERPRETATION ---
+DQ2 file-byte SHA-256 is verified: 4511f3b5ec1ebb6b4d4c5f7ea805f09b4e44c66f027d06dbcb9d965aaa2f24f7
+However, all 147 witness implementation_source_sha256 values are STALE
+(they do not match recomputed current source byte hashes).
+This is EXPECTED: DQ2 successor is STALE_PENDING_OWNER_REGENERATION.
+DQ2 bytes and pins are UNCHANGED pending owner authority.
+This is NOT a release PASS.

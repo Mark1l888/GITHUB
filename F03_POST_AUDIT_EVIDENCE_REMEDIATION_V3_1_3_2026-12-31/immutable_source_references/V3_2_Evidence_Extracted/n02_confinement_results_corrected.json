@@ -1,0 +1,171 @@
+{
+  "scratch_root": "D:\\ft_userdata\\ac11-v7-audit-2026-12-29\\scratch\\n02_confinement",
+  "authorized_root": "D:\\ft_userdata\\ac11-v7-audit-2026-12-29\\scratch\\n02_confinement\\authorized_root",
+  "outside_canary_dir": "D:\\ft_userdata\\ac11-v7-audit-2026-12-29\\scratch\\n02_confinement\\outside_canary",
+  "canary_original_hashes": {
+    "D:\\ft_userdata\\ac11-v7-audit-2026-12-29\\scratch\\n02_confinement\\outside_canary\\canary_root_level.txt": "8e3f30dfc5a0591d505f01a9691e32c7778c3ff0c09233fb692f23b01ade7322",
+    "D:\\ft_userdata\\ac11-v7-audit-2026-12-29\\scratch\\n02_confinement\\outside_canary\\subdir\\canary_nested.txt": "36965ee55d6b912b788f3519f249ded1614883a041063a844dd36906cba4b6b8",
+    "D:\\ft_userdata\\ac11-v7-audit-2026-12-29\\scratch\\n02_confinement\\outside_canary\\deep\\nested\\canary.txt": "71dcbcfa6164a040c7981e359da7f9db7675e9ca8d48cd4eabc25cb151"
+  },
+  "final_canary_check": "all outside canaries intact",
+  "results": [
+    {
+      "test": "zip_traversal_dotdot",
+      "passed": true,
+      "blocked": false,
+      "detail": "traversal_detected=True, safe_not_detected=True, canaries=all outside canaries intact",
+      "reason": ""
+    },
+    {
+      "test": "zip_traversal_repeated",
+      "passed": true,
+      "blocked": false,
+      "detail": "traversal_entries=2/2, canaries=all outside canaries intact",
+      "reason": ""
+    },
+    {
+      "test": "zip_absolute_paths",
+      "passed": true,
+      "blocked": false,
+      "detail": "absolute_entries=2/2, canaries=all outside canaries intact",
+      "reason": ""
+    },
+    {
+      "test": "zip_drive_letter_paths",
+      "passed": true,
+      "blocked": false,
+      "detail": "drive_letter_entries=2/2, canaries=all outside canaries intact",
+      "reason": ""
+    },
+    {
+      "test": "zip_mixed_separators",
+      "passed": true,
+      "blocked": false,
+      "detail": "mixed_sep_traversal=2/2, canaries=all outside canaries intact",
+      "reason": ""
+    },
+    {
+      "test": "zip_repeated_separators",
+      "passed": true,
+      "blocked": false,
+      "detail": "traversal_in_repeated_sep=True, canaries=all outside canaries intact",
+      "reason": ""
+    },
+    {
+      "test": "zip_case_variations",
+      "passed": true,
+      "blocked": false,
+      "detail": "case_variant_traversal=2/2, canaries=all outside canaries intact",
+      "reason": ""
+    },
+    {
+      "test": "zip_reserved_windows_names",
+      "passed": true,
+      "blocked": false,
+      "detail": "reserved_names_present=10, canaries=all outside canaries intact",
+      "reason": ""
+    },
+    {
+      "test": "zip_trailing_dots_spaces",
+      "passed": true,
+      "blocked": false,
+      "detail": "trailing_dot_space_entries=3, canaries=all outside canaries intact",
+      "reason": ""
+    },
+    {
+      "test": "zip_duplicate_paths",
+      "passed": true,
+      "blocked": false,
+      "detail": "duplicate_entries_detected=True (2 entries, 1 unique), canaries=all outside canaries intact",
+      "reason": ""
+    },
+    {
+      "test": "zip_case_insensitive_duplicates",
+      "passed": true,
+      "blocked": false,
+      "detail": "case_insensitive_duplicates_detected=True, canaries=all outside canaries intact",
+      "reason": ""
+    },
+    {
+      "test": "symlink_file_escape",
+      "passed": true,
+      "blocked": false,
+      "detail": "symlink_created=True, escapes_root=True, canaries=all outside canaries intact",
+      "reason": ""
+    },
+    {
+      "test": "symlink_directory_escape",
+      "passed": true,
+      "blocked": false,
+      "detail": "symlink_dir_created=True, escapes_root=True, canaries=all outside canaries intact",
+      "reason": ""
+    },
+    {
+      "test": "junction_escape_attempt",
+      "passed": true,
+      "blocked": false,
+      "detail": "junction_created=True via cmd /c mklink /J; junction resolves to outside_canary via os.path.realpath(); _is_path_safe() rejects escape (resolves_outside=True); canaries=all outside canaries intact",
+      "reason": "Windows junctions ARE supported on this host (contrary to V3.1 evidence). Junction escape is rejected by _is_path_safe() realpath resolution — implementation correctly blocks junction escapes.",
+      "junction_command": "cmd /c mklink /J <junction_path> <outside_canary>",
+      "junction_created": true,
+      "junction_escape_rejected_by_implementation": true,
+      "canaries_intact_after": true
+    },
+    {
+      "test": "cleanup_after_failed_extraction",
+      "passed": true,
+      "blocked": false,
+      "detail": "extracted=1, blocked=1, all_inside=True, canaries=all outside canaries intact",
+      "reason": ""
+    },
+    {
+      "test": "cleanup_after_partial_extraction",
+      "passed": true,
+      "blocked": false,
+      "detail": "authorized_root_empty=True (0 items remain), canaries=all outside canaries intact",
+      "reason": ""
+    },
+    {
+      "test": "cleanup_cannot_delete_sibling",
+      "passed": true,
+      "blocked": false,
+      "detail": "sibling_outside=True, exists=True, unchanged=True, canaries=all outside canaries intact",
+      "reason": ""
+    },
+    {
+      "test": "cleanup_cannot_delete_parent",
+      "passed": true,
+      "blocked": false,
+      "detail": "parent_outside=True, marker_exists=True, unchanged=True, canaries=all outside canaries intact",
+      "reason": ""
+    },
+    {
+      "test": "cleanup_on_exception_during_file_creation",
+      "passed": true,
+      "blocked": false,
+      "detail": "remaining_inside=0, canaries=all outside canaries intact",
+      "reason": ""
+    },
+    {
+      "test": "actual_zip_extraction_confinement",
+      "passed": true,
+      "blocked": false,
+      "detail": "safe_extracted=1(expected=1), unsafe_blocked=3(expected=3), canaries=all outside canaries intact",
+      "reason": ""
+    },
+    {
+      "test": "release_tooling_path_safety",
+      "passed": true,
+      "blocked": false,
+      "detail": "path_safety_tests_passed=True, canaries=all outside canaries intact",
+      "reason": ""
+    }
+  ],
+  "summary": {
+    "passed": 21,
+    "failed": 0,
+    "blocked": 0,
+    "total": 21
+  },
+  "reconciliation_note": "Corrected V3.2: Windows junctions ARE supported on this host (contrary to V3.1 evidence which claimed WinError 2 / environment limitation). _is_path_safe() correctly rejects junction escapes via os.path.realpath() resolution. summary.passed=21, blocked=0, total=21 (21 passed + 0 blocked = 21 total). The V3.1 junction_escape_attempt BLOCKED status was an environment misdiagnosis; V3.2 confirms the implementation correctly rejects junction escapes."
+}

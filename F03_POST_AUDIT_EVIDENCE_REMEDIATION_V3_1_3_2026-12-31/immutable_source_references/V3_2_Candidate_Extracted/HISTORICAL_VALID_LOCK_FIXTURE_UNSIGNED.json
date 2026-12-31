@@ -1,0 +1,64 @@
+{
+  "schema": "ac11-release-lock-v1",
+  "lock_version": "v1.0-historical-fixture",
+  "lock_identity": "VALID_LOCK",
+  "authorization_semantics": "NOT_VALID_HISTORICAL_FIXTURE",
+  "not_authorization": true,
+  "approval_status": "UNSIGNED",
+  "owner_approval": false,
+  "signer": null,
+  "signature": null,
+  "protocol_identity": "v1.4.0-AC11",
+  "governance_references": {
+    "dq1": "APPROVED",
+    "dq2": "APPROVED (NOT_VALID_LEGACY_FIXTURE_VALUE — DQ2 successor is DRAFT)",
+    "dq3": "APPROVED",
+    "dq4": "RECORDED",
+    "dq5": "RECORDED",
+    "od1": "APPROVED",
+    "od2": "APPROVED_RELEASE_MANIFEST",
+    "od3": "NOT SIGNED",
+    "od5": "ENABLED",
+    "d9": "PENDING_INDEPENDENT_REVIEW",
+    "stop": "ACTIVE",
+    "can_run_confirmatory": "NOT ALLOW",
+    "release_lock": "VALID_LOCK",
+    "research_status": "PAUSED"
+  },
+  "preregistration": {
+    "identity": "v1.4.0-AC11",
+    "sha256": "F79AFAF692E0B11A449174BF6EAF541941F69D08855794EB987DE9CE05A5EA2E"
+  },
+  "runner_identity": "run_ac11_confirmatory.py",
+  "runner_sha256": "PLACEHOLDER_VERIFY_AGAINST_ACTUAL_RUNNER_BYTES",
+  "source_manifest": {
+    "file_sha256": "PLACEHOLDER_VERIFY_AGAINST_ACTUAL_MANIFEST_BYTES",
+    "content_sha256": "PLACEHOLDER_VERIFY_AGAINST_ACTUAL_MANIFEST_BYTES"
+  },
+  "release_manifest": {
+    "identity": "AC11_RELEASE_MANIFEST_v1.4.0-AC11",
+    "sha256": "deeb069aa5bf573245adc665fafa27e77829a724869f697cdfe8bce049cc27a5",
+    "file_sha256": "deeb069aa5bf573245adc665fafa27e77829a724869f697cdfe8bce049cc27a5"
+  },
+  "task_manifest": {
+    "algorithm": "sha256",
+    "canonical_sha256": "1E68D34E51EC762244E73B69511A3B84527BAFDB94A811DDC0EB41A2D5508D41"
+  },
+  "seed_allocation": {
+    "note": "Official confirmatory seed material is obtained exclusively from the owner-provisioned authenticated seed source (AC11_SEED_PROVISION_PATH). No seed values are stored in this template. Production fails closed when the seed source is not provisioned."
+  },
+  "seed_formula_identity": "comp_seed(series_seed, dgp_tag, method_tag) = (series_seed * 1000003 + dgp_tag * 1000 + method_tag) mod (2^31 - 1); preregistration v1.4.0-AC11 Element 20; three arguments only; no beta1_true; no btag",
+  "task_disposition_spec_identity": "M-04 Option 1: three AC-P6 x subsampling_studentized (beta1 = 0.10, 0.20, 0.40) = METHOD_INAPPLICABLE; excluded from computation and PASS; remain traceable in raw inventory",
+  "multiplicity_family": {
+    "unit": "(m, d, ell) 3-tuple per frozen Multiple Testing Policy section 1",
+    "f_size": 441,
+    "f_size_semantics": "LEGACY_HISTORICAL_NOT_ACTIVE (active OD-9 universe is 147)",
+    "pairs": 147,
+    "confidence_levels": ["90%", "95%", "99%"],
+    "family_artifact_sha256": "C0336D81E2876F9C59B049CC5D54C61719EDC809DDD92A58EECD9F07CD9729FE",
+    "family_membership_sha256": "7113620AF23D961E4F8DCA2B8DE5446EC3F6C0B5711E0B7725B607B8849DC762"
+  },
+  "runtime_config_identity": "PLACEHOLDER_VERIFY_AGAINST_ACTUAL_RUNTIME_CONFIG",
+  "created_utc": null,
+  "note": "NOT VALID / NOT AUTHORIZATION. Legacy unsigned historical test fixture retained solely for regression testing of fail-closed rejection. Its governance_references.dq2=APPROVED, multiplicity_family.f_size=441 and runner_sha256/source_manifest/runtime_config_identity placeholders are stale legacy values, NOT active authorization evidence and NOT executable lock fields. Production verifier rejects this fixture. OWNER MUST PROVIDE VALID RSA-PSS SIGNATURE, RUNNER SHA-256, RUNTIME_CONFIG_IDENTITY, AND ACTUAL SOURCE MANIFEST HASHES in a separate authorized artifact. OD-3 REMAINS NOT SIGNED."
+}

@@ -1,0 +1,70 @@
+{
+  "run_id": "fabb2163-a3a7-4119-ac06-3dab3ab9f92e",
+  "timestamp_start_utc": "2026-12-30T18:52:45Z",
+  "timestamp_end_utc": "2026-12-30T18:53:32Z",
+  "pid": "P-11",
+  "variant": "neutral_control",
+  "attempt_index": 0,
+  "test_node_id": "tests/v17/test_trust_bootstrap_mutations.py::TestP11_ImportShadowingProtection::test_import_shadowing_detected",
+  "command": "C:\\Program Files\\Python312\\python.exe -m pytest -v tests/v17/test_trust_bootstrap_mutations.py::TestP11_ImportShadowingProtection::test_import_shadowing_detected -p no:cacheprovider --junitxml=D:\\ft_userdata\\F03_POST_AUDIT_EVIDENCE_REMEDIATION_V3_2026-12-30\\disposable_executions\\P-11_neutral_control\\junit_result.xml",
+  "command_args": [
+    "C:\\Program Files\\Python312\\python.exe",
+    "-m",
+    "pytest",
+    "-v",
+    "tests/v17/test_trust_bootstrap_mutations.py::TestP11_ImportShadowingProtection::test_import_shadowing_detected",
+    "-p",
+    "no:cacheprovider",
+    "--junitxml=D:\\ft_userdata\\F03_POST_AUDIT_EVIDENCE_REMEDIATION_V3_2026-12-30\\disposable_executions\\P-11_neutral_control\\junit_result.xml"
+  ],
+  "working_directory": "D:\\ft_userdata\\F03_POST_AUDIT_EVIDENCE_REMEDIATION_V3_2026-12-30\\disposable_executions\\P-11_neutral_control",
+  "executable_path": "C:\\Program Files\\Python312\\python.exe",
+  "python_implementation": "cpython",
+  "python_version": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+  "pytest_version": "9.2.0",
+  "dependency_versions": {
+    "pytest": "9.2.0",
+    "cryptography": "51.0.1"
+  },
+  "os": {
+    "system": "Windows",
+    "release": "11",
+    "version": "10.0.26300",
+    "machine": "AMD64",
+    "processor": "AMD64 Family 23 Model 8 Stepping 2, AuthenticAMD"
+  },
+  "dependency_manifest_sha256": "5ef52b61aa62095eb07450bab782d0c72e5e6ff98c8575a0372f88055e11e11b",
+  "baseline_source_sha256": "31ada485e9138a33d9452671a016b234809c4c31a7d30e7628dbc8735d7c3ed7",
+  "mutated_source_sha256": null,
+  "source_sha256": "c6ea1dbeb9e8924ac2a4d5091ad20665ccf7ea547bbcc01dc48376476ab94362",
+  "patch_sha256": null,
+  "junit_xml_sha256": "22654509fe5ff612ae57b5cf132163dfe52cdb81a9c71d0ff54a65db998212a0",
+  "stdout_b64": "PT09PT09PT09PT09PT09PT09PT09PT09PT09PT0gdGVzdCBzZXNzaW9uIHN0YXJ0cyA9PT09PT09PT09PT09PT09PT09PT09PT09PT09PQ0KcGxhdGZvcm0gd2luMzIgLS0gUHl0aG9uIDMuMTIuMTAsIHB5dGVzdC05LjIuMCwgcGx1Z2d5LTEuNy4wIC0tIEM6XFByb2dyYW0gRmlsZXNcUHl0aG9uMzEyXHB5dGhvbi5leGUNCnJvb3RkaXI6IEQ6XGZ0X3VzZXJkYXRhXEYwM19QT1NUX0FVRElUX0VWSURFTkNFX1JFTUVESUFUSU9OX1YzXzIwMjYtMTItMzBcZGlzcG9zYWJsZV9leGVjdXRpb25zXFAtMTFfbmV1dHJhbF9jb250cm9sDQpjb25maWdmaWxlOiBweXRlc3QuaW5pDQpwbHVnaW5zOiBwbGF0Zm9ybWRpcnMtNC4xNC44DQpjb2xsZWN0aW5nIC4uLiBjb2xsZWN0ZWQgMSBpdGVtDQoNCnRlc3RzL3YxNy90ZXN0X3RydXN0X2Jvb3RzdHJhcF9tdXRhdGlvbnMucHk6OlRlc3RQMTFfSW1wb3J0U2hhZG93aW5nUHJvdGVjdGlvbjo6dGVzdF9pbXBvcnRfc2hhZG93aW5nX2RldGVjdGVkIFBBU1NFRCBbMTAwJV0NCg0KLSBnZW5lcmF0ZWQgeG1sIGZpbGU6IEQ6XGZ0X3VzZXJkYXRhXEYwM19QT1NUX0FVRElUX0VWSURFTkNFX1JFTUVESUFUSU9OX1YzXzIwMjYtMTItMzBcZGlzcG9zYWJsZV9leGVjdXRpb25zXFAtMTFfbmV1dHJhbF9jb250cm9sXGp1bml0X3Jlc3VsdC54bWwgLQ0KPT09PT09PT09PT09PT09PT09PT09PT09PT09PT0gMSBwYXNzZWQgaW4gNDYuMThzID09PT09PT09PT09PT09PT09PT09PT09PT09PT09PQ0K",
+  "stderr_b64": "",
+  "junit_xml_b64": "PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz48dGVzdHN1aXRlcyBuYW1lPSJweXRlc3QgdGVzdHMiPjx0ZXN0c3VpdGUgbmFtZT0icHl0ZXN0IiBlcnJvcnM9IjAiIGZhaWx1cmVzPSIwIiBza2lwcGVkPSIwIiB0ZXN0cz0iMSIgdGltZT0iNDYuMDgxIiB0aW1lc3RhbXA9IjIwMjYtMTItMzBUMjE6NTI6NDYuNjUzMTQxKzAzOjAwIiBob3N0bmFtZT0iREVTS1RPUC1DU0RWNlVPIj48dGVzdGNhc2UgY2xhc3NuYW1lPSJ0ZXN0cy52MTcudGVzdF90cnVzdF9ib290c3RyYXBfbXV0YXRpb25zLlRlc3RQMTFfSW1wb3J0U2hhZG93aW5nUHJvdGVjdGlvbiIgbmFtZT0idGVzdF9pbXBvcnRfc2hhZG93aW5nX2RldGVjdGVkIiB0aW1lPSI0NS45MDQiIC8+PC90ZXN0c3VpdGU+PC90ZXN0c3VpdGVzPg==",
+  "stdout_sha256": "d86e1f52abf9532c83eca2e7d1af503f31be1cb3ca8f8ad5293f2169482f383c",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "process_return_code": 0,
+  "collection_status": "collected",
+  "test_outcome": "PASS",
+  "junit": {
+    "tests": null,
+    "failures": null,
+    "errors": null,
+    "skipped": null,
+    "testcases": [
+      {
+        "name": "test_import_shadowing_detected",
+        "classname": "tests.v17.test_trust_bootstrap_mutations.TestP11_ImportShadowingProtection",
+        "file": null,
+        "line": null,
+        "time": "45.904"
+      }
+    ]
+  },
+  "standalone_stdout_path": "D:\\ft_userdata\\F03_POST_AUDIT_EVIDENCE_REMEDIATION_V3_2026-12-30\\standalone_outputs\\4dae65ff-4bcc-4976-9b3a-647cebb07dc3.stdout",
+  "standalone_stderr_path": "D:\\ft_userdata\\F03_POST_AUDIT_EVIDENCE_REMEDIATION_V3_2026-12-30\\standalone_outputs\\4dae65ff-4bcc-4976-9b3a-647cebb07dc3.stderr",
+  "standalone_junit_path": "D:\\ft_userdata\\F03_POST_AUDIT_EVIDENCE_REMEDIATION_V3_2026-12-30\\standalone_outputs\\4dae65ff-4bcc-4976-9b3a-647cebb07dc3.junit.xml",
+  "classification": null,
+  "record_sha256": "4b515dcb70e160646d8610a78fdf0a50625dbe4c424cfe4e024e25e3e15fb21a"
+}

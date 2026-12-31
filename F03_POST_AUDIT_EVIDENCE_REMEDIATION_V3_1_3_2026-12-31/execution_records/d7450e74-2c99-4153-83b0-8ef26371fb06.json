@@ -1,0 +1,70 @@
+{
+  "run_id": "d7450e74-2c99-4153-83b0-8ef26371fb06",
+  "timestamp_start_utc": "2026-12-30T18:50:31Z",
+  "timestamp_end_utc": "2026-12-30T18:50:34Z",
+  "pid": "P-02",
+  "variant": "baseline",
+  "attempt_index": 0,
+  "test_node_id": "tests/v17/test_trust_bootstrap_mutations.py::TestP02_AnchorToRootAuthentication::test_invalid_root_signature_rejected",
+  "command": "C:\\Program Files\\Python312\\python.exe -m pytest -v tests/v17/test_trust_bootstrap_mutations.py::TestP02_AnchorToRootAuthentication::test_invalid_root_signature_rejected -p no:cacheprovider --junitxml=D:\\ft_userdata\\F03_POST_AUDIT_EVIDENCE_REMEDIATION_V3_2026-12-30\\disposable_executions\\P-02_baseline\\junit_result.xml",
+  "command_args": [
+    "C:\\Program Files\\Python312\\python.exe",
+    "-m",
+    "pytest",
+    "-v",
+    "tests/v17/test_trust_bootstrap_mutations.py::TestP02_AnchorToRootAuthentication::test_invalid_root_signature_rejected",
+    "-p",
+    "no:cacheprovider",
+    "--junitxml=D:\\ft_userdata\\F03_POST_AUDIT_EVIDENCE_REMEDIATION_V3_2026-12-30\\disposable_executions\\P-02_baseline\\junit_result.xml"
+  ],
+  "working_directory": "D:\\ft_userdata\\F03_POST_AUDIT_EVIDENCE_REMEDIATION_V3_2026-12-30\\disposable_executions\\P-02_baseline",
+  "executable_path": "C:\\Program Files\\Python312\\python.exe",
+  "python_implementation": "cpython",
+  "python_version": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+  "pytest_version": "9.2.0",
+  "dependency_versions": {
+    "pytest": "9.2.0",
+    "cryptography": "51.0.1"
+  },
+  "os": {
+    "system": "Windows",
+    "release": "11",
+    "version": "10.0.26300",
+    "machine": "AMD64",
+    "processor": "AMD64 Family 23 Model 8 Stepping 2, AuthenticAMD"
+  },
+  "dependency_manifest_sha256": "5ef52b61aa62095eb07450bab782d0c72e5e6ff98c8575a0372f88055e11e11b",
+  "baseline_source_sha256": "31ada485e9138a33d9452671a016b234809c4c31a7d30e7628dbc8735d7c3ed7",
+  "mutated_source_sha256": null,
+  "source_sha256": "31ada485e9138a33d9452671a016b234809c4c31a7d30e7628dbc8735d7c3ed7",
+  "patch_sha256": null,
+  "junit_xml_sha256": "76261e3c2944882195b853d8f44b0c027fd65f2ae9aa32401e7327ab44d1acb8",
+  "stdout_b64": "PT09PT09PT09PT09PT09PT09PT09PT09PT09PT0gdGVzdCBzZXNzaW9uIHN0YXJ0cyA9PT09PT09PT09PT09PT09PT09PT09PT09PT09PQ0KcGxhdGZvcm0gd2luMzIgLS0gUHl0aG9uIDMuMTIuMTAsIHB5dGVzdC05LjIuMCwgcGx1Z2d5LTEuNy4wIC0tIEM6XFByb2dyYW0gRmlsZXNcUHl0aG9uMzEyXHB5dGhvbi5leGUNCnJvb3RkaXI6IEQ6XGZ0X3VzZXJkYXRhXEYwM19QT1NUX0FVRElUX0VWSURFTkNFX1JFTUVESUFUSU9OX1YzXzIwMjYtMTItMzBcZGlzcG9zYWJsZV9leGVjdXRpb25zXFAtMDJfYmFzZWxpbmUNCmNvbmZpZ2ZpbGU6IHB5dGVzdC5pbmkNCnBsdWdpbnM6IHBsYXRmb3JtZGlycy00LjE0LjgNCmNvbGxlY3RpbmcgLi4uIGNvbGxlY3RlZCAxIGl0ZW0NCg0KdGVzdHMvdjE3L3Rlc3RfdHJ1c3RfYm9vdHN0cmFwX211dGF0aW9ucy5weTo6VGVzdFAwMl9BbmNob3JUb1Jvb3RBdXRoZW50aWNhdGlvbjo6dGVzdF9pbnZhbGlkX3Jvb3Rfc2lnbmF0dXJlX3JlamVjdGVkIFBBU1NFRCBbMTAwJV0NCg0KLSBnZW5lcmF0ZWQgeG1sIGZpbGU6IEQ6XGZ0X3VzZXJkYXRhXEYwM19QT1NUX0FVRElUX0VWSURFTkNFX1JFTUVESUFUSU9OX1YzXzIwMjYtMTItMzBcZGlzcG9zYWJsZV9leGVjdXRpb25zXFAtMDJfYmFzZWxpbmVcanVuaXRfcmVzdWx0LnhtbCAtDQo9PT09PT09PT09PT09PT09PT09PT09PT09PT09PT0gMSBwYXNzZWQgaW4gMC45NnMgPT09PT09PT09PT09PT09PT09PT09PT09PT09PT09DQo=",
+  "stderr_b64": "",
+  "junit_xml_b64": "PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz48dGVzdHN1aXRlcyBuYW1lPSJweXRlc3QgdGVzdHMiPjx0ZXN0c3VpdGUgbmFtZT0icHl0ZXN0IiBlcnJvcnM9IjAiIGZhaWx1cmVzPSIwIiBza2lwcGVkPSIwIiB0ZXN0cz0iMSIgdGltZT0iMC44NzAiIHRpbWVzdGFtcD0iMjAyNi0xMi0zMFQyMTo1MDozMy4wMDUxMTQrMDM6MDAiIGhvc3RuYW1lPSJERVNLVE9QLUNTRFY2VU8iPjx0ZXN0Y2FzZSBjbGFzc25hbWU9InRlc3RzLnYxNy50ZXN0X3RydXN0X2Jvb3RzdHJhcF9tdXRhdGlvbnMuVGVzdFAwMl9BbmNob3JUb1Jvb3RBdXRoZW50aWNhdGlvbiIgbmFtZT0idGVzdF9pbnZhbGlkX3Jvb3Rfc2lnbmF0dXJlX3JlamVjdGVkIiB0aW1lPSIwLjc0MyIgLz48L3Rlc3RzdWl0ZT48L3Rlc3RzdWl0ZXM+",
+  "stdout_sha256": "435039091ed9a0f729d348d9a849b8220bbf262219160c18c15af534fececd66",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "process_return_code": 0,
+  "collection_status": "collected",
+  "test_outcome": "PASS",
+  "junit": {
+    "tests": null,
+    "failures": null,
+    "errors": null,
+    "skipped": null,
+    "testcases": [
+      {
+        "name": "test_invalid_root_signature_rejected",
+        "classname": "tests.v17.test_trust_bootstrap_mutations.TestP02_AnchorToRootAuthentication",
+        "file": null,
+        "line": null,
+        "time": "0.743"
+      }
+    ]
+  },
+  "standalone_stdout_path": "D:\\ft_userdata\\F03_POST_AUDIT_EVIDENCE_REMEDIATION_V3_2026-12-30\\standalone_outputs\\d1387570-5e13-4d21-bc9f-7f6f3e8cd6df.stdout",
+  "standalone_stderr_path": "D:\\ft_userdata\\F03_POST_AUDIT_EVIDENCE_REMEDIATION_V3_2026-12-30\\standalone_outputs\\d1387570-5e13-4d21-bc9f-7f6f3e8cd6df.stderr",
+  "standalone_junit_path": "D:\\ft_userdata\\F03_POST_AUDIT_EVIDENCE_REMEDIATION_V3_2026-12-30\\standalone_outputs\\d1387570-5e13-4d21-bc9f-7f6f3e8cd6df.junit.xml",
+  "classification": null,
+  "record_sha256": "fd63cd5cadae1a7613120abc80a498c0930fa7254d1d6f1d353a229e0b8ccebf"
+}
