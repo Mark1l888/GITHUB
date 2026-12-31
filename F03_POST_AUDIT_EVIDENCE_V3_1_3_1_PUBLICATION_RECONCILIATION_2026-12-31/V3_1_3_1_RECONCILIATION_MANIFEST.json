@@ -1,0 +1,36 @@
+﻿{
+    "hash_algorithm":  "SHA-256",
+    "generated":  "2026-12-31",
+    "version":  "1.0.0",
+    "files":  {
+                  "V3_1_3_1_PUBLICATION_RECONCILIATION_REPORT.md":  {
+                                                                        "size_bytes":  15114,
+                                                                        "sha256":  "8e89eb5e7cef62a79844d140d18dee0118bf96705ed109888bb51568140201fa"
+                                                                    },
+                  "fetchback_verify_immutable_commit.py":  {
+                                                               "size_bytes":  21950,
+                                                               "sha256":  "cd036942b90f081ad7dc0e5a030ac6bb319209b471fa6aefb76bece3c7ce34fa"
+                                                           },
+                  "V3_1_3_1_RECURSIVE_TREE_DIFF.json":  {
+                                                            "size_bytes":  363266,
+                                                            "sha256":  "b06453c05caa2fa6fd34c91a8855c3539bbab98121955f7f32f48d963c70ba4f"
+                                                        },
+                  "test_fetchback_immutable_commit.py":  {
+                                                             "size_bytes":  11847,
+                                                             "sha256":  "e4f2800e44a6680db165b380975765cf01d86feb3c523f10bb433623ad6e1282"
+                                                         },
+                  "README.md":  {
+                                    "size_bytes":  4663,
+                                    "sha256":  "5cc6eecb3356bfa4e80b381b4b12af8f550a8be3b5f105ca4d205633efd0cffa"
+                                },
+                  "V3_1_3_1_RECONCILIATION_FINDINGS.md":  {
+                                                              "size_bytes":  7920,
+                                                              "sha256":  "14578abd3ee867c3d1eaba60a781f141619a02199a58a0b3d4d0cb73517a271e"
+                                                          },
+                  "V3_1_3_1_CORRECTED_COMMIT_HISTORY.md":  {
+                                                               "size_bytes":  4860,
+                                                               "sha256":  "319158421fc7a90955469673c9836c9f4d171478951a7ab0524cfaa98d5bdbd3"
+                                                           }
+              },
+    "package":  "F03_POST_AUDIT_EVIDENCE_V3_1_3_1_PUBLICATION_RECONCILIATION_2026-12-31"
+}
