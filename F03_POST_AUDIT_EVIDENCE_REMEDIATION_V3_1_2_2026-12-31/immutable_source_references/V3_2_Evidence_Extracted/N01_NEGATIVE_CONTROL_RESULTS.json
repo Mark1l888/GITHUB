@@ -1,0 +1,7 @@
+{
+  "total_controls": 4,
+  "controls_passed": 4,
+  "controls_failed": 0,
+  "all_controls_correctly_fail": true,
+  "note": "Every negative control demonstrates that the corresponding N-01 test fails. Non-zero exit alone is insufficient; positive stage markers are required."
+}

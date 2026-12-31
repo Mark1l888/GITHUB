@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="1" time="36.463" timestamp="2026-12-30T21:46:19.413823+03:00" hostname="DESKTOP-CSDV6UO"><testcase classname="tests.v17.test_trust_bootstrap_mutations.TestP07_LauncherHashVerification" name="test_python_launcher_hash_mismatch_rejected" time="36.176"><failure message="Failed: DID NOT RAISE BootstrapTrustError">self = &lt;tests.v17.test_trust_bootstrap_mutations.TestP07_LauncherHashVerification object at 0x0000022A39E07200&gt;
+trust_tree = {'anchor_dir': 'C:\\Users\\HYBRID_Research\\AppData\\Local\\Temp\\pytest-of-HYBRID_Research\\pytest-570\\test_python_l...trap', 'anchor_priv': &lt;cryptography.hazmat.bindings._rust.openssl.rsa.RSAPrivateKey object at 0x0000022A39F2FE20&gt;, ...}
+
+    def test_python_launcher_hash_mismatch_rejected(self, trust_tree):
+        """Control: build_verified_bootstrap_plan rejects a wrong
+        python_launcher_sha256 pin."""
+        tt = trust_tree
+        bootstrap_path = os.path.join(tt["bootstrap_dir"], "bootstrap_trust.json")
+        bt = _load_json(bootstrap_path)
+        bt["python_launcher_sha256"] = "00" * 32
+        bt_no_sig = {k: v for k, v in bt.items() if k != "signature"}
+        sig = _sign_pkcs1v15(tt["root_priv"], _canonical_bytes(bt_no_sig))
+        bt["signature"] = sig
+        _write_json(bootstrap_path, bt)
+        try:
+            anchor = trust_bootstrap.load_trust_anchor(
+                tt["anchor_dir"],
+                expected_anchor_fingerprint=tt["anchor_fingerprint"],
+            )
+&gt;           with pytest.raises(BootstrapTrustError):
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           Failed: DID NOT RAISE BootstrapTrustError
+
+tests\v17\test_trust_bootstrap_mutations.py:496: Failed</failure></testcase></testsuite></testsuites>

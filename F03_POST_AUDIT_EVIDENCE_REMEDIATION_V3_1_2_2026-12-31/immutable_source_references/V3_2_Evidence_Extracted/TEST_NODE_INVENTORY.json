@@ -1,0 +1,4632 @@
+{
+  "total_nodes": 661,
+  "nodes": [
+    {
+      "suite": "pytest",
+      "classname": "tests.test_ac11_implementation",
+      "name": "test_hac_rejects_nan_inf_zero_se",
+      "result": "passed",
+      "time": "0.002"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_ac11_implementation",
+      "name": "test_hac_ci_from_stats_rejects_nan_inf_se",
+      "result": "passed",
+      "time": "0.002"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_ac11_implementation",
+      "name": "test_coverage_from_ci_never_counts_infinite_bounds",
+      "result": "passed",
+      "time": "0.002"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_ac11_implementation",
+      "name": "test_stop_invalid_fraction_boundary",
+      "result": "passed",
+      "time": "0.001"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_ac11_implementation",
+      "name": "test_gate_all_pass_allow",
+      "result": "passed",
+      "time": "0.001"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_ac11_implementation",
+      "name": "test_gate_blocks_stop_active",
+      "result": "passed",
+      "time": "0.001"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_ac11_implementation",
+      "name": "test_gate_blocks_not_allow",
+      "result": "passed",
+      "time": "0.001"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_ac11_implementation",
+      "name": "test_gate_blocks_multiplicity_none",
+      "result": "passed",
+      "time": "0.001"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_ac11_implementation",
+      "name": "test_gate_blocks_family_441",
+      "result": "passed",
+      "time": "0.001"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_ac11_implementation",
+      "name": "test_pre_execution_gate_does_not_require_p_values",
+      "result": "passed",
+      "time": "0.001"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_ac11_implementation",
+      "name": "test_post_execution_decision_blocks_p_global_above_alpha",
+      "result": "passed",
+      "time": "0.003"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_ac11_implementation",
+      "name": "test_post_execution_decision_blocks_empty_p_values",
+      "result": "passed",
+      "time": "0.002"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_ac11_implementation",
+      "name": "test_post_execution_decision_passes_with_genuine_evidence",
+      "result": "passed",
+      "time": "0.004"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_ac11_implementation",
+      "name": "test_post_execution_default_minimal_invocation_blocks",
+      "result": "passed",
+      "time": "0.005"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_ac11_implementation",
+      "name": "test_post_execution_blocks_missing_cell",
+      "result": "passed",
+      "time": "0.003"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_ac11_implementation",
+      "name": "test_post_execution_blocks_extra_cell",
+      "result": "passed",
+      "time": "0.004"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_ac11_implementation",
+      "name": "test_post_execution_blocks_duplicate_witness",
+      "result": "passed",
+      "time": "0.005"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_ac11_implementation",
+      "name": "test_post_execution_blocks_ineligible_witness",
+      "result": "passed",
+      "time": "0.004"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_ac11_implementation",
+      "name": "test_post_execution_blocks_e_cell_mismatch",
+      "result": "passed",
+      "time": "0.003"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_ac11_implementation",
+      "name": "test_post_execution_blocks_shrunken_witness_universe_consistent_counts",
+      "result": "passed",
+      "time": "0.003"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_ac11_implementation",
+      "name": "test_post_execution_blocks_dq2_hash_mismatch",
+      "result": "passed",
+      "time": "0.005"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_ac11_implementation",
+      "name": "test_post_execution_blocks_tautological_hash_not_possible",
+      "result": "passed",
+      "time": "0.004"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_ac11_implementation",
+      "name": "test_post_execution_blocks_forged_one_character_provenance",
+      "result": "passed",
+      "time": "0.004"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_ac11_implementation",
+      "name": "test_post_execution_blocks_valid_but_unauthenticated_provenance",
+      "result": "passed",
+      "time": "0.003"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_ac11_implementation",
+      "name": "test_post_execution_blocks_missing_result_artifacts",
+      "result": "passed",
+      "time": "0.003"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_ac11_implementation",
+      "name": "test_post_execution_blocks_nan_p_value",
+      "result": "passed",
+      "time": "0.004"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_ac11_implementation",
+      "name": "test_post_execution_blocks_p_value_out_of_range",
+      "result": "passed",
+      "time": "0.004"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_ac11_implementation",
+      "name": "test_post_execution_blocks_negative_p_value",
+      "result": "passed",
+      "time": "0.003"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_ac11_implementation",
+      "name": "test_post_execution_blocks_missing_component_p_values",
+      "result": "passed",
+      "time": "0.003"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_ac11_implementation",
+      "name": "test_post_execution_blocks_missing_component_provenance",
+      "result": "passed",
+      "time": "0.003"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_ac11_implementation",
+      "name": "test_post_execution_blocks_infinite_p_value",
+      "result": "passed",
+      "time": "0.004"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_ac11_implementation",
+      "name": "test_source_manifest_absent_external_hash_blocks_not_keyerror",
+      "result": "passed",
+      "time": "0.003"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_ac11_implementation",
+      "name": "test_source_manifest_mismatched_external_hash_blocks",
+      "result": "passed",
+      "time": "0.001"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_ac11_implementation",
+      "name": "test_unresolved_global_power_blocks",
+      "result": "passed",
+      "time": "0.001"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_ac11_implementation",
+      "name": "test_global_power_missing_evidence_reference_blocks",
+      "result": "passed",
+      "time": "0.001"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_ac11_implementation",
+      "name": "test_global_power_missing_evidence_hash_blocks",
+      "result": "passed",
+      "time": "0.002"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_ac11_implementation",
+      "name": "test_gate_blocks_hash_mismatch",
+      "result": "passed",
+      "time": "0.001"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_ac11_implementation",
+      "name": "test_gate_blocks_missing_delta",
+      "result": "passed",
+      "time": "0.001"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_ac11_implementation",
+      "name": "test_gate_blocks_d9_pending",
+      "result": "passed",
+      "time": "0.004"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_ac11_implementation",
+      "name": "test_gate_blocks_e_cell_mismatch",
+      "result": "passed",
+      "time": "0.002"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_ac11_implementation",
+      "name": "test_gate_blocks_duplicate_witness",
+      "result": "passed",
+      "time": "0.002"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_ac11_implementation",
+      "name": "test_gate_allows_same_method_in_different_cells",
+      "result": "passed",
+      "time": "0.001"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_ac11_implementation",
+      "name": "test_gate_blocks_wrong_cell_count",
+      "result": "passed",
+      "time": "0.001"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_ac11_implementation",
+      "name": "test_witness_cell_global_pvalue_functions",
+      "result": "passed",
+      "time": "0.001"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_ac11_implementation",
+      "name": "test_exact_binomial_critical_value_known_case",
+      "result": "passed",
+      "time": "0.001"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_ac11_implementation",
+      "name": "test_binomial_tail_monotone",
+      "result": "passed",
+      "time": "0.001"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_ac11_implementation",
+      "name": "test_source_manifest_loads_and_is_deterministic",
+      "result": "passed",
+      "time": "0.001"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_ac11_implementation",
+      "name": "test_dq2_successor_counts",
+      "result": "passed",
+      "time": "0.002"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_ac11_implementation",
+      "name": "test_dq2_verifier_independently_passes_against_actual_dq1",
+      "result": "passed",
+      "time": "0.009"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_ac11_implementation",
+      "name": "test_dq2_verifier_beta_collapse_positive_controls",
+      "result": "passed",
+      "time": "0.007"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_ac11_implementation",
+      "name": "test_dq2_verifier_rejects_duplicate_dq1_identity",
+      "result": "passed",
+      "time": "0.014"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_ac11_implementation",
+      "name": "test_source_manifest_entry_set_exact",
+      "result": "passed",
+      "time": "0.001"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_ac11_implementation",
+      "name": "test_source_manifest_content_hash_matches",
+      "result": "passed",
+      "time": "0.002"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_ac11_implementation",
+      "name": "test_source_manifest_entries_match_actual_files",
+      "result": "passed",
+      "time": "0.010"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_ac11_implementation",
+      "name": "test_dq2_source_lineage_consistent",
+      "result": "passed",
+      "time": "0.002"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_ac11_implementation",
+      "name": "test_candidate_lock_source_manifest_consistent",
+      "result": "passed",
+      "time": "0.003"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_ac11_implementation",
+      "name": "test_method_dependency_closures_cover_result_affecting_code",
+      "result": "passed",
+      "time": "0.266"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_ac11_implementation",
+      "name": "test_method_identities_reproducible_and_bound_to_bytes",
+      "result": "passed",
+      "time": "0.039"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_ac11_implementation",
+      "name": "test_hac_and_bootstrap_have_distinct_hashes",
+      "result": "passed",
+      "time": "0.041"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_ac11_implementation",
+      "name": "test_methods_sharing_a_closure_share_a_hash",
+      "result": "passed",
+      "time": "0.234"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_ac11_implementation",
+      "name": "test_dq2_implementation_hashes_method_specific",
+      "result": "passed",
+      "time": "2.938"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_ac11_implementation",
+      "name": "test_dq2_no_witness_retains_old_two_file_hash",
+      "result": "passed",
+      "time": "0.030"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_ac11_implementation",
+      "name": "test_dq2_implementation_version_corrected_prospective",
+      "result": "passed",
+      "time": "0.003"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_ac11_implementation",
+      "name": "test_dq2_witness_rejects_stale_frozen_version",
+      "result": "passed",
+      "time": "0.002"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_ac11_implementation",
+      "name": "test_dq2_witness_rejects_malformed_source_hash",
+      "result": "passed",
+      "time": "3.049"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_ac11_implementation",
+      "name": "test_release_lock_runner_sha256_matches_actual_bytes",
+      "result": "passed",
+      "time": "0.003"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_ac11_implementation",
+      "name": "test_release_lock_dq2_sha256_matches_actual_bytes",
+      "result": "passed",
+      "time": "0.002"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_ac11_implementation",
+      "name": "test_release_lock_method_identities_method_specific",
+      "result": "passed",
+      "time": "0.229"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_ac11_implementation",
+      "name": "test_frozen_v1_4_0_files_byte_identical",
+      "result": "passed",
+      "time": "0.004"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_ac11_implementation",
+      "name": "test_corrected_prospective_distinct_from_frozen",
+      "result": "passed",
+      "time": "0.002"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_ac11_implementation",
+      "name": "test_adversarial_mutate_stats_ac_changes_all_methods",
+      "result": "passed",
+      "time": "0.158"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_ac11_implementation",
+      "name": "test_adversarial_mutate_stats_ac_ci_changes_all_methods",
+      "result": "passed",
+      "time": "0.758"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_ac11_implementation",
+      "name": "test_adversarial_mutate_runner_changes_all_methods",
+      "result": "passed",
+      "time": "0.758"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_ac11_implementation",
+      "name": "test_adversarial_mutate_dgp_ac_changes_all_methods",
+      "result": "passed",
+      "time": "0.711"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_ac11_implementation",
+      "name": "test_adversarial_mutate_runner_common_changes_all_methods",
+      "result": "passed",
+      "time": "0.752"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_ac11_implementation",
+      "name": "test_adversarial_mutate_unrelated_file_changes_no_identity",
+      "result": "passed",
+      "time": "0.516"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_ac11_implementation",
+      "name": "test_missing_dependency_blocked",
+      "result": "passed",
+      "time": "1.264"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_ac11_implementation",
+      "name": "test_duplicate_dependency_path_blocked",
+      "result": "passed",
+      "time": "1.094"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_ac11_implementation",
+      "name": "test_wrong_file_size_blocked",
+      "result": "passed",
+      "time": "1.187"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_ac11_implementation",
+      "name": "test_wrong_file_sha256_blocked",
+      "result": "passed",
+      "time": "1.162"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_ac11_implementation",
+      "name": "test_path_traversal_blocked",
+      "result": "passed",
+      "time": "0.995"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_ac11_implementation",
+      "name": "test_extra_unapproved_dependency_blocked",
+      "result": "passed",
+      "time": "1.043"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_ac11_implementation",
+      "name": "test_altered_dependency_role_blocked",
+      "result": "passed",
+      "time": "1.153"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_ac11_implementation",
+      "name": "test_altered_schema_version_blocked",
+      "result": "passed",
+      "time": "1.157"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_ac11_implementation",
+      "name": "test_malformed_aggregate_hash_blocked",
+      "result": "passed",
+      "time": "1.142"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_ac11_implementation",
+      "name": "test_environment_fingerprint_captures_numerical_packages",
+      "result": "passed",
+      "time": "0.002"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_ac11_implementation",
+      "name": "test_environment_fingerprint_distinct_from_source_hash",
+      "result": "passed",
+      "time": "0.017"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_ac11_implementation",
+      "name": "test_runner_imports_match_declared_inventory",
+      "result": "passed",
+      "time": "0.001"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_ac11_implementation",
+      "name": "test_runner_hash_from_manifest_not_self_derived",
+      "result": "passed",
+      "time": "0.002"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_ac11_implementation",
+      "name": "test_expected_witness_universe_independently_derived_from_dq1",
+      "result": "passed",
+      "time": "0.008"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_ac11_implementation",
+      "name": "test_adversarial_dq2_witness_wrong_version_rejected",
+      "result": "passed",
+      "time": "0.002"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_ac11_implementation",
+      "name": "test_manifest_entry_set_matches_code_modules",
+      "result": "passed",
+      "time": "0.001"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_ac11_integration",
+      "name": "test_hac_end_to_end_coverage_null",
+      "result": "passed",
+      "time": "0.115"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_ac11_integration",
+      "name": "test_hac_inf_se_propagates_to_invalid",
+      "result": "passed",
+      "time": "0.004"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_ac11_integration",
+      "name": "test_multiplicity_witness_cell_global",
+      "result": "passed",
+      "time": "0.001"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_ac11_integration",
+      "name": "test_dgp_ac_positive_beta_equivalence",
+      "result": "passed",
+      "time": "0.001"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_ac11_od5b_od5c.TestOD5bInvalidFraction",
+      "name": "test_below_threshold_passes_clean",
+      "result": "passed",
+      "time": "0.002"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_ac11_od5b_od5c.TestOD5bInvalidFraction",
+      "name": "test_at_threshold_not_blocked",
+      "result": "passed",
+      "time": "0.001"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_ac11_od5b_od5c.TestOD5bInvalidFraction",
+      "name": "test_above_threshold_blocked",
+      "result": "passed",
+      "time": "0.001"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_ac11_od5b_od5c.TestOD5bInvalidFraction",
+      "name": "test_all_invalid_blocked",
+      "result": "passed",
+      "time": "0.001"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_ac11_od5b_od5c.TestOD5bInvalidFraction",
+      "name": "test_no_results_computation_invalid",
+      "result": "passed",
+      "time": "0.001"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_ac11_od5b_od5c.TestOD5bInvalidFraction",
+      "name": "test_n_rep_zero_all_invalid_blocked",
+      "result": "passed",
+      "time": "0.002"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_ac11_od5b_od5c.TestOD5bInvalidFraction",
+      "name": "test_missing_fields",
+      "result": "passed",
+      "time": "0.001"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_ac11_od5b_od5c.TestOD5bInvalidFraction",
+      "name": "test_incorrect_types",
+      "result": "passed",
+      "time": "0.001"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_ac11_od5b_od5c.TestOD5bInvalidFraction",
+      "name": "test_denominator_mismatch_valid_gt_nrep",
+      "result": "passed",
+      "time": "0.001"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_ac11_od5b_od5c.TestOD5bInvalidFraction",
+      "name": "test_invalid_in_one_series_only",
+      "result": "passed",
+      "time": "0.001"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_ac11_od5b_od5c.TestOD5bInvalidFraction",
+      "name": "test_invalid_in_one_ci_level",
+      "result": "passed",
+      "time": "0.002"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_ac11_od5b_od5c.TestOD5bInvalidFraction",
+      "name": "test_invalid_in_one_candidate_identity",
+      "result": "passed",
+      "time": "0.001"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_ac11_od5b_od5c.TestOD5bInvalidFraction",
+      "name": "test_no_threshold_configured_original_behaviour",
+      "result": "passed",
+      "time": "0.001"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_ac11_od5b_od5c.TestOD5cPhaseAFailClosed",
+      "name": "test_all_fields_present_allow",
+      "result": "passed",
+      "time": "0.001"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_ac11_od5b_od5c.TestOD5cPhaseAFailClosed",
+      "name": "test_each_missing_field_blocks",
+      "result": "passed",
+      "time": "0.001"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_ac11_od5b_od5c.TestOD5cPhaseAFailClosed",
+      "name": "test_all_fields_missing_block",
+      "result": "passed",
+      "time": "0.001"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_ac11_od5b_od5c.TestOD5cPhaseAFailClosed",
+      "name": "test_invalid_values_block",
+      "result": "passed",
+      "time": "0.002"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_ac11_od5b_od5c.TestOD5cPhaseAFailClosed",
+      "name": "test_zero_and_negative_values_block",
+      "result": "passed",
+      "time": "0.001"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_ac11_od5b_od5c.TestOD5cPhaseAFailClosed",
+      "name": "test_defaults_do_not_bypass",
+      "result": "passed",
+      "time": "0.001"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_ac11_od5b_od5c.TestOD5cPhaseAFailClosed",
+      "name": "test_advisory_cannot_authorize_confirmatory",
+      "result": "passed",
+      "time": "0.001"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_ac11_od5b_od5c.TestOD5cPhaseAFailClosed",
+      "name": "test_all_entrypoints_perform_check",
+      "result": "passed",
+      "time": "0.001"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_ac11_od5b_od5c.TestOD5cPhaseAFailClosed",
+      "name": "test_no_configuration_safe_disposition",
+      "result": "passed",
+      "time": "0.001"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_ac11_od5b_od5c.TestOD5cPhaseAFailClosed",
+      "name": "test_critic_missing_blocks",
+      "result": "passed",
+      "time": "0.001"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_ac11_rc2_od5_runtime_compatibility",
+      "name": "test_stop_invalid_fraction_max_is_a_parameter",
+      "result": "passed",
+      "time": "0.002"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_ac11_rc2_od5_runtime_compatibility",
+      "name": "test_below_threshold_not_blocked",
+      "result": "passed",
+      "time": "0.001"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_ac11_rc2_od5_runtime_compatibility",
+      "name": "test_above_threshold_blocked_propagates",
+      "result": "passed",
+      "time": "0.001"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_ac11_rc2_od5_runtime_compatibility",
+      "name": "test_blocked_status_prevents_canonical_promotion",
+      "result": "passed",
+      "time": "0.001"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_ac11_rc2_od5_runtime_compatibility",
+      "name": "test_threshold_none_original_behaviour_no_fraction_gate",
+      "result": "passed",
+      "time": "0.001"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_ac11_rc2_od5_runtime_compatibility",
+      "name": "test_all_phase_a_fields_present_allow",
+      "result": "passed",
+      "time": "0.001"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_ac11_rc2_od5_runtime_compatibility",
+      "name": "test_each_missing_phase_a_field_blocks",
+      "result": "passed",
+      "time": "0.002"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_ac11_rc2_od5_runtime_compatibility",
+      "name": "test_invalid_phase_a_values_block",
+      "result": "passed",
+      "time": "0.001"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_ac11_rc2_od5_runtime_compatibility",
+      "name": "test_zero_and_negative_values_block",
+      "result": "passed",
+      "time": "0.001"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_ac11_rc2_od5_runtime_compatibility",
+      "name": "test_defaults_do_not_bypass_advisory",
+      "result": "passed",
+      "time": "0.001"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_ac11_rc2_od5_runtime_compatibility",
+      "name": "test_advisory_cannot_authorize_confirmatory",
+      "result": "passed",
+      "time": "0.001"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_ac11_rc2_od5_runtime_compatibility",
+      "name": "test_critic_signoff_missing_blocks",
+      "result": "passed",
+      "time": "0.001"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_ac11_rc2_od5_runtime_compatibility",
+      "name": "test_stop_enforcement_present_in_source",
+      "result": "passed",
+      "time": "0.006"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_ac11_rc2_od5_runtime_compatibility",
+      "name": "test_research_status_paused_blocks",
+      "result": "passed",
+      "time": "0.004"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_ac11_rc2_od5_runtime_compatibility",
+      "name": "test_can_run_confirmatory_not_allow_blocks",
+      "result": "passed",
+      "time": "0.003"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_ac11_rc2_od5_runtime_compatibility",
+      "name": "test_release_lock_validation_present",
+      "result": "passed",
+      "time": "0.001"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_ac11_rc2_od5_runtime_compatibility",
+      "name": "test_manifest_not_approved",
+      "result": "passed",
+      "time": "0.003"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_ac11_rc2_od5_runtime_compatibility",
+      "name": "test_candidate_manifest_status_not_approved",
+      "result": "passed",
+      "time": "0.011"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_ac11_remediation.TestPackageContractVerifier",
+      "name": "test_clean_v4_directory_passes",
+      "result": "passed",
+      "time": "0.559"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_ac11_remediation.TestPackageContractVerifier",
+      "name": "test_missing_external_policy_blocks",
+      "result": "passed",
+      "time": "0.001"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_ac11_remediation.TestPackageContractVerifier",
+      "name": "test_wrong_profile_blocks",
+      "result": "passed",
+      "time": "0.002"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_ac11_remediation.TestPackageContractVerifier",
+      "name": "test_wrong_phase_blocks",
+      "result": "passed",
+      "time": "0.002"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_ac11_remediation.TestPackageContractVerifier",
+      "name": "test_empty_phase_blocks",
+      "result": "passed",
+      "time": "0.001"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_ac11_remediation.TestPackageContractVerifier",
+      "name": "test_missing_member_blocks",
+      "result": "passed",
+      "time": "0.065"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_ac11_remediation.TestPackageContractVerifier",
+      "name": "test_unexpected_member_blocks",
+      "result": "passed",
+      "time": "0.071"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_ac11_remediation.TestPackageContractVerifier",
+      "name": "test_hidden_file_blocks",
+      "result": "passed",
+      "time": "0.073"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_ac11_remediation.TestPackageContractVerifier",
+      "name": "test_hidden_nested_file_blocks",
+      "result": "passed",
+      "time": "0.080"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_ac11_remediation.TestPackageContractVerifier",
+      "name": "test_pyc_blocks",
+      "result": "passed",
+      "time": "0.084"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_ac11_remediation.TestPackageContractVerifier",
+      "name": "test_pyo_blocks",
+      "result": "passed",
+      "time": "0.071"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_ac11_remediation.TestPackageContractVerifier",
+      "name": "test_pycache_blocks",
+      "result": "passed",
+      "time": "0.085"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_ac11_remediation.TestPackageContractVerifier",
+      "name": "test_path_traversal_blocks",
+      "result": "passed",
+      "time": "0.001"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_ac11_remediation.TestPackageContractVerifier",
+      "name": "test_internal_phase_mismatch_blocks",
+      "result": "passed",
+      "time": "0.108"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_ac11_remediation.TestPackageContractVerifier",
+      "name": "test_internal_phase_empty_blocks",
+      "result": "passed",
+      "time": "0.111"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_ac11_remediation.TestPackageContractVerifier",
+      "name": "test_modified_file_detected",
+      "result": "passed",
+      "time": "0.462"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_ac11_remediation.TestPackageContractVerifier",
+      "name": "test_no_caller_controlled_inventory",
+      "result": "passed",
+      "time": "0.001"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_ac11_remediation.TestDependencyClosure",
+      "name": "test_baseline_closure_all_methods",
+      "result": "passed",
+      "time": "39.758"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_ac11_remediation.TestDependencyClosure",
+      "name": "test_dynamic_unknown_target_blocked",
+      "result": "passed",
+      "time": "3.203"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_ac11_remediation.TestDependencyClosure",
+      "name": "test_dynamic_missing_auth_fields_blocked",
+      "result": "passed",
+      "time": "0.015"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_ac11_remediation.TestDependencyClosure",
+      "name": "test_dynamic_unknown_declaration_not_accepted",
+      "result": "passed",
+      "time": "3.280"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_ac11_remediation.TestDependencyClosure",
+      "name": "test_hac_methods_partitioned",
+      "result": "passed",
+      "time": "1.506"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_ac11_remediation.TestDependencyClosure",
+      "name": "test_bootstrap_methods_partitioned",
+      "result": "passed",
+      "time": "4.757"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_ac11_remediation.TestDependencyClosure",
+      "name": "test_shared_deps_affect_all_methods",
+      "result": "passed",
+      "time": "6.467"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_ac11_remediation.TestDependencyClosure",
+      "name": "test_dynamic_import_detection",
+      "result": "passed",
+      "time": "0.008"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_ac11_remediation.TestDependencyClosure",
+      "name": "test_exec_eval_detected",
+      "result": "passed",
+      "time": "0.005"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_ac11_remediation.TestDependencyClosure",
+      "name": "test_invalid_utf8_fails_closed",
+      "result": "passed",
+      "time": "0.022"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_ac11_remediation.TestDependencyClosure",
+      "name": "test_syntax_error_fails_closed",
+      "result": "passed",
+      "time": "0.006"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_ac11_remediation.TestDependencyClosure",
+      "name": "test_missing_file_fails_closed",
+      "result": "passed",
+      "time": "0.462"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_ac11_remediation.TestDependencyClosure",
+      "name": "test_declared_dependencies_authenticated",
+      "result": "passed",
+      "time": "0.530"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_ac11_remediation.TestOwnerAuthorization",
+      "name": "test_no_trust_material_unsigned",
+      "result": "passed",
+      "time": "0.005"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_ac11_remediation.TestOwnerAuthorization",
+      "name": "test_forged_signer_rejected",
+      "result": "passed",
+      "time": "0.004"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_ac11_remediation.TestOwnerAuthorization",
+      "name": "test_placeholder_signature_rejected",
+      "result": "passed",
+      "time": "0.003"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_ac11_remediation.TestOwnerAuthorization",
+      "name": "test_unsigned_candidate_builder",
+      "result": "passed",
+      "time": "0.006"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_ac11_remediation.TestOwnerAuthorization",
+      "name": "test_governance_baseline_non_authorizing",
+      "result": "passed",
+      "time": "0.003"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_ac11_remediation.TestOwnerAuthorization",
+      "name": "test_caller_governance_escalation_ignored",
+      "result": "passed",
+      "time": "0.004"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_ac11_remediation.TestOwnerAuthorization",
+      "name": "test_owner_authorization_object_not_sufficient",
+      "result": "passed",
+      "time": "0.005"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_ac11_remediation.TestOwnerAuthorization",
+      "name": "test_subclassed_forged_instance_rejected",
+      "result": "passed",
+      "time": "0.007"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_ac11_remediation.TestAC11ClaimPolicy",
+      "name": "test_constructor_rejects_wrong_cell_count",
+      "result": "passed",
+      "time": "0.001"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_ac11_remediation.TestAC11ClaimPolicy",
+      "name": "test_constructor_rejects_shrunk_universe",
+      "result": "passed",
+      "time": "0.001"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_ac11_remediation.TestAC11ClaimPolicy",
+      "name": "test_counts_are_not_dataclass_fields",
+      "result": "passed",
+      "time": "0.001"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_ac11_remediation.TestAC11ClaimPolicy",
+      "name": "test_factory_validates_cell_count",
+      "result": "passed",
+      "time": "0.003"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_ac11_remediation.TestAC11ClaimPolicy",
+      "name": "test_witness_universe_deep_copy",
+      "result": "passed",
+      "time": "0.001"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_ac11_remediation.TestAC11ClaimPolicy",
+      "name": "test_authoritative_constants",
+      "result": "passed",
+      "time": "0.001"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_ac11_remediation.TestPValueValidation",
+      "name": "test_rejects_bool",
+      "result": "passed",
+      "time": "0.001"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_ac11_remediation.TestPValueValidation",
+      "name": "test_rejects_string",
+      "result": "passed",
+      "time": "0.001"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_ac11_remediation.TestPValueValidation",
+      "name": "test_rejects_bytes",
+      "result": "passed",
+      "time": "0.002"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_ac11_remediation.TestPValueValidation",
+      "name": "test_rejects_none",
+      "result": "passed",
+      "time": "0.001"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_ac11_remediation.TestPValueValidation",
+      "name": "test_rejects_nan",
+      "result": "passed",
+      "time": "0.001"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_ac11_remediation.TestPValueValidation",
+      "name": "test_rejects_infinity",
+      "result": "passed",
+      "time": "0.001"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_ac11_remediation.TestPValueValidation",
+      "name": "test_rejects_below_zero",
+      "result": "passed",
+      "time": "0.001"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_ac11_remediation.TestPValueValidation",
+      "name": "test_rejects_above_one",
+      "result": "passed",
+      "time": "0.001"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_ac11_remediation.TestPValueValidation",
+      "name": "test_accepts_int",
+      "result": "passed",
+      "time": "0.001"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_ac11_remediation.TestPValueValidation",
+      "name": "test_accepts_float",
+      "result": "passed",
+      "time": "0.002"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_ac11_remediation.TestPValueValidation",
+      "name": "test_accepts_numpy_float",
+      "result": "passed",
+      "time": "0.001"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_bootstrap_receipt",
+      "name": "test_receipt_correct_signature_and_key_id_accepted",
+      "result": "passed",
+      "time": "0.221"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_bootstrap_receipt",
+      "name": "test_receipt_correct_sig_wrong_key_id_rejected",
+      "result": "passed",
+      "time": "0.162"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_bootstrap_receipt",
+      "name": "test_receipt_missing_key_id_rejected",
+      "result": "passed",
+      "time": "0.116"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_bootstrap_receipt",
+      "name": "test_receipt_unknown_key_id_rejected",
+      "result": "passed",
+      "time": "0.124"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_bootstrap_receipt",
+      "name": "test_receipt_revoked_key_rejected",
+      "result": "passed",
+      "time": "0.096"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_bootstrap_receipt",
+      "name": "test_receipt_missing_role_rejected",
+      "result": "passed",
+      "time": "0.141"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_bootstrap_receipt",
+      "name": "test_receipt_wrong_role_rejected",
+      "result": "passed",
+      "time": "0.192"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_bootstrap_receipt",
+      "name": "test_receipt_missing_schema_rejected",
+      "result": "passed",
+      "time": "0.119"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_bootstrap_receipt",
+      "name": "test_receipt_unsupported_schema_rejected",
+      "result": "passed",
+      "time": "0.094"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_bootstrap_receipt",
+      "name": "test_receipt_duplicate_json_key_rejected",
+      "result": "passed",
+      "time": "0.252"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_bootstrap_receipt",
+      "name": "test_receipt_wrong_project_rejected",
+      "result": "passed",
+      "time": "0.252"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_bootstrap_receipt",
+      "name": "test_receipt_wrong_protocol_rejected",
+      "result": "passed",
+      "time": "0.167"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_bootstrap_receipt",
+      "name": "test_receipt_wrong_release_identity_rejected",
+      "result": "passed",
+      "time": "0.099"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_bootstrap_receipt",
+      "name": "test_receipt_wrong_package_hash_rejected",
+      "result": "passed",
+      "time": "0.119"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_bootstrap_receipt",
+      "name": "test_receipt_wrong_scope_rejected",
+      "result": "passed",
+      "time": "0.105"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_bootstrap_receipt",
+      "name": "test_receipt_missing_challenge_rejected",
+      "result": "passed",
+      "time": "0.131"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_bootstrap_receipt",
+      "name": "test_receipt_wrong_challenge_rejected",
+      "result": "passed",
+      "time": "0.368"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_bootstrap_receipt",
+      "name": "test_receipt_missing_issued_at_rejected",
+      "result": "passed",
+      "time": "0.127"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_bootstrap_receipt",
+      "name": "test_receipt_missing_expires_at_rejected",
+      "result": "passed",
+      "time": "0.184"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_bootstrap_receipt",
+      "name": "test_receipt_malformed_time_rejected",
+      "result": "passed",
+      "time": "0.139"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_bootstrap_receipt",
+      "name": "test_receipt_future_issued_rejected",
+      "result": "passed",
+      "time": "0.169"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_bootstrap_receipt",
+      "name": "test_receipt_expired_rejected",
+      "result": "passed",
+      "time": "0.172"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_bootstrap_receipt",
+      "name": "test_receipt_expires_before_issued_rejected",
+      "result": "passed",
+      "time": "0.113"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_bootstrap_receipt",
+      "name": "test_receipt_excessive_validity_rejected",
+      "result": "passed",
+      "time": "0.180"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_bootstrap_receipt",
+      "name": "test_receipt_invalid_signature_rejected",
+      "result": "passed",
+      "time": "0.180"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_bootstrap_receipt",
+      "name": "test_valid_receipt_consumes_nonce_once",
+      "result": "passed",
+      "time": "0.201"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_bootstrap_receipt",
+      "name": "test_receipt_downgraded_algorithm_rejected",
+      "result": "passed",
+      "time": "0.171"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_ci_nonfinite",
+      "name": "test_hac_ci_finite_input",
+      "result": "passed",
+      "time": "0.004"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_ci_nonfinite",
+      "name": "test_hac_ci_nan_se",
+      "result": "passed",
+      "time": "0.001"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_ci_nonfinite",
+      "name": "test_hac_ci_inf_se",
+      "result": "passed",
+      "time": "0.001"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_ci_nonfinite",
+      "name": "test_hac_ci_neg_inf_se",
+      "result": "passed",
+      "time": "0.001"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_ci_nonfinite",
+      "name": "test_hac_ci_zero_se",
+      "result": "passed",
+      "time": "0.005"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_ci_nonfinite",
+      "name": "test_hac_ci_negative_se",
+      "result": "passed",
+      "time": "0.001"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_ci_nonfinite",
+      "name": "test_hac_ci_1e308_overflow",
+      "result": "passed",
+      "time": "0.001"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_ci_nonfinite",
+      "name": "test_hac_ci_overflow_lower_and_upper",
+      "result": "passed",
+      "time": "0.002"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_ci_nonfinite",
+      "name": "test_hac_ci_non_finite_beta",
+      "result": "passed",
+      "time": "0.001"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_ci_nonfinite",
+      "name": "test_hac_ci_valid_flags_and_endpoints",
+      "result": "passed",
+      "time": "0.001"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_ci_nonfinite",
+      "name": "test_bootstrap_t_ci_finite_input",
+      "result": "passed",
+      "time": "0.001"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_ci_nonfinite",
+      "name": "test_bootstrap_t_ci_non_finite_distribution",
+      "result": "passed",
+      "time": "0.001"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_ci_nonfinite",
+      "name": "test_bootstrap_t_ci_non_finite_se_obs",
+      "result": "passed",
+      "time": "0.002"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_ci_nonfinite",
+      "name": "test_bootstrap_t_ci_non_finite_beta_obs",
+      "result": "passed",
+      "time": "0.001"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_ci_nonfinite",
+      "name": "test_bootstrap_t_ci_endpoint_overflow",
+      "result": "passed",
+      "time": "0.002"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_ci_nonfinite",
+      "name": "test_basic_bootstrap_ci_finite_input",
+      "result": "passed",
+      "time": "0.001"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_ci_nonfinite",
+      "name": "test_basic_bootstrap_ci_non_finite_distribution",
+      "result": "passed",
+      "time": "0.002"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_ci_nonfinite",
+      "name": "test_basic_bootstrap_ci_non_finite_beta_obs",
+      "result": "passed",
+      "time": "0.001"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_ci_nonfinite",
+      "name": "test_basic_bootstrap_ci_endpoint_overflow",
+      "result": "passed",
+      "time": "0.001"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_ci_nonfinite",
+      "name": "test_invalid_cis_cannot_count_as_covered",
+      "result": "passed",
+      "time": "0.001"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_ci_nonfinite",
+      "name": "test_non_finite_bounds_never_valid_coverage",
+      "result": "passed",
+      "time": "0.002"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_ci_nonfinite",
+      "name": "test_invalid_observations_do_not_inflate_coverage",
+      "result": "passed",
+      "time": "0.001"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_ci_nonfinite",
+      "name": "test_coverage_reflects_invalid_missing_intervals",
+      "result": "passed",
+      "time": "0.002"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_dep10_external_checkpoint",
+      "name": "test_production_fails_closed_without_checkpoint_provider",
+      "result": "passed",
+      "time": "0.053"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_dep10_external_checkpoint",
+      "name": "test_production_rejects_unresolved_trust_anchor",
+      "result": "passed",
+      "time": "0.049"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_dep10_external_checkpoint",
+      "name": "test_production_loads_bound_provider",
+      "result": "passed",
+      "time": "0.083"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_dep10_external_checkpoint",
+      "name": "test_production_rejects_synthetic_checkpoint",
+      "result": "passed",
+      "time": "0.038"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_dep10_external_checkpoint",
+      "name": "test_production_rejects_provider_identity_mismatch",
+      "result": "passed",
+      "time": "0.113"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_dep10_external_checkpoint",
+      "name": "test_external_checkpoint_advance_rejects_stale_cas",
+      "result": "passed",
+      "time": "0.001"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_dep10_external_checkpoint",
+      "name": "test_synthetic_checkpoint_is_external_checkpoint_subclass",
+      "result": "passed",
+      "time": "0.001"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_dq2_equivalence_audit.TestIdentityKeyRules",
+      "name": "test_negative_dgp_collapses_beta",
+      "result": "passed",
+      "time": "0.001"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_dq2_equivalence_audit.TestIdentityKeyRules",
+      "name": "test_positive_non_hac_collapses_beta",
+      "result": "passed",
+      "time": "0.001"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_dq2_equivalence_audit.TestIdentityKeyRules",
+      "name": "test_positive_hac_collapses_beta_after_defect_fix",
+      "result": "passed",
+      "time": "0.001"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_dq2_equivalence_audit.TestIdentityKeyRules",
+      "name": "test_all_hac_methods_collapse_beta",
+      "result": "passed",
+      "time": "0.001"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_dq2_equivalence_audit.TestIdentityKeyRules",
+      "name": "test_all_bootstrap_wild_subsampling_collapse",
+      "result": "passed",
+      "time": "0.001"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_dq2_equivalence_audit.TestDeriveMembership",
+      "name": "test_valid_method_specific_equivalence_collapses_non_hac",
+      "result": "passed",
+      "time": "0.001"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_dq2_equivalence_audit.TestDeriveMembership",
+      "name": "test_hac_methods_collapse_beta_after_defect_fix",
+      "result": "passed",
+      "time": "0.001"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_dq2_equivalence_audit.TestDeriveMembership",
+      "name": "test_all_methods_collapse_beta_uniformly",
+      "result": "passed",
+      "time": "0.001"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_dq2_equivalence_audit.TestDeriveMembership",
+      "name": "test_different_implementation_identity_prevents_collapse",
+      "result": "passed",
+      "time": "0.002"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_dq2_equivalence_audit.TestDeriveMembership",
+      "name": "test_mismatching_source_hash_is_duplicate_raw_key",
+      "result": "passed",
+      "time": "0.001"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_dq2_equivalence_audit.TestDeriveMembership",
+      "name": "test_invalid_contradictory_equivalence_metadata",
+      "result": "passed",
+      "time": "0.001"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_dq2_equivalence_audit.TestDeriveMembership",
+      "name": "test_legitimate_duplication_across_beta_for_non_hac",
+      "result": "passed",
+      "time": "0.001"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_dq2_equivalence_audit.TestDeriveMembership",
+      "name": "test_actual_duplicate_witness_identities_fail_closed",
+      "result": "passed",
+      "time": "0.001"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_dq2_equivalence_audit.TestDeriveMembership",
+      "name": "test_unexpected_beta_values",
+      "result": "passed",
+      "time": "0.001"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_dq2_equivalence_audit.TestDeriveMembership",
+      "name": "test_missing_method_identity",
+      "result": "passed",
+      "time": "0.001"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_dq2_equivalence_audit.TestDeriveMembership",
+      "name": "test_duplicated_dq1_source_records",
+      "result": "passed",
+      "time": "0.001"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_dq2_equivalence_audit.TestDeriveMembership",
+      "name": "test_negative_dgp_no_beta_collapse_single_identity",
+      "result": "passed",
+      "time": "0.001"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_dq2_equivalence_audit.TestDeriveMembership",
+      "name": "test_excluded_dgps_dropped",
+      "result": "passed",
+      "time": "0.001"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_dq2_equivalence_audit.TestVerifyDQ2",
+      "name": "test_valid_equivalence_passes",
+      "result": "passed",
+      "time": "0.002"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_dq2_equivalence_audit.TestVerifyDQ2",
+      "name": "test_all_methods_collapsed_in_dq2_passes",
+      "result": "passed",
+      "time": "0.001"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_dq2_equivalence_audit.TestVerifyDQ2",
+      "name": "test_non_hac_collapsed_in_dq2_passes",
+      "result": "passed",
+      "time": "0.002"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_dq2_equivalence_audit.TestVerifyDQ2",
+      "name": "test_dq2_roster_mismatch_fails",
+      "result": "passed",
+      "time": "0.001"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_dq2_equivalence_audit.TestVerifyDQ2",
+      "name": "test_duplicate_witness_within_cell_fails",
+      "result": "passed",
+      "time": "0.002"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_dq2_equivalence_audit.TestVerifyDQ2",
+      "name": "test_dq1_duplicate_raw_keys_fail_closed",
+      "result": "passed",
+      "time": "0.002"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_dq2_equivalence_audit.TestVerifyDQ2",
+      "name": "test_excluded_dgp_in_dq2_fails",
+      "result": "passed",
+      "time": "0.001"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_dq2_equivalence_audit.TestVerifyDQ2",
+      "name": "test_totals_mismatch_fails",
+      "result": "passed",
+      "time": "0.002"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_execution_context",
+      "name": "test_authenticate_result_artifacts_valid",
+      "result": "passed",
+      "time": "0.008"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_execution_context",
+      "name": "test_authenticate_result_artifacts_missing_file",
+      "result": "passed",
+      "time": "0.003"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_execution_context",
+      "name": "test_authenticate_result_artifacts_tampered_byte",
+      "result": "passed",
+      "time": "0.009"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_execution_context",
+      "name": "test_authenticate_result_artifacts_extra_artifact",
+      "result": "passed",
+      "time": "0.005"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_execution_context",
+      "name": "test_authenticate_result_artifacts_empty_inventory_blocked",
+      "result": "passed",
+      "time": "0.007"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_execution_context",
+      "name": "test_authenticate_result_artifacts_missing_from_inventory",
+      "result": "passed",
+      "time": "0.008"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_execution_context",
+      "name": "test_post_execution_valid_synthetic_fixture_passes",
+      "result": "passed",
+      "time": "0.008"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_execution_context",
+      "name": "test_post_execution_missing_artifact_blocks",
+      "result": "passed",
+      "time": "0.002"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_f02_authenticated_launcher",
+      "name": "test_f02_pos_trusted_site_packages_exists",
+      "result": "passed",
+      "time": "0.001"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_f02_authenticated_launcher",
+      "name": "test_f02_pos_cryptography_at_trusted_location",
+      "result": "passed",
+      "time": "0.001"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_f02_authenticated_launcher",
+      "name": "test_f02_pos_launcher_reaches_trust_stage_not_import_error",
+      "result": "passed",
+      "time": "0.178"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_f02_authenticated_launcher",
+      "name": "test_f02_pos_trust_initialization_executes_with_valid_chain",
+      "result": "passed",
+      "time": "0.409"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_f02_authenticated_launcher",
+      "name": "test_f02_neg_missing_trusted_cryptography_fail_closed",
+      "result": "passed",
+      "time": "0.199"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_f02_authenticated_launcher",
+      "name": "test_f02_neg_forged_handoff_still_blocked",
+      "result": "passed",
+      "time": "0.259"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_f06_witness_adversarial",
+      "name": "test_authorized_dq1_universe_accepted_by_factory",
+      "result": "passed",
+      "time": "0.468"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_f06_witness_adversarial",
+      "name": "test_fabricated_roster_rejected_by_factory",
+      "result": "passed",
+      "time": "0.241"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_f06_witness_adversarial",
+      "name": "test_correct_aggregate_counts_incorrect_per_cell_witnesses_rejected",
+      "result": "passed",
+      "time": "0.245"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_f06_witness_adversarial",
+      "name": "test_redistributed_roster_rejected",
+      "result": "passed",
+      "time": "0.235"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_f06_witness_adversarial",
+      "name": "test_renamed_cells_rejected",
+      "result": "passed",
+      "time": "0.467"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_f06_witness_adversarial",
+      "name": "test_altered_implementation_hashes_rejected",
+      "result": "passed",
+      "time": "0.458"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_f06_witness_adversarial",
+      "name": "test_direct_constructor_fabricated_policy_rejected_by_factory",
+      "result": "passed",
+      "time": "0.464"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_f06_witness_adversarial",
+      "name": "test_subclass_bypass_rejected",
+      "result": "passed",
+      "time": "0.236"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_f06_witness_adversarial",
+      "name": "test_generic_experiment_gate_cannot_authorize_ac11",
+      "result": "passed",
+      "time": "0.001"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_f06_witness_adversarial",
+      "name": "test_retained_reference_mutation_rejected",
+      "result": "passed",
+      "time": "0.473"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_f12_dependency_adversarial",
+      "name": "test_all_12_methods_have_validated_closures",
+      "result": "passed",
+      "time": "40.373"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_f12_dependency_adversarial",
+      "name": "test_all_12_method_ids_iterated_not_one",
+      "result": "passed",
+      "time": "0.006"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_f12_dependency_adversarial",
+      "name": "test_hac_includes_stats_ac_bootstrap_omits_it",
+      "result": "passed",
+      "time": "5.839"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_f12_dependency_adversarial",
+      "name": "test_added_dependency_detected",
+      "result": "passed",
+      "time": "3.777"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_f12_dependency_adversarial",
+      "name": "test_removed_dependency_detected",
+      "result": "passed",
+      "time": "3.801"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_f12_dependency_adversarial",
+      "name": "test_aliased_dynamic_forms_detected",
+      "result": "passed",
+      "time": "0.040"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_f12_dependency_adversarial",
+      "name": "test_resolved_import_not_in_targets_blocked_even_with_declaration",
+      "result": "passed",
+      "time": "0.011"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_f12_dependency_adversarial",
+      "name": "test_unresolved_dynamic_covered_by_declaration",
+      "result": "passed",
+      "time": "0.227"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_f12_dependency_adversarial",
+      "name": "test_unknown_dynamic_import_rejected",
+      "result": "passed",
+      "time": "0.011"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_f12_dependency_adversarial",
+      "name": "test_wrong_module_declaration_rejected",
+      "result": "passed",
+      "time": "0.026"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_f12_dependency_adversarial",
+      "name": "test_changed_target_list_detected",
+      "result": "passed",
+      "time": "0.008"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_f12_dependency_adversarial",
+      "name": "test_changed_source_file_binding_rejected",
+      "result": "passed",
+      "time": "0.010"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_f12_dependency_adversarial",
+      "name": "test_dependency_hash_mismatch_rejected",
+      "result": "passed",
+      "time": "0.041"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_f12_dependency_adversarial",
+      "name": "test_missing_authentication_material_rejected",
+      "result": "passed",
+      "time": "0.006"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_f12_dependency_adversarial",
+      "name": "test_modified_declarations_after_package_pin_detected",
+      "result": "passed",
+      "time": "0.020"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_f12_dependency_adversarial",
+      "name": "test_test_only_fixture_not_loaded_by_production_path",
+      "result": "passed",
+      "time": "0.010"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_f12_dependency_adversarial",
+      "name": "test_wrong_path_preload_replaced_with_authenticated_module",
+      "result": "passed",
+      "time": "0.026"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_f12_dependency_adversarial",
+      "name": "test_forged_correct_path_preload_never_uses_malicious_callable",
+      "result": "passed",
+      "time": "0.027"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_f12_dependency_adversarial",
+      "name": "test_tampered_namespace_not_silently_accepted",
+      "result": "passed",
+      "time": "0.043"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_f12_dependency_adversarial",
+      "name": "test_malicious_sys_path_cannot_shadow_authenticated_source",
+      "result": "passed",
+      "time": "0.027"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_f12_dependency_adversarial",
+      "name": "test_genuine_source_validates_all_12_method_closures",
+      "result": "passed",
+      "time": "39.931"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_f12_dependency_adversarial",
+      "name": "test_disk_mutation_before_load_rejected",
+      "result": "passed",
+      "time": "0.025"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_f12_dependency_adversarial",
+      "name": "test_single_read_no_toc_tou_window",
+      "result": "passed",
+      "time": "0.022"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_f12_dependency_adversarial",
+      "name": "test_consistent_imports_same_authenticated_object",
+      "result": "passed",
+      "time": "0.027"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_f13_release_lock_gate_hash",
+      "name": "test_valid_test_signed_lock_passes_gate_hash",
+      "result": "passed",
+      "time": "0.175"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_f13_release_lock_gate_hash",
+      "name": "test_gate_byte_mutation_rejected",
+      "result": "passed",
+      "time": "0.234"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_f13_release_lock_gate_hash",
+      "name": "test_gate_sha256_missing",
+      "result": "passed",
+      "time": "0.091"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_f13_release_lock_gate_hash",
+      "name": "test_gate_sha256_empty",
+      "result": "passed",
+      "time": "0.102"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_f13_release_lock_gate_hash",
+      "name": "test_gate_sha256_malformed",
+      "result": "passed",
+      "time": "0.100"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_f13_release_lock_gate_hash",
+      "name": "test_gate_sha256_incorrect",
+      "result": "passed",
+      "time": "0.111"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_f13_release_lock_gate_hash",
+      "name": "test_production_gate_mismatch_remains_rejected",
+      "result": "passed",
+      "time": "0.099"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_functional_completeness",
+      "name": "test_no_placeholder_pass_in_protected_path",
+      "result": "passed",
+      "time": "0.007"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_functional_completeness",
+      "name": "test_compute_ci_coverage_function_exists",
+      "result": "passed",
+      "time": "0.009"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_functional_completeness",
+      "name": "test_generate_confirmatory_data_function_exists",
+      "result": "passed",
+      "time": "0.003"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_functional_completeness",
+      "name": "test_build_execution_context_function_exists",
+      "result": "passed",
+      "time": "0.001"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_functional_completeness",
+      "name": "test_validate_execution_context_function_exists",
+      "result": "passed",
+      "time": "0.001"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_functional_completeness",
+      "name": "test_run_confirmation_function_exists",
+      "result": "passed",
+      "time": "0.001"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_functional_completeness",
+      "name": "test_main_function_exists",
+      "result": "passed",
+      "time": "0.001"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_functional_completeness",
+      "name": "test_frozen_identities_preserved",
+      "result": "passed",
+      "time": "0.004"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_functional_completeness",
+      "name": "test_task_identities_count",
+      "result": "passed",
+      "time": "0.006"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_functional_completeness",
+      "name": "test_negative_authorization_stops_before_side_effects",
+      "result": "passed",
+      "time": "0.008"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_functional_completeness",
+      "name": "test_no_official_secrets_in_package",
+      "result": "passed",
+      "time": "0.007"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_functional_completeness",
+      "name": "test_synthetic_positive_reaches_sentinel",
+      "result": "passed",
+      "time": "0.025"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_governance_race",
+      "name": "test_governance_race_is_unresolved_without_transaction_authority",
+      "result": "passed",
+      "time": "0.001"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_governance_race",
+      "name": "test_no_atomicity_claim_between_governance_and_claim",
+      "result": "passed",
+      "time": "0.010"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_governance_race",
+      "name": "test_production_requires_transaction_authority",
+      "result": "passed",
+      "time": "0.001"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_h01_forged_handoff_adversarial",
+      "name": "test_h01_16_all_paths_confined_to_candidate",
+      "result": "passed",
+      "time": "0.319"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_h01_forged_handoff_adversarial",
+      "name": "test_h01_17_launcher_resolved_inside_candidate_not_external",
+      "result": "passed",
+      "time": "0.263"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_h01_forged_handoff_adversarial",
+      "name": "test_h01_18_traversal_path_rejected",
+      "result": "passed",
+      "time": "0.273"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_h01_forged_handoff_adversarial",
+      "name": "test_h01_19_external_workspace_not_read_for_trust_material",
+      "result": "passed",
+      "time": "0.210"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_h01_forged_handoff_adversarial",
+      "name": "test_h01_1_empty_handoff",
+      "result": "passed",
+      "time": "0.584"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_h01_forged_handoff_adversarial",
+      "name": "test_h01_2_layer0_verified_without_signature",
+      "result": "passed",
+      "time": "0.909"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_h01_forged_handoff_adversarial",
+      "name": "test_h01_3_handoff_with_real_file_hashes",
+      "result": "passed",
+      "time": "0.957"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_h01_forged_handoff_adversarial",
+      "name": "test_h01_4_forged_issued_at",
+      "result": "passed",
+      "time": "0.918"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_h01_forged_handoff_adversarial",
+      "name": "test_h01_5_arbitrary_nonce",
+      "result": "passed",
+      "time": "0.929"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_h01_forged_handoff_adversarial",
+      "name": "test_h01_6_forged_module_pins",
+      "result": "passed",
+      "time": "0.849"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_h01_forged_handoff_adversarial",
+      "name": "test_h01_7_substitute_handoff_env",
+      "result": "passed",
+      "time": "0.479"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_h01_forged_handoff_adversarial",
+      "name": "test_h01_8_substitute_trust_dir",
+      "result": "passed",
+      "time": "0.862"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_h01_forged_handoff_adversarial",
+      "name": "test_h01_9_fake_bootstrap_trust_no_signature",
+      "result": "passed",
+      "time": "0.765"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_h01_forged_handoff_adversarial",
+      "name": "test_h01_10_invalid_root_signature",
+      "result": "passed",
+      "time": "0.776"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_h01_forged_handoff_adversarial",
+      "name": "test_h01_11_invalid_bootstrap_signature",
+      "result": "passed",
+      "time": "0.782"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_h01_forged_handoff_adversarial",
+      "name": "test_h01_12_mismatched_owner_anchor_fingerprint",
+      "result": "passed",
+      "time": "0.754"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_h01_forged_handoff_adversarial",
+      "name": "test_h01_13_missing_owner_anchor",
+      "result": "passed",
+      "time": "0.670"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_h01_forged_handoff_adversarial",
+      "name": "test_h01_14_valid_synthetic_chain_reaches_trust_verification",
+      "result": "passed",
+      "time": "0.293"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_h01_forged_handoff_adversarial",
+      "name": "test_h01_15_expired_handoff",
+      "result": "passed",
+      "time": "0.930"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_h01_forged_handoff_adversarial",
+      "name": "test_h01_20_external_launcher_substitution_detected",
+      "result": "passed",
+      "time": "0.552"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_h01_forged_handoff_adversarial",
+      "name": "test_h01_21_missing_candidate_file_errors_explicitly",
+      "result": "passed",
+      "time": "0.002"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_h01_forged_handoff_adversarial",
+      "name": "test_h01_22_launcher_sys_exit_1_is_detected",
+      "result": "passed",
+      "time": "0.281"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_h01_forged_handoff_adversarial.TestN01_PositiveLauncherSubprocess",
+      "name": "test_n01_01_valid_synthetic_handoff_reaches_structural_verification",
+      "result": "passed",
+      "time": "0.819"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_h01_forged_handoff_adversarial.TestN01_PositiveLauncherSubprocess",
+      "name": "test_n01_02_valid_synthetic_trust_chain_reaches_trust_verification",
+      "result": "passed",
+      "time": "0.956"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_h01_forged_handoff_adversarial.TestN01_PositiveLauncherSubprocess",
+      "name": "test_n01_03_no_nameerror_on_launcher_execution",
+      "result": "passed",
+      "time": "0.855"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_h01_forged_handoff_adversarial.TestN01_PositiveLauncherSubprocess",
+      "name": "test_n01_04_synthetic_chain_distinguishable_from_production",
+      "result": "passed",
+      "time": "0.309"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_h02_malicious_pyc_adversarial",
+      "name": "test_h02_1_valid_py_no_pyc",
+      "result": "passed",
+      "time": "0.013"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_h02_malicious_pyc_adversarial",
+      "name": "test_h02_2_malicious_timestamp_pyc",
+      "result": "passed",
+      "time": "0.019"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_h02_malicious_pyc_adversarial",
+      "name": "test_h02_3_malicious_hash_based_pyc",
+      "result": "passed",
+      "time": "0.014"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_h02_malicious_pyc_adversarial",
+      "name": "test_h02_4_sourceless_pyc",
+      "result": "passed",
+      "time": "0.013"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_h02_malicious_pyc_adversarial",
+      "name": "test_h02_5_cache_in_pycache",
+      "result": "passed",
+      "time": "0.013"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_h02_malicious_pyc_adversarial",
+      "name": "test_h02_6_alternate_cache_prefix",
+      "result": "passed",
+      "time": "0.021"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_h02_malicious_pyc_adversarial",
+      "name": "test_h02_7_cache_for_package_contract_verifier",
+      "result": "passed",
+      "time": "0.017"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_h02_malicious_pyc_adversarial",
+      "name": "test_h02_8_cache_for_trust_bootstrap",
+      "result": "passed",
+      "time": "0.036"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_h02_malicious_pyc_adversarial",
+      "name": "test_h02_9_cache_for_dependency_graph",
+      "result": "passed",
+      "time": "0.025"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_h02_malicious_pyc_adversarial",
+      "name": "test_h02_10_cache_for_runner",
+      "result": "passed",
+      "time": "0.142"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_h02_malicious_pyc_adversarial",
+      "name": "test_h02_11_cache_with_optimization_suffix",
+      "result": "passed",
+      "time": "0.015"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_h02_malicious_pyc_adversarial",
+      "name": "test_h02_12_pyc_between_inventory_and_import",
+      "result": "passed",
+      "time": "0.027"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_h02_malicious_pyc_adversarial",
+      "name": "test_h02_controlled_loader_never_reads_pyc",
+      "result": "passed",
+      "time": "0.014"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_h03_powershell_51_runtime.TestH03_PowerShell51_ConvertFromJson",
+      "name": "test_convertfrom_json_without_depth_parameter",
+      "result": "passed",
+      "time": "0.910"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_h03_powershell_51_runtime.TestH03_PowerShell51_ConvertFromJson",
+      "name": "test_convertfrom_json_with_depth_throws_parameter_error",
+      "result": "passed",
+      "time": "0.723"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_h03_powershell_51_runtime.TestH03_PowerShell51_JsonValidation",
+      "name": "test_valid_nested_json_parses",
+      "result": "passed",
+      "time": "0.844"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_h03_powershell_51_runtime.TestH03_PowerShell51_JsonValidation",
+      "name": "test_malformed_json_fails_closed",
+      "result": "passed",
+      "time": "0.762"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_h03_powershell_51_runtime.TestH03_PowerShell51_JsonValidation",
+      "name": "test_duplicate_keys_use_last_value",
+      "result": "passed",
+      "time": "0.808"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_h03_powershell_51_runtime.TestH03_PowerShell51_TrustBootstrap",
+      "name": "test_ps1_has_no_depth_parameter",
+      "result": "passed",
+      "time": "0.002"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_h03_powershell_51_runtime.TestH03_PowerShell51_TrustBootstrap",
+      "name": "test_ps1_path_inside_candidate_not_external",
+      "result": "passed",
+      "time": "0.001"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_h03_powershell_51_runtime.TestH03_PowerShell51_TrustBootstrap",
+      "name": "test_ps1_json_parsing_no_depth",
+      "result": "passed",
+      "time": "0.796"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_h03_powershell_51_runtime.TestH03_PowerShell51_TrustBootstrap",
+      "name": "test_ps1_missing_trust_file_fails_closed",
+      "result": "passed",
+      "time": "0.679"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_h03_powershell_51_runtime.TestH03_PowerShell51_SignatureValidation",
+      "name": "test_ps1_base64_signature_decoding",
+      "result": "passed",
+      "time": "0.574"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_h03_powershell_51_runtime.TestH03_PowerShell51_SignatureValidation",
+      "name": "test_ps1_invalid_base64_fails_closed",
+      "result": "passed",
+      "time": "0.586"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_h03_powershell_51_runtime",
+      "name": "test_h03_runtime_verification_conducted",
+      "result": "passed",
+      "time": "1.010"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_h03_powershell_51_runtime.TestN03_PowerShell51_Detection",
+      "name": "test_n03_ps51_version_51_detected",
+      "result": "passed",
+      "time": "0.003"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_h03_powershell_51_runtime.TestN03_PowerShell51_Detection",
+      "name": "test_n03_ps51_version_6_detected_as_other",
+      "result": "passed",
+      "time": "0.003"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_h03_powershell_51_runtime.TestN03_PowerShell51_Detection",
+      "name": "test_n03_ps51_version_50_detected_as_other",
+      "result": "passed",
+      "time": "0.002"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_h03_powershell_51_runtime.TestN03_PowerShell51_Detection",
+      "name": "test_n03_ps51_version_52_detected_as_other",
+      "result": "passed",
+      "time": "0.002"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_h03_powershell_51_runtime.TestN03_PowerShell51_Detection",
+      "name": "test_n03_ps51_absent_detected",
+      "result": "passed",
+      "time": "0.001"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_h03_powershell_51_runtime.TestN03_PowerShell51_Detection",
+      "name": "test_n03_ps51_timeout_detected",
+      "result": "passed",
+      "time": "0.001"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_h03_powershell_51_runtime.TestN03_PowerShell51_Detection",
+      "name": "test_n03_ps51_os_error_detected",
+      "result": "passed",
+      "time": "0.001"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_h03_powershell_51_runtime.TestN03_PowerShell51_Detection",
+      "name": "test_n03_ps51_malformed_output_detected",
+      "result": "passed",
+      "time": "0.003"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_h03_powershell_51_runtime.TestN03_PowerShell51_Detection",
+      "name": "test_n03_ps51_malformed_partial_output_detected",
+      "result": "passed",
+      "time": "0.002"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_h03_powershell_51_runtime.TestN03_PowerShell51_Detection",
+      "name": "test_n03_ps51_available_returns_true_for_51",
+      "result": "passed",
+      "time": "0.002"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_h03_powershell_51_runtime.TestN03_PowerShell51_Detection",
+      "name": "test_n03_ps51_available_returns_false_for_other",
+      "result": "passed",
+      "time": "0.002"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_h03_powershell_51_runtime.TestN03_PowerShell51_Detection",
+      "name": "test_n03_ps51_available_returns_false_for_absent",
+      "result": "passed",
+      "time": "0.002"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_h03_powershell_51_runtime.TestN03_PowerShell51_Detection",
+      "name": "test_n03_ps51_available_returns_false_for_timeout",
+      "result": "passed",
+      "time": "0.002"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_h03_powershell_51_runtime.TestN03_PowerShell51_Detection",
+      "name": "test_n03_ps51_available_returns_false_for_os_error",
+      "result": "passed",
+      "time": "0.002"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_h03_powershell_51_runtime.TestN03_PowerShell51_Detection",
+      "name": "test_n03_ps51_available_returns_false_for_malformed",
+      "result": "passed",
+      "time": "0.003"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_h03_powershell_51_runtime.TestN03_PowerShell51_Detection",
+      "name": "test_n03_actual_ps51_version_on_host",
+      "result": "passed",
+      "time": "0.574"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_h03_powershell_51_runtime",
+      "name": "test_ac9_ps1_to_python_exe_selection_end_to_end",
+      "result": "passed",
+      "time": "1.188"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_h03_powershell_51_runtime",
+      "name": "test_ac9_ps1_argument_forwarding",
+      "result": "passed",
+      "time": "1.012"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_h04_toc_tou_adversarial",
+      "name": "test_h04_policy_single_buffer_hash_and_parse_match",
+      "result": "passed",
+      "time": "0.024"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_h04_toc_tou_adversarial",
+      "name": "test_h04_policy_duplicate_keys_rejected",
+      "result": "passed",
+      "time": "0.003"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_h04_toc_tou_adversarial",
+      "name": "test_h04_policy_no_re_read_between_check_and_use",
+      "result": "passed",
+      "time": "0.007"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_h04_toc_tou_adversarial",
+      "name": "test_h04_dynamic_declarations_single_buffer",
+      "result": "passed",
+      "time": "0.001"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_h04_toc_tou_adversarial",
+      "name": "test_h04_dynamic_declarations_no_re_read",
+      "result": "passed",
+      "time": "0.002"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_h04_toc_tou_adversarial",
+      "name": "test_h04_toc_tou_inventory_single_buffer",
+      "result": "passed",
+      "time": "0.006"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_h04_toc_tou_adversarial",
+      "name": "test_h04_no_double_read_security_critical",
+      "result": "passed",
+      "time": "0.002"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_import_graph_closure",
+      "name": "test_import_graph_closure_is_complete",
+      "result": "passed",
+      "time": "0.899"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_import_graph_closure",
+      "name": "test_closure_modules_match_sha256_manifest",
+      "result": "passed",
+      "time": "0.001"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_import_graph_closure",
+      "name": "test_trust_bootstrap_pins_root_verifiers",
+      "result": "passed",
+      "time": "0.001"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_import_graph_closure",
+      "name": "test_mutation_undeclared_import_fails_closure_check",
+      "result": "passed",
+      "time": "1.508"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_import_graph_closure",
+      "name": "test_mutation_undeclared_import_in_verifier_fails",
+      "result": "passed",
+      "time": "1.575"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_import_graph_closure",
+      "name": "test_archive_ships_closure_modules",
+      "result": "passed",
+      "time": "0.015"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_method_identity_raw_bytes",
+      "name": "test_hac_identity_regenerates_from_raw_bytes",
+      "result": "passed",
+      "time": "0.070"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_method_identity_raw_bytes",
+      "name": "test_bootstrap_identity_regenerates_from_raw_bytes",
+      "result": "passed",
+      "time": "0.044"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_method_identity_raw_bytes",
+      "name": "test_all_method_identities_reproducible_and_documented",
+      "result": "passed",
+      "time": "0.729"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_method_identity_raw_bytes",
+      "name": "test_all_methods_share_same_identity",
+      "result": "passed",
+      "time": "0.295"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_method_identity_raw_bytes",
+      "name": "test_hac_bootstrap_derived_from_json",
+      "result": "passed",
+      "time": "0.001"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_package_layout",
+      "name": "test_archive_path_provided",
+      "result": "passed",
+      "time": "0.001"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_package_layout",
+      "name": "test_zip_exists",
+      "result": "passed",
+      "time": "0.001"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_package_layout",
+      "name": "test_zip_canonical_posix_separators",
+      "result": "passed",
+      "time": "0.002"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_package_layout",
+      "name": "test_zip_no_absolute_paths",
+      "result": "passed",
+      "time": "0.002"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_package_layout",
+      "name": "test_zip_no_drive_letters",
+      "result": "passed",
+      "time": "0.003"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_package_layout",
+      "name": "test_zip_no_parent_components",
+      "result": "passed",
+      "time": "0.003"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_package_layout",
+      "name": "test_zip_no_leading_slash",
+      "result": "passed",
+      "time": "0.002"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_package_layout",
+      "name": "test_zip_no_symlinks",
+      "result": "passed",
+      "time": "0.002"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_package_layout",
+      "name": "test_zip_no_duplicate_paths",
+      "result": "passed",
+      "time": "0.002"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_package_layout",
+      "name": "test_zip_all_crcs_correct",
+      "result": "passed",
+      "time": "0.031"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_package_layout",
+      "name": "test_zip_all_entries_extractable",
+      "result": "passed",
+      "time": "0.029"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_package_layout",
+      "name": "test_sidecar_consistency",
+      "result": "passed",
+      "time": "0.003"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_package_layout",
+      "name": "test_manifest_to_file_hash_consistency",
+      "result": "passed",
+      "time": "0.150"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_package_layout",
+      "name": "test_v16_required_package_files_exist",
+      "result": "skipped",
+      "time": "0.001"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_package_layout",
+      "name": "test_v16_no_unexpected_files",
+      "result": "skipped",
+      "time": "0.001"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_package_layout",
+      "name": "test_v16_no_private_keys_in_package",
+      "result": "skipped",
+      "time": "0.002"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_package_layout",
+      "name": "test_ac11_external_phase_required",
+      "result": "passed",
+      "time": "0.002"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_package_layout",
+      "name": "test_ac11_external_phase_matches_authorized_value",
+      "result": "passed",
+      "time": "0.001"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_package_layout",
+      "name": "test_ac11_filename_phase_consistent_with_external_phase",
+      "result": "passed",
+      "time": "0.001"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_package_layout",
+      "name": "test_ac11_internal_phase_consistent_with_external_phase",
+      "result": "passed",
+      "time": "0.004"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_package_layout",
+      "name": "test_ac11_internal_phase_never_selects_inventory",
+      "result": "passed",
+      "time": "0.003"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_package_layout",
+      "name": "test_ac11_regression_additions_shipped",
+      "result": "passed",
+      "time": "0.002"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_package_layout",
+      "name": "test_ac11_required_package_files_exist",
+      "result": "passed",
+      "time": "0.002"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_package_layout",
+      "name": "test_ac11_no_unexpected_files",
+      "result": "passed",
+      "time": "0.003"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_package_layout",
+      "name": "test_ac11_no_v16_specific_files",
+      "result": "passed",
+      "time": "0.003"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_package_layout",
+      "name": "test_ac11_release_matches_frozen_identity",
+      "result": "passed",
+      "time": "0.003"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_package_layout",
+      "name": "test_ac11_required_report_for_current_phase",
+      "result": "passed",
+      "time": "0.003"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_package_layout",
+      "name": "test_mutant_phase_downgrade_all_78_blocked",
+      "result": "passed",
+      "time": "1.277"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_package_layout",
+      "name": "test_mutant_phase_downgrade_17_removed_manifest_recalc_blocked",
+      "result": "passed",
+      "time": "0.870"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_package_layout",
+      "name": "test_mutant_phase_downgrade_runner_modified_manifest_recalc_blocked",
+      "result": "passed",
+      "time": "0.832"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_package_layout",
+      "name": "test_mutant_unknown_phase_blocked",
+      "result": "passed",
+      "time": "0.834"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_package_layout",
+      "name": "test_mutant_missing_phase_blocked",
+      "result": "passed",
+      "time": "0.821"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_package_layout",
+      "name": "test_mutant_conflicting_phase_blocked",
+      "result": "passed",
+      "time": "0.827"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_package_layout",
+      "name": "test_mutant_unexpected_file_blocked",
+      "result": "passed",
+      "time": "0.897"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_package_layout",
+      "name": "test_mutant_traversal_path_blocked",
+      "result": "passed",
+      "time": "1.041"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_package_layout",
+      "name": "test_mutant_correct_phase_17_removed_blocked",
+      "result": "passed",
+      "time": "0.950"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_package_layout",
+      "name": "test_mutant_correct_phase_missing_remediation_report_blocked",
+      "result": "passed",
+      "time": "1.109"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_package_layout",
+      "name": "test_ac11_inventories_documented_sizes",
+      "result": "passed",
+      "time": "0.001"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_package_layout",
+      "name": "test_trusted_external_allowlist_has_only_authorized_phase",
+      "result": "passed",
+      "time": "0.001"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_protected_runner",
+      "name": "test_direct_run_confirmation_without_context_rejected",
+      "result": "passed",
+      "time": "0.013"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_protected_runner",
+      "name": "test_run_confirmation_with_forged_context_rejected",
+      "result": "passed",
+      "time": "0.010"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_protected_runner",
+      "name": "test_missing_trust_root_blocks_execution",
+      "result": "passed",
+      "time": "0.007"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_protected_runner",
+      "name": "test_missing_durable_replay_authority_blocks",
+      "result": "passed",
+      "time": "0.010"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_protected_runner",
+      "name": "test_expired_context_rejected",
+      "result": "passed",
+      "time": "0.030"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_protected_runner",
+      "name": "test_modified_governance_rejected",
+      "result": "passed",
+      "time": "0.027"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_protected_runner",
+      "name": "test_gate_tampering_rejected",
+      "result": "passed",
+      "time": "0.029"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_protected_runner",
+      "name": "test_no_seed_rng_on_failure",
+      "result": "passed",
+      "time": "0.008"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_protected_runner",
+      "name": "test_build_execution_context_forged_evidence_rejected",
+      "result": "passed",
+      "time": "0.010"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_r4_remediation",
+      "name": "test_r4_01_no_production_mode_parameter_in_loader",
+      "result": "passed",
+      "time": "0.001"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_r4_remediation",
+      "name": "test_r4_01_no_production_mode_env_var",
+      "result": "passed",
+      "time": "0.027"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_r4_remediation",
+      "name": "test_r4_01_build_execution_context_no_production_mode",
+      "result": "passed",
+      "time": "0.001"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_r4_remediation",
+      "name": "test_r4_01_validate_execution_context_no_production_mode",
+      "result": "passed",
+      "time": "0.002"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_r4_remediation",
+      "name": "test_r4_01_consume_context_durable_no_production_mode",
+      "result": "passed",
+      "time": "0.001"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_r4_remediation",
+      "name": "test_r4_02_no_trust_anchor_env_var",
+      "result": "passed",
+      "time": "0.022"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_r4_remediation",
+      "name": "test_r4_02_unsigned_anchor_rejected",
+      "result": "passed",
+      "time": "0.120"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_r4_remediation",
+      "name": "test_r4_02_wrong_signature_rejected",
+      "result": "passed",
+      "time": "0.281"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_r4_remediation",
+      "name": "test_r4_02_signed_anchor_accepted",
+      "result": "passed",
+      "time": "0.409"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_r4_remediation",
+      "name": "test_r4_03_verified_byte_execution",
+      "result": "passed",
+      "time": "0.008"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_r4_remediation",
+      "name": "test_r4_03_rejects_sys_modules_preseeding",
+      "result": "passed",
+      "time": "0.009"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_r4_remediation",
+      "name": "test_r4_03_rejects_modified_bytes",
+      "result": "passed",
+      "time": "0.025"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_r4_remediation",
+      "name": "test_r4_03_rejects_caller_controlled_import_module",
+      "result": "passed",
+      "time": "0.016"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_r4_remediation",
+      "name": "test_r4_03_rejects_import_shadowing",
+      "result": "passed",
+      "time": "0.011"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_r4_remediation",
+      "name": "test_r4_04_run_confirmation_uses_ta",
+      "result": "passed",
+      "time": "0.009"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_r4_remediation",
+      "name": "test_r4_05_ta_begin_requires_all_binding_fields",
+      "result": "passed",
+      "time": "0.114"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_r4_remediation",
+      "name": "test_r4_05_ta_begin_rejects_empty_critical_fields",
+      "result": "passed",
+      "time": "0.113"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_r4_remediation",
+      "name": "test_r4_05_ta_commit_rejects_different_context",
+      "result": "passed",
+      "time": "0.191"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_r4_remediation",
+      "name": "test_r4_06_idempotent_rejects_different_context",
+      "result": "passed",
+      "time": "0.350"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_r4_remediation",
+      "name": "test_r4_06_idempotent_returns_cached_same_context",
+      "result": "passed",
+      "time": "0.261"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_r4_remediation",
+      "name": "test_r4_07_consume_context_requires_ta_authorization",
+      "result": "passed",
+      "time": "0.083"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_r4_remediation",
+      "name": "test_r4_07_consume_context_succeeds_with_ta_authorization",
+      "result": "passed",
+      "time": "0.117"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_r4_remediation",
+      "name": "test_r4_07_test_mode_without_ta_allowed",
+      "result": "passed",
+      "time": "0.117"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_r4_remediation",
+      "name": "test_r4_08_journal_monotonic_sequence",
+      "result": "passed",
+      "time": "0.874"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_r4_remediation",
+      "name": "test_r4_08_live_transaction_preserved_across_restart",
+      "result": "passed",
+      "time": "0.144"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_r4_remediation",
+      "name": "test_r4_08_journal_rollback_detected",
+      "result": "passed",
+      "time": "0.235"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_r4_remediation",
+      "name": "test_r4_09_series_a_context_cannot_authorize_series_b",
+      "result": "passed",
+      "time": "0.243"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_r4_remediation",
+      "name": "test_r4_09_independent_transactions_per_series",
+      "result": "passed",
+      "time": "0.291"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_r4_remediation",
+      "name": "test_r4_10_package_modules_match_manifest",
+      "result": "passed",
+      "time": "0.001"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_r4_remediation",
+      "name": "test_r4_10_manifest_hash_matches_content",
+      "result": "passed",
+      "time": "0.002"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_r4_remediation",
+      "name": "test_r4_10_provider_trust_and_ta_in_modules",
+      "result": "passed",
+      "time": "0.001"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_r4_remediation",
+      "name": "test_r4_10_actual_module_hashes_match_manifest",
+      "result": "passed",
+      "time": "0.012"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_r4_remediation",
+      "name": "test_r4_11_all_required_binding_fields_present",
+      "result": "passed",
+      "time": "0.001"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_r4_remediation",
+      "name": "test_r4_12_launcher_exists",
+      "result": "passed",
+      "time": "0.001"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_runtime_environment",
+      "name": "test_runtime_environment_capture_is_deterministic",
+      "result": "passed",
+      "time": "0.231"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_runtime_environment",
+      "name": "test_runtime_environment_schema_is_v2",
+      "result": "passed",
+      "time": "0.001"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_runtime_environment",
+      "name": "test_runtime_environment_fingerprint_matches_external_pin",
+      "result": "passed",
+      "time": "0.001"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_runtime_environment",
+      "name": "test_runtime_environment_pin_has_canonical_format",
+      "result": "passed",
+      "time": "0.001"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_runtime_environment",
+      "name": "test_reproducibility_fields_include_os_identity_v2",
+      "result": "passed",
+      "time": "0.001"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_runtime_environment",
+      "name": "test_reproducibility_fields_exclude_informational_attributes",
+      "result": "passed",
+      "time": "0.001"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_runtime_environment",
+      "name": "test_verify_runtime_environment_matching",
+      "result": "passed",
+      "time": "0.001"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_runtime_environment",
+      "name": "test_verify_runtime_environment_mismatch_blocked",
+      "result": "passed",
+      "time": "0.001"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_runtime_environment",
+      "name": "test_verify_runtime_environment_missing_pin_blocked",
+      "result": "passed",
+      "time": "0.001"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_runtime_environment",
+      "name": "test_os_system_change_changes_fingerprint",
+      "result": "passed",
+      "time": "0.001"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_runtime_environment",
+      "name": "test_os_release_change_changes_fingerprint",
+      "result": "passed",
+      "time": "0.001"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_runtime_environment",
+      "name": "test_python_version_change_changes_fingerprint",
+      "result": "passed",
+      "time": "0.001"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_runtime_environment",
+      "name": "test_numpy_version_change_changes_fingerprint",
+      "result": "passed",
+      "time": "0.002"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_runtime_environment",
+      "name": "test_scipy_version_change_changes_fingerprint",
+      "result": "passed",
+      "time": "0.001"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_runtime_environment",
+      "name": "test_architecture_machine_change_changes_fingerprint",
+      "result": "passed",
+      "time": "0.001"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_runtime_environment",
+      "name": "test_informational_fields_do_not_alter_fingerprint",
+      "result": "passed",
+      "time": "0.001"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_runtime_environment",
+      "name": "test_runtime_environment_json_ships_in_package",
+      "result": "passed",
+      "time": "0.002"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_t01_mutation_harness",
+      "name": "test_t01_safe_build_verified_bootstrap_plan_passes",
+      "result": "passed",
+      "time": "40.816"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_t01_mutation_harness",
+      "name": "test_t01_authenticated_loader_ignores_malicious_pyc",
+      "result": "passed",
+      "time": "0.158"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_t01_mutation_harness",
+      "name": "test_t01_mutant_ordinary_import_executes_malicious_pyc",
+      "result": "passed",
+      "time": "40.446"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_t01_mutation_harness",
+      "name": "test_t01_does_not_rely_only_on_hash_mismatch",
+      "result": "passed",
+      "time": "0.308"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_ta_coordinator",
+      "name": "test_ta_begin_then_prepare_then_commit_consumes_once",
+      "result": "passed",
+      "time": "0.251"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_ta_coordinator",
+      "name": "test_ta_commit_is_the_linearization_point_no_side_effect_before",
+      "result": "passed",
+      "time": "0.707"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_ta_coordinator",
+      "name": "test_ta_commit_idempotent_returns_cached_without_reconsume",
+      "result": "passed",
+      "time": "0.255"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_ta_coordinator",
+      "name": "test_ta_duplicate_begin_rejected",
+      "result": "passed",
+      "time": "0.110"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_ta_coordinator",
+      "name": "test_ta_prepare_on_non_begin_rejected",
+      "result": "passed",
+      "time": "0.144"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_ta_coordinator",
+      "name": "test_ta_commit_on_non_prepared_rejected",
+      "result": "passed",
+      "time": "0.112"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_ta_coordinator",
+      "name": "test_ta_commit_after_abort_rejected",
+      "result": "passed",
+      "time": "0.212"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_ta_coordinator",
+      "name": "test_ta_abort_after_commit_rejected",
+      "result": "passed",
+      "time": "0.246"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_ta_coordinator",
+      "name": "test_ta_abort_idempotent",
+      "result": "passed",
+      "time": "0.161"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_ta_coordinator",
+      "name": "test_ta_commit_unknown_transaction_rejected",
+      "result": "passed",
+      "time": "0.104"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_ta_coordinator",
+      "name": "test_tampered_journal_rejected",
+      "result": "passed",
+      "time": "0.183"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_ta_coordinator",
+      "name": "test_recovery_live_prepared_transaction_preserved",
+      "result": "passed",
+      "time": "0.187"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_ta_coordinator",
+      "name": "test_recovery_stale_prepared_transaction_safely_aborted",
+      "result": "passed",
+      "time": "0.242"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_ta_coordinator",
+      "name": "test_recovery_claim_before_committed_fails_closed",
+      "result": "passed",
+      "time": "0.217"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_ta_coordinator",
+      "name": "test_production_registry_requires_external_checkpoint",
+      "result": "passed",
+      "time": "0.008"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_trust_owner_authorization",
+      "name": "test_missing_root_trust_fails_closed",
+      "result": "passed",
+      "time": "0.344"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_trust_owner_authorization",
+      "name": "test_attacker_self_signed_bootstrap_bundle_rejected",
+      "result": "passed",
+      "time": "1.110"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_trust_owner_authorization",
+      "name": "test_caller_changing_bootstrap_trust_dir",
+      "result": "passed",
+      "time": "0.738"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_trust_owner_authorization",
+      "name": "test_missing_trust_anchor_fails_closed",
+      "result": "passed",
+      "time": "0.032"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_trust_owner_authorization",
+      "name": "test_corrupted_root_trust_rejected",
+      "result": "passed",
+      "time": "0.008"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_trust_owner_authorization",
+      "name": "test_valid_synthetic_trust_chain_accepted",
+      "result": "passed",
+      "time": "0.606"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_trust_owner_authorization",
+      "name": "test_valid_owner_authorization_chain",
+      "result": "passed",
+      "time": "0.596"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.test_trust_owner_authorization",
+      "name": "test_root_trust_file_missing_fails_closed",
+      "result": "passed",
+      "time": "0.294"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.v15.test_execution_context",
+      "name": "test_no_public_constructor_alias",
+      "result": "passed",
+      "time": "0.001"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.v15.test_execution_context",
+      "name": "test_builder_issued_context_not_consumed",
+      "result": "passed",
+      "time": "1.036"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.v15.test_execution_context",
+      "name": "test_validate_non_consuming",
+      "result": "passed",
+      "time": "1.018"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.v15.test_execution_context",
+      "name": "test_first_consume_succeeds_second_fails",
+      "result": "passed",
+      "time": "0.903"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.v15.test_execution_context",
+      "name": "test_direct_private_constructor_rejected",
+      "result": "passed",
+      "time": "0.080"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.v15.test_execution_context",
+      "name": "test_object_new_allocation_rejected",
+      "result": "passed",
+      "time": "0.082"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.v15.test_execution_context",
+      "name": "test_attribute_injection_rejected",
+      "result": "passed",
+      "time": "0.075"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.v15.test_execution_context",
+      "name": "test_attacker_selected_token_rejected",
+      "result": "passed",
+      "time": "0.089"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.v15.test_execution_context",
+      "name": "test_self_generated_evidence_hashes_rejected",
+      "result": "passed",
+      "time": "0.087"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.v15.test_execution_context",
+      "name": "test_expired_context_rejected",
+      "result": "passed",
+      "time": "0.088"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.v15.test_execution_context",
+      "name": "test_wrong_series_rejected",
+      "result": "passed",
+      "time": "0.088"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.v15.test_execution_context",
+      "name": "test_wrong_protocol_rejected",
+      "result": "passed",
+      "time": "0.091"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.v15.test_execution_context",
+      "name": "test_wrong_release_hash_rejected",
+      "result": "passed",
+      "time": "0.085"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.v15.test_execution_context",
+      "name": "test_wrong_scope_rejected",
+      "result": "passed",
+      "time": "0.073"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.v15.test_execution_context",
+      "name": "test_missing_durable_replay_state_fails_closed",
+      "result": "passed",
+      "time": "0.009"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.v15.test_execution_context",
+      "name": "test_invalid_evidence_no_accepted_claim",
+      "result": "passed",
+      "time": "1.249"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.v15.test_execution_context",
+      "name": "test_concurrent_consumes_cannot_both_succeed",
+      "result": "passed",
+      "time": "2.200"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.v15.test_final_claim_ordering",
+      "name": "test_all_nonmutating_checks_before_claim_consume_once",
+      "result": "passed",
+      "time": "0.293"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.v15.test_final_claim_ordering",
+      "name": "test_claim_uses_complete_issuance_binding",
+      "result": "passed",
+      "time": "0.299"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.v15.test_final_claim_ordering",
+      "name": "test_claim_exactly_once",
+      "result": "passed",
+      "time": "0.281"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.v15.test_final_claim_ordering",
+      "name": "test_missing_ci_levels_blocks_canonical_output",
+      "result": "passed",
+      "time": "0.293"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.v15.test_final_claim_ordering",
+      "name": "test_invalid_external_owner_authorization_does_not_consume",
+      "result": "passed",
+      "time": "0.124"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.v15.test_final_claim_ordering",
+      "name": "test_invalid_governance_does_not_consume",
+      "result": "passed",
+      "time": "0.118"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.v15.test_final_claim_ordering",
+      "name": "test_stale_governance_head_does_not_consume",
+      "result": "passed",
+      "time": "0.132"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.v15.test_final_claim_ordering",
+      "name": "test_invalid_release_identity_does_not_consume",
+      "result": "passed",
+      "time": "0.116"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.v15.test_final_claim_ordering",
+      "name": "test_invalid_gate_identity_does_not_consume",
+      "result": "passed",
+      "time": "0.110"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.v15.test_final_claim_ordering",
+      "name": "test_invalid_d9_authorization_does_not_consume",
+      "result": "passed",
+      "time": "0.117"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.v15.test_final_claim_ordering",
+      "name": "test_wrong_manifest_schema_does_not_consume",
+      "result": "passed",
+      "time": "0.144"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.v15.test_final_claim_ordering",
+      "name": "test_wrong_task_count_does_not_consume",
+      "result": "passed",
+      "time": "0.138"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.v15.test_final_claim_ordering",
+      "name": "test_invalid_task_disposition_does_not_consume",
+      "result": "passed",
+      "time": "0.136"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.v15.test_final_claim_ordering",
+      "name": "test_invalid_method_identity_does_not_consume",
+      "result": "passed",
+      "time": "0.138"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.v15.test_final_claim_ordering",
+      "name": "test_preregistration_mismatch_does_not_consume",
+      "result": "passed",
+      "time": "0.126"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.v15.test_final_claim_ordering",
+      "name": "test_consumed_context_cannot_be_replayed",
+      "result": "passed",
+      "time": "0.292"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.v15.test_final_claim_ordering",
+      "name": "test_failure_before_claim_leaves_context_pending",
+      "result": "passed",
+      "time": "0.115"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.v15.test_final_claim_ordering",
+      "name": "test_concurrent_attempts_cannot_both_claim",
+      "result": "passed",
+      "time": "0.142"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.v15.test_final_claim_ordering",
+      "name": "test_no_seed_access_before_claim",
+      "result": "passed",
+      "time": "0.096"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.v15.test_final_claim_ordering",
+      "name": "test_no_output_dir_before_claim",
+      "result": "passed",
+      "time": "0.090"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.v15.test_final_claim_ordering",
+      "name": "test_no_checkpoint_before_claim",
+      "result": "passed",
+      "time": "0.090"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.v15.test_final_claim_ordering",
+      "name": "test_no_computation_before_claim",
+      "result": "passed",
+      "time": "0.088"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.v15.test_final_claim_ordering",
+      "name": "test_no_worker_or_thread_before_claim",
+      "result": "passed",
+      "time": "0.089"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.v15.test_final_claim_ordering",
+      "name": "test_protected_side_effects_only_after_claim",
+      "result": "passed",
+      "time": "0.279"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.v15.test_final_claim_ordering",
+      "name": "test_consume_context_durable_passes_expected_issuance_digest",
+      "result": "passed",
+      "time": "0.424"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.v15.test_final_claim_ordering",
+      "name": "test_durable_consumption_integration_real_ta_commit",
+      "result": "passed",
+      "time": "0.338"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.v15.test_final_claim_ordering",
+      "name": "test_claim_ordering_neg_context_binding_differs_from_issuance",
+      "result": "passed",
+      "time": "0.204"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.v15.test_final_claim_ordering",
+      "name": "test_claim_ordering_neg_never_issued_context",
+      "result": "passed",
+      "time": "0.177"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.v15.test_final_claim_ordering",
+      "name": "test_claim_ordering_neg_tampered_issuance_digest",
+      "result": "passed",
+      "time": "0.208"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.v15.test_final_claim_ordering",
+      "name": "test_claim_ordering_neg_token_hash_context_mismatch",
+      "result": "passed",
+      "time": "0.205"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.v15.test_final_claim_ordering",
+      "name": "test_claim_ordering_neg_wrong_registry",
+      "result": "passed",
+      "time": "0.160"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.v15.test_final_claim_ordering",
+      "name": "test_claim_ordering_neg_production_function_weakened",
+      "result": "passed",
+      "time": "0.226"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.v15.test_final_claim_ordering",
+      "name": "test_claim_ordering_neg_lazy_import_resolves_other_object",
+      "result": "passed",
+      "time": "0.248"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.v15.test_final_claim_ordering",
+      "name": "test_mutation_skip_validate_context_issuance_durable",
+      "result": "passed",
+      "time": "0.178"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.v15.test_final_claim_ordering",
+      "name": "test_mutation_digest_without_context_binding",
+      "result": "passed",
+      "time": "0.195"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.v15.test_final_claim_ordering",
+      "name": "test_mutation_defense_in_depth_present_in_source",
+      "result": "passed",
+      "time": "0.006"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.v15.test_trust_anchor_runtime.TestPositiveControl",
+      "name": "test_valid_synthetic_chain_accepted",
+      "result": "passed",
+      "time": "0.135"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.v15.test_trust_anchor_runtime.TestPositiveControl",
+      "name": "test_build_verified_bootstrap_plan_succeeds",
+      "result": "passed",
+      "time": "42.759"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.v15.test_trust_anchor_runtime.TestV15A01_IndependentLayer0",
+      "name": "test_environment_selected_attacker_anchor_rejected",
+      "result": "passed",
+      "time": "0.325"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.v15.test_trust_anchor_runtime.TestV15A01_IndependentLayer0",
+      "name": "test_anchor_fingerprint_mismatch_rejected",
+      "result": "passed",
+      "time": "0.290"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.v15.test_trust_anchor_runtime.TestV15A01_IndependentLayer0",
+      "name": "test_anchor_file_replaced_at_same_path_rejected",
+      "result": "passed",
+      "time": "0.210"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.v15.test_trust_anchor_runtime.TestV15A01_IndependentLayer0",
+      "name": "test_anchor_directory_replacement_rejected",
+      "result": "passed",
+      "time": "0.354"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.v15.test_trust_anchor_runtime.TestV15A01_IndependentLayer0",
+      "name": "test_missing_anchor_pin_fails_closed",
+      "result": "passed",
+      "time": "0.225"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.v15.test_trust_anchor_runtime.TestV15A03_SeparateHashPins",
+      "name": "test_python_exe_sha256_is_mandatory",
+      "result": "passed",
+      "time": "0.251"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.v15.test_trust_anchor_runtime.TestV15A03_SeparateHashPins",
+      "name": "test_python_launcher_sha256_is_separate_from_python_exe_sha256",
+      "result": "passed",
+      "time": "0.214"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.v15.test_trust_anchor_runtime.TestV15A03_SeparateHashPins",
+      "name": "test_wrong_python_exe_sha256_rejected",
+      "result": "passed",
+      "time": "40.228"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.v15.test_trust_anchor_runtime.TestV15A04_RuntimeHashChecked",
+      "name": "test_runtime_hash_mismatch_rejected",
+      "result": "passed",
+      "time": "43.308"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.v15.test_trust_anchor_runtime.TestV15A04_RuntimeHashChecked",
+      "name": "test_authenticate_python_runtime_requires_expected_sha",
+      "result": "passed",
+      "time": "0.215"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.v15.test_trust_anchor_runtime.TestV15A05_ExactInterpreter",
+      "name": "test_py_exe_not_substitute",
+      "result": "passed",
+      "time": "0.250"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.v15.test_trust_anchor_runtime.TestV15A05_ExactInterpreter",
+      "name": "test_no_sys_executable_fallback",
+      "result": "passed",
+      "time": "0.211"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.v15.test_trust_anchor_runtime.TestRootKeyReplacement",
+      "name": "test_root_key_replacement_detected",
+      "result": "passed",
+      "time": "0.443"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.v15.test_trust_anchor_runtime.TestInvalidSignatures",
+      "name": "test_invalid_root_signature_rejected",
+      "result": "passed",
+      "time": "0.265"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.v15.test_trust_anchor_runtime.TestInvalidSignatures",
+      "name": "test_invalid_bootstrap_signature_rejected",
+      "result": "passed",
+      "time": "0.388"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.v15.test_trust_anchor_runtime.TestSchemaDowngrade",
+      "name": "test_unknown_anchor_schema_rejected",
+      "result": "passed",
+      "time": "0.191"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.v15.test_trust_anchor_runtime.TestSchemaDowngrade",
+      "name": "test_downgraded_root_schema_rejected",
+      "result": "passed",
+      "time": "0.335"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.v15.test_trust_anchor_runtime.TestDuplicateJsonKeys",
+      "name": "test_duplicate_anchor_keys_rejected",
+      "result": "passed",
+      "time": "0.262"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.v15.test_trust_anchor_runtime.TestFailsClosed",
+      "name": "test_missing_anchor_directory_fails_closed",
+      "result": "passed",
+      "time": "0.001"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.v15.test_trust_anchor_runtime.TestFailsClosed",
+      "name": "test_missing_anchor_file_fails_closed",
+      "result": "passed",
+      "time": "0.005"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.v15.test_trust_anchor_runtime.TestFailsClosed",
+      "name": "test_missing_root_trust_fails_closed",
+      "result": "passed",
+      "time": "0.337"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.v15.test_trust_anchor_runtime.TestFailsClosed",
+      "name": "test_missing_bootstrap_trust_fails_closed",
+      "result": "passed",
+      "time": "0.174"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.v15.test_trust_anchor_runtime.TestFailsClosed",
+      "name": "test_missing_python_exe_fails_closed",
+      "result": "passed",
+      "time": "0.108"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.v15.test_trust_anchor_runtime.TestPathTraversal",
+      "name": "test_bootstrap_trust_module_traversal_rejected",
+      "result": "passed",
+      "time": "0.210"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.v15.test_trust_anchor_runtime.TestRuntimeIdentity",
+      "name": "test_missing_python_exe_sha256_in_bootstrap_trust",
+      "result": "passed",
+      "time": "0.227"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.v15.test_trust_anchor_runtime.TestRuntimeIdentity",
+      "name": "test_malformed_python_exe_sha256_rejected",
+      "result": "passed",
+      "time": "40.232"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.v15.test_trust_anchor_runtime.TestDependencySubstitution",
+      "name": "test_module_hash_mismatch_rejected",
+      "result": "passed",
+      "time": "0.303"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.v15.test_trust_anchor_runtime.TestGateSubstitution",
+      "name": "test_gate_hash_mismatch_rejected",
+      "result": "passed",
+      "time": "41.686"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.v15.test_trust_anchor_runtime.TestManifestSubstitution",
+      "name": "test_manifest_hash_mismatch_rejected",
+      "result": "passed",
+      "time": "0.577"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.v15.test_trust_anchor_runtime.TestExactExecutableLaunched",
+      "name": "test_sys_executable_matches_pinned_path",
+      "result": "passed",
+      "time": "0.330"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.v15.test_trust_anchor_runtime.TestPythonLauncherHash",
+      "name": "test_python_launcher_hash_mismatch_rejected",
+      "result": "passed",
+      "time": "37.070"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.v15.test_trust_anchor_runtime.TestPowerShellLauncherHash",
+      "name": "test_ps_launcher_hash_mismatch_rejected",
+      "result": "passed",
+      "time": "37.631"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.v17.test_trust_bootstrap_mutations.TestP01_IndependentlyPinnedTrustAnchor",
+      "name": "test_anchor_fingerprint_mismatch_rejected",
+      "result": "passed",
+      "time": "0.232"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.v17.test_trust_bootstrap_mutations.TestP01_IndependentlyPinnedTrustAnchor",
+      "name": "test_anchor_fingerprint_match_accepted",
+      "result": "passed",
+      "time": "0.200"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.v17.test_trust_bootstrap_mutations.TestP02_AnchorToRootAuthentication",
+      "name": "test_invalid_root_signature_rejected",
+      "result": "passed",
+      "time": "0.255"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.v17.test_trust_bootstrap_mutations.TestP02_AnchorToRootAuthentication",
+      "name": "test_valid_root_signature_accepted",
+      "result": "passed",
+      "time": "0.245"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.v17.test_trust_bootstrap_mutations.TestP03_RejectSelfSignedRootTrust",
+      "name": "test_self_signed_root_trust_rejected",
+      "result": "passed",
+      "time": "0.185"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.v17.test_trust_bootstrap_mutations.TestP04_BootstrapTrustSignatureVerification",
+      "name": "test_invalid_bootstrap_signature_rejected",
+      "result": "passed",
+      "time": "0.335"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.v17.test_trust_bootstrap_mutations.TestP04_BootstrapTrustSignatureVerification",
+      "name": "test_valid_bootstrap_signature_accepted",
+      "result": "passed",
+      "time": "0.222"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.v17.test_trust_bootstrap_mutations.TestP05_ExactPythonRuntimeHashPin",
+      "name": "test_runtime_hash_mismatch_rejected",
+      "result": "passed",
+      "time": "0.154"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.v17.test_trust_bootstrap_mutations.TestP05_ExactPythonRuntimeHashPin",
+      "name": "test_runtime_hash_match_accepted",
+      "result": "passed",
+      "time": "0.104"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.v17.test_trust_bootstrap_mutations.TestP05_ExactPythonRuntimeHashPin",
+      "name": "test_missing_expected_hash_rejected",
+      "result": "passed",
+      "time": "0.258"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.v17.test_trust_bootstrap_mutations.TestP06_RejectPathSelectedInterpreter",
+      "name": "test_no_sys_executable_fallback",
+      "result": "passed",
+      "time": "0.181"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.v17.test_trust_bootstrap_mutations.TestP06_RejectPathSelectedInterpreter",
+      "name": "test_pinned_exe_is_used",
+      "result": "passed",
+      "time": "0.299"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.v17.test_trust_bootstrap_mutations.TestP07_LauncherHashVerification",
+      "name": "test_python_launcher_hash_mismatch_rejected",
+      "result": "passed",
+      "time": "36.744"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.v17.test_trust_bootstrap_mutations.TestP07_LauncherHashVerification",
+      "name": "test_ps_launcher_hash_mismatch_rejected",
+      "result": "passed",
+      "time": "37.699"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.v17.test_trust_bootstrap_mutations.TestP11_ImportShadowingProtection",
+      "name": "test_import_shadowing_detected",
+      "result": "passed",
+      "time": "38.021"
+    },
+    {
+      "suite": "pytest",
+      "classname": "tests.v17.test_trust_bootstrap_mutations.TestP11_ImportShadowingProtection",
+      "name": "test_no_import_shadowing_with_clean_root",
+      "result": "passed",
+      "time": "38.471"
+    }
+  ]
+}

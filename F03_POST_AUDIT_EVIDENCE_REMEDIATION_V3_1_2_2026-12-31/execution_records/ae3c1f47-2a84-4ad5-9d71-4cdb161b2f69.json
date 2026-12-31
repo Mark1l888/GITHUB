@@ -1,0 +1,70 @@
+{
+  "run_id": "ae3c1f47-2a84-4ad5-9d71-4cdb161b2f69",
+  "timestamp_start_utc": "2026-12-30T18:57:21Z",
+  "timestamp_end_utc": "2026-12-30T18:58:04Z",
+  "pid": "P-07",
+  "variant": "neutral_control_ps_launcher_file_hash",
+  "attempt_index": 0,
+  "test_node_id": "tests/v17/test_trust_bootstrap_mutations.py::TestP07_LauncherHashVerification::test_ps_launcher_hash_mismatch_rejected",
+  "command": "C:\\Program Files\\Python312\\python.exe -m pytest -v tests/v17/test_trust_bootstrap_mutations.py::TestP07_LauncherHashVerification::test_ps_launcher_hash_mismatch_rejected -p no:cacheprovider --junitxml=D:\\ft_userdata\\F03_POST_AUDIT_EVIDENCE_REMEDIATION_V3_2026-12-30\\disposable_executions\\P-07_neutral_control_ps_launcher_file_hash\\junit_result.xml",
+  "command_args": [
+    "C:\\Program Files\\Python312\\python.exe",
+    "-m",
+    "pytest",
+    "-v",
+    "tests/v17/test_trust_bootstrap_mutations.py::TestP07_LauncherHashVerification::test_ps_launcher_hash_mismatch_rejected",
+    "-p",
+    "no:cacheprovider",
+    "--junitxml=D:\\ft_userdata\\F03_POST_AUDIT_EVIDENCE_REMEDIATION_V3_2026-12-30\\disposable_executions\\P-07_neutral_control_ps_launcher_file_hash\\junit_result.xml"
+  ],
+  "working_directory": "D:\\ft_userdata\\F03_POST_AUDIT_EVIDENCE_REMEDIATION_V3_2026-12-30\\disposable_executions\\P-07_neutral_control_ps_launcher_file_hash",
+  "executable_path": "C:\\Program Files\\Python312\\python.exe",
+  "python_implementation": "cpython",
+  "python_version": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+  "pytest_version": "9.2.0",
+  "dependency_versions": {
+    "pytest": "9.2.0",
+    "cryptography": "51.0.1"
+  },
+  "os": {
+    "system": "Windows",
+    "release": "11",
+    "version": "10.0.26300",
+    "machine": "AMD64",
+    "processor": "AMD64 Family 23 Model 8 Stepping 2, AuthenticAMD"
+  },
+  "dependency_manifest_sha256": "5ef52b61aa62095eb07450bab782d0c72e5e6ff98c8575a0372f88055e11e11b",
+  "baseline_source_sha256": "31ada485e9138a33d9452671a016b234809c4c31a7d30e7628dbc8735d7c3ed7",
+  "mutated_source_sha256": null,
+  "source_sha256": "c6ea1dbeb9e8924ac2a4d5091ad20665ccf7ea547bbcc01dc48376476ab94362",
+  "patch_sha256": null,
+  "junit_xml_sha256": "f2ceeeea12485432695e8e968156160104b3f0166c78a32d8d1f2f799e6e3369",
+  "stdout_b64": "PT09PT09PT09PT09PT09PT09PT09PT09PT09PT0gdGVzdCBzZXNzaW9uIHN0YXJ0cyA9PT09PT09PT09PT09PT09PT09PT09PT09PT09PQ0KcGxhdGZvcm0gd2luMzIgLS0gUHl0aG9uIDMuMTIuMTAsIHB5dGVzdC05LjIuMCwgcGx1Z2d5LTEuNy4wIC0tIEM6XFByb2dyYW0gRmlsZXNcUHl0aG9uMzEyXHB5dGhvbi5leGUNCnJvb3RkaXI6IEQ6XGZ0X3VzZXJkYXRhXEYwM19QT1NUX0FVRElUX0VWSURFTkNFX1JFTUVESUFUSU9OX1YzXzIwMjYtMTItMzBcZGlzcG9zYWJsZV9leGVjdXRpb25zXFAtMDdfbmV1dHJhbF9jb250cm9sX3BzX2xhdW5jaGVyX2ZpbGVfaGFzaA0KY29uZmlnZmlsZTogcHl0ZXN0LmluaQ0KcGx1Z2luczogcGxhdGZvcm1kaXJzLTQuMTQuOA0KY29sbGVjdGluZyAuLi4gY29sbGVjdGVkIDEgaXRlbQ0KDQp0ZXN0cy92MTcvdGVzdF90cnVzdF9ib290c3RyYXBfbXV0YXRpb25zLnB5OjpUZXN0UDA3X0xhdW5jaGVySGFzaFZlcmlmaWNhdGlvbjo6dGVzdF9wc19sYXVuY2hlcl9oYXNoX21pc21hdGNoX3JlamVjdGVkIFBBU1NFRCBbMTAwJV0NCg0KLSBnZW5lcmF0ZWQgeG1sIGZpbGU6IEQ6XGZ0X3VzZXJkYXRhXEYwM19QT1NUX0FVRElUX0VWSURFTkNFX1JFTUVESUFUSU9OX1YzXzIwMjYtMTItMzBcZGlzcG9zYWJsZV9leGVjdXRpb25zXFAtMDdfbmV1dHJhbF9jb250cm9sX3BzX2xhdW5jaGVyX2ZpbGVfaGFzaFxqdW5pdF9yZXN1bHQueG1sIC0NCj09PT09PT09PT09PT09PT09PT09PT09PT09PT09IDEgcGFzc2VkIGluIDQxLjU2cyA9PT09PT09PT09PT09PT09PT09PT09PT09PT09PT0NCg==",
+  "stderr_b64": "",
+  "junit_xml_b64": "PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz48dGVzdHN1aXRlcyBuYW1lPSJweXRlc3QgdGVzdHMiPjx0ZXN0c3VpdGUgbmFtZT0icHl0ZXN0IiBlcnJvcnM9IjAiIGZhaWx1cmVzPSIwIiBza2lwcGVkPSIwIiB0ZXN0cz0iMSIgdGltZT0iNDEuNDY2IiB0aW1lc3RhbXA9IjIwMjYtMTItMzBUMjE6NTc6MjIuOTg4MjgzKzAzOjAwIiBob3N0bmFtZT0iREVTS1RPUC1DU0RWNlVPIj48dGVzdGNhc2UgY2xhc3NuYW1lPSJ0ZXN0cy52MTcudGVzdF90cnVzdF9ib290c3RyYXBfbXV0YXRpb25zLlRlc3RQMDdfTGF1bmNoZXJIYXNoVmVyaWZpY2F0aW9uIiBuYW1lPSJ0ZXN0X3BzX2xhdW5jaGVyX2hhc2hfbWlzbWF0Y2hfcmVqZWN0ZWQiIHRpbWU9IjQxLjI4MSIgLz48L3Rlc3RzdWl0ZT48L3Rlc3RzdWl0ZXM+",
+  "stdout_sha256": "398995881935db02774c8c47a38a82c59adb32cdeb864e96c6c40152e0a70a95",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "process_return_code": 0,
+  "collection_status": "collected",
+  "test_outcome": "PASS",
+  "junit": {
+    "tests": null,
+    "failures": null,
+    "errors": null,
+    "skipped": null,
+    "testcases": [
+      {
+        "name": "test_ps_launcher_hash_mismatch_rejected",
+        "classname": "tests.v17.test_trust_bootstrap_mutations.TestP07_LauncherHashVerification",
+        "file": null,
+        "line": null,
+        "time": "41.281"
+      }
+    ]
+  },
+  "standalone_stdout_path": "D:\\ft_userdata\\F03_POST_AUDIT_EVIDENCE_REMEDIATION_V3_2026-12-30\\standalone_outputs\\cefc84f5-3bd1-489c-9174-e33bcc0585c9.stdout",
+  "standalone_stderr_path": "D:\\ft_userdata\\F03_POST_AUDIT_EVIDENCE_REMEDIATION_V3_2026-12-30\\standalone_outputs\\cefc84f5-3bd1-489c-9174-e33bcc0585c9.stderr",
+  "standalone_junit_path": "D:\\ft_userdata\\F03_POST_AUDIT_EVIDENCE_REMEDIATION_V3_2026-12-30\\standalone_outputs\\cefc84f5-3bd1-489c-9174-e33bcc0585c9.junit.xml",
+  "classification": null,
+  "record_sha256": "9df6306a80c304433ad04693d3b30db331c80df1d9885071472792459fd4b920"
+}

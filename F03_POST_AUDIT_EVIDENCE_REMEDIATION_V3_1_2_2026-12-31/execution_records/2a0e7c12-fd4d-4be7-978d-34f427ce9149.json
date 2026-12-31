@@ -1,0 +1,73 @@
+{
+  "run_id": "2a0e7c12-fd4d-4be7-978d-34f427ce9149",
+  "timestamp_start_utc": "2026-12-30T18:51:00Z",
+  "timestamp_end_utc": "2026-12-30T18:51:02Z",
+  "pid": "P-05",
+  "variant": "mutant",
+  "attempt_index": 0,
+  "test_node_id": "tests/v17/test_trust_bootstrap_mutations.py::TestP05_ExactPythonRuntimeHashPin::test_runtime_hash_mismatch_rejected",
+  "command": "C:\\Program Files\\Python312\\python.exe -m pytest -v tests/v17/test_trust_bootstrap_mutations.py::TestP05_ExactPythonRuntimeHashPin::test_runtime_hash_mismatch_rejected -p no:cacheprovider --junitxml=D:\\ft_userdata\\F03_POST_AUDIT_EVIDENCE_REMEDIATION_V3_2026-12-30\\disposable_executions\\P-05_mutant\\junit_result.xml",
+  "command_args": [
+    "C:\\Program Files\\Python312\\python.exe",
+    "-m",
+    "pytest",
+    "-v",
+    "tests/v17/test_trust_bootstrap_mutations.py::TestP05_ExactPythonRuntimeHashPin::test_runtime_hash_mismatch_rejected",
+    "-p",
+    "no:cacheprovider",
+    "--junitxml=D:\\ft_userdata\\F03_POST_AUDIT_EVIDENCE_REMEDIATION_V3_2026-12-30\\disposable_executions\\P-05_mutant\\junit_result.xml"
+  ],
+  "working_directory": "D:\\ft_userdata\\F03_POST_AUDIT_EVIDENCE_REMEDIATION_V3_2026-12-30\\disposable_executions\\P-05_mutant",
+  "executable_path": "C:\\Program Files\\Python312\\python.exe",
+  "python_implementation": "cpython",
+  "python_version": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+  "pytest_version": "9.2.0",
+  "dependency_versions": {
+    "pytest": "9.2.0",
+    "cryptography": "51.0.1"
+  },
+  "os": {
+    "system": "Windows",
+    "release": "11",
+    "version": "10.0.26300",
+    "machine": "AMD64",
+    "processor": "AMD64 Family 23 Model 8 Stepping 2, AuthenticAMD"
+  },
+  "dependency_manifest_sha256": "5ef52b61aa62095eb07450bab782d0c72e5e6ff98c8575a0372f88055e11e11b",
+  "baseline_source_sha256": "31ada485e9138a33d9452671a016b234809c4c31a7d30e7628dbc8735d7c3ed7",
+  "mutated_source_sha256": "c22f16f5c2456086773b74cb071171baec851e2ff099ff055832751d57720f0d",
+  "source_sha256": "c22f16f5c2456086773b74cb071171baec851e2ff099ff055832751d57720f0d",
+  "patch_sha256": "d3b04ffc771ea99f8b5e29ce79d895f7b099d5c6d32a805e80c926470b88c67a",
+  "junit_xml_sha256": "b24e15a7e1c0967fc8bc98aaca356d9bfd9b28ff48d08b72a623034c09bce5d7",
+  "stdout_b64": "PT09PT09PT09PT09PT09PT09PT09PT09PT09PT0gdGVzdCBzZXNzaW9uIHN0YXJ0cyA9PT09PT09PT09PT09PT09PT09PT09PT09PT09PQ0KcGxhdGZvcm0gd2luMzIgLS0gUHl0aG9uIDMuMTIuMTAsIHB5dGVzdC05LjIuMCwgcGx1Z2d5LTEuNy4wIC0tIEM6XFByb2dyYW0gRmlsZXNcUHl0aG9uMzEyXHB5dGhvbi5leGUNCnJvb3RkaXI6IEQ6XGZ0X3VzZXJkYXRhXEYwM19QT1NUX0FVRElUX0VWSURFTkNFX1JFTUVESUFUSU9OX1YzXzIwMjYtMTItMzBcZGlzcG9zYWJsZV9leGVjdXRpb25zXFAtMDVfbXV0YW50DQpjb25maWdmaWxlOiBweXRlc3QuaW5pDQpwbHVnaW5zOiBwbGF0Zm9ybWRpcnMtNC4xNC44DQpjb2xsZWN0aW5nIC4uLiBjb2xsZWN0ZWQgMSBpdGVtDQoNCnRlc3RzL3YxNy90ZXN0X3RydXN0X2Jvb3RzdHJhcF9tdXRhdGlvbnMucHk6OlRlc3RQMDVfRXhhY3RQeXRob25SdW50aW1lSGFzaFBpbjo6dGVzdF9ydW50aW1lX2hhc2hfbWlzbWF0Y2hfcmVqZWN0ZWQgRkFJTEVEIFsxMDAlXQ0KDQo9PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09IEZBSUxVUkVTID09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09DQpfX19fIFRlc3RQMDVfRXhhY3RQeXRob25SdW50aW1lSGFzaFBpbi50ZXN0X3J1bnRpbWVfaGFzaF9taXNtYXRjaF9yZWplY3RlZCBfX19fDQoNCnNlbGYgPSA8dGVzdHMudjE3LnRlc3RfdHJ1c3RfYm9vdHN0cmFwX211dGF0aW9ucy5UZXN0UDA1X0V4YWN0UHl0aG9uUnVudGltZUhhc2hQaW4gb2JqZWN0IGF0IDB4MDAwMDAxOUEyRkFDMzg5MD4NCnRydXN0X3RyZWUgPSB7J2FuY2hvcl9kaXInOiAnQzpcXFVzZXJzXFxIWUJSSURfUmVzZWFyY2hcXEFwcERhdGFcXExvY2FsXFxUZW1wXFxweXRlc3Qtb2YtSFlCUklEX1Jlc2VhcmNoXFxweXRlc3QtNTg4XFx0ZXN0X3J1bnRpbWVfLi4udHJhcCcsICdhbmNob3JfcHJpdic6IDxjcnlwdG9ncmFwaHkuaGF6bWF0LmJpbmRpbmdzLl9ydXN0Lm9wZW5zc2wucnNhLlJTQVByaXZhdGVLZXkgb2JqZWN0IGF0IDB4MDAwMDAxOUEyRkFGMzFGMD4sIC4uLn0NCg0KICAgIGRlZiB0ZXN0X3J1bnRpbWVfaGFzaF9taXNtYXRjaF9yZWplY3RlZChzZWxmLCB0cnVzdF90cmVlKToNCiAgICAgICAgIiIiQ29udHJvbDogYXV0aGVudGljYXRlX3B5dGhvbl9ydW50aW1lIHJlamVjdHMgYSBtaXNtYXRjaGVkIGhhc2guIiIiDQogICAgICAgIHR0ID0gdHJ1c3RfdHJlZQ0KPiAgICAgICB3aXRoIHB5dGVzdC5yYWlzZXMoQm9vdHN0cmFwVHJ1c3RFcnJvcik6DQogICAgICAgICAgICAgXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXg0KRSAgICAgICBGYWlsZWQ6IERJRCBOT1QgUkFJU0UgQm9vdHN0cmFwVHJ1c3RFcnJvcg0KDQp0ZXN0c1x2MTdcdGVzdF90cnVzdF9ib290c3RyYXBfbXV0YXRpb25zLnB5OjQxNzogRmFpbGVkDQotIGdlbmVyYXRlZCB4bWwgZmlsZTogRDpcZnRfdXNlcmRhdGFcRjAzX1BPU1RfQVVESVRfRVZJREVOQ0VfUkVNRURJQVRJT05fVjNfMjAyNi0xMi0zMFxkaXNwb3NhYmxlX2V4ZWN1dGlvbnNcUC0wNV9tdXRhbnRcanVuaXRfcmVzdWx0LnhtbCAtDQo9PT09PT09PT09PT09PT09PT09PT09PT09PT0gc2hvcnQgdGVzdCBzdW1tYXJ5IGluZm8gPT09PT09PT09PT09PT09PT09PT09PT09PT09DQpGQUlMRUQgdGVzdHMvdjE3L3Rlc3RfdHJ1c3RfYm9vdHN0cmFwX211dGF0aW9ucy5weTo6VGVzdFAwNV9FeGFjdFB5dGhvblJ1bnRpbWVIYXNoUGluOjp0ZXN0X3J1bnRpbWVfaGFzaF9taXNtYXRjaF9yZWplY3RlZA0KPT09PT09PT09PT09PT09PT09PT09PT09PT09PT09IDEgZmFpbGVkIGluIDEuMTFzID09PT09PT09PT09PT09PT09PT09PT09PT09PT09PQ0K",
+  "stderr_b64": "",
+  "junit_xml_b64": "PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz48dGVzdHN1aXRlcyBuYW1lPSJweXRlc3QgdGVzdHMiPjx0ZXN0c3VpdGUgbmFtZT0icHl0ZXN0IiBlcnJvcnM9IjAiIGZhaWx1cmVzPSIxIiBza2lwcGVkPSIwIiB0ZXN0cz0iMSIgdGltZT0iMC45OTUiIHRpbWVzdGFtcD0iMjAyNi0xMi0zMFQyMTo1MTowMS41NzkyMTYrMDM6MDAiIGhvc3RuYW1lPSJERVNLVE9QLUNTRFY2VU8iPjx0ZXN0Y2FzZSBjbGFzc25hbWU9InRlc3RzLnYxNy50ZXN0X3RydXN0X2Jvb3RzdHJhcF9tdXRhdGlvbnMuVGVzdFAwNV9FeGFjdFB5dGhvblJ1bnRpbWVIYXNoUGluIiBuYW1lPSJ0ZXN0X3J1bnRpbWVfaGFzaF9taXNtYXRjaF9yZWplY3RlZCIgdGltZT0iMC42NTgiPjxmYWlsdXJlIG1lc3NhZ2U9IkZhaWxlZDogRElEIE5PVCBSQUlTRSBCb290c3RyYXBUcnVzdEVycm9yIj5zZWxmID0gJmx0O3Rlc3RzLnYxNy50ZXN0X3RydXN0X2Jvb3RzdHJhcF9tdXRhdGlvbnMuVGVzdFAwNV9FeGFjdFB5dGhvblJ1bnRpbWVIYXNoUGluIG9iamVjdCBhdCAweDAwMDAwMTlBMkZBQzM4OTAmZ3Q7DQp0cnVzdF90cmVlID0geydhbmNob3JfZGlyJzogJ0M6XFxVc2Vyc1xcSFlCUklEX1Jlc2VhcmNoXFxBcHBEYXRhXFxMb2NhbFxcVGVtcFxccHl0ZXN0LW9mLUhZQlJJRF9SZXNlYXJjaFxccHl0ZXN0LTU4OFxcdGVzdF9ydW50aW1lXy4uLnRyYXAnLCAnYW5jaG9yX3ByaXYnOiAmbHQ7Y3J5cHRvZ3JhcGh5Lmhhem1hdC5iaW5kaW5ncy5fcnVzdC5vcGVuc3NsLnJzYS5SU0FQcml2YXRlS2V5IG9iamVjdCBhdCAweDAwMDAwMTlBMkZBRjMxRjAmZ3Q7LCAuLi59DQoNCiAgICBkZWYgdGVzdF9ydW50aW1lX2hhc2hfbWlzbWF0Y2hfcmVqZWN0ZWQoc2VsZiwgdHJ1c3RfdHJlZSk6DQogICAgICAgICIiIkNvbnRyb2w6IGF1dGhlbnRpY2F0ZV9weXRob25fcnVudGltZSByZWplY3RzIGEgbWlzbWF0Y2hlZCBoYXNoLiIiIg0KICAgICAgICB0dCA9IHRydXN0X3RyZWUNCiZndDsgICAgICAgd2l0aCBweXRlc3QucmFpc2VzKEJvb3RzdHJhcFRydXN0RXJyb3IpOg0KICAgICAgICAgICAgIF5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl4NCkUgICAgICAgRmFpbGVkOiBESUQgTk9UIFJBSVNFIEJvb3RzdHJhcFRydXN0RXJyb3INCg0KdGVzdHNcdjE3XHRlc3RfdHJ1c3RfYm9vdHN0cmFwX211dGF0aW9ucy5weTo0MTc6IEZhaWxlZDwvZmFpbHVyZT48L3Rlc3RjYXNlPjwvdGVzdHN1aXRlPjwvdGVzdHN1aXRlcz4=",
+  "stdout_sha256": "a1c9182781bc69597e4a76d7728f085a273288297cdb24ad42fb525760d174f1",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "process_return_code": 1,
+  "collection_status": "collected",
+  "test_outcome": "FAIL",
+  "junit": {
+    "tests": null,
+    "failures": null,
+    "errors": null,
+    "skipped": null,
+    "testcases": [
+      {
+        "name": "test_runtime_hash_mismatch_rejected",
+        "classname": "tests.v17.test_trust_bootstrap_mutations.TestP05_ExactPythonRuntimeHashPin",
+        "file": null,
+        "line": null,
+        "time": "0.658",
+        "failure_message": "Failed: DID NOT RAISE BootstrapTrustError",
+        "failure_text": "self = <tests.v17.test_trust_bootstrap_mutations.TestP05_ExactPythonRuntimeHashPin object at 0x0000019A2FAC3890>\ntrust_tree = {'anchor_dir': 'C:\\\\Users\\\\HYBRID_Research\\\\AppData\\\\Local\\\\Temp\\\\pytest-of-HYBRID_Research\\\\pytest-588\\\\test_runtime_...trap', 'anchor_priv': <cryptography.hazmat.bindings._rust.openssl.rsa.RSAPrivateKey object at 0x0000019A2FAF31F0>, ...}\n\n    def test_runtime_hash_mismatch_rejected(self, trust_tree):\n        \"\"\"Control: authenticate_python_runtime rejects a mismatched hash.\"\"\"\n        tt = trust_tree\n>       with pytest.raises(BootstrapTrustError):\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE       Failed: DID NOT RAISE BootstrapTrustError\n\ntests\\v17\\test_trust_bootstrap_mutations.py:417: Failed",
+        "failure_type": null
+      }
+    ]
+  },
+  "standalone_stdout_path": "D:\\ft_userdata\\F03_POST_AUDIT_EVIDENCE_REMEDIATION_V3_2026-12-30\\standalone_outputs\\77814b0c-7f67-4e16-8b8a-803efc82cd8d.stdout",
+  "standalone_stderr_path": "D:\\ft_userdata\\F03_POST_AUDIT_EVIDENCE_REMEDIATION_V3_2026-12-30\\standalone_outputs\\77814b0c-7f67-4e16-8b8a-803efc82cd8d.stderr",
+  "standalone_junit_path": "D:\\ft_userdata\\F03_POST_AUDIT_EVIDENCE_REMEDIATION_V3_2026-12-30\\standalone_outputs\\77814b0c-7f67-4e16-8b8a-803efc82cd8d.junit.xml",
+  "classification": null,
+  "record_sha256": "12022bf4c4a2a898cf9efde0b44c3e1bd4daab3ba66e394abdd8d61db7b6b6d6"
+}

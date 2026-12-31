@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="1" time="0.858" timestamp="2026-12-30T17:03:47.474438+03:00" hostname="DESKTOP-CSDV6UO"><testcase classname="tests.v17.test_trust_bootstrap_mutations.TestP01_IndependentlyPinnedTrustAnchor" name="test_anchor_fingerprint_mismatch_rejected" time="0.572"><failure message="Failed: DID NOT RAISE BootstrapTrustError">self = &lt;tests.v17.test_trust_bootstrap_mutations.TestP01_IndependentlyPinnedTrustAnchor object at 0x000001D7CD6E7560&gt;
+trust_tree = {'anchor_dir': 'C:\\Users\\HYBRID_Research\\AppData\\Local\\Temp\\pytest-of-HYBRID_Research\\pytest-514\\test_anchor_f...trap', 'anchor_priv': &lt;cryptography.hazmat.bindings._rust.openssl.rsa.RSAPrivateKey object at 0x000001D7CD715FC0&gt;, ...}
+
+    def test_anchor_fingerprint_mismatch_rejected(self, trust_tree):
+        """Control: an anchor with a different key (but self-consistent
+        fingerprint) is rejected when the independent Layer 0 pin does
+        not match."""
+        tt = trust_tree
+        other_priv, _other_pub = _make_keypair()
+        other_anchor = _make_trust_anchor(other_priv, key_id="other-key")
+        other_dir = tempfile.mkdtemp(prefix="p01_other_anchor_")
+        try:
+            _write_json(os.path.join(other_dir, "trust_anchor.json"),
+                        other_anchor)
+&gt;           with pytest.raises(BootstrapTrustError):
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           Failed: DID NOT RAISE BootstrapTrustError
+
+tests\v17\test_trust_bootstrap_mutations.py:273: Failed</failure></testcase></testsuite></testsuites>

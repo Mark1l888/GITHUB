@@ -1,0 +1,20 @@
+{
+  "implementation_version": "v1.4.0-AC11-frozen",
+  "protocol_version": "v1.4.0-AC11",
+  "status": "FROZEN — byte-identical snapshot, never modified",
+  "description": "Frozen v1.4.0-AC11 source snapshot recovered from the canonical repository baseline (commit 907b9ac). These files are the authoritative frozen implementation. They are NOT the corrected prospective implementation and must not be used for confirmatory calculation.",
+  "files": {
+    "stats_ac.py": {
+      "sha256": "0314f36e658641d20f21f0cea3313f73d6777e1e6d6e0d8bb976f5f9c3a821f4",
+      "size_bytes": 69661,
+      "note": "Contains the legacy HAC validity mask `(~np.isnan(se)) & (se > 0)` that admits +Inf SE (defect B-4). Frozen for reference only."
+    },
+    "stats_ac_ci.py": {
+      "sha256": "a9626f58828269afc97eddc8181c333d0aded5b4b2cbc121178a5e2683d8f078",
+      "size_bytes": 51813,
+      "note": "Frozen CI/coverage computation; subject to the HAC cross-path consistency fix applied in the corrected prospective implementation."
+    }
+  },
+  "recovered_from": "git commit 907b9ac988bae13f6c3898ddd52505e7e3ce3679 (code/stats_ac.py, code/stats_ac_ci.py)",
+  "verification": "SHA-256 values match the controlling D9 report and the baseline source-manifest pin."
+}

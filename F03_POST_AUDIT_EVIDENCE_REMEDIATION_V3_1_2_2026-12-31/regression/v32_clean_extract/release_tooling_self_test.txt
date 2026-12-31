@@ -1,0 +1,30 @@
+COMMAND: C:\Program Files\Python312\python.exe D:\ft_userdata\ac11_d9_remediation_2026-12-23\scripts\verify_release_lock_consistency.py
+CWD: D:\ft_userdata\ac11_d9_remediation_2026-12-23\work
+RETURNCODE: 0
+--- STDOUT ---
+PASS - candidate lock runner_sha256 == actual runner bytes (411375061a554b61...)
+PASS - candidate lock dq2.sha256 == actual DQ2 bytes (4511f3b5ec1ebb6b...)
+PASS - candidate lock dq2.path_sha256 == dq2.sha256
+PASS - candidate lock source_manifest.file_sha256 == manifest file bytes
+PASS - candidate lock source_manifest.content_sha256 == manifest content hash
+PASS - candidate lock multiplicity family_size == 147 (OD-9 universe)
+PASS - candidate lock multiplicity_family.family_artifact_sha256 == DQ2 bytes hash
+PASS - candidate lock multiplicity_family.family_membership_sha256 == membership digest
+PASS - candidate lock method identity hac_fixed_lag == recomputed from bytes
+PASS - candidate lock method identity hac_andrews == recomputed from bytes
+PASS - candidate lock method identity hac_prewhiten == recomputed from bytes
+PASS - candidate lock method identity block_bootstrap_studentized == recomputed from bytes
+PASS - candidate lock method identity stationary_bootstrap_studentized == recomputed from bytes
+PASS - candidate lock method identity wild_bootstrap_studentized_rademacher == recomputed from bytes
+PASS - candidate lock method identity wild_bootstrap_studentized_mammen == recomputed from bytes
+PASS - candidate lock method identity dependent_wild_bootstrap_studentized_rademacher == recomputed from bytes
+PASS - candidate lock method identity dependent_wild_bootstrap_studentized_mammen == recomputed from bytes
+PASS - candidate lock method identity block_wild_bootstrap_studentized_rademacher == recomputed from bytes
+PASS - candidate lock method identity block_wild_bootstrap_studentized_mammen == recomputed from bytes
+PASS - candidate lock method identity subsampling_studentized == recomputed from bytes
+PASS - VALID_LOCK.json rejected by production verifier: release lock: lock_version mismatch 'v1.0-historical-fixture'
+
+RELEASE-LOCK CONSISTENCY: OK
+
+--- STDERR ---
+
