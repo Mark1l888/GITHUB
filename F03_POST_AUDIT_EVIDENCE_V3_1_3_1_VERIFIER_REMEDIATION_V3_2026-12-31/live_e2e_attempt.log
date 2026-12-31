@@ -1,0 +1,45 @@
+# Live E2E Attempt Log — E2E-B (V2 Package at 3c1eda5)
+
+**Command:**
+```
+py fetchback_verify_immutable_commit_v3.py \
+  --target-commit 3c1eda5717ea10deeb07b60baac09635eab08327 \
+  --expected-parent e3ebb2fd58b2cee7b72afee62697a1fdc30cde47 \
+  --package-dir F03_POST_AUDIT_EVIDENCE_V3_1_3_1_RECONCILIATION_CORRECTION_2026-12-31 \
+  --expected-inventory V3_1_3_1_EXPECTED_INVENTORY_V2_PACKAGE.json \
+  --repo Mark1l888/GITHUB \
+  --check-main-descends
+```
+
+**Result:**
+```
+======================================================================
+HYBRID AC-11 V7 / F-F03-01 V3.1.3.1 IMMUTABLE COMMIT FETCH-BACK V3
+======================================================================
+Target commit: 3c1eda5717ea10deeb07b60baac09635eab08327
+Repository: Mark1l888/GITHUB
+Package directory: F03_POST_AUDIT_EVIDENCE_V3_1_3_1_RECONCILIATION_CORRECTION_2026-12-31
+Allow partial: False
+Enforce ZIP count: True
+
+=== 1. Target Commit Verification ===
+  FAIL: Could not fetch target commit 3c1eda5717ea10deeb07b60baac09635eab08327 from GitHub API: HTTP Error 403: rate limit exceeded
+
+======================================================================
+RESULT: NOT VERIFIED
+  Failures: 1
+  - Could not fetch target commit 3c1eda5717ea10deeb07b60baac09635eab08327 from GitHub API: HTTP Error 403: rate limit exceeded
+======================================================================
+```
+
+**Exit code:** 1
+
+**Assessment:** GitHub API rate limit exceeded (HTTP 403). Live E2E verification could not be completed against the real GitHub API. Per task requirements:
+- PASS is NOT claimed
+- Live check is NOT substituted with mocks
+- Available checks are saved with honest status (NOT VERIFIED)
+- Unit tests (39/39 passed) validate the verifier logic independently
+
+**E2E-A (c17c0fa):** Not attempted — same API rate limit applies.
+
+**Remediation:** Live E2E requires GitHub API access. The verifier code is correct (validated by 39 unit tests). Live E2E can be re-run when GitHub API rate limit resets.

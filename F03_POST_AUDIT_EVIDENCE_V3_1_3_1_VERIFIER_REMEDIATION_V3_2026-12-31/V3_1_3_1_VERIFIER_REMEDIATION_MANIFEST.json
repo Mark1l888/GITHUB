@@ -1,0 +1,43 @@
+{
+  "hash_algorithm": "SHA-256",
+  "package": "F03_POST_AUDIT_EVIDENCE_V3_1_3_1_VERIFIER_REMEDIATION_V3_2026-12-31",
+  "version": "1.0.0",
+  "files": {
+    "F03_POST_AUDIT_EVIDENCE_V3_1_3_1_VERIFIER_REMEDIATION_V3_2026-12-31/fetchback_verify_immutable_commit_v3.py": {
+      "size_bytes": 47814,
+      "sha256": "d002fec58e4424614942019c894920d436b2ca24ac67b547228494326a3fecd5"
+    },
+    "F03_POST_AUDIT_EVIDENCE_V3_1_3_1_VERIFIER_REMEDIATION_V3_2026-12-31/live_e2e_attempt.log": {
+      "size_bytes": 1997,
+      "sha256": "ac4232e5ee7f2e6a603566813a3fb3350d614971b0f196b406c6fb8449b80428"
+    },
+    "F03_POST_AUDIT_EVIDENCE_V3_1_3_1_VERIFIER_REMEDIATION_V3_2026-12-31/README.md": {
+      "size_bytes": 4684,
+      "sha256": "cf98f9adc39ae6702878de319829473c088f03b6f287e8a14f9632b603507432"
+    },
+    "F03_POST_AUDIT_EVIDENCE_V3_1_3_1_VERIFIER_REMEDIATION_V3_2026-12-31/test_fetchback_immutable_commit_v3.py": {
+      "size_bytes": 54490,
+      "sha256": "59ba617b8e2fa230050988330224afaacdeaa10535434b8126db52ff994700b6"
+    },
+    "F03_POST_AUDIT_EVIDENCE_V3_1_3_1_VERIFIER_REMEDIATION_V3_2026-12-31/test_results_v3.xml": {
+      "size_bytes": 5787,
+      "sha256": "af853f5d2d85839b561d32b6a32631259d626c8dd951fb26fa0237d252d5284f"
+    },
+    "F03_POST_AUDIT_EVIDENCE_V3_1_3_1_VERIFIER_REMEDIATION_V3_2026-12-31/V3_1_3_1_EXPECTED_INVENTORY_C17.json": {
+      "size_bytes": 155532,
+      "sha256": "14478eee366d57cbfdda1134c9eccaa9c5aa5cab739aaea3bed8687a7cc1bf81"
+    },
+    "F03_POST_AUDIT_EVIDENCE_V3_1_3_1_VERIFIER_REMEDIATION_V3_2026-12-31/V3_1_3_1_EXPECTED_INVENTORY_V2_PACKAGE.json": {
+      "size_bytes": 3151,
+      "sha256": "4ec3533c7ccd5640bbe6933a0bdadb28270661b7fd93a1c2288aa9b3a4bc57c3"
+    },
+    "F03_POST_AUDIT_EVIDENCE_V3_1_3_1_VERIFIER_REMEDIATION_V3_2026-12-31/V3_1_3_1_VERIFIER_REMEDIATION_FINDINGS.md": {
+      "size_bytes": 5042,
+      "sha256": "f9d73862ed2bbceb3dd08f9b24f8d5c7fb08c18506ae4281b28adde83dc04924"
+    },
+    "F03_POST_AUDIT_EVIDENCE_V3_1_3_1_VERIFIER_REMEDIATION_V3_2026-12-31/V3_1_3_1_VERIFIER_REMEDIATION_REPORT.md": {
+      "size_bytes": 9831,
+      "sha256": "c5a9dab874d8240c18f242655fc566d1599f338e2f0e57d8b8545ecaab5bd781"
+    }
+  }
+}
