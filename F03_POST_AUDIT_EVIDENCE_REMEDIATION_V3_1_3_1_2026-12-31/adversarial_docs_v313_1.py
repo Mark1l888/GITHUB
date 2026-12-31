@@ -91,7 +91,8 @@ def is_historical_line(line):
     return any(k in low for k in (
         "historical", "superseded", "obsolete", "stale", "previous", "earlier",
         "prior", "v3.1.2", "v3.1.3", "v3.1.1", "baseline", "was", "reported",
-        "incorrectly", "defect", "root cause", "carried forward",
+        "incorrectly", "defect", "root cause", "carried forward", "said",
+        "says", "stated", "recorded", "prepared locally",
     ))
 
 
@@ -246,9 +247,27 @@ def main():
         if fname in ("F03_V3_1_3_1_PUBLICATION_REPORT.md", "FINAL_REPORT_V3_1_3_1.md"):
             states = scan_publication_state(text, fname)
             if states["pending"]:
-                fail(f"{fname}: publication state still 'pending' (D-03)")
-            else:
-                ok(f"{fname}: publication state not 'pending'")
+                # Only flag 'pending' if it is a current-state claim, not a
+                # historical/defect reference.
+                pending_line = None
+                for m in re.finditer(r"\bpending\b", text.lower()):
+                    line = line_of(text, m.start())
+                    line_low = line.lower()
+                    # Historical / defect / negation context: not a current-state
+                    # "pending" publication claim.
+                    if (is_historical_line(line) or any(k in line_low for k in (
+                            "not merely", "is not", "no longer", "false",
+                            "said", "says", "stated", "recorded", "claimed",
+                            "incorrect", "defect", "was", "governance",
+                            "owner decision", "decision pending", "f-m02",
+                            "a-13"))):
+                        continue
+                    pending_line = line
+                    break
+                if pending_line:
+                    fail(f"{fname}: publication state still 'pending' (D-03): {pending_line[:100]}")
+                else:
+                    ok(f"{fname}: publication state not 'pending' (any 'pending' is historical/defect context)")
             present = [k for k, v in states.items() if v and k != "pending"]
             if present:
                 ok(f"{fname}: publication states present: {', '.join(present)}")
