@@ -971,7 +971,7 @@ def run_verification(args, allow_partial: bool = False):
     package_dir = args.package_dir
 
     print("=" * 70)
-    print("HYBRID AC-11 V7 / F-F03-01 V3.1.3.1 IMMUTABLE COMMIT FETCH-BACK V4")
+    print("HYBRID AC-11 V7 / F-F03-01 V3.1.3.1 IMMUTABLE COMMIT FETCH-BACK V5")
     print("=" * 70)
     print(f"Target commit: {target_commit}")
     print(f"Repository: {owner_repo}")
@@ -1428,8 +1428,9 @@ def run_verification(args, allow_partial: bool = False):
                     manifest_sidecar_ok = False
         else:
             warn_msg("No manifest + .sha256 sidecar pair present in expected inventory; cross-check skipped")
+            manifest_sidecar_ok = RESULT_NOT_APPLICABLE
     else:
-        manifest_sidecar_ok = False
+        manifest_sidecar_ok = RESULT_NOT_APPLICABLE
 
     set_stage("manifest_sidecar", manifest_sidecar_ok)
 

@@ -4,20 +4,20 @@
   "version": "1.0.0",
   "files": {
     "F03_POST_AUDIT_EVIDENCE_V3_1_3_1_VERIFIER_REMEDIATION_V5_2026-12-31/README.md": {
-      "size_bytes": 3830,
-      "sha256": "6da4edaef8b80b33df9230306812ea5289eeaab49bd74b6577d2577b439f9b2c"
+      "size_bytes": 4205,
+      "sha256": "4ed4deb73b1c3af463833a4cc5ad46ccb892e2ab402349d240e7dc27da85e4fa"
     },
     "F03_POST_AUDIT_EVIDENCE_V3_1_3_1_VERIFIER_REMEDIATION_V5_2026-12-31/V4_INTERNAL_MANIFEST_SCHEMA_NOTE.md": {
       "size_bytes": 4040,
       "sha256": "f34eca80b007cf34b39a50d8feb16cea9366c69422558ffc2c1e632ab3428461"
     },
     "F03_POST_AUDIT_EVIDENCE_V3_1_3_1_VERIFIER_REMEDIATION_V5_2026-12-31/V5_FINDINGS.md": {
-      "size_bytes": 8923,
-      "sha256": "c95d9f564c42466cfe82639ff738fd4716ce05472b2aa4272ca3201c54e532e3"
+      "size_bytes": 8981,
+      "sha256": "148112fba90019110f709b5a93c5f190649da5b8e9400adc7473343e47240699"
     },
     "F03_POST_AUDIT_EVIDENCE_V3_1_3_1_VERIFIER_REMEDIATION_V5_2026-12-31/V5_REMEDIATION_REPORT.md": {
-      "size_bytes": 6332,
-      "sha256": "f4aa8f8a10630d5a50be00a006ab2a3d97b6f8e3f5329d4aadc358c4521e3830"
+      "size_bytes": 7089,
+      "sha256": "5b5b8d75658795a4d2baa4119598271dcfa393ea220d02fd14911195da210eac"
     },
     "F03_POST_AUDIT_EVIDENCE_V3_1_3_1_VERIFIER_REMEDIATION_V5_2026-12-31/e2e_a_v5.log": {
       "size_bytes": 264058,
@@ -28,8 +28,8 @@
       "sha256": "2c95ca8ac86311ba32e900e42df9a96ecb74d7d6e84a1a18b468c4ef33208a38"
     },
     "F03_POST_AUDIT_EVIDENCE_V3_1_3_1_VERIFIER_REMEDIATION_V5_2026-12-31/fetchback_verify_immutable_commit_v5.py": {
-      "size_bytes": 75030,
-      "sha256": "634227b17221ae497239680223b59f63e7ff9d6248e4caeaca9c26050ac48cef"
+      "size_bytes": 75102,
+      "sha256": "3289ef06ae67b728872140207c5ff6b8ef950f278c0c9dc914dec20f07ceb039"
     },
     "F03_POST_AUDIT_EVIDENCE_V3_1_3_1_VERIFIER_REMEDIATION_V5_2026-12-31/test_fetchback_immutable_commit_v5.py": {
       "size_bytes": 47776,
@@ -37,7 +37,7 @@
     },
     "F03_POST_AUDIT_EVIDENCE_V3_1_3_1_VERIFIER_REMEDIATION_V5_2026-12-31/test_results_v5.xml": {
       "size_bytes": 6228,
-      "sha256": "6be94ec7398dfb07288746f6b6509bf48a22c7addcc784af24264425b9c39d1f"
+      "sha256": "66bdab9093eaf5056fa4334529bbc2e24e4fbf3f250a8c20e5d7efc0c8e8f7e1"
     },
     "F03_POST_AUDIT_EVIDENCE_V3_1_3_1_VERIFIER_REMEDIATION_V5_2026-12-31/test_stderr_v5.txt": {
       "size_bytes": 0,
@@ -45,7 +45,7 @@
     },
     "F03_POST_AUDIT_EVIDENCE_V3_1_3_1_VERIFIER_REMEDIATION_V5_2026-12-31/test_stdout_v5.txt": {
       "size_bytes": 2328,
-      "sha256": "4d2bbf99d7c1acd174dfe965060cdb006cd04bccf293d0b9128285441246cc90"
+      "sha256": "a3a3ffd238ac48e4189f1eac3779d7a82b80c819c10ded56c9212eed215c81fd"
     }
   }
 }

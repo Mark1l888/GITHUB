@@ -50,6 +50,12 @@ The original V3.1.3.1 ZIP is NOT duplicated here.
 - Live E2E-A: VERIFIED (target `c17c0fad...`, 444 blobs, 28 trees, ZIP checks).
 - Live E2E-B: VERIFIED (regression, target `3c1eda57...`, 8 files).
 
+E2E scoping note: E2E-A targets `c17c0fad...` (D1 original clean package) and
+E2E-B targets `3c1eda57...` (D2 corrective package). Neither live E2E run
+targets commit `8cc78cd` — that commit is the V5 verifier package itself.
+Publication integrity of `8cc78cd` is established separately via fetch-back
+SHA-256/Git-blob SHA/sidecar verification against immutable raw URLs.
+
 ## Running the verifier (offline tests)
 
 ```

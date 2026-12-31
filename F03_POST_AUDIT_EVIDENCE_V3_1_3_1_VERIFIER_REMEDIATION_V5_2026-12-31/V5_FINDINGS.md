@@ -118,17 +118,18 @@ failure (R-16), not a rate-limit response.
 
 ### Reconstructed evidence
 
-Access method | Rate-limit core limit | Notes
----|---|---
-`gh api` (authenticated, `Mark1l888`) | 5000 / hour | `x-ratelimit-limit: 5000`, remaining 4945 at probe time
-Python `urllib` (unauthenticated, as the verifier uses) | 60 / hour | `x-ratelimit-limit: 60`, remaining 54 after a few calls
-
 The verifier's `fetch_json`/`fetch_bytes` use `urllib.request` without an
-Authorization header, i.e. the UNAUTHENTICATED 60/hour core limit. V5 now
-optionally attaches the already-configured local `gh` token (Bearer) when
-available, raising the effective limit to 5000/hour; it falls back gracefully
-when no local authentication is configured. The token is resolved once per
-process, kept in memory only, and never logged or written to disk.
+Authorization header by default, i.e. the **unauthenticated 60/hour GitHub core
+API limit**. V5 optionally attaches the already-configured local `gh` token
+(Bearer) when available, raising the effective limit to the **authenticated
+5000/hour core limit**; it falls back gracefully when no local authentication is
+configured. The token is resolved once per process, kept in memory only, and
+never logged or written to disk.
+
+These limits (60/hour unauthenticated; 5000/hour authenticated) are GitHub's
+published core API limits and were probe-verified separately from the E2E logs.
+No per-call `X-RateLimit-Remaining` values are recorded in the E2E logs, so
+specific remaining-count figures are not claimed from the logs.
 
 ### Determination
 

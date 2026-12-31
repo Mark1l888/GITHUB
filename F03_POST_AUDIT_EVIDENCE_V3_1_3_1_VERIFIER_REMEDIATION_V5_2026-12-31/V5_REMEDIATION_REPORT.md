@@ -51,9 +51,13 @@ SHA256_MANIFEST.json" (435 failures in V4 E2E log).
 
 ### Correction
 - Reconstructed evidence: verifier uses unauthenticated `urllib` → 60/hour core
-  limit; `gh` authenticated → 5000/hour.
+  limit (GitHub-documented, probe-verified); `gh` authenticated → 5000/hour core
+  limit (GitHub-documented, probe-verified). No per-call `X-RateLimit-Remaining`
+  values are recorded in the E2E logs, so specific remaining-count figures are
+  not claimed from the logs.
 - Actual observed error: base64 decode failure (R-16), not rate-limit exhaustion.
-- No HTTP 403 observed; remaining core requests positive (live log: 7 at end).
+- No HTTP 403 observed; live log's "7 core requests remaining at end" is positive
+  (not exhausted).
 - V5 optionally attaches the already-configured local `gh` token (Bearer) when
   available (5000/hour), falls back gracefully otherwise. Token kept in memory,
   never logged or written to disk.
@@ -93,6 +97,14 @@ Classification:
 - Log: `e2e_b_v5.log`
 - Result: **VERIFIED** (historical V4 timestamp of the earlier successful run is
   not misrepresented; this is a fresh V5 regression run).
+
+E2E scoping note: E2E-A targets `c17c0fad...` (the D1 original clean package) and
+E2E-B targets `3c1eda57...` (the D2 corrective package). Neither live E2E run
+targets or validates commit `8cc78cd` — that commit is the V5 verifier package
+itself. Publication integrity of `8cc78cd` (additions-only from `f2ecb9c`,
+recursive tree truncated=false, V4 unchanged, fetch-back SHA-256/Git-blob SHA/
+sidecar verification) is established separately under "Publication integrity"
+and `verify_v5_publication.py`.
 
 ## Publication integrity
 
