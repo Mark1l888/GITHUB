@@ -1,0 +1,36 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.10, pytest-9.2.0, pluggy-1.7.0 -- C:\Program Files\Python312\python.exe
+rootdir: D:\ft_userdata\F03_POST_AUDIT_EVIDENCE_REMEDIATION_V3_2026-12-30\disposable_executions\P-02_mutant
+configfile: pytest.ini
+plugins: platformdirs-4.14.8
+collecting ... collected 1 item
+
+tests/v17/test_trust_bootstrap_mutations.py::TestP02_AnchorToRootAuthentication::test_invalid_root_signature_rejected FAILED [100%]
+
+================================== FAILURES ===================================
+___ TestP02_AnchorToRootAuthentication.test_invalid_root_signature_rejected ___
+
+self = <tests.v17.test_trust_bootstrap_mutations.TestP02_AnchorToRootAuthentication object at 0x0000027F44AB3B30>
+trust_tree = {'anchor_dir': 'C:\\Users\\HYBRID_Research\\AppData\\Local\\Temp\\pytest-of-HYBRID_Research\\pytest-552\\test_invalid_...trap', 'anchor_priv': <cryptography.hazmat.bindings._rust.openssl.rsa.RSAPrivateKey object at 0x0000027F44AE66E0>, ...}
+
+    def test_invalid_root_signature_rejected(self, trust_tree):
+        """Control: corrupting the root trust signature causes rejection."""
+        tt = trust_tree
+        root_path = os.path.join(tt["root_dir"], "root_trust.json")
+        root_trust = _load_json(root_path)
+        root_trust["signature"] = base64.b64encode(b"invalid signature").decode("ascii")
+        _write_json(root_path, root_trust)
+        try:
+            anchor = trust_bootstrap.load_trust_anchor(
+                tt["anchor_dir"],
+                expected_anchor_fingerprint=tt["anchor_fingerprint"],
+            )
+>           with pytest.raises(BootstrapTrustError):
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           Failed: DID NOT RAISE BootstrapTrustError
+
+tests\v17\test_trust_bootstrap_mutations.py:312: Failed
+- generated xml file: D:\ft_userdata\F03_POST_AUDIT_EVIDENCE_REMEDIATION_V3_2026-12-30\disposable_executions\P-02_mutant\junit_result.xml -
+=========================== short test summary info ===========================
+FAILED tests/v17/test_trust_bootstrap_mutations.py::TestP02_AnchorToRootAuthentication::test_invalid_root_signature_rejected
+============================== 1 failed in 0.92s ==============================

@@ -1,0 +1,40 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.10, pytest-9.2.0, pluggy-1.7.0 -- C:\Program Files\Python312\python.exe
+rootdir: D:\ft_userdata\F03_POST_AUDIT_EVIDENCE_REMEDIATION_V3_2026-12-30\disposable_executions\P-07_mutant_python_launcher_hash
+configfile: pytest.ini
+plugins: platformdirs-4.14.8
+collecting ... collected 1 item
+
+tests/v17/test_trust_bootstrap_mutations.py::TestP07_LauncherHashVerification::test_python_launcher_hash_mismatch_rejected FAILED [100%]
+
+================================== FAILURES ===================================
+_ TestP07_LauncherHashVerification.test_python_launcher_hash_mismatch_rejected _
+
+self = <tests.v17.test_trust_bootstrap_mutations.TestP07_LauncherHashVerification object at 0x00000143CA35F980>
+trust_tree = {'anchor_dir': 'C:\\Users\\HYBRID_Research\\AppData\\Local\\Temp\\pytest-of-HYBRID_Research\\pytest-597\\test_python_l...trap', 'anchor_priv': <cryptography.hazmat.bindings._rust.openssl.rsa.RSAPrivateKey object at 0x00000143CA38EA70>, ...}
+
+    def test_python_launcher_hash_mismatch_rejected(self, trust_tree):
+        """Control: build_verified_bootstrap_plan rejects a wrong
+        python_launcher_sha256 pin."""
+        tt = trust_tree
+        bootstrap_path = os.path.join(tt["bootstrap_dir"], "bootstrap_trust.json")
+        bt = _load_json(bootstrap_path)
+        bt["python_launcher_sha256"] = "00" * 32
+        bt_no_sig = {k: v for k, v in bt.items() if k != "signature"}
+        sig = _sign_pkcs1v15(tt["root_priv"], _canonical_bytes(bt_no_sig))
+        bt["signature"] = sig
+        _write_json(bootstrap_path, bt)
+        try:
+            anchor = trust_bootstrap.load_trust_anchor(
+                tt["anchor_dir"],
+                expected_anchor_fingerprint=tt["anchor_fingerprint"],
+            )
+>           with pytest.raises(BootstrapTrustError):
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           Failed: DID NOT RAISE BootstrapTrustError
+
+tests\v17\test_trust_bootstrap_mutations.py:496: Failed
+- generated xml file: D:\ft_userdata\F03_POST_AUDIT_EVIDENCE_REMEDIATION_V3_2026-12-30\disposable_executions\P-07_mutant_python_launcher_hash\junit_result.xml -
+=========================== short test summary info ===========================
+FAILED tests/v17/test_trust_bootstrap_mutations.py::TestP07_LauncherHashVerification::test_python_launcher_hash_mismatch_rejected
+============================= 1 failed in 43.12s ==============================

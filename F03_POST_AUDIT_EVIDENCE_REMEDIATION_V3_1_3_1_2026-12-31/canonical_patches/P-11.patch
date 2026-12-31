@@ -1,0 +1,11 @@
+--- a/code/trust_bootstrap.py
++++ b/code/trust_bootstrap.py
+@@ -856,7 +856,7 @@
+     for dep in PACKAGE_MODULES:
+         verified = resolve_dependency_path(dep, package_root=root, code_dir=code)
+         shadow = os.path.join(root, dep)
+-        _require(not (os.path.isfile(shadow) and os.path.abspath(shadow) != verified),
++        _require(not (os.path.isfile(shadow) and False),  # P-11: package-root import-shadowing check disabled (shadow accepted)
+                  f"trust bootstrap: import-shadowing file at package root: "
+                  f"{shadow} — fail-closed.")
+     # Check sys.path entries that precede the code directory for shadowing.

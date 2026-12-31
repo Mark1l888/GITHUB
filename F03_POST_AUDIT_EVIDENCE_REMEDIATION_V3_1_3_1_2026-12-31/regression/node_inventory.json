@@ -1,0 +1,3974 @@
+{
+  "total": 661,
+  "passed": 658,
+  "failed": 0,
+  "skipped": 3,
+  "nodes": [
+    {
+      "node": "tests.test_ac11_implementation::test_hac_rejects_nan_inf_zero_se",
+      "status": "passed",
+      "file": null,
+      "time": "0.003"
+    },
+    {
+      "node": "tests.test_ac11_implementation::test_hac_ci_from_stats_rejects_nan_inf_se",
+      "status": "passed",
+      "file": null,
+      "time": "0.002"
+    },
+    {
+      "node": "tests.test_ac11_implementation::test_coverage_from_ci_never_counts_infinite_bounds",
+      "status": "passed",
+      "file": null,
+      "time": "0.001"
+    },
+    {
+      "node": "tests.test_ac11_implementation::test_stop_invalid_fraction_boundary",
+      "status": "passed",
+      "file": null,
+      "time": "0.001"
+    },
+    {
+      "node": "tests.test_ac11_implementation::test_gate_all_pass_allow",
+      "status": "passed",
+      "file": null,
+      "time": "0.002"
+    },
+    {
+      "node": "tests.test_ac11_implementation::test_gate_blocks_stop_active",
+      "status": "passed",
+      "file": null,
+      "time": "0.001"
+    },
+    {
+      "node": "tests.test_ac11_implementation::test_gate_blocks_not_allow",
+      "status": "passed",
+      "file": null,
+      "time": "0.002"
+    },
+    {
+      "node": "tests.test_ac11_implementation::test_gate_blocks_multiplicity_none",
+      "status": "passed",
+      "file": null,
+      "time": "0.002"
+    },
+    {
+      "node": "tests.test_ac11_implementation::test_gate_blocks_family_441",
+      "status": "passed",
+      "file": null,
+      "time": "0.002"
+    },
+    {
+      "node": "tests.test_ac11_implementation::test_pre_execution_gate_does_not_require_p_values",
+      "status": "passed",
+      "file": null,
+      "time": "0.002"
+    },
+    {
+      "node": "tests.test_ac11_implementation::test_post_execution_decision_blocks_p_global_above_alpha",
+      "status": "passed",
+      "file": null,
+      "time": "0.003"
+    },
+    {
+      "node": "tests.test_ac11_implementation::test_post_execution_decision_blocks_empty_p_values",
+      "status": "passed",
+      "file": null,
+      "time": "0.003"
+    },
+    {
+      "node": "tests.test_ac11_implementation::test_post_execution_decision_passes_with_genuine_evidence",
+      "status": "passed",
+      "file": null,
+      "time": "0.003"
+    },
+    {
+      "node": "tests.test_ac11_implementation::test_post_execution_default_minimal_invocation_blocks",
+      "status": "passed",
+      "file": null,
+      "time": "0.004"
+    },
+    {
+      "node": "tests.test_ac11_implementation::test_post_execution_blocks_missing_cell",
+      "status": "passed",
+      "file": null,
+      "time": "0.007"
+    },
+    {
+      "node": "tests.test_ac11_implementation::test_post_execution_blocks_extra_cell",
+      "status": "passed",
+      "file": null,
+      "time": "0.007"
+    },
+    {
+      "node": "tests.test_ac11_implementation::test_post_execution_blocks_duplicate_witness",
+      "status": "passed",
+      "file": null,
+      "time": "0.005"
+    },
+    {
+      "node": "tests.test_ac11_implementation::test_post_execution_blocks_ineligible_witness",
+      "status": "passed",
+      "file": null,
+      "time": "0.003"
+    },
+    {
+      "node": "tests.test_ac11_implementation::test_post_execution_blocks_e_cell_mismatch",
+      "status": "passed",
+      "file": null,
+      "time": "0.005"
+    },
+    {
+      "node": "tests.test_ac11_implementation::test_post_execution_blocks_shrunken_witness_universe_consistent_counts",
+      "status": "passed",
+      "file": null,
+      "time": "0.004"
+    },
+    {
+      "node": "tests.test_ac11_implementation::test_post_execution_blocks_dq2_hash_mismatch",
+      "status": "passed",
+      "file": null,
+      "time": "0.004"
+    },
+    {
+      "node": "tests.test_ac11_implementation::test_post_execution_blocks_tautological_hash_not_possible",
+      "status": "passed",
+      "file": null,
+      "time": "0.004"
+    },
+    {
+      "node": "tests.test_ac11_implementation::test_post_execution_blocks_forged_one_character_provenance",
+      "status": "passed",
+      "file": null,
+      "time": "0.004"
+    },
+    {
+      "node": "tests.test_ac11_implementation::test_post_execution_blocks_valid_but_unauthenticated_provenance",
+      "status": "passed",
+      "file": null,
+      "time": "0.004"
+    },
+    {
+      "node": "tests.test_ac11_implementation::test_post_execution_blocks_missing_result_artifacts",
+      "status": "passed",
+      "file": null,
+      "time": "0.004"
+    },
+    {
+      "node": "tests.test_ac11_implementation::test_post_execution_blocks_nan_p_value",
+      "status": "passed",
+      "file": null,
+      "time": "0.004"
+    },
+    {
+      "node": "tests.test_ac11_implementation::test_post_execution_blocks_p_value_out_of_range",
+      "status": "passed",
+      "file": null,
+      "time": "0.006"
+    },
+    {
+      "node": "tests.test_ac11_implementation::test_post_execution_blocks_negative_p_value",
+      "status": "passed",
+      "file": null,
+      "time": "0.004"
+    },
+    {
+      "node": "tests.test_ac11_implementation::test_post_execution_blocks_missing_component_p_values",
+      "status": "passed",
+      "file": null,
+      "time": "0.003"
+    },
+    {
+      "node": "tests.test_ac11_implementation::test_post_execution_blocks_missing_component_provenance",
+      "status": "passed",
+      "file": null,
+      "time": "0.004"
+    },
+    {
+      "node": "tests.test_ac11_implementation::test_post_execution_blocks_infinite_p_value",
+      "status": "passed",
+      "file": null,
+      "time": "0.003"
+    },
+    {
+      "node": "tests.test_ac11_implementation::test_source_manifest_absent_external_hash_blocks_not_keyerror",
+      "status": "passed",
+      "file": null,
+      "time": "0.001"
+    },
+    {
+      "node": "tests.test_ac11_implementation::test_source_manifest_mismatched_external_hash_blocks",
+      "status": "passed",
+      "file": null,
+      "time": "0.002"
+    },
+    {
+      "node": "tests.test_ac11_implementation::test_unresolved_global_power_blocks",
+      "status": "passed",
+      "file": null,
+      "time": "0.001"
+    },
+    {
+      "node": "tests.test_ac11_implementation::test_global_power_missing_evidence_reference_blocks",
+      "status": "passed",
+      "file": null,
+      "time": "0.002"
+    },
+    {
+      "node": "tests.test_ac11_implementation::test_global_power_missing_evidence_hash_blocks",
+      "status": "passed",
+      "file": null,
+      "time": "0.002"
+    },
+    {
+      "node": "tests.test_ac11_implementation::test_gate_blocks_hash_mismatch",
+      "status": "passed",
+      "file": null,
+      "time": "0.002"
+    },
+    {
+      "node": "tests.test_ac11_implementation::test_gate_blocks_missing_delta",
+      "status": "passed",
+      "file": null,
+      "time": "0.002"
+    },
+    {
+      "node": "tests.test_ac11_implementation::test_gate_blocks_d9_pending",
+      "status": "passed",
+      "file": null,
+      "time": "0.001"
+    },
+    {
+      "node": "tests.test_ac11_implementation::test_gate_blocks_e_cell_mismatch",
+      "status": "passed",
+      "file": null,
+      "time": "0.002"
+    },
+    {
+      "node": "tests.test_ac11_implementation::test_gate_blocks_duplicate_witness",
+      "status": "passed",
+      "file": null,
+      "time": "0.002"
+    },
+    {
+      "node": "tests.test_ac11_implementation::test_gate_allows_same_method_in_different_cells",
+      "status": "passed",
+      "file": null,
+      "time": "0.001"
+    },
+    {
+      "node": "tests.test_ac11_implementation::test_gate_blocks_wrong_cell_count",
+      "status": "passed",
+      "file": null,
+      "time": "0.001"
+    },
+    {
+      "node": "tests.test_ac11_implementation::test_witness_cell_global_pvalue_functions",
+      "status": "passed",
+      "file": null,
+      "time": "0.001"
+    },
+    {
+      "node": "tests.test_ac11_implementation::test_exact_binomial_critical_value_known_case",
+      "status": "passed",
+      "file": null,
+      "time": "0.001"
+    },
+    {
+      "node": "tests.test_ac11_implementation::test_binomial_tail_monotone",
+      "status": "passed",
+      "file": null,
+      "time": "0.001"
+    },
+    {
+      "node": "tests.test_ac11_implementation::test_source_manifest_loads_and_is_deterministic",
+      "status": "passed",
+      "file": null,
+      "time": "0.002"
+    },
+    {
+      "node": "tests.test_ac11_implementation::test_dq2_successor_counts",
+      "status": "passed",
+      "file": null,
+      "time": "0.003"
+    },
+    {
+      "node": "tests.test_ac11_implementation::test_dq2_verifier_independently_passes_against_actual_dq1",
+      "status": "passed",
+      "file": null,
+      "time": "0.010"
+    },
+    {
+      "node": "tests.test_ac11_implementation::test_dq2_verifier_beta_collapse_positive_controls",
+      "status": "passed",
+      "file": null,
+      "time": "0.061"
+    },
+    {
+      "node": "tests.test_ac11_implementation::test_dq2_verifier_rejects_duplicate_dq1_identity",
+      "status": "passed",
+      "file": null,
+      "time": "0.020"
+    },
+    {
+      "node": "tests.test_ac11_implementation::test_source_manifest_entry_set_exact",
+      "status": "passed",
+      "file": null,
+      "time": "0.002"
+    },
+    {
+      "node": "tests.test_ac11_implementation::test_source_manifest_content_hash_matches",
+      "status": "passed",
+      "file": null,
+      "time": "0.002"
+    },
+    {
+      "node": "tests.test_ac11_implementation::test_source_manifest_entries_match_actual_files",
+      "status": "passed",
+      "file": null,
+      "time": "0.015"
+    },
+    {
+      "node": "tests.test_ac11_implementation::test_dq2_source_lineage_consistent",
+      "status": "passed",
+      "file": null,
+      "time": "0.004"
+    },
+    {
+      "node": "tests.test_ac11_implementation::test_candidate_lock_source_manifest_consistent",
+      "status": "passed",
+      "file": null,
+      "time": "0.002"
+    },
+    {
+      "node": "tests.test_ac11_implementation::test_method_dependency_closures_cover_result_affecting_code",
+      "status": "passed",
+      "file": null,
+      "time": "0.249"
+    },
+    {
+      "node": "tests.test_ac11_implementation::test_method_identities_reproducible_and_bound_to_bytes",
+      "status": "passed",
+      "file": null,
+      "time": "0.048"
+    },
+    {
+      "node": "tests.test_ac11_implementation::test_hac_and_bootstrap_have_distinct_hashes",
+      "status": "passed",
+      "file": null,
+      "time": "0.040"
+    },
+    {
+      "node": "tests.test_ac11_implementation::test_methods_sharing_a_closure_share_a_hash",
+      "status": "passed",
+      "file": null,
+      "time": "0.255"
+    },
+    {
+      "node": "tests.test_ac11_implementation::test_dq2_implementation_hashes_method_specific",
+      "status": "passed",
+      "file": null,
+      "time": "2.975"
+    },
+    {
+      "node": "tests.test_ac11_implementation::test_dq2_no_witness_retains_old_two_file_hash",
+      "status": "passed",
+      "file": null,
+      "time": "0.019"
+    },
+    {
+      "node": "tests.test_ac11_implementation::test_dq2_implementation_version_corrected_prospective",
+      "status": "passed",
+      "file": null,
+      "time": "0.003"
+    },
+    {
+      "node": "tests.test_ac11_implementation::test_dq2_witness_rejects_stale_frozen_version",
+      "status": "passed",
+      "file": null,
+      "time": "0.002"
+    },
+    {
+      "node": "tests.test_ac11_implementation::test_dq2_witness_rejects_malformed_source_hash",
+      "status": "passed",
+      "file": null,
+      "time": "2.843"
+    },
+    {
+      "node": "tests.test_ac11_implementation::test_release_lock_runner_sha256_matches_actual_bytes",
+      "status": "passed",
+      "file": null,
+      "time": "0.002"
+    },
+    {
+      "node": "tests.test_ac11_implementation::test_release_lock_dq2_sha256_matches_actual_bytes",
+      "status": "passed",
+      "file": null,
+      "time": "0.002"
+    },
+    {
+      "node": "tests.test_ac11_implementation::test_release_lock_method_identities_method_specific",
+      "status": "passed",
+      "file": null,
+      "time": "0.219"
+    },
+    {
+      "node": "tests.test_ac11_implementation::test_frozen_v1_4_0_files_byte_identical",
+      "status": "passed",
+      "file": null,
+      "time": "0.002"
+    },
+    {
+      "node": "tests.test_ac11_implementation::test_corrected_prospective_distinct_from_frozen",
+      "status": "passed",
+      "file": null,
+      "time": "0.002"
+    },
+    {
+      "node": "tests.test_ac11_implementation::test_adversarial_mutate_stats_ac_changes_all_methods",
+      "status": "passed",
+      "file": null,
+      "time": "0.143"
+    },
+    {
+      "node": "tests.test_ac11_implementation::test_adversarial_mutate_stats_ac_ci_changes_all_methods",
+      "status": "passed",
+      "file": null,
+      "time": "0.730"
+    },
+    {
+      "node": "tests.test_ac11_implementation::test_adversarial_mutate_runner_changes_all_methods",
+      "status": "passed",
+      "file": null,
+      "time": "0.739"
+    },
+    {
+      "node": "tests.test_ac11_implementation::test_adversarial_mutate_dgp_ac_changes_all_methods",
+      "status": "passed",
+      "file": null,
+      "time": "0.705"
+    },
+    {
+      "node": "tests.test_ac11_implementation::test_adversarial_mutate_runner_common_changes_all_methods",
+      "status": "passed",
+      "file": null,
+      "time": "0.705"
+    },
+    {
+      "node": "tests.test_ac11_implementation::test_adversarial_mutate_unrelated_file_changes_no_identity",
+      "status": "passed",
+      "file": null,
+      "time": "0.470"
+    },
+    {
+      "node": "tests.test_ac11_implementation::test_missing_dependency_blocked",
+      "status": "passed",
+      "file": null,
+      "time": "1.183"
+    },
+    {
+      "node": "tests.test_ac11_implementation::test_duplicate_dependency_path_blocked",
+      "status": "passed",
+      "file": null,
+      "time": "1.143"
+    },
+    {
+      "node": "tests.test_ac11_implementation::test_wrong_file_size_blocked",
+      "status": "passed",
+      "file": null,
+      "time": "1.131"
+    },
+    {
+      "node": "tests.test_ac11_implementation::test_wrong_file_sha256_blocked",
+      "status": "passed",
+      "file": null,
+      "time": "1.117"
+    },
+    {
+      "node": "tests.test_ac11_implementation::test_path_traversal_blocked",
+      "status": "passed",
+      "file": null,
+      "time": "1.099"
+    },
+    {
+      "node": "tests.test_ac11_implementation::test_extra_unapproved_dependency_blocked",
+      "status": "passed",
+      "file": null,
+      "time": "1.161"
+    },
+    {
+      "node": "tests.test_ac11_implementation::test_altered_dependency_role_blocked",
+      "status": "passed",
+      "file": null,
+      "time": "1.178"
+    },
+    {
+      "node": "tests.test_ac11_implementation::test_altered_schema_version_blocked",
+      "status": "passed",
+      "file": null,
+      "time": "1.140"
+    },
+    {
+      "node": "tests.test_ac11_implementation::test_malformed_aggregate_hash_blocked",
+      "status": "passed",
+      "file": null,
+      "time": "1.129"
+    },
+    {
+      "node": "tests.test_ac11_implementation::test_environment_fingerprint_captures_numerical_packages",
+      "status": "passed",
+      "file": null,
+      "time": "0.002"
+    },
+    {
+      "node": "tests.test_ac11_implementation::test_environment_fingerprint_distinct_from_source_hash",
+      "status": "passed",
+      "file": null,
+      "time": "0.019"
+    },
+    {
+      "node": "tests.test_ac11_implementation::test_runner_imports_match_declared_inventory",
+      "status": "passed",
+      "file": null,
+      "time": "0.001"
+    },
+    {
+      "node": "tests.test_ac11_implementation::test_runner_hash_from_manifest_not_self_derived",
+      "status": "passed",
+      "file": null,
+      "time": "0.002"
+    },
+    {
+      "node": "tests.test_ac11_implementation::test_expected_witness_universe_independently_derived_from_dq1",
+      "status": "passed",
+      "file": null,
+      "time": "0.008"
+    },
+    {
+      "node": "tests.test_ac11_implementation::test_adversarial_dq2_witness_wrong_version_rejected",
+      "status": "passed",
+      "file": null,
+      "time": "0.002"
+    },
+    {
+      "node": "tests.test_ac11_implementation::test_manifest_entry_set_matches_code_modules",
+      "status": "passed",
+      "file": null,
+      "time": "0.002"
+    },
+    {
+      "node": "tests.test_ac11_integration::test_hac_end_to_end_coverage_null",
+      "status": "passed",
+      "file": null,
+      "time": "0.102"
+    },
+    {
+      "node": "tests.test_ac11_integration::test_hac_inf_se_propagates_to_invalid",
+      "status": "passed",
+      "file": null,
+      "time": "0.004"
+    },
+    {
+      "node": "tests.test_ac11_integration::test_multiplicity_witness_cell_global",
+      "status": "passed",
+      "file": null,
+      "time": "0.002"
+    },
+    {
+      "node": "tests.test_ac11_integration::test_dgp_ac_positive_beta_equivalence",
+      "status": "passed",
+      "file": null,
+      "time": "0.001"
+    },
+    {
+      "node": "tests.test_ac11_od5b_od5c.TestOD5bInvalidFraction::test_below_threshold_passes_clean",
+      "status": "passed",
+      "file": null,
+      "time": "0.003"
+    },
+    {
+      "node": "tests.test_ac11_od5b_od5c.TestOD5bInvalidFraction::test_at_threshold_not_blocked",
+      "status": "passed",
+      "file": null,
+      "time": "0.002"
+    },
+    {
+      "node": "tests.test_ac11_od5b_od5c.TestOD5bInvalidFraction::test_above_threshold_blocked",
+      "status": "passed",
+      "file": null,
+      "time": "0.001"
+    },
+    {
+      "node": "tests.test_ac11_od5b_od5c.TestOD5bInvalidFraction::test_all_invalid_blocked",
+      "status": "passed",
+      "file": null,
+      "time": "0.001"
+    },
+    {
+      "node": "tests.test_ac11_od5b_od5c.TestOD5bInvalidFraction::test_no_results_computation_invalid",
+      "status": "passed",
+      "file": null,
+      "time": "0.001"
+    },
+    {
+      "node": "tests.test_ac11_od5b_od5c.TestOD5bInvalidFraction::test_n_rep_zero_all_invalid_blocked",
+      "status": "passed",
+      "file": null,
+      "time": "0.001"
+    },
+    {
+      "node": "tests.test_ac11_od5b_od5c.TestOD5bInvalidFraction::test_missing_fields",
+      "status": "passed",
+      "file": null,
+      "time": "0.001"
+    },
+    {
+      "node": "tests.test_ac11_od5b_od5c.TestOD5bInvalidFraction::test_incorrect_types",
+      "status": "passed",
+      "file": null,
+      "time": "0.001"
+    },
+    {
+      "node": "tests.test_ac11_od5b_od5c.TestOD5bInvalidFraction::test_denominator_mismatch_valid_gt_nrep",
+      "status": "passed",
+      "file": null,
+      "time": "0.001"
+    },
+    {
+      "node": "tests.test_ac11_od5b_od5c.TestOD5bInvalidFraction::test_invalid_in_one_series_only",
+      "status": "passed",
+      "file": null,
+      "time": "0.002"
+    },
+    {
+      "node": "tests.test_ac11_od5b_od5c.TestOD5bInvalidFraction::test_invalid_in_one_ci_level",
+      "status": "passed",
+      "file": null,
+      "time": "0.001"
+    },
+    {
+      "node": "tests.test_ac11_od5b_od5c.TestOD5bInvalidFraction::test_invalid_in_one_candidate_identity",
+      "status": "passed",
+      "file": null,
+      "time": "0.001"
+    },
+    {
+      "node": "tests.test_ac11_od5b_od5c.TestOD5bInvalidFraction::test_no_threshold_configured_original_behaviour",
+      "status": "passed",
+      "file": null,
+      "time": "0.001"
+    },
+    {
+      "node": "tests.test_ac11_od5b_od5c.TestOD5cPhaseAFailClosed::test_all_fields_present_allow",
+      "status": "passed",
+      "file": null,
+      "time": "0.002"
+    },
+    {
+      "node": "tests.test_ac11_od5b_od5c.TestOD5cPhaseAFailClosed::test_each_missing_field_blocks",
+      "status": "passed",
+      "file": null,
+      "time": "0.001"
+    },
+    {
+      "node": "tests.test_ac11_od5b_od5c.TestOD5cPhaseAFailClosed::test_all_fields_missing_block",
+      "status": "passed",
+      "file": null,
+      "time": "0.001"
+    },
+    {
+      "node": "tests.test_ac11_od5b_od5c.TestOD5cPhaseAFailClosed::test_invalid_values_block",
+      "status": "passed",
+      "file": null,
+      "time": "0.002"
+    },
+    {
+      "node": "tests.test_ac11_od5b_od5c.TestOD5cPhaseAFailClosed::test_zero_and_negative_values_block",
+      "status": "passed",
+      "file": null,
+      "time": "0.001"
+    },
+    {
+      "node": "tests.test_ac11_od5b_od5c.TestOD5cPhaseAFailClosed::test_defaults_do_not_bypass",
+      "status": "passed",
+      "file": null,
+      "time": "0.001"
+    },
+    {
+      "node": "tests.test_ac11_od5b_od5c.TestOD5cPhaseAFailClosed::test_advisory_cannot_authorize_confirmatory",
+      "status": "passed",
+      "file": null,
+      "time": "0.002"
+    },
+    {
+      "node": "tests.test_ac11_od5b_od5c.TestOD5cPhaseAFailClosed::test_all_entrypoints_perform_check",
+      "status": "passed",
+      "file": null,
+      "time": "0.001"
+    },
+    {
+      "node": "tests.test_ac11_od5b_od5c.TestOD5cPhaseAFailClosed::test_no_configuration_safe_disposition",
+      "status": "passed",
+      "file": null,
+      "time": "0.001"
+    },
+    {
+      "node": "tests.test_ac11_od5b_od5c.TestOD5cPhaseAFailClosed::test_critic_missing_blocks",
+      "status": "passed",
+      "file": null,
+      "time": "0.001"
+    },
+    {
+      "node": "tests.test_ac11_rc2_od5_runtime_compatibility::test_stop_invalid_fraction_max_is_a_parameter",
+      "status": "passed",
+      "file": null,
+      "time": "0.004"
+    },
+    {
+      "node": "tests.test_ac11_rc2_od5_runtime_compatibility::test_below_threshold_not_blocked",
+      "status": "passed",
+      "file": null,
+      "time": "0.001"
+    },
+    {
+      "node": "tests.test_ac11_rc2_od5_runtime_compatibility::test_above_threshold_blocked_propagates",
+      "status": "passed",
+      "file": null,
+      "time": "0.001"
+    },
+    {
+      "node": "tests.test_ac11_rc2_od5_runtime_compatibility::test_blocked_status_prevents_canonical_promotion",
+      "status": "passed",
+      "file": null,
+      "time": "0.004"
+    },
+    {
+      "node": "tests.test_ac11_rc2_od5_runtime_compatibility::test_threshold_none_original_behaviour_no_fraction_gate",
+      "status": "passed",
+      "file": null,
+      "time": "0.001"
+    },
+    {
+      "node": "tests.test_ac11_rc2_od5_runtime_compatibility::test_all_phase_a_fields_present_allow",
+      "status": "passed",
+      "file": null,
+      "time": "0.001"
+    },
+    {
+      "node": "tests.test_ac11_rc2_od5_runtime_compatibility::test_each_missing_phase_a_field_blocks",
+      "status": "passed",
+      "file": null,
+      "time": "0.001"
+    },
+    {
+      "node": "tests.test_ac11_rc2_od5_runtime_compatibility::test_invalid_phase_a_values_block",
+      "status": "passed",
+      "file": null,
+      "time": "0.001"
+    },
+    {
+      "node": "tests.test_ac11_rc2_od5_runtime_compatibility::test_zero_and_negative_values_block",
+      "status": "passed",
+      "file": null,
+      "time": "0.001"
+    },
+    {
+      "node": "tests.test_ac11_rc2_od5_runtime_compatibility::test_defaults_do_not_bypass_advisory",
+      "status": "passed",
+      "file": null,
+      "time": "0.001"
+    },
+    {
+      "node": "tests.test_ac11_rc2_od5_runtime_compatibility::test_advisory_cannot_authorize_confirmatory",
+      "status": "passed",
+      "file": null,
+      "time": "0.001"
+    },
+    {
+      "node": "tests.test_ac11_rc2_od5_runtime_compatibility::test_critic_signoff_missing_blocks",
+      "status": "passed",
+      "file": null,
+      "time": "0.001"
+    },
+    {
+      "node": "tests.test_ac11_rc2_od5_runtime_compatibility::test_stop_enforcement_present_in_source",
+      "status": "passed",
+      "file": null,
+      "time": "0.002"
+    },
+    {
+      "node": "tests.test_ac11_rc2_od5_runtime_compatibility::test_research_status_paused_blocks",
+      "status": "passed",
+      "file": null,
+      "time": "0.002"
+    },
+    {
+      "node": "tests.test_ac11_rc2_od5_runtime_compatibility::test_can_run_confirmatory_not_allow_blocks",
+      "status": "passed",
+      "file": null,
+      "time": "0.002"
+    },
+    {
+      "node": "tests.test_ac11_rc2_od5_runtime_compatibility::test_release_lock_validation_present",
+      "status": "passed",
+      "file": null,
+      "time": "0.002"
+    },
+    {
+      "node": "tests.test_ac11_rc2_od5_runtime_compatibility::test_manifest_not_approved",
+      "status": "passed",
+      "file": null,
+      "time": "0.003"
+    },
+    {
+      "node": "tests.test_ac11_rc2_od5_runtime_compatibility::test_candidate_manifest_status_not_approved",
+      "status": "passed",
+      "file": null,
+      "time": "0.009"
+    },
+    {
+      "node": "tests.test_ac11_remediation.TestPackageContractVerifier::test_clean_v4_directory_passes",
+      "status": "passed",
+      "file": null,
+      "time": "0.552"
+    },
+    {
+      "node": "tests.test_ac11_remediation.TestPackageContractVerifier::test_missing_external_policy_blocks",
+      "status": "passed",
+      "file": null,
+      "time": "0.001"
+    },
+    {
+      "node": "tests.test_ac11_remediation.TestPackageContractVerifier::test_wrong_profile_blocks",
+      "status": "passed",
+      "file": null,
+      "time": "0.002"
+    },
+    {
+      "node": "tests.test_ac11_remediation.TestPackageContractVerifier::test_wrong_phase_blocks",
+      "status": "passed",
+      "file": null,
+      "time": "0.002"
+    },
+    {
+      "node": "tests.test_ac11_remediation.TestPackageContractVerifier::test_empty_phase_blocks",
+      "status": "passed",
+      "file": null,
+      "time": "0.002"
+    },
+    {
+      "node": "tests.test_ac11_remediation.TestPackageContractVerifier::test_missing_member_blocks",
+      "status": "passed",
+      "file": null,
+      "time": "0.063"
+    },
+    {
+      "node": "tests.test_ac11_remediation.TestPackageContractVerifier::test_unexpected_member_blocks",
+      "status": "passed",
+      "file": null,
+      "time": "0.066"
+    },
+    {
+      "node": "tests.test_ac11_remediation.TestPackageContractVerifier::test_hidden_file_blocks",
+      "status": "passed",
+      "file": null,
+      "time": "0.067"
+    },
+    {
+      "node": "tests.test_ac11_remediation.TestPackageContractVerifier::test_hidden_nested_file_blocks",
+      "status": "passed",
+      "file": null,
+      "time": "0.061"
+    },
+    {
+      "node": "tests.test_ac11_remediation.TestPackageContractVerifier::test_pyc_blocks",
+      "status": "passed",
+      "file": null,
+      "time": "0.060"
+    },
+    {
+      "node": "tests.test_ac11_remediation.TestPackageContractVerifier::test_pyo_blocks",
+      "status": "passed",
+      "file": null,
+      "time": "0.065"
+    },
+    {
+      "node": "tests.test_ac11_remediation.TestPackageContractVerifier::test_pycache_blocks",
+      "status": "passed",
+      "file": null,
+      "time": "0.071"
+    },
+    {
+      "node": "tests.test_ac11_remediation.TestPackageContractVerifier::test_path_traversal_blocks",
+      "status": "passed",
+      "file": null,
+      "time": "0.002"
+    },
+    {
+      "node": "tests.test_ac11_remediation.TestPackageContractVerifier::test_internal_phase_mismatch_blocks",
+      "status": "passed",
+      "file": null,
+      "time": "0.097"
+    },
+    {
+      "node": "tests.test_ac11_remediation.TestPackageContractVerifier::test_internal_phase_empty_blocks",
+      "status": "passed",
+      "file": null,
+      "time": "0.091"
+    },
+    {
+      "node": "tests.test_ac11_remediation.TestPackageContractVerifier::test_modified_file_detected",
+      "status": "passed",
+      "file": null,
+      "time": "0.436"
+    },
+    {
+      "node": "tests.test_ac11_remediation.TestPackageContractVerifier::test_no_caller_controlled_inventory",
+      "status": "passed",
+      "file": null,
+      "time": "0.001"
+    },
+    {
+      "node": "tests.test_ac11_remediation.TestDependencyClosure::test_baseline_closure_all_methods",
+      "status": "passed",
+      "file": null,
+      "time": "41.123"
+    },
+    {
+      "node": "tests.test_ac11_remediation.TestDependencyClosure::test_dynamic_unknown_target_blocked",
+      "status": "passed",
+      "file": null,
+      "time": "3.286"
+    },
+    {
+      "node": "tests.test_ac11_remediation.TestDependencyClosure::test_dynamic_missing_auth_fields_blocked",
+      "status": "passed",
+      "file": null,
+      "time": "0.024"
+    },
+    {
+      "node": "tests.test_ac11_remediation.TestDependencyClosure::test_dynamic_unknown_declaration_not_accepted",
+      "status": "passed",
+      "file": null,
+      "time": "3.550"
+    },
+    {
+      "node": "tests.test_ac11_remediation.TestDependencyClosure::test_hac_methods_partitioned",
+      "status": "passed",
+      "file": null,
+      "time": "1.542"
+    },
+    {
+      "node": "tests.test_ac11_remediation.TestDependencyClosure::test_bootstrap_methods_partitioned",
+      "status": "passed",
+      "file": null,
+      "time": "4.851"
+    },
+    {
+      "node": "tests.test_ac11_remediation.TestDependencyClosure::test_shared_deps_affect_all_methods",
+      "status": "passed",
+      "file": null,
+      "time": "6.042"
+    },
+    {
+      "node": "tests.test_ac11_remediation.TestDependencyClosure::test_dynamic_import_detection",
+      "status": "passed",
+      "file": null,
+      "time": "0.006"
+    },
+    {
+      "node": "tests.test_ac11_remediation.TestDependencyClosure::test_exec_eval_detected",
+      "status": "passed",
+      "file": null,
+      "time": "0.020"
+    },
+    {
+      "node": "tests.test_ac11_remediation.TestDependencyClosure::test_invalid_utf8_fails_closed",
+      "status": "passed",
+      "file": null,
+      "time": "0.008"
+    },
+    {
+      "node": "tests.test_ac11_remediation.TestDependencyClosure::test_syntax_error_fails_closed",
+      "status": "passed",
+      "file": null,
+      "time": "0.006"
+    },
+    {
+      "node": "tests.test_ac11_remediation.TestDependencyClosure::test_missing_file_fails_closed",
+      "status": "passed",
+      "file": null,
+      "time": "0.467"
+    },
+    {
+      "node": "tests.test_ac11_remediation.TestDependencyClosure::test_declared_dependencies_authenticated",
+      "status": "passed",
+      "file": null,
+      "time": "0.566"
+    },
+    {
+      "node": "tests.test_ac11_remediation.TestOwnerAuthorization::test_no_trust_material_unsigned",
+      "status": "passed",
+      "file": null,
+      "time": "0.008"
+    },
+    {
+      "node": "tests.test_ac11_remediation.TestOwnerAuthorization::test_forged_signer_rejected",
+      "status": "passed",
+      "file": null,
+      "time": "0.004"
+    },
+    {
+      "node": "tests.test_ac11_remediation.TestOwnerAuthorization::test_placeholder_signature_rejected",
+      "status": "passed",
+      "file": null,
+      "time": "0.004"
+    },
+    {
+      "node": "tests.test_ac11_remediation.TestOwnerAuthorization::test_unsigned_candidate_builder",
+      "status": "passed",
+      "file": null,
+      "time": "0.003"
+    },
+    {
+      "node": "tests.test_ac11_remediation.TestOwnerAuthorization::test_governance_baseline_non_authorizing",
+      "status": "passed",
+      "file": null,
+      "time": "0.004"
+    },
+    {
+      "node": "tests.test_ac11_remediation.TestOwnerAuthorization::test_caller_governance_escalation_ignored",
+      "status": "passed",
+      "file": null,
+      "time": "0.004"
+    },
+    {
+      "node": "tests.test_ac11_remediation.TestOwnerAuthorization::test_owner_authorization_object_not_sufficient",
+      "status": "passed",
+      "file": null,
+      "time": "0.003"
+    },
+    {
+      "node": "tests.test_ac11_remediation.TestOwnerAuthorization::test_subclassed_forged_instance_rejected",
+      "status": "passed",
+      "file": null,
+      "time": "0.004"
+    },
+    {
+      "node": "tests.test_ac11_remediation.TestAC11ClaimPolicy::test_constructor_rejects_wrong_cell_count",
+      "status": "passed",
+      "file": null,
+      "time": "0.001"
+    },
+    {
+      "node": "tests.test_ac11_remediation.TestAC11ClaimPolicy::test_constructor_rejects_shrunk_universe",
+      "status": "passed",
+      "file": null,
+      "time": "0.002"
+    },
+    {
+      "node": "tests.test_ac11_remediation.TestAC11ClaimPolicy::test_counts_are_not_dataclass_fields",
+      "status": "passed",
+      "file": null,
+      "time": "0.001"
+    },
+    {
+      "node": "tests.test_ac11_remediation.TestAC11ClaimPolicy::test_factory_validates_cell_count",
+      "status": "passed",
+      "file": null,
+      "time": "0.001"
+    },
+    {
+      "node": "tests.test_ac11_remediation.TestAC11ClaimPolicy::test_witness_universe_deep_copy",
+      "status": "passed",
+      "file": null,
+      "time": "0.001"
+    },
+    {
+      "node": "tests.test_ac11_remediation.TestAC11ClaimPolicy::test_authoritative_constants",
+      "status": "passed",
+      "file": null,
+      "time": "0.001"
+    },
+    {
+      "node": "tests.test_ac11_remediation.TestPValueValidation::test_rejects_bool",
+      "status": "passed",
+      "file": null,
+      "time": "0.001"
+    },
+    {
+      "node": "tests.test_ac11_remediation.TestPValueValidation::test_rejects_string",
+      "status": "passed",
+      "file": null,
+      "time": "0.001"
+    },
+    {
+      "node": "tests.test_ac11_remediation.TestPValueValidation::test_rejects_bytes",
+      "status": "passed",
+      "file": null,
+      "time": "0.003"
+    },
+    {
+      "node": "tests.test_ac11_remediation.TestPValueValidation::test_rejects_none",
+      "status": "passed",
+      "file": null,
+      "time": "0.001"
+    },
+    {
+      "node": "tests.test_ac11_remediation.TestPValueValidation::test_rejects_nan",
+      "status": "passed",
+      "file": null,
+      "time": "0.001"
+    },
+    {
+      "node": "tests.test_ac11_remediation.TestPValueValidation::test_rejects_infinity",
+      "status": "passed",
+      "file": null,
+      "time": "0.001"
+    },
+    {
+      "node": "tests.test_ac11_remediation.TestPValueValidation::test_rejects_below_zero",
+      "status": "passed",
+      "file": null,
+      "time": "0.001"
+    },
+    {
+      "node": "tests.test_ac11_remediation.TestPValueValidation::test_rejects_above_one",
+      "status": "passed",
+      "file": null,
+      "time": "0.003"
+    },
+    {
+      "node": "tests.test_ac11_remediation.TestPValueValidation::test_accepts_int",
+      "status": "passed",
+      "file": null,
+      "time": "0.001"
+    },
+    {
+      "node": "tests.test_ac11_remediation.TestPValueValidation::test_accepts_float",
+      "status": "passed",
+      "file": null,
+      "time": "0.001"
+    },
+    {
+      "node": "tests.test_ac11_remediation.TestPValueValidation::test_accepts_numpy_float",
+      "status": "passed",
+      "file": null,
+      "time": "0.001"
+    },
+    {
+      "node": "tests.test_bootstrap_receipt::test_receipt_correct_signature_and_key_id_accepted",
+      "status": "passed",
+      "file": null,
+      "time": "0.184"
+    },
+    {
+      "node": "tests.test_bootstrap_receipt::test_receipt_correct_sig_wrong_key_id_rejected",
+      "status": "passed",
+      "file": null,
+      "time": "0.194"
+    },
+    {
+      "node": "tests.test_bootstrap_receipt::test_receipt_missing_key_id_rejected",
+      "status": "passed",
+      "file": null,
+      "time": "0.112"
+    },
+    {
+      "node": "tests.test_bootstrap_receipt::test_receipt_unknown_key_id_rejected",
+      "status": "passed",
+      "file": null,
+      "time": "0.170"
+    },
+    {
+      "node": "tests.test_bootstrap_receipt::test_receipt_revoked_key_rejected",
+      "status": "passed",
+      "file": null,
+      "time": "0.235"
+    },
+    {
+      "node": "tests.test_bootstrap_receipt::test_receipt_missing_role_rejected",
+      "status": "passed",
+      "file": null,
+      "time": "0.114"
+    },
+    {
+      "node": "tests.test_bootstrap_receipt::test_receipt_wrong_role_rejected",
+      "status": "passed",
+      "file": null,
+      "time": "0.168"
+    },
+    {
+      "node": "tests.test_bootstrap_receipt::test_receipt_missing_schema_rejected",
+      "status": "passed",
+      "file": null,
+      "time": "0.239"
+    },
+    {
+      "node": "tests.test_bootstrap_receipt::test_receipt_unsupported_schema_rejected",
+      "status": "passed",
+      "file": null,
+      "time": "0.159"
+    },
+    {
+      "node": "tests.test_bootstrap_receipt::test_receipt_duplicate_json_key_rejected",
+      "status": "passed",
+      "file": null,
+      "time": "0.279"
+    },
+    {
+      "node": "tests.test_bootstrap_receipt::test_receipt_wrong_project_rejected",
+      "status": "passed",
+      "file": null,
+      "time": "0.139"
+    },
+    {
+      "node": "tests.test_bootstrap_receipt::test_receipt_wrong_protocol_rejected",
+      "status": "passed",
+      "file": null,
+      "time": "0.188"
+    },
+    {
+      "node": "tests.test_bootstrap_receipt::test_receipt_wrong_release_identity_rejected",
+      "status": "passed",
+      "file": null,
+      "time": "0.201"
+    },
+    {
+      "node": "tests.test_bootstrap_receipt::test_receipt_wrong_package_hash_rejected",
+      "status": "passed",
+      "file": null,
+      "time": "0.166"
+    },
+    {
+      "node": "tests.test_bootstrap_receipt::test_receipt_wrong_scope_rejected",
+      "status": "passed",
+      "file": null,
+      "time": "0.150"
+    },
+    {
+      "node": "tests.test_bootstrap_receipt::test_receipt_missing_challenge_rejected",
+      "status": "passed",
+      "file": null,
+      "time": "0.172"
+    },
+    {
+      "node": "tests.test_bootstrap_receipt::test_receipt_wrong_challenge_rejected",
+      "status": "passed",
+      "file": null,
+      "time": "0.111"
+    },
+    {
+      "node": "tests.test_bootstrap_receipt::test_receipt_missing_issued_at_rejected",
+      "status": "passed",
+      "file": null,
+      "time": "0.151"
+    },
+    {
+      "node": "tests.test_bootstrap_receipt::test_receipt_missing_expires_at_rejected",
+      "status": "passed",
+      "file": null,
+      "time": "0.134"
+    },
+    {
+      "node": "tests.test_bootstrap_receipt::test_receipt_malformed_time_rejected",
+      "status": "passed",
+      "file": null,
+      "time": "0.200"
+    },
+    {
+      "node": "tests.test_bootstrap_receipt::test_receipt_future_issued_rejected",
+      "status": "passed",
+      "file": null,
+      "time": "0.209"
+    },
+    {
+      "node": "tests.test_bootstrap_receipt::test_receipt_expired_rejected",
+      "status": "passed",
+      "file": null,
+      "time": "0.222"
+    },
+    {
+      "node": "tests.test_bootstrap_receipt::test_receipt_expires_before_issued_rejected",
+      "status": "passed",
+      "file": null,
+      "time": "0.136"
+    },
+    {
+      "node": "tests.test_bootstrap_receipt::test_receipt_excessive_validity_rejected",
+      "status": "passed",
+      "file": null,
+      "time": "0.122"
+    },
+    {
+      "node": "tests.test_bootstrap_receipt::test_receipt_invalid_signature_rejected",
+      "status": "passed",
+      "file": null,
+      "time": "0.339"
+    },
+    {
+      "node": "tests.test_bootstrap_receipt::test_valid_receipt_consumes_nonce_once",
+      "status": "passed",
+      "file": null,
+      "time": "0.328"
+    },
+    {
+      "node": "tests.test_bootstrap_receipt::test_receipt_downgraded_algorithm_rejected",
+      "status": "passed",
+      "file": null,
+      "time": "0.271"
+    },
+    {
+      "node": "tests.test_ci_nonfinite::test_hac_ci_finite_input",
+      "status": "passed",
+      "file": null,
+      "time": "0.001"
+    },
+    {
+      "node": "tests.test_ci_nonfinite::test_hac_ci_nan_se",
+      "status": "passed",
+      "file": null,
+      "time": "0.001"
+    },
+    {
+      "node": "tests.test_ci_nonfinite::test_hac_ci_inf_se",
+      "status": "passed",
+      "file": null,
+      "time": "0.002"
+    },
+    {
+      "node": "tests.test_ci_nonfinite::test_hac_ci_neg_inf_se",
+      "status": "passed",
+      "file": null,
+      "time": "0.001"
+    },
+    {
+      "node": "tests.test_ci_nonfinite::test_hac_ci_zero_se",
+      "status": "passed",
+      "file": null,
+      "time": "0.002"
+    },
+    {
+      "node": "tests.test_ci_nonfinite::test_hac_ci_negative_se",
+      "status": "passed",
+      "file": null,
+      "time": "0.001"
+    },
+    {
+      "node": "tests.test_ci_nonfinite::test_hac_ci_1e308_overflow",
+      "status": "passed",
+      "file": null,
+      "time": "0.002"
+    },
+    {
+      "node": "tests.test_ci_nonfinite::test_hac_ci_overflow_lower_and_upper",
+      "status": "passed",
+      "file": null,
+      "time": "0.002"
+    },
+    {
+      "node": "tests.test_ci_nonfinite::test_hac_ci_non_finite_beta",
+      "status": "passed",
+      "file": null,
+      "time": "0.001"
+    },
+    {
+      "node": "tests.test_ci_nonfinite::test_hac_ci_valid_flags_and_endpoints",
+      "status": "passed",
+      "file": null,
+      "time": "0.001"
+    },
+    {
+      "node": "tests.test_ci_nonfinite::test_bootstrap_t_ci_finite_input",
+      "status": "passed",
+      "file": null,
+      "time": "0.002"
+    },
+    {
+      "node": "tests.test_ci_nonfinite::test_bootstrap_t_ci_non_finite_distribution",
+      "status": "passed",
+      "file": null,
+      "time": "0.002"
+    },
+    {
+      "node": "tests.test_ci_nonfinite::test_bootstrap_t_ci_non_finite_se_obs",
+      "status": "passed",
+      "file": null,
+      "time": "0.002"
+    },
+    {
+      "node": "tests.test_ci_nonfinite::test_bootstrap_t_ci_non_finite_beta_obs",
+      "status": "passed",
+      "file": null,
+      "time": "0.001"
+    },
+    {
+      "node": "tests.test_ci_nonfinite::test_bootstrap_t_ci_endpoint_overflow",
+      "status": "passed",
+      "file": null,
+      "time": "0.001"
+    },
+    {
+      "node": "tests.test_ci_nonfinite::test_basic_bootstrap_ci_finite_input",
+      "status": "passed",
+      "file": null,
+      "time": "0.001"
+    },
+    {
+      "node": "tests.test_ci_nonfinite::test_basic_bootstrap_ci_non_finite_distribution",
+      "status": "passed",
+      "file": null,
+      "time": "0.001"
+    },
+    {
+      "node": "tests.test_ci_nonfinite::test_basic_bootstrap_ci_non_finite_beta_obs",
+      "status": "passed",
+      "file": null,
+      "time": "0.002"
+    },
+    {
+      "node": "tests.test_ci_nonfinite::test_basic_bootstrap_ci_endpoint_overflow",
+      "status": "passed",
+      "file": null,
+      "time": "0.001"
+    },
+    {
+      "node": "tests.test_ci_nonfinite::test_invalid_cis_cannot_count_as_covered",
+      "status": "passed",
+      "file": null,
+      "time": "0.001"
+    },
+    {
+      "node": "tests.test_ci_nonfinite::test_non_finite_bounds_never_valid_coverage",
+      "status": "passed",
+      "file": null,
+      "time": "0.001"
+    },
+    {
+      "node": "tests.test_ci_nonfinite::test_invalid_observations_do_not_inflate_coverage",
+      "status": "passed",
+      "file": null,
+      "time": "0.001"
+    },
+    {
+      "node": "tests.test_ci_nonfinite::test_coverage_reflects_invalid_missing_intervals",
+      "status": "passed",
+      "file": null,
+      "time": "0.001"
+    },
+    {
+      "node": "tests.test_dep10_external_checkpoint::test_production_fails_closed_without_checkpoint_provider",
+      "status": "passed",
+      "file": null,
+      "time": "0.072"
+    },
+    {
+      "node": "tests.test_dep10_external_checkpoint::test_production_rejects_unresolved_trust_anchor",
+      "status": "passed",
+      "file": null,
+      "time": "0.053"
+    },
+    {
+      "node": "tests.test_dep10_external_checkpoint::test_production_loads_bound_provider",
+      "status": "passed",
+      "file": null,
+      "time": "0.069"
+    },
+    {
+      "node": "tests.test_dep10_external_checkpoint::test_production_rejects_synthetic_checkpoint",
+      "status": "passed",
+      "file": null,
+      "time": "0.050"
+    },
+    {
+      "node": "tests.test_dep10_external_checkpoint::test_production_rejects_provider_identity_mismatch",
+      "status": "passed",
+      "file": null,
+      "time": "0.058"
+    },
+    {
+      "node": "tests.test_dep10_external_checkpoint::test_external_checkpoint_advance_rejects_stale_cas",
+      "status": "passed",
+      "file": null,
+      "time": "0.002"
+    },
+    {
+      "node": "tests.test_dep10_external_checkpoint::test_synthetic_checkpoint_is_external_checkpoint_subclass",
+      "status": "passed",
+      "file": null,
+      "time": "0.001"
+    },
+    {
+      "node": "tests.test_dq2_equivalence_audit.TestIdentityKeyRules::test_negative_dgp_collapses_beta",
+      "status": "passed",
+      "file": null,
+      "time": "0.001"
+    },
+    {
+      "node": "tests.test_dq2_equivalence_audit.TestIdentityKeyRules::test_positive_non_hac_collapses_beta",
+      "status": "passed",
+      "file": null,
+      "time": "0.001"
+    },
+    {
+      "node": "tests.test_dq2_equivalence_audit.TestIdentityKeyRules::test_positive_hac_collapses_beta_after_defect_fix",
+      "status": "passed",
+      "file": null,
+      "time": "0.001"
+    },
+    {
+      "node": "tests.test_dq2_equivalence_audit.TestIdentityKeyRules::test_all_hac_methods_collapse_beta",
+      "status": "passed",
+      "file": null,
+      "time": "0.001"
+    },
+    {
+      "node": "tests.test_dq2_equivalence_audit.TestIdentityKeyRules::test_all_bootstrap_wild_subsampling_collapse",
+      "status": "passed",
+      "file": null,
+      "time": "0.001"
+    },
+    {
+      "node": "tests.test_dq2_equivalence_audit.TestDeriveMembership::test_valid_method_specific_equivalence_collapses_non_hac",
+      "status": "passed",
+      "file": null,
+      "time": "0.001"
+    },
+    {
+      "node": "tests.test_dq2_equivalence_audit.TestDeriveMembership::test_hac_methods_collapse_beta_after_defect_fix",
+      "status": "passed",
+      "file": null,
+      "time": "0.001"
+    },
+    {
+      "node": "tests.test_dq2_equivalence_audit.TestDeriveMembership::test_all_methods_collapse_beta_uniformly",
+      "status": "passed",
+      "file": null,
+      "time": "0.002"
+    },
+    {
+      "node": "tests.test_dq2_equivalence_audit.TestDeriveMembership::test_different_implementation_identity_prevents_collapse",
+      "status": "passed",
+      "file": null,
+      "time": "0.001"
+    },
+    {
+      "node": "tests.test_dq2_equivalence_audit.TestDeriveMembership::test_mismatching_source_hash_is_duplicate_raw_key",
+      "status": "passed",
+      "file": null,
+      "time": "0.001"
+    },
+    {
+      "node": "tests.test_dq2_equivalence_audit.TestDeriveMembership::test_invalid_contradictory_equivalence_metadata",
+      "status": "passed",
+      "file": null,
+      "time": "0.001"
+    },
+    {
+      "node": "tests.test_dq2_equivalence_audit.TestDeriveMembership::test_legitimate_duplication_across_beta_for_non_hac",
+      "status": "passed",
+      "file": null,
+      "time": "0.001"
+    },
+    {
+      "node": "tests.test_dq2_equivalence_audit.TestDeriveMembership::test_actual_duplicate_witness_identities_fail_closed",
+      "status": "passed",
+      "file": null,
+      "time": "0.002"
+    },
+    {
+      "node": "tests.test_dq2_equivalence_audit.TestDeriveMembership::test_unexpected_beta_values",
+      "status": "passed",
+      "file": null,
+      "time": "0.001"
+    },
+    {
+      "node": "tests.test_dq2_equivalence_audit.TestDeriveMembership::test_missing_method_identity",
+      "status": "passed",
+      "file": null,
+      "time": "0.001"
+    },
+    {
+      "node": "tests.test_dq2_equivalence_audit.TestDeriveMembership::test_duplicated_dq1_source_records",
+      "status": "passed",
+      "file": null,
+      "time": "0.001"
+    },
+    {
+      "node": "tests.test_dq2_equivalence_audit.TestDeriveMembership::test_negative_dgp_no_beta_collapse_single_identity",
+      "status": "passed",
+      "file": null,
+      "time": "0.001"
+    },
+    {
+      "node": "tests.test_dq2_equivalence_audit.TestDeriveMembership::test_excluded_dgps_dropped",
+      "status": "passed",
+      "file": null,
+      "time": "0.002"
+    },
+    {
+      "node": "tests.test_dq2_equivalence_audit.TestVerifyDQ2::test_valid_equivalence_passes",
+      "status": "passed",
+      "file": null,
+      "time": "0.001"
+    },
+    {
+      "node": "tests.test_dq2_equivalence_audit.TestVerifyDQ2::test_all_methods_collapsed_in_dq2_passes",
+      "status": "passed",
+      "file": null,
+      "time": "0.006"
+    },
+    {
+      "node": "tests.test_dq2_equivalence_audit.TestVerifyDQ2::test_non_hac_collapsed_in_dq2_passes",
+      "status": "passed",
+      "file": null,
+      "time": "0.002"
+    },
+    {
+      "node": "tests.test_dq2_equivalence_audit.TestVerifyDQ2::test_dq2_roster_mismatch_fails",
+      "status": "passed",
+      "file": null,
+      "time": "0.002"
+    },
+    {
+      "node": "tests.test_dq2_equivalence_audit.TestVerifyDQ2::test_duplicate_witness_within_cell_fails",
+      "status": "passed",
+      "file": null,
+      "time": "0.002"
+    },
+    {
+      "node": "tests.test_dq2_equivalence_audit.TestVerifyDQ2::test_dq1_duplicate_raw_keys_fail_closed",
+      "status": "passed",
+      "file": null,
+      "time": "0.003"
+    },
+    {
+      "node": "tests.test_dq2_equivalence_audit.TestVerifyDQ2::test_excluded_dgp_in_dq2_fails",
+      "status": "passed",
+      "file": null,
+      "time": "0.001"
+    },
+    {
+      "node": "tests.test_dq2_equivalence_audit.TestVerifyDQ2::test_totals_mismatch_fails",
+      "status": "passed",
+      "file": null,
+      "time": "0.002"
+    },
+    {
+      "node": "tests.test_execution_context::test_authenticate_result_artifacts_valid",
+      "status": "passed",
+      "file": null,
+      "time": "0.019"
+    },
+    {
+      "node": "tests.test_execution_context::test_authenticate_result_artifacts_missing_file",
+      "status": "passed",
+      "file": null,
+      "time": "0.006"
+    },
+    {
+      "node": "tests.test_execution_context::test_authenticate_result_artifacts_tampered_byte",
+      "status": "passed",
+      "file": null,
+      "time": "0.017"
+    },
+    {
+      "node": "tests.test_execution_context::test_authenticate_result_artifacts_extra_artifact",
+      "status": "passed",
+      "file": null,
+      "time": "0.006"
+    },
+    {
+      "node": "tests.test_execution_context::test_authenticate_result_artifacts_empty_inventory_blocked",
+      "status": "passed",
+      "file": null,
+      "time": "0.005"
+    },
+    {
+      "node": "tests.test_execution_context::test_authenticate_result_artifacts_missing_from_inventory",
+      "status": "passed",
+      "file": null,
+      "time": "0.005"
+    },
+    {
+      "node": "tests.test_execution_context::test_post_execution_valid_synthetic_fixture_passes",
+      "status": "passed",
+      "file": null,
+      "time": "0.019"
+    },
+    {
+      "node": "tests.test_execution_context::test_post_execution_missing_artifact_blocks",
+      "status": "passed",
+      "file": null,
+      "time": "0.002"
+    },
+    {
+      "node": "tests.test_f02_authenticated_launcher::test_f02_pos_trusted_site_packages_exists",
+      "status": "passed",
+      "file": null,
+      "time": "0.001"
+    },
+    {
+      "node": "tests.test_f02_authenticated_launcher::test_f02_pos_cryptography_at_trusted_location",
+      "status": "passed",
+      "file": null,
+      "time": "0.001"
+    },
+    {
+      "node": "tests.test_f02_authenticated_launcher::test_f02_pos_launcher_reaches_trust_stage_not_import_error",
+      "status": "passed",
+      "file": null,
+      "time": "0.201"
+    },
+    {
+      "node": "tests.test_f02_authenticated_launcher::test_f02_pos_trust_initialization_executes_with_valid_chain",
+      "status": "passed",
+      "file": null,
+      "time": "0.297"
+    },
+    {
+      "node": "tests.test_f02_authenticated_launcher::test_f02_neg_missing_trusted_cryptography_fail_closed",
+      "status": "passed",
+      "file": null,
+      "time": "0.221"
+    },
+    {
+      "node": "tests.test_f02_authenticated_launcher::test_f02_neg_forged_handoff_still_blocked",
+      "status": "passed",
+      "file": null,
+      "time": "0.682"
+    },
+    {
+      "node": "tests.test_f06_witness_adversarial::test_authorized_dq1_universe_accepted_by_factory",
+      "status": "passed",
+      "file": null,
+      "time": "0.508"
+    },
+    {
+      "node": "tests.test_f06_witness_adversarial::test_fabricated_roster_rejected_by_factory",
+      "status": "passed",
+      "file": null,
+      "time": "0.268"
+    },
+    {
+      "node": "tests.test_f06_witness_adversarial::test_correct_aggregate_counts_incorrect_per_cell_witnesses_rejected",
+      "status": "passed",
+      "file": null,
+      "time": "0.266"
+    },
+    {
+      "node": "tests.test_f06_witness_adversarial::test_redistributed_roster_rejected",
+      "status": "passed",
+      "file": null,
+      "time": "0.253"
+    },
+    {
+      "node": "tests.test_f06_witness_adversarial::test_renamed_cells_rejected",
+      "status": "passed",
+      "file": null,
+      "time": "0.534"
+    },
+    {
+      "node": "tests.test_f06_witness_adversarial::test_altered_implementation_hashes_rejected",
+      "status": "passed",
+      "file": null,
+      "time": "0.497"
+    },
+    {
+      "node": "tests.test_f06_witness_adversarial::test_direct_constructor_fabricated_policy_rejected_by_factory",
+      "status": "passed",
+      "file": null,
+      "time": "0.525"
+    },
+    {
+      "node": "tests.test_f06_witness_adversarial::test_subclass_bypass_rejected",
+      "status": "passed",
+      "file": null,
+      "time": "0.259"
+    },
+    {
+      "node": "tests.test_f06_witness_adversarial::test_generic_experiment_gate_cannot_authorize_ac11",
+      "status": "passed",
+      "file": null,
+      "time": "0.001"
+    },
+    {
+      "node": "tests.test_f06_witness_adversarial::test_retained_reference_mutation_rejected",
+      "status": "passed",
+      "file": null,
+      "time": "0.558"
+    },
+    {
+      "node": "tests.test_f12_dependency_adversarial::test_all_12_methods_have_validated_closures",
+      "status": "passed",
+      "file": null,
+      "time": "42.234"
+    },
+    {
+      "node": "tests.test_f12_dependency_adversarial::test_all_12_method_ids_iterated_not_one",
+      "status": "passed",
+      "file": null,
+      "time": "0.004"
+    },
+    {
+      "node": "tests.test_f12_dependency_adversarial::test_hac_includes_stats_ac_bootstrap_omits_it",
+      "status": "passed",
+      "file": null,
+      "time": "6.427"
+    },
+    {
+      "node": "tests.test_f12_dependency_adversarial::test_added_dependency_detected",
+      "status": "passed",
+      "file": null,
+      "time": "3.934"
+    },
+    {
+      "node": "tests.test_f12_dependency_adversarial::test_removed_dependency_detected",
+      "status": "passed",
+      "file": null,
+      "time": "4.013"
+    },
+    {
+      "node": "tests.test_f12_dependency_adversarial::test_aliased_dynamic_forms_detected",
+      "status": "passed",
+      "file": null,
+      "time": "0.041"
+    },
+    {
+      "node": "tests.test_f12_dependency_adversarial::test_resolved_import_not_in_targets_blocked_even_with_declaration",
+      "status": "passed",
+      "file": null,
+      "time": "0.024"
+    },
+    {
+      "node": "tests.test_f12_dependency_adversarial::test_unresolved_dynamic_covered_by_declaration",
+      "status": "passed",
+      "file": null,
+      "time": "0.259"
+    },
+    {
+      "node": "tests.test_f12_dependency_adversarial::test_unknown_dynamic_import_rejected",
+      "status": "passed",
+      "file": null,
+      "time": "0.012"
+    },
+    {
+      "node": "tests.test_f12_dependency_adversarial::test_wrong_module_declaration_rejected",
+      "status": "passed",
+      "file": null,
+      "time": "0.021"
+    },
+    {
+      "node": "tests.test_f12_dependency_adversarial::test_changed_target_list_detected",
+      "status": "passed",
+      "file": null,
+      "time": "0.022"
+    },
+    {
+      "node": "tests.test_f12_dependency_adversarial::test_changed_source_file_binding_rejected",
+      "status": "passed",
+      "file": null,
+      "time": "0.015"
+    },
+    {
+      "node": "tests.test_f12_dependency_adversarial::test_dependency_hash_mismatch_rejected",
+      "status": "passed",
+      "file": null,
+      "time": "0.047"
+    },
+    {
+      "node": "tests.test_f12_dependency_adversarial::test_missing_authentication_material_rejected",
+      "status": "passed",
+      "file": null,
+      "time": "0.005"
+    },
+    {
+      "node": "tests.test_f12_dependency_adversarial::test_modified_declarations_after_package_pin_detected",
+      "status": "passed",
+      "file": null,
+      "time": "0.006"
+    },
+    {
+      "node": "tests.test_f12_dependency_adversarial::test_test_only_fixture_not_loaded_by_production_path",
+      "status": "passed",
+      "file": null,
+      "time": "0.007"
+    },
+    {
+      "node": "tests.test_f12_dependency_adversarial::test_wrong_path_preload_replaced_with_authenticated_module",
+      "status": "passed",
+      "file": null,
+      "time": "0.032"
+    },
+    {
+      "node": "tests.test_f12_dependency_adversarial::test_forged_correct_path_preload_never_uses_malicious_callable",
+      "status": "passed",
+      "file": null,
+      "time": "0.024"
+    },
+    {
+      "node": "tests.test_f12_dependency_adversarial::test_tampered_namespace_not_silently_accepted",
+      "status": "passed",
+      "file": null,
+      "time": "0.059"
+    },
+    {
+      "node": "tests.test_f12_dependency_adversarial::test_malicious_sys_path_cannot_shadow_authenticated_source",
+      "status": "passed",
+      "file": null,
+      "time": "0.026"
+    },
+    {
+      "node": "tests.test_f12_dependency_adversarial::test_genuine_source_validates_all_12_method_closures",
+      "status": "passed",
+      "file": null,
+      "time": "41.087"
+    },
+    {
+      "node": "tests.test_f12_dependency_adversarial::test_disk_mutation_before_load_rejected",
+      "status": "passed",
+      "file": null,
+      "time": "0.032"
+    },
+    {
+      "node": "tests.test_f12_dependency_adversarial::test_single_read_no_toc_tou_window",
+      "status": "passed",
+      "file": null,
+      "time": "0.022"
+    },
+    {
+      "node": "tests.test_f12_dependency_adversarial::test_consistent_imports_same_authenticated_object",
+      "status": "passed",
+      "file": null,
+      "time": "0.023"
+    },
+    {
+      "node": "tests.test_f13_release_lock_gate_hash::test_valid_test_signed_lock_passes_gate_hash",
+      "status": "passed",
+      "file": null,
+      "time": "0.203"
+    },
+    {
+      "node": "tests.test_f13_release_lock_gate_hash::test_gate_byte_mutation_rejected",
+      "status": "passed",
+      "file": null,
+      "time": "0.317"
+    },
+    {
+      "node": "tests.test_f13_release_lock_gate_hash::test_gate_sha256_missing",
+      "status": "passed",
+      "file": null,
+      "time": "0.213"
+    },
+    {
+      "node": "tests.test_f13_release_lock_gate_hash::test_gate_sha256_empty",
+      "status": "passed",
+      "file": null,
+      "time": "0.201"
+    },
+    {
+      "node": "tests.test_f13_release_lock_gate_hash::test_gate_sha256_malformed",
+      "status": "passed",
+      "file": null,
+      "time": "0.118"
+    },
+    {
+      "node": "tests.test_f13_release_lock_gate_hash::test_gate_sha256_incorrect",
+      "status": "passed",
+      "file": null,
+      "time": "0.154"
+    },
+    {
+      "node": "tests.test_f13_release_lock_gate_hash::test_production_gate_mismatch_remains_rejected",
+      "status": "passed",
+      "file": null,
+      "time": "0.174"
+    },
+    {
+      "node": "tests.test_functional_completeness::test_no_placeholder_pass_in_protected_path",
+      "status": "passed",
+      "file": null,
+      "time": "0.010"
+    },
+    {
+      "node": "tests.test_functional_completeness::test_compute_ci_coverage_function_exists",
+      "status": "passed",
+      "file": null,
+      "time": "0.009"
+    },
+    {
+      "node": "tests.test_functional_completeness::test_generate_confirmatory_data_function_exists",
+      "status": "passed",
+      "file": null,
+      "time": "0.002"
+    },
+    {
+      "node": "tests.test_functional_completeness::test_build_execution_context_function_exists",
+      "status": "passed",
+      "file": null,
+      "time": "0.006"
+    },
+    {
+      "node": "tests.test_functional_completeness::test_validate_execution_context_function_exists",
+      "status": "passed",
+      "file": null,
+      "time": "0.001"
+    },
+    {
+      "node": "tests.test_functional_completeness::test_run_confirmation_function_exists",
+      "status": "passed",
+      "file": null,
+      "time": "0.002"
+    },
+    {
+      "node": "tests.test_functional_completeness::test_main_function_exists",
+      "status": "passed",
+      "file": null,
+      "time": "0.001"
+    },
+    {
+      "node": "tests.test_functional_completeness::test_frozen_identities_preserved",
+      "status": "passed",
+      "file": null,
+      "time": "0.004"
+    },
+    {
+      "node": "tests.test_functional_completeness::test_task_identities_count",
+      "status": "passed",
+      "file": null,
+      "time": "0.007"
+    },
+    {
+      "node": "tests.test_functional_completeness::test_negative_authorization_stops_before_side_effects",
+      "status": "passed",
+      "file": null,
+      "time": "0.008"
+    },
+    {
+      "node": "tests.test_functional_completeness::test_no_official_secrets_in_package",
+      "status": "passed",
+      "file": null,
+      "time": "0.006"
+    },
+    {
+      "node": "tests.test_functional_completeness::test_synthetic_positive_reaches_sentinel",
+      "status": "passed",
+      "file": null,
+      "time": "0.025"
+    },
+    {
+      "node": "tests.test_governance_race::test_governance_race_is_unresolved_without_transaction_authority",
+      "status": "passed",
+      "file": null,
+      "time": "0.001"
+    },
+    {
+      "node": "tests.test_governance_race::test_no_atomicity_claim_between_governance_and_claim",
+      "status": "passed",
+      "file": null,
+      "time": "0.015"
+    },
+    {
+      "node": "tests.test_governance_race::test_production_requires_transaction_authority",
+      "status": "passed",
+      "file": null,
+      "time": "0.001"
+    },
+    {
+      "node": "tests.test_h01_forged_handoff_adversarial::test_h01_16_all_paths_confined_to_candidate",
+      "status": "passed",
+      "file": null,
+      "time": "0.384"
+    },
+    {
+      "node": "tests.test_h01_forged_handoff_adversarial::test_h01_17_launcher_resolved_inside_candidate_not_external",
+      "status": "passed",
+      "file": null,
+      "time": "0.299"
+    },
+    {
+      "node": "tests.test_h01_forged_handoff_adversarial::test_h01_18_traversal_path_rejected",
+      "status": "passed",
+      "file": null,
+      "time": "0.345"
+    },
+    {
+      "node": "tests.test_h01_forged_handoff_adversarial::test_h01_19_external_workspace_not_read_for_trust_material",
+      "status": "passed",
+      "file": null,
+      "time": "0.239"
+    },
+    {
+      "node": "tests.test_h01_forged_handoff_adversarial::test_h01_1_empty_handoff",
+      "status": "passed",
+      "file": null,
+      "time": "0.555"
+    },
+    {
+      "node": "tests.test_h01_forged_handoff_adversarial::test_h01_2_layer0_verified_without_signature",
+      "status": "passed",
+      "file": null,
+      "time": "0.905"
+    },
+    {
+      "node": "tests.test_h01_forged_handoff_adversarial::test_h01_3_handoff_with_real_file_hashes",
+      "status": "passed",
+      "file": null,
+      "time": "0.842"
+    },
+    {
+      "node": "tests.test_h01_forged_handoff_adversarial::test_h01_4_forged_issued_at",
+      "status": "passed",
+      "file": null,
+      "time": "0.868"
+    },
+    {
+      "node": "tests.test_h01_forged_handoff_adversarial::test_h01_5_arbitrary_nonce",
+      "status": "passed",
+      "file": null,
+      "time": "0.965"
+    },
+    {
+      "node": "tests.test_h01_forged_handoff_adversarial::test_h01_6_forged_module_pins",
+      "status": "passed",
+      "file": null,
+      "time": "0.848"
+    },
+    {
+      "node": "tests.test_h01_forged_handoff_adversarial::test_h01_7_substitute_handoff_env",
+      "status": "passed",
+      "file": null,
+      "time": "0.500"
+    },
+    {
+      "node": "tests.test_h01_forged_handoff_adversarial::test_h01_8_substitute_trust_dir",
+      "status": "passed",
+      "file": null,
+      "time": "0.705"
+    },
+    {
+      "node": "tests.test_h01_forged_handoff_adversarial::test_h01_9_fake_bootstrap_trust_no_signature",
+      "status": "passed",
+      "file": null,
+      "time": "0.798"
+    },
+    {
+      "node": "tests.test_h01_forged_handoff_adversarial::test_h01_10_invalid_root_signature",
+      "status": "passed",
+      "file": null,
+      "time": "0.693"
+    },
+    {
+      "node": "tests.test_h01_forged_handoff_adversarial::test_h01_11_invalid_bootstrap_signature",
+      "status": "passed",
+      "file": null,
+      "time": "0.743"
+    },
+    {
+      "node": "tests.test_h01_forged_handoff_adversarial::test_h01_12_mismatched_owner_anchor_fingerprint",
+      "status": "passed",
+      "file": null,
+      "time": "0.778"
+    },
+    {
+      "node": "tests.test_h01_forged_handoff_adversarial::test_h01_13_missing_owner_anchor",
+      "status": "passed",
+      "file": null,
+      "time": "0.852"
+    },
+    {
+      "node": "tests.test_h01_forged_handoff_adversarial::test_h01_14_valid_synthetic_chain_reaches_trust_verification",
+      "status": "passed",
+      "file": null,
+      "time": "0.334"
+    },
+    {
+      "node": "tests.test_h01_forged_handoff_adversarial::test_h01_15_expired_handoff",
+      "status": "passed",
+      "file": null,
+      "time": "0.940"
+    },
+    {
+      "node": "tests.test_h01_forged_handoff_adversarial::test_h01_20_external_launcher_substitution_detected",
+      "status": "passed",
+      "file": null,
+      "time": "0.439"
+    },
+    {
+      "node": "tests.test_h01_forged_handoff_adversarial::test_h01_21_missing_candidate_file_errors_explicitly",
+      "status": "passed",
+      "file": null,
+      "time": "0.002"
+    },
+    {
+      "node": "tests.test_h01_forged_handoff_adversarial::test_h01_22_launcher_sys_exit_1_is_detected",
+      "status": "passed",
+      "file": null,
+      "time": "0.369"
+    },
+    {
+      "node": "tests.test_h01_forged_handoff_adversarial.TestN01_PositiveLauncherSubprocess::test_n01_01_valid_synthetic_handoff_reaches_structural_verification",
+      "status": "passed",
+      "file": null,
+      "time": "1.026"
+    },
+    {
+      "node": "tests.test_h01_forged_handoff_adversarial.TestN01_PositiveLauncherSubprocess::test_n01_02_valid_synthetic_trust_chain_reaches_trust_verification",
+      "status": "passed",
+      "file": null,
+      "time": "0.931"
+    },
+    {
+      "node": "tests.test_h01_forged_handoff_adversarial.TestN01_PositiveLauncherSubprocess::test_n01_03_no_nameerror_on_launcher_execution",
+      "status": "passed",
+      "file": null,
+      "time": "1.023"
+    },
+    {
+      "node": "tests.test_h01_forged_handoff_adversarial.TestN01_PositiveLauncherSubprocess::test_n01_04_synthetic_chain_distinguishable_from_production",
+      "status": "passed",
+      "file": null,
+      "time": "0.373"
+    },
+    {
+      "node": "tests.test_h02_malicious_pyc_adversarial::test_h02_1_valid_py_no_pyc",
+      "status": "passed",
+      "file": null,
+      "time": "0.016"
+    },
+    {
+      "node": "tests.test_h02_malicious_pyc_adversarial::test_h02_2_malicious_timestamp_pyc",
+      "status": "passed",
+      "file": null,
+      "time": "0.014"
+    },
+    {
+      "node": "tests.test_h02_malicious_pyc_adversarial::test_h02_3_malicious_hash_based_pyc",
+      "status": "passed",
+      "file": null,
+      "time": "0.018"
+    },
+    {
+      "node": "tests.test_h02_malicious_pyc_adversarial::test_h02_4_sourceless_pyc",
+      "status": "passed",
+      "file": null,
+      "time": "0.015"
+    },
+    {
+      "node": "tests.test_h02_malicious_pyc_adversarial::test_h02_5_cache_in_pycache",
+      "status": "passed",
+      "file": null,
+      "time": "0.017"
+    },
+    {
+      "node": "tests.test_h02_malicious_pyc_adversarial::test_h02_6_alternate_cache_prefix",
+      "status": "passed",
+      "file": null,
+      "time": "0.032"
+    },
+    {
+      "node": "tests.test_h02_malicious_pyc_adversarial::test_h02_7_cache_for_package_contract_verifier",
+      "status": "passed",
+      "file": null,
+      "time": "0.016"
+    },
+    {
+      "node": "tests.test_h02_malicious_pyc_adversarial::test_h02_8_cache_for_trust_bootstrap",
+      "status": "passed",
+      "file": null,
+      "time": "0.034"
+    },
+    {
+      "node": "tests.test_h02_malicious_pyc_adversarial::test_h02_9_cache_for_dependency_graph",
+      "status": "passed",
+      "file": null,
+      "time": "0.034"
+    },
+    {
+      "node": "tests.test_h02_malicious_pyc_adversarial::test_h02_10_cache_for_runner",
+      "status": "passed",
+      "file": null,
+      "time": "0.147"
+    },
+    {
+      "node": "tests.test_h02_malicious_pyc_adversarial::test_h02_11_cache_with_optimization_suffix",
+      "status": "passed",
+      "file": null,
+      "time": "0.018"
+    },
+    {
+      "node": "tests.test_h02_malicious_pyc_adversarial::test_h02_12_pyc_between_inventory_and_import",
+      "status": "passed",
+      "file": null,
+      "time": "0.032"
+    },
+    {
+      "node": "tests.test_h02_malicious_pyc_adversarial::test_h02_controlled_loader_never_reads_pyc",
+      "status": "passed",
+      "file": null,
+      "time": "0.018"
+    },
+    {
+      "node": "tests.test_h03_powershell_51_runtime.TestH03_PowerShell51_ConvertFromJson::test_convertfrom_json_without_depth_parameter",
+      "status": "passed",
+      "file": null,
+      "time": "0.889"
+    },
+    {
+      "node": "tests.test_h03_powershell_51_runtime.TestH03_PowerShell51_ConvertFromJson::test_convertfrom_json_with_depth_throws_parameter_error",
+      "status": "passed",
+      "file": null,
+      "time": "0.909"
+    },
+    {
+      "node": "tests.test_h03_powershell_51_runtime.TestH03_PowerShell51_JsonValidation::test_valid_nested_json_parses",
+      "status": "passed",
+      "file": null,
+      "time": "0.890"
+    },
+    {
+      "node": "tests.test_h03_powershell_51_runtime.TestH03_PowerShell51_JsonValidation::test_malformed_json_fails_closed",
+      "status": "passed",
+      "file": null,
+      "time": "0.808"
+    },
+    {
+      "node": "tests.test_h03_powershell_51_runtime.TestH03_PowerShell51_JsonValidation::test_duplicate_keys_use_last_value",
+      "status": "passed",
+      "file": null,
+      "time": "0.885"
+    },
+    {
+      "node": "tests.test_h03_powershell_51_runtime.TestH03_PowerShell51_TrustBootstrap::test_ps1_has_no_depth_parameter",
+      "status": "passed",
+      "file": null,
+      "time": "0.004"
+    },
+    {
+      "node": "tests.test_h03_powershell_51_runtime.TestH03_PowerShell51_TrustBootstrap::test_ps1_path_inside_candidate_not_external",
+      "status": "passed",
+      "file": null,
+      "time": "0.003"
+    },
+    {
+      "node": "tests.test_h03_powershell_51_runtime.TestH03_PowerShell51_TrustBootstrap::test_ps1_json_parsing_no_depth",
+      "status": "passed",
+      "file": null,
+      "time": "0.905"
+    },
+    {
+      "node": "tests.test_h03_powershell_51_runtime.TestH03_PowerShell51_TrustBootstrap::test_ps1_missing_trust_file_fails_closed",
+      "status": "passed",
+      "file": null,
+      "time": "0.725"
+    },
+    {
+      "node": "tests.test_h03_powershell_51_runtime.TestH03_PowerShell51_SignatureValidation::test_ps1_base64_signature_decoding",
+      "status": "passed",
+      "file": null,
+      "time": "0.686"
+    },
+    {
+      "node": "tests.test_h03_powershell_51_runtime.TestH03_PowerShell51_SignatureValidation::test_ps1_invalid_base64_fails_closed",
+      "status": "passed",
+      "file": null,
+      "time": "0.636"
+    },
+    {
+      "node": "tests.test_h03_powershell_51_runtime::test_h03_runtime_verification_conducted",
+      "status": "passed",
+      "file": null,
+      "time": "0.966"
+    },
+    {
+      "node": "tests.test_h03_powershell_51_runtime.TestN03_PowerShell51_Detection::test_n03_ps51_version_51_detected",
+      "status": "passed",
+      "file": null,
+      "time": "0.004"
+    },
+    {
+      "node": "tests.test_h03_powershell_51_runtime.TestN03_PowerShell51_Detection::test_n03_ps51_version_6_detected_as_other",
+      "status": "passed",
+      "file": null,
+      "time": "0.002"
+    },
+    {
+      "node": "tests.test_h03_powershell_51_runtime.TestN03_PowerShell51_Detection::test_n03_ps51_version_50_detected_as_other",
+      "status": "passed",
+      "file": null,
+      "time": "0.003"
+    },
+    {
+      "node": "tests.test_h03_powershell_51_runtime.TestN03_PowerShell51_Detection::test_n03_ps51_version_52_detected_as_other",
+      "status": "passed",
+      "file": null,
+      "time": "0.002"
+    },
+    {
+      "node": "tests.test_h03_powershell_51_runtime.TestN03_PowerShell51_Detection::test_n03_ps51_absent_detected",
+      "status": "passed",
+      "file": null,
+      "time": "0.001"
+    },
+    {
+      "node": "tests.test_h03_powershell_51_runtime.TestN03_PowerShell51_Detection::test_n03_ps51_timeout_detected",
+      "status": "passed",
+      "file": null,
+      "time": "0.002"
+    },
+    {
+      "node": "tests.test_h03_powershell_51_runtime.TestN03_PowerShell51_Detection::test_n03_ps51_os_error_detected",
+      "status": "passed",
+      "file": null,
+      "time": "0.001"
+    },
+    {
+      "node": "tests.test_h03_powershell_51_runtime.TestN03_PowerShell51_Detection::test_n03_ps51_malformed_output_detected",
+      "status": "passed",
+      "file": null,
+      "time": "0.003"
+    },
+    {
+      "node": "tests.test_h03_powershell_51_runtime.TestN03_PowerShell51_Detection::test_n03_ps51_malformed_partial_output_detected",
+      "status": "passed",
+      "file": null,
+      "time": "0.002"
+    },
+    {
+      "node": "tests.test_h03_powershell_51_runtime.TestN03_PowerShell51_Detection::test_n03_ps51_available_returns_true_for_51",
+      "status": "passed",
+      "file": null,
+      "time": "0.002"
+    },
+    {
+      "node": "tests.test_h03_powershell_51_runtime.TestN03_PowerShell51_Detection::test_n03_ps51_available_returns_false_for_other",
+      "status": "passed",
+      "file": null,
+      "time": "0.003"
+    },
+    {
+      "node": "tests.test_h03_powershell_51_runtime.TestN03_PowerShell51_Detection::test_n03_ps51_available_returns_false_for_absent",
+      "status": "passed",
+      "file": null,
+      "time": "0.001"
+    },
+    {
+      "node": "tests.test_h03_powershell_51_runtime.TestN03_PowerShell51_Detection::test_n03_ps51_available_returns_false_for_timeout",
+      "status": "passed",
+      "file": null,
+      "time": "0.002"
+    },
+    {
+      "node": "tests.test_h03_powershell_51_runtime.TestN03_PowerShell51_Detection::test_n03_ps51_available_returns_false_for_os_error",
+      "status": "passed",
+      "file": null,
+      "time": "0.001"
+    },
+    {
+      "node": "tests.test_h03_powershell_51_runtime.TestN03_PowerShell51_Detection::test_n03_ps51_available_returns_false_for_malformed",
+      "status": "passed",
+      "file": null,
+      "time": "0.002"
+    },
+    {
+      "node": "tests.test_h03_powershell_51_runtime.TestN03_PowerShell51_Detection::test_n03_actual_ps51_version_on_host",
+      "status": "passed",
+      "file": null,
+      "time": "0.633"
+    },
+    {
+      "node": "tests.test_h03_powershell_51_runtime::test_ac9_ps1_to_python_exe_selection_end_to_end",
+      "status": "passed",
+      "file": null,
+      "time": "1.309"
+    },
+    {
+      "node": "tests.test_h03_powershell_51_runtime::test_ac9_ps1_argument_forwarding",
+      "status": "passed",
+      "file": null,
+      "time": "1.074"
+    },
+    {
+      "node": "tests.test_h04_toc_tou_adversarial::test_h04_policy_single_buffer_hash_and_parse_match",
+      "status": "passed",
+      "file": null,
+      "time": "0.019"
+    },
+    {
+      "node": "tests.test_h04_toc_tou_adversarial::test_h04_policy_duplicate_keys_rejected",
+      "status": "passed",
+      "file": null,
+      "time": "0.003"
+    },
+    {
+      "node": "tests.test_h04_toc_tou_adversarial::test_h04_policy_no_re_read_between_check_and_use",
+      "status": "passed",
+      "file": null,
+      "time": "0.016"
+    },
+    {
+      "node": "tests.test_h04_toc_tou_adversarial::test_h04_dynamic_declarations_single_buffer",
+      "status": "passed",
+      "file": null,
+      "time": "0.001"
+    },
+    {
+      "node": "tests.test_h04_toc_tou_adversarial::test_h04_dynamic_declarations_no_re_read",
+      "status": "passed",
+      "file": null,
+      "time": "0.001"
+    },
+    {
+      "node": "tests.test_h04_toc_tou_adversarial::test_h04_toc_tou_inventory_single_buffer",
+      "status": "passed",
+      "file": null,
+      "time": "0.005"
+    },
+    {
+      "node": "tests.test_h04_toc_tou_adversarial::test_h04_no_double_read_security_critical",
+      "status": "passed",
+      "file": null,
+      "time": "0.002"
+    },
+    {
+      "node": "tests.test_import_graph_closure::test_import_graph_closure_is_complete",
+      "status": "passed",
+      "file": null,
+      "time": "1.020"
+    },
+    {
+      "node": "tests.test_import_graph_closure::test_closure_modules_match_sha256_manifest",
+      "status": "passed",
+      "file": null,
+      "time": "0.001"
+    },
+    {
+      "node": "tests.test_import_graph_closure::test_trust_bootstrap_pins_root_verifiers",
+      "status": "passed",
+      "file": null,
+      "time": "0.003"
+    },
+    {
+      "node": "tests.test_import_graph_closure::test_mutation_undeclared_import_fails_closure_check",
+      "status": "passed",
+      "file": null,
+      "time": "1.626"
+    },
+    {
+      "node": "tests.test_import_graph_closure::test_mutation_undeclared_import_in_verifier_fails",
+      "status": "passed",
+      "file": null,
+      "time": "1.656"
+    },
+    {
+      "node": "tests.test_import_graph_closure::test_archive_ships_closure_modules",
+      "status": "passed",
+      "file": null,
+      "time": "0.006"
+    },
+    {
+      "node": "tests.test_method_identity_raw_bytes::test_hac_identity_regenerates_from_raw_bytes",
+      "status": "passed",
+      "file": null,
+      "time": "0.079"
+    },
+    {
+      "node": "tests.test_method_identity_raw_bytes::test_bootstrap_identity_regenerates_from_raw_bytes",
+      "status": "passed",
+      "file": null,
+      "time": "0.037"
+    },
+    {
+      "node": "tests.test_method_identity_raw_bytes::test_all_method_identities_reproducible_and_documented",
+      "status": "passed",
+      "file": null,
+      "time": "0.769"
+    },
+    {
+      "node": "tests.test_method_identity_raw_bytes::test_all_methods_share_same_identity",
+      "status": "passed",
+      "file": null,
+      "time": "0.277"
+    },
+    {
+      "node": "tests.test_method_identity_raw_bytes::test_hac_bootstrap_derived_from_json",
+      "status": "passed",
+      "file": null,
+      "time": "0.001"
+    },
+    {
+      "node": "tests.test_package_layout::test_archive_path_provided",
+      "status": "passed",
+      "file": null,
+      "time": "0.001"
+    },
+    {
+      "node": "tests.test_package_layout::test_zip_exists",
+      "status": "passed",
+      "file": null,
+      "time": "0.001"
+    },
+    {
+      "node": "tests.test_package_layout::test_zip_canonical_posix_separators",
+      "status": "passed",
+      "file": null,
+      "time": "0.003"
+    },
+    {
+      "node": "tests.test_package_layout::test_zip_no_absolute_paths",
+      "status": "passed",
+      "file": null,
+      "time": "0.002"
+    },
+    {
+      "node": "tests.test_package_layout::test_zip_no_drive_letters",
+      "status": "passed",
+      "file": null,
+      "time": "0.003"
+    },
+    {
+      "node": "tests.test_package_layout::test_zip_no_parent_components",
+      "status": "passed",
+      "file": null,
+      "time": "0.002"
+    },
+    {
+      "node": "tests.test_package_layout::test_zip_no_leading_slash",
+      "status": "passed",
+      "file": null,
+      "time": "0.002"
+    },
+    {
+      "node": "tests.test_package_layout::test_zip_no_symlinks",
+      "status": "passed",
+      "file": null,
+      "time": "0.003"
+    },
+    {
+      "node": "tests.test_package_layout::test_zip_no_duplicate_paths",
+      "status": "passed",
+      "file": null,
+      "time": "0.002"
+    },
+    {
+      "node": "tests.test_package_layout::test_zip_all_crcs_correct",
+      "status": "passed",
+      "file": null,
+      "time": "0.026"
+    },
+    {
+      "node": "tests.test_package_layout::test_zip_all_entries_extractable",
+      "status": "passed",
+      "file": null,
+      "time": "0.031"
+    },
+    {
+      "node": "tests.test_package_layout::test_sidecar_consistency",
+      "status": "passed",
+      "file": null,
+      "time": "0.002"
+    },
+    {
+      "node": "tests.test_package_layout::test_manifest_to_file_hash_consistency",
+      "status": "passed",
+      "file": null,
+      "time": "0.167"
+    },
+    {
+      "node": "tests.test_package_layout::test_v16_required_package_files_exist",
+      "status": "skipped",
+      "file": null,
+      "time": "0.002"
+    },
+    {
+      "node": "tests.test_package_layout::test_v16_no_unexpected_files",
+      "status": "skipped",
+      "file": null,
+      "time": "0.001"
+    },
+    {
+      "node": "tests.test_package_layout::test_v16_no_private_keys_in_package",
+      "status": "skipped",
+      "file": null,
+      "time": "0.002"
+    },
+    {
+      "node": "tests.test_package_layout::test_ac11_external_phase_required",
+      "status": "passed",
+      "file": null,
+      "time": "0.002"
+    },
+    {
+      "node": "tests.test_package_layout::test_ac11_external_phase_matches_authorized_value",
+      "status": "passed",
+      "file": null,
+      "time": "0.001"
+    },
+    {
+      "node": "tests.test_package_layout::test_ac11_filename_phase_consistent_with_external_phase",
+      "status": "passed",
+      "file": null,
+      "time": "0.001"
+    },
+    {
+      "node": "tests.test_package_layout::test_ac11_internal_phase_consistent_with_external_phase",
+      "status": "passed",
+      "file": null,
+      "time": "0.003"
+    },
+    {
+      "node": "tests.test_package_layout::test_ac11_internal_phase_never_selects_inventory",
+      "status": "passed",
+      "file": null,
+      "time": "0.002"
+    },
+    {
+      "node": "tests.test_package_layout::test_ac11_regression_additions_shipped",
+      "status": "passed",
+      "file": null,
+      "time": "0.002"
+    },
+    {
+      "node": "tests.test_package_layout::test_ac11_required_package_files_exist",
+      "status": "passed",
+      "file": null,
+      "time": "0.004"
+    },
+    {
+      "node": "tests.test_package_layout::test_ac11_no_unexpected_files",
+      "status": "passed",
+      "file": null,
+      "time": "0.003"
+    },
+    {
+      "node": "tests.test_package_layout::test_ac11_no_v16_specific_files",
+      "status": "passed",
+      "file": null,
+      "time": "0.002"
+    },
+    {
+      "node": "tests.test_package_layout::test_ac11_release_matches_frozen_identity",
+      "status": "passed",
+      "file": null,
+      "time": "0.003"
+    },
+    {
+      "node": "tests.test_package_layout::test_ac11_required_report_for_current_phase",
+      "status": "passed",
+      "file": null,
+      "time": "0.002"
+    },
+    {
+      "node": "tests.test_package_layout::test_mutant_phase_downgrade_all_78_blocked",
+      "status": "passed",
+      "file": null,
+      "time": "1.381"
+    },
+    {
+      "node": "tests.test_package_layout::test_mutant_phase_downgrade_17_removed_manifest_recalc_blocked",
+      "status": "passed",
+      "file": null,
+      "time": "0.906"
+    },
+    {
+      "node": "tests.test_package_layout::test_mutant_phase_downgrade_runner_modified_manifest_recalc_blocked",
+      "status": "passed",
+      "file": null,
+      "time": "0.897"
+    },
+    {
+      "node": "tests.test_package_layout::test_mutant_unknown_phase_blocked",
+      "status": "passed",
+      "file": null,
+      "time": "0.882"
+    },
+    {
+      "node": "tests.test_package_layout::test_mutant_missing_phase_blocked",
+      "status": "passed",
+      "file": null,
+      "time": "0.865"
+    },
+    {
+      "node": "tests.test_package_layout::test_mutant_conflicting_phase_blocked",
+      "status": "passed",
+      "file": null,
+      "time": "0.886"
+    },
+    {
+      "node": "tests.test_package_layout::test_mutant_unexpected_file_blocked",
+      "status": "passed",
+      "file": null,
+      "time": "0.977"
+    },
+    {
+      "node": "tests.test_package_layout::test_mutant_traversal_path_blocked",
+      "status": "passed",
+      "file": null,
+      "time": "0.931"
+    },
+    {
+      "node": "tests.test_package_layout::test_mutant_correct_phase_17_removed_blocked",
+      "status": "passed",
+      "file": null,
+      "time": "0.836"
+    },
+    {
+      "node": "tests.test_package_layout::test_mutant_correct_phase_missing_remediation_report_blocked",
+      "status": "passed",
+      "file": null,
+      "time": "0.925"
+    },
+    {
+      "node": "tests.test_package_layout::test_ac11_inventories_documented_sizes",
+      "status": "passed",
+      "file": null,
+      "time": "0.001"
+    },
+    {
+      "node": "tests.test_package_layout::test_trusted_external_allowlist_has_only_authorized_phase",
+      "status": "passed",
+      "file": null,
+      "time": "0.004"
+    },
+    {
+      "node": "tests.test_protected_runner::test_direct_run_confirmation_without_context_rejected",
+      "status": "passed",
+      "file": null,
+      "time": "0.010"
+    },
+    {
+      "node": "tests.test_protected_runner::test_run_confirmation_with_forged_context_rejected",
+      "status": "passed",
+      "file": null,
+      "time": "0.010"
+    },
+    {
+      "node": "tests.test_protected_runner::test_missing_trust_root_blocks_execution",
+      "status": "passed",
+      "file": null,
+      "time": "0.007"
+    },
+    {
+      "node": "tests.test_protected_runner::test_missing_durable_replay_authority_blocks",
+      "status": "passed",
+      "file": null,
+      "time": "0.009"
+    },
+    {
+      "node": "tests.test_protected_runner::test_expired_context_rejected",
+      "status": "passed",
+      "file": null,
+      "time": "0.024"
+    },
+    {
+      "node": "tests.test_protected_runner::test_modified_governance_rejected",
+      "status": "passed",
+      "file": null,
+      "time": "0.034"
+    },
+    {
+      "node": "tests.test_protected_runner::test_gate_tampering_rejected",
+      "status": "passed",
+      "file": null,
+      "time": "0.027"
+    },
+    {
+      "node": "tests.test_protected_runner::test_no_seed_rng_on_failure",
+      "status": "passed",
+      "file": null,
+      "time": "0.009"
+    },
+    {
+      "node": "tests.test_protected_runner::test_build_execution_context_forged_evidence_rejected",
+      "status": "passed",
+      "file": null,
+      "time": "0.012"
+    },
+    {
+      "node": "tests.test_r4_remediation::test_r4_01_no_production_mode_parameter_in_loader",
+      "status": "passed",
+      "file": null,
+      "time": "0.001"
+    },
+    {
+      "node": "tests.test_r4_remediation::test_r4_01_no_production_mode_env_var",
+      "status": "passed",
+      "file": null,
+      "time": "0.028"
+    },
+    {
+      "node": "tests.test_r4_remediation::test_r4_01_build_execution_context_no_production_mode",
+      "status": "passed",
+      "file": null,
+      "time": "0.001"
+    },
+    {
+      "node": "tests.test_r4_remediation::test_r4_01_validate_execution_context_no_production_mode",
+      "status": "passed",
+      "file": null,
+      "time": "0.003"
+    },
+    {
+      "node": "tests.test_r4_remediation::test_r4_01_consume_context_durable_no_production_mode",
+      "status": "passed",
+      "file": null,
+      "time": "0.002"
+    },
+    {
+      "node": "tests.test_r4_remediation::test_r4_02_no_trust_anchor_env_var",
+      "status": "passed",
+      "file": null,
+      "time": "0.023"
+    },
+    {
+      "node": "tests.test_r4_remediation::test_r4_02_unsigned_anchor_rejected",
+      "status": "passed",
+      "file": null,
+      "time": "0.138"
+    },
+    {
+      "node": "tests.test_r4_remediation::test_r4_02_wrong_signature_rejected",
+      "status": "passed",
+      "file": null,
+      "time": "0.269"
+    },
+    {
+      "node": "tests.test_r4_remediation::test_r4_02_signed_anchor_accepted",
+      "status": "passed",
+      "file": null,
+      "time": "0.257"
+    },
+    {
+      "node": "tests.test_r4_remediation::test_r4_03_verified_byte_execution",
+      "status": "passed",
+      "file": null,
+      "time": "0.020"
+    },
+    {
+      "node": "tests.test_r4_remediation::test_r4_03_rejects_sys_modules_preseeding",
+      "status": "passed",
+      "file": null,
+      "time": "0.009"
+    },
+    {
+      "node": "tests.test_r4_remediation::test_r4_03_rejects_modified_bytes",
+      "status": "passed",
+      "file": null,
+      "time": "0.022"
+    },
+    {
+      "node": "tests.test_r4_remediation::test_r4_03_rejects_caller_controlled_import_module",
+      "status": "passed",
+      "file": null,
+      "time": "0.008"
+    },
+    {
+      "node": "tests.test_r4_remediation::test_r4_03_rejects_import_shadowing",
+      "status": "passed",
+      "file": null,
+      "time": "0.015"
+    },
+    {
+      "node": "tests.test_r4_remediation::test_r4_04_run_confirmation_uses_ta",
+      "status": "passed",
+      "file": null,
+      "time": "0.010"
+    },
+    {
+      "node": "tests.test_r4_remediation::test_r4_05_ta_begin_requires_all_binding_fields",
+      "status": "passed",
+      "file": null,
+      "time": "0.141"
+    },
+    {
+      "node": "tests.test_r4_remediation::test_r4_05_ta_begin_rejects_empty_critical_fields",
+      "status": "passed",
+      "file": null,
+      "time": "0.124"
+    },
+    {
+      "node": "tests.test_r4_remediation::test_r4_05_ta_commit_rejects_different_context",
+      "status": "passed",
+      "file": null,
+      "time": "0.234"
+    },
+    {
+      "node": "tests.test_r4_remediation::test_r4_06_idempotent_rejects_different_context",
+      "status": "passed",
+      "file": null,
+      "time": "0.401"
+    },
+    {
+      "node": "tests.test_r4_remediation::test_r4_06_idempotent_returns_cached_same_context",
+      "status": "passed",
+      "file": null,
+      "time": "0.304"
+    },
+    {
+      "node": "tests.test_r4_remediation::test_r4_07_consume_context_requires_ta_authorization",
+      "status": "passed",
+      "file": null,
+      "time": "0.109"
+    },
+    {
+      "node": "tests.test_r4_remediation::test_r4_07_consume_context_succeeds_with_ta_authorization",
+      "status": "passed",
+      "file": null,
+      "time": "0.157"
+    },
+    {
+      "node": "tests.test_r4_remediation::test_r4_07_test_mode_without_ta_allowed",
+      "status": "passed",
+      "file": null,
+      "time": "0.146"
+    },
+    {
+      "node": "tests.test_r4_remediation::test_r4_08_journal_monotonic_sequence",
+      "status": "passed",
+      "file": null,
+      "time": "1.055"
+    },
+    {
+      "node": "tests.test_r4_remediation::test_r4_08_live_transaction_preserved_across_restart",
+      "status": "passed",
+      "file": null,
+      "time": "0.252"
+    },
+    {
+      "node": "tests.test_r4_remediation::test_r4_08_journal_rollback_detected",
+      "status": "passed",
+      "file": null,
+      "time": "0.335"
+    },
+    {
+      "node": "tests.test_r4_remediation::test_r4_09_series_a_context_cannot_authorize_series_b",
+      "status": "passed",
+      "file": null,
+      "time": "0.266"
+    },
+    {
+      "node": "tests.test_r4_remediation::test_r4_09_independent_transactions_per_series",
+      "status": "passed",
+      "file": null,
+      "time": "0.336"
+    },
+    {
+      "node": "tests.test_r4_remediation::test_r4_10_package_modules_match_manifest",
+      "status": "passed",
+      "file": null,
+      "time": "0.002"
+    },
+    {
+      "node": "tests.test_r4_remediation::test_r4_10_manifest_hash_matches_content",
+      "status": "passed",
+      "file": null,
+      "time": "0.002"
+    },
+    {
+      "node": "tests.test_r4_remediation::test_r4_10_provider_trust_and_ta_in_modules",
+      "status": "passed",
+      "file": null,
+      "time": "0.002"
+    },
+    {
+      "node": "tests.test_r4_remediation::test_r4_10_actual_module_hashes_match_manifest",
+      "status": "passed",
+      "file": null,
+      "time": "0.013"
+    },
+    {
+      "node": "tests.test_r4_remediation::test_r4_11_all_required_binding_fields_present",
+      "status": "passed",
+      "file": null,
+      "time": "0.001"
+    },
+    {
+      "node": "tests.test_r4_remediation::test_r4_12_launcher_exists",
+      "status": "passed",
+      "file": null,
+      "time": "0.002"
+    },
+    {
+      "node": "tests.test_runtime_environment::test_runtime_environment_capture_is_deterministic",
+      "status": "passed",
+      "file": null,
+      "time": "0.240"
+    },
+    {
+      "node": "tests.test_runtime_environment::test_runtime_environment_schema_is_v2",
+      "status": "passed",
+      "file": null,
+      "time": "0.001"
+    },
+    {
+      "node": "tests.test_runtime_environment::test_runtime_environment_fingerprint_matches_external_pin",
+      "status": "passed",
+      "file": null,
+      "time": "0.001"
+    },
+    {
+      "node": "tests.test_runtime_environment::test_runtime_environment_pin_has_canonical_format",
+      "status": "passed",
+      "file": null,
+      "time": "0.001"
+    },
+    {
+      "node": "tests.test_runtime_environment::test_reproducibility_fields_include_os_identity_v2",
+      "status": "passed",
+      "file": null,
+      "time": "0.001"
+    },
+    {
+      "node": "tests.test_runtime_environment::test_reproducibility_fields_exclude_informational_attributes",
+      "status": "passed",
+      "file": null,
+      "time": "0.001"
+    },
+    {
+      "node": "tests.test_runtime_environment::test_verify_runtime_environment_matching",
+      "status": "passed",
+      "file": null,
+      "time": "0.001"
+    },
+    {
+      "node": "tests.test_runtime_environment::test_verify_runtime_environment_mismatch_blocked",
+      "status": "passed",
+      "file": null,
+      "time": "0.003"
+    },
+    {
+      "node": "tests.test_runtime_environment::test_verify_runtime_environment_missing_pin_blocked",
+      "status": "passed",
+      "file": null,
+      "time": "0.001"
+    },
+    {
+      "node": "tests.test_runtime_environment::test_os_system_change_changes_fingerprint",
+      "status": "passed",
+      "file": null,
+      "time": "0.001"
+    },
+    {
+      "node": "tests.test_runtime_environment::test_os_release_change_changes_fingerprint",
+      "status": "passed",
+      "file": null,
+      "time": "0.001"
+    },
+    {
+      "node": "tests.test_runtime_environment::test_python_version_change_changes_fingerprint",
+      "status": "passed",
+      "file": null,
+      "time": "0.003"
+    },
+    {
+      "node": "tests.test_runtime_environment::test_numpy_version_change_changes_fingerprint",
+      "status": "passed",
+      "file": null,
+      "time": "0.001"
+    },
+    {
+      "node": "tests.test_runtime_environment::test_scipy_version_change_changes_fingerprint",
+      "status": "passed",
+      "file": null,
+      "time": "0.001"
+    },
+    {
+      "node": "tests.test_runtime_environment::test_architecture_machine_change_changes_fingerprint",
+      "status": "passed",
+      "file": null,
+      "time": "0.002"
+    },
+    {
+      "node": "tests.test_runtime_environment::test_informational_fields_do_not_alter_fingerprint",
+      "status": "passed",
+      "file": null,
+      "time": "0.001"
+    },
+    {
+      "node": "tests.test_runtime_environment::test_runtime_environment_json_ships_in_package",
+      "status": "passed",
+      "file": null,
+      "time": "0.002"
+    },
+    {
+      "node": "tests.test_t01_mutation_harness::test_t01_safe_build_verified_bootstrap_plan_passes",
+      "status": "passed",
+      "file": null,
+      "time": "40.228"
+    },
+    {
+      "node": "tests.test_t01_mutation_harness::test_t01_authenticated_loader_ignores_malicious_pyc",
+      "status": "passed",
+      "file": null,
+      "time": "0.607"
+    },
+    {
+      "node": "tests.test_t01_mutation_harness::test_t01_mutant_ordinary_import_executes_malicious_pyc",
+      "status": "passed",
+      "file": null,
+      "time": "42.433"
+    },
+    {
+      "node": "tests.test_t01_mutation_harness::test_t01_does_not_rely_only_on_hash_mismatch",
+      "status": "passed",
+      "file": null,
+      "time": "0.143"
+    },
+    {
+      "node": "tests.test_ta_coordinator::test_ta_begin_then_prepare_then_commit_consumes_once",
+      "status": "passed",
+      "file": null,
+      "time": "0.301"
+    },
+    {
+      "node": "tests.test_ta_coordinator::test_ta_commit_is_the_linearization_point_no_side_effect_before",
+      "status": "passed",
+      "file": null,
+      "time": "0.278"
+    },
+    {
+      "node": "tests.test_ta_coordinator::test_ta_commit_idempotent_returns_cached_without_reconsume",
+      "status": "passed",
+      "file": null,
+      "time": "0.279"
+    },
+    {
+      "node": "tests.test_ta_coordinator::test_ta_duplicate_begin_rejected",
+      "status": "passed",
+      "file": null,
+      "time": "0.150"
+    },
+    {
+      "node": "tests.test_ta_coordinator::test_ta_prepare_on_non_begin_rejected",
+      "status": "passed",
+      "file": null,
+      "time": "0.190"
+    },
+    {
+      "node": "tests.test_ta_coordinator::test_ta_commit_on_non_prepared_rejected",
+      "status": "passed",
+      "file": null,
+      "time": "0.142"
+    },
+    {
+      "node": "tests.test_ta_coordinator::test_ta_commit_after_abort_rejected",
+      "status": "passed",
+      "file": null,
+      "time": "0.224"
+    },
+    {
+      "node": "tests.test_ta_coordinator::test_ta_abort_after_commit_rejected",
+      "status": "passed",
+      "file": null,
+      "time": "0.275"
+    },
+    {
+      "node": "tests.test_ta_coordinator::test_ta_abort_idempotent",
+      "status": "passed",
+      "file": null,
+      "time": "0.192"
+    },
+    {
+      "node": "tests.test_ta_coordinator::test_ta_commit_unknown_transaction_rejected",
+      "status": "passed",
+      "file": null,
+      "time": "0.136"
+    },
+    {
+      "node": "tests.test_ta_coordinator::test_tampered_journal_rejected",
+      "status": "passed",
+      "file": null,
+      "time": "0.232"
+    },
+    {
+      "node": "tests.test_ta_coordinator::test_recovery_live_prepared_transaction_preserved",
+      "status": "passed",
+      "file": null,
+      "time": "0.215"
+    },
+    {
+      "node": "tests.test_ta_coordinator::test_recovery_stale_prepared_transaction_safely_aborted",
+      "status": "passed",
+      "file": null,
+      "time": "0.263"
+    },
+    {
+      "node": "tests.test_ta_coordinator::test_recovery_claim_before_committed_fails_closed",
+      "status": "passed",
+      "file": null,
+      "time": "0.243"
+    },
+    {
+      "node": "tests.test_ta_coordinator::test_production_registry_requires_external_checkpoint",
+      "status": "passed",
+      "file": null,
+      "time": "0.006"
+    },
+    {
+      "node": "tests.test_trust_owner_authorization::test_missing_root_trust_fails_closed",
+      "status": "passed",
+      "file": null,
+      "time": "0.601"
+    },
+    {
+      "node": "tests.test_trust_owner_authorization::test_attacker_self_signed_bootstrap_bundle_rejected",
+      "status": "passed",
+      "file": null,
+      "time": "0.465"
+    },
+    {
+      "node": "tests.test_trust_owner_authorization::test_caller_changing_bootstrap_trust_dir",
+      "status": "passed",
+      "file": null,
+      "time": "0.412"
+    },
+    {
+      "node": "tests.test_trust_owner_authorization::test_missing_trust_anchor_fails_closed",
+      "status": "passed",
+      "file": null,
+      "time": "0.183"
+    },
+    {
+      "node": "tests.test_trust_owner_authorization::test_corrupted_root_trust_rejected",
+      "status": "passed",
+      "file": null,
+      "time": "0.005"
+    },
+    {
+      "node": "tests.test_trust_owner_authorization::test_valid_synthetic_trust_chain_accepted",
+      "status": "passed",
+      "file": null,
+      "time": "0.402"
+    },
+    {
+      "node": "tests.test_trust_owner_authorization::test_valid_owner_authorization_chain",
+      "status": "passed",
+      "file": null,
+      "time": "0.543"
+    },
+    {
+      "node": "tests.test_trust_owner_authorization::test_root_trust_file_missing_fails_closed",
+      "status": "passed",
+      "file": null,
+      "time": "0.524"
+    },
+    {
+      "node": "tests.v15.test_execution_context::test_no_public_constructor_alias",
+      "status": "passed",
+      "file": null,
+      "time": "0.001"
+    },
+    {
+      "node": "tests.v15.test_execution_context::test_builder_issued_context_not_consumed",
+      "status": "passed",
+      "file": null,
+      "time": "1.179"
+    },
+    {
+      "node": "tests.v15.test_execution_context::test_validate_non_consuming",
+      "status": "passed",
+      "file": null,
+      "time": "1.309"
+    },
+    {
+      "node": "tests.v15.test_execution_context::test_first_consume_succeeds_second_fails",
+      "status": "passed",
+      "file": null,
+      "time": "1.219"
+    },
+    {
+      "node": "tests.v15.test_execution_context::test_direct_private_constructor_rejected",
+      "status": "passed",
+      "file": null,
+      "time": "0.095"
+    },
+    {
+      "node": "tests.v15.test_execution_context::test_object_new_allocation_rejected",
+      "status": "passed",
+      "file": null,
+      "time": "0.090"
+    },
+    {
+      "node": "tests.v15.test_execution_context::test_attribute_injection_rejected",
+      "status": "passed",
+      "file": null,
+      "time": "0.087"
+    },
+    {
+      "node": "tests.v15.test_execution_context::test_attacker_selected_token_rejected",
+      "status": "passed",
+      "file": null,
+      "time": "0.104"
+    },
+    {
+      "node": "tests.v15.test_execution_context::test_self_generated_evidence_hashes_rejected",
+      "status": "passed",
+      "file": null,
+      "time": "0.094"
+    },
+    {
+      "node": "tests.v15.test_execution_context::test_expired_context_rejected",
+      "status": "passed",
+      "file": null,
+      "time": "0.088"
+    },
+    {
+      "node": "tests.v15.test_execution_context::test_wrong_series_rejected",
+      "status": "passed",
+      "file": null,
+      "time": "0.085"
+    },
+    {
+      "node": "tests.v15.test_execution_context::test_wrong_protocol_rejected",
+      "status": "passed",
+      "file": null,
+      "time": "0.092"
+    },
+    {
+      "node": "tests.v15.test_execution_context::test_wrong_release_hash_rejected",
+      "status": "passed",
+      "file": null,
+      "time": "0.088"
+    },
+    {
+      "node": "tests.v15.test_execution_context::test_wrong_scope_rejected",
+      "status": "passed",
+      "file": null,
+      "time": "0.084"
+    },
+    {
+      "node": "tests.v15.test_execution_context::test_missing_durable_replay_state_fails_closed",
+      "status": "passed",
+      "file": null,
+      "time": "0.010"
+    },
+    {
+      "node": "tests.v15.test_execution_context::test_invalid_evidence_no_accepted_claim",
+      "status": "passed",
+      "file": null,
+      "time": "1.378"
+    },
+    {
+      "node": "tests.v15.test_execution_context::test_concurrent_consumes_cannot_both_succeed",
+      "status": "passed",
+      "file": null,
+      "time": "2.549"
+    },
+    {
+      "node": "tests.v15.test_final_claim_ordering::test_all_nonmutating_checks_before_claim_consume_once",
+      "status": "passed",
+      "file": null,
+      "time": "0.312"
+    },
+    {
+      "node": "tests.v15.test_final_claim_ordering::test_claim_uses_complete_issuance_binding",
+      "status": "passed",
+      "file": null,
+      "time": "0.313"
+    },
+    {
+      "node": "tests.v15.test_final_claim_ordering::test_claim_exactly_once",
+      "status": "passed",
+      "file": null,
+      "time": "0.322"
+    },
+    {
+      "node": "tests.v15.test_final_claim_ordering::test_missing_ci_levels_blocks_canonical_output",
+      "status": "passed",
+      "file": null,
+      "time": "0.313"
+    },
+    {
+      "node": "tests.v15.test_final_claim_ordering::test_invalid_external_owner_authorization_does_not_consume",
+      "status": "passed",
+      "file": null,
+      "time": "0.137"
+    },
+    {
+      "node": "tests.v15.test_final_claim_ordering::test_invalid_governance_does_not_consume",
+      "status": "passed",
+      "file": null,
+      "time": "0.136"
+    },
+    {
+      "node": "tests.v15.test_final_claim_ordering::test_stale_governance_head_does_not_consume",
+      "status": "passed",
+      "file": null,
+      "time": "0.153"
+    },
+    {
+      "node": "tests.v15.test_final_claim_ordering::test_invalid_release_identity_does_not_consume",
+      "status": "passed",
+      "file": null,
+      "time": "0.117"
+    },
+    {
+      "node": "tests.v15.test_final_claim_ordering::test_invalid_gate_identity_does_not_consume",
+      "status": "passed",
+      "file": null,
+      "time": "0.132"
+    },
+    {
+      "node": "tests.v15.test_final_claim_ordering::test_invalid_d9_authorization_does_not_consume",
+      "status": "passed",
+      "file": null,
+      "time": "0.129"
+    },
+    {
+      "node": "tests.v15.test_final_claim_ordering::test_wrong_manifest_schema_does_not_consume",
+      "status": "passed",
+      "file": null,
+      "time": "0.141"
+    },
+    {
+      "node": "tests.v15.test_final_claim_ordering::test_wrong_task_count_does_not_consume",
+      "status": "passed",
+      "file": null,
+      "time": "0.157"
+    },
+    {
+      "node": "tests.v15.test_final_claim_ordering::test_invalid_task_disposition_does_not_consume",
+      "status": "passed",
+      "file": null,
+      "time": "0.146"
+    },
+    {
+      "node": "tests.v15.test_final_claim_ordering::test_invalid_method_identity_does_not_consume",
+      "status": "passed",
+      "file": null,
+      "time": "0.157"
+    },
+    {
+      "node": "tests.v15.test_final_claim_ordering::test_preregistration_mismatch_does_not_consume",
+      "status": "passed",
+      "file": null,
+      "time": "0.129"
+    },
+    {
+      "node": "tests.v15.test_final_claim_ordering::test_consumed_context_cannot_be_replayed",
+      "status": "passed",
+      "file": null,
+      "time": "0.315"
+    },
+    {
+      "node": "tests.v15.test_final_claim_ordering::test_failure_before_claim_leaves_context_pending",
+      "status": "passed",
+      "file": null,
+      "time": "0.130"
+    },
+    {
+      "node": "tests.v15.test_final_claim_ordering::test_concurrent_attempts_cannot_both_claim",
+      "status": "passed",
+      "file": null,
+      "time": "0.137"
+    },
+    {
+      "node": "tests.v15.test_final_claim_ordering::test_no_seed_access_before_claim",
+      "status": "passed",
+      "file": null,
+      "time": "0.103"
+    },
+    {
+      "node": "tests.v15.test_final_claim_ordering::test_no_output_dir_before_claim",
+      "status": "passed",
+      "file": null,
+      "time": "0.108"
+    },
+    {
+      "node": "tests.v15.test_final_claim_ordering::test_no_checkpoint_before_claim",
+      "status": "passed",
+      "file": null,
+      "time": "0.090"
+    },
+    {
+      "node": "tests.v15.test_final_claim_ordering::test_no_computation_before_claim",
+      "status": "passed",
+      "file": null,
+      "time": "0.098"
+    },
+    {
+      "node": "tests.v15.test_final_claim_ordering::test_no_worker_or_thread_before_claim",
+      "status": "passed",
+      "file": null,
+      "time": "0.107"
+    },
+    {
+      "node": "tests.v15.test_final_claim_ordering::test_protected_side_effects_only_after_claim",
+      "status": "passed",
+      "file": null,
+      "time": "0.337"
+    },
+    {
+      "node": "tests.v15.test_final_claim_ordering::test_consume_context_durable_passes_expected_issuance_digest",
+      "status": "passed",
+      "file": null,
+      "time": "0.478"
+    },
+    {
+      "node": "tests.v15.test_final_claim_ordering::test_durable_consumption_integration_real_ta_commit",
+      "status": "passed",
+      "file": null,
+      "time": "0.413"
+    },
+    {
+      "node": "tests.v15.test_final_claim_ordering::test_claim_ordering_neg_context_binding_differs_from_issuance",
+      "status": "passed",
+      "file": null,
+      "time": "0.246"
+    },
+    {
+      "node": "tests.v15.test_final_claim_ordering::test_claim_ordering_neg_never_issued_context",
+      "status": "passed",
+      "file": null,
+      "time": "0.188"
+    },
+    {
+      "node": "tests.v15.test_final_claim_ordering::test_claim_ordering_neg_tampered_issuance_digest",
+      "status": "passed",
+      "file": null,
+      "time": "0.212"
+    },
+    {
+      "node": "tests.v15.test_final_claim_ordering::test_claim_ordering_neg_token_hash_context_mismatch",
+      "status": "passed",
+      "file": null,
+      "time": "0.213"
+    },
+    {
+      "node": "tests.v15.test_final_claim_ordering::test_claim_ordering_neg_wrong_registry",
+      "status": "passed",
+      "file": null,
+      "time": "0.170"
+    },
+    {
+      "node": "tests.v15.test_final_claim_ordering::test_claim_ordering_neg_production_function_weakened",
+      "status": "passed",
+      "file": null,
+      "time": "0.217"
+    },
+    {
+      "node": "tests.v15.test_final_claim_ordering::test_claim_ordering_neg_lazy_import_resolves_other_object",
+      "status": "passed",
+      "file": null,
+      "time": "0.249"
+    },
+    {
+      "node": "tests.v15.test_final_claim_ordering::test_mutation_skip_validate_context_issuance_durable",
+      "status": "passed",
+      "file": null,
+      "time": "0.159"
+    },
+    {
+      "node": "tests.v15.test_final_claim_ordering::test_mutation_digest_without_context_binding",
+      "status": "passed",
+      "file": null,
+      "time": "0.204"
+    },
+    {
+      "node": "tests.v15.test_final_claim_ordering::test_mutation_defense_in_depth_present_in_source",
+      "status": "passed",
+      "file": null,
+      "time": "0.006"
+    },
+    {
+      "node": "tests.v15.test_trust_anchor_runtime.TestPositiveControl::test_valid_synthetic_chain_accepted",
+      "status": "passed",
+      "file": null,
+      "time": "0.292"
+    },
+    {
+      "node": "tests.v15.test_trust_anchor_runtime.TestPositiveControl::test_build_verified_bootstrap_plan_succeeds",
+      "status": "passed",
+      "file": null,
+      "time": "41.757"
+    },
+    {
+      "node": "tests.v15.test_trust_anchor_runtime.TestV15A01_IndependentLayer0::test_environment_selected_attacker_anchor_rejected",
+      "status": "passed",
+      "file": null,
+      "time": "0.307"
+    },
+    {
+      "node": "tests.v15.test_trust_anchor_runtime.TestV15A01_IndependentLayer0::test_anchor_fingerprint_mismatch_rejected",
+      "status": "passed",
+      "file": null,
+      "time": "0.361"
+    },
+    {
+      "node": "tests.v15.test_trust_anchor_runtime.TestV15A01_IndependentLayer0::test_anchor_file_replaced_at_same_path_rejected",
+      "status": "passed",
+      "file": null,
+      "time": "0.328"
+    },
+    {
+      "node": "tests.v15.test_trust_anchor_runtime.TestV15A01_IndependentLayer0::test_anchor_directory_replacement_rejected",
+      "status": "passed",
+      "file": null,
+      "time": "0.334"
+    },
+    {
+      "node": "tests.v15.test_trust_anchor_runtime.TestV15A01_IndependentLayer0::test_missing_anchor_pin_fails_closed",
+      "status": "passed",
+      "file": null,
+      "time": "0.127"
+    },
+    {
+      "node": "tests.v15.test_trust_anchor_runtime.TestV15A03_SeparateHashPins::test_python_exe_sha256_is_mandatory",
+      "status": "passed",
+      "file": null,
+      "time": "0.227"
+    },
+    {
+      "node": "tests.v15.test_trust_anchor_runtime.TestV15A03_SeparateHashPins::test_python_launcher_sha256_is_separate_from_python_exe_sha256",
+      "status": "passed",
+      "file": null,
+      "time": "0.171"
+    },
+    {
+      "node": "tests.v15.test_trust_anchor_runtime.TestV15A03_SeparateHashPins::test_wrong_python_exe_sha256_rejected",
+      "status": "passed",
+      "file": null,
+      "time": "41.959"
+    },
+    {
+      "node": "tests.v15.test_trust_anchor_runtime.TestV15A04_RuntimeHashChecked::test_runtime_hash_mismatch_rejected",
+      "status": "passed",
+      "file": null,
+      "time": "42.613"
+    },
+    {
+      "node": "tests.v15.test_trust_anchor_runtime.TestV15A04_RuntimeHashChecked::test_authenticate_python_runtime_requires_expected_sha",
+      "status": "passed",
+      "file": null,
+      "time": "0.198"
+    },
+    {
+      "node": "tests.v15.test_trust_anchor_runtime.TestV15A05_ExactInterpreter::test_py_exe_not_substitute",
+      "status": "passed",
+      "file": null,
+      "time": "0.318"
+    },
+    {
+      "node": "tests.v15.test_trust_anchor_runtime.TestV15A05_ExactInterpreter::test_no_sys_executable_fallback",
+      "status": "passed",
+      "file": null,
+      "time": "0.238"
+    },
+    {
+      "node": "tests.v15.test_trust_anchor_runtime.TestRootKeyReplacement::test_root_key_replacement_detected",
+      "status": "passed",
+      "file": null,
+      "time": "0.307"
+    },
+    {
+      "node": "tests.v15.test_trust_anchor_runtime.TestInvalidSignatures::test_invalid_root_signature_rejected",
+      "status": "passed",
+      "file": null,
+      "time": "0.124"
+    },
+    {
+      "node": "tests.v15.test_trust_anchor_runtime.TestInvalidSignatures::test_invalid_bootstrap_signature_rejected",
+      "status": "passed",
+      "file": null,
+      "time": "0.413"
+    },
+    {
+      "node": "tests.v15.test_trust_anchor_runtime.TestSchemaDowngrade::test_unknown_anchor_schema_rejected",
+      "status": "passed",
+      "file": null,
+      "time": "0.255"
+    },
+    {
+      "node": "tests.v15.test_trust_anchor_runtime.TestSchemaDowngrade::test_downgraded_root_schema_rejected",
+      "status": "passed",
+      "file": null,
+      "time": "0.284"
+    },
+    {
+      "node": "tests.v15.test_trust_anchor_runtime.TestDuplicateJsonKeys::test_duplicate_anchor_keys_rejected",
+      "status": "passed",
+      "file": null,
+      "time": "0.257"
+    },
+    {
+      "node": "tests.v15.test_trust_anchor_runtime.TestFailsClosed::test_missing_anchor_directory_fails_closed",
+      "status": "passed",
+      "file": null,
+      "time": "0.001"
+    },
+    {
+      "node": "tests.v15.test_trust_anchor_runtime.TestFailsClosed::test_missing_anchor_file_fails_closed",
+      "status": "passed",
+      "file": null,
+      "time": "0.008"
+    },
+    {
+      "node": "tests.v15.test_trust_anchor_runtime.TestFailsClosed::test_missing_root_trust_fails_closed",
+      "status": "passed",
+      "file": null,
+      "time": "0.111"
+    },
+    {
+      "node": "tests.v15.test_trust_anchor_runtime.TestFailsClosed::test_missing_bootstrap_trust_fails_closed",
+      "status": "passed",
+      "file": null,
+      "time": "0.143"
+    },
+    {
+      "node": "tests.v15.test_trust_anchor_runtime.TestFailsClosed::test_missing_python_exe_fails_closed",
+      "status": "passed",
+      "file": null,
+      "time": "0.138"
+    },
+    {
+      "node": "tests.v15.test_trust_anchor_runtime.TestPathTraversal::test_bootstrap_trust_module_traversal_rejected",
+      "status": "passed",
+      "file": null,
+      "time": "0.244"
+    },
+    {
+      "node": "tests.v15.test_trust_anchor_runtime.TestRuntimeIdentity::test_missing_python_exe_sha256_in_bootstrap_trust",
+      "status": "passed",
+      "file": null,
+      "time": "0.282"
+    },
+    {
+      "node": "tests.v15.test_trust_anchor_runtime.TestRuntimeIdentity::test_malformed_python_exe_sha256_rejected",
+      "status": "passed",
+      "file": null,
+      "time": "42.516"
+    },
+    {
+      "node": "tests.v15.test_trust_anchor_runtime.TestDependencySubstitution::test_module_hash_mismatch_rejected",
+      "status": "passed",
+      "file": null,
+      "time": "0.323"
+    },
+    {
+      "node": "tests.v15.test_trust_anchor_runtime.TestGateSubstitution::test_gate_hash_mismatch_rejected",
+      "status": "passed",
+      "file": null,
+      "time": "44.041"
+    },
+    {
+      "node": "tests.v15.test_trust_anchor_runtime.TestManifestSubstitution::test_manifest_hash_mismatch_rejected",
+      "status": "passed",
+      "file": null,
+      "time": "0.173"
+    },
+    {
+      "node": "tests.v15.test_trust_anchor_runtime.TestExactExecutableLaunched::test_sys_executable_matches_pinned_path",
+      "status": "passed",
+      "file": null,
+      "time": "0.152"
+    },
+    {
+      "node": "tests.v15.test_trust_anchor_runtime.TestPythonLauncherHash::test_python_launcher_hash_mismatch_rejected",
+      "status": "passed",
+      "file": null,
+      "time": "43.104"
+    },
+    {
+      "node": "tests.v15.test_trust_anchor_runtime.TestPowerShellLauncherHash::test_ps_launcher_hash_mismatch_rejected",
+      "status": "passed",
+      "file": null,
+      "time": "43.668"
+    },
+    {
+      "node": "tests.v17.test_trust_bootstrap_mutations.TestP01_IndependentlyPinnedTrustAnchor::test_anchor_fingerprint_mismatch_rejected",
+      "status": "passed",
+      "file": null,
+      "time": "0.269"
+    },
+    {
+      "node": "tests.v17.test_trust_bootstrap_mutations.TestP01_IndependentlyPinnedTrustAnchor::test_anchor_fingerprint_match_accepted",
+      "status": "passed",
+      "file": null,
+      "time": "0.231"
+    },
+    {
+      "node": "tests.v17.test_trust_bootstrap_mutations.TestP02_AnchorToRootAuthentication::test_invalid_root_signature_rejected",
+      "status": "passed",
+      "file": null,
+      "time": "0.207"
+    },
+    {
+      "node": "tests.v17.test_trust_bootstrap_mutations.TestP02_AnchorToRootAuthentication::test_valid_root_signature_accepted",
+      "status": "passed",
+      "file": null,
+      "time": "0.263"
+    },
+    {
+      "node": "tests.v17.test_trust_bootstrap_mutations.TestP03_RejectSelfSignedRootTrust::test_self_signed_root_trust_rejected",
+      "status": "passed",
+      "file": null,
+      "time": "0.276"
+    },
+    {
+      "node": "tests.v17.test_trust_bootstrap_mutations.TestP04_BootstrapTrustSignatureVerification::test_invalid_bootstrap_signature_rejected",
+      "status": "passed",
+      "file": null,
+      "time": "0.237"
+    },
+    {
+      "node": "tests.v17.test_trust_bootstrap_mutations.TestP04_BootstrapTrustSignatureVerification::test_valid_bootstrap_signature_accepted",
+      "status": "passed",
+      "file": null,
+      "time": "0.392"
+    },
+    {
+      "node": "tests.v17.test_trust_bootstrap_mutations.TestP05_ExactPythonRuntimeHashPin::test_runtime_hash_mismatch_rejected",
+      "status": "passed",
+      "file": null,
+      "time": "0.096"
+    },
+    {
+      "node": "tests.v17.test_trust_bootstrap_mutations.TestP05_ExactPythonRuntimeHashPin::test_runtime_hash_match_accepted",
+      "status": "passed",
+      "file": null,
+      "time": "0.167"
+    },
+    {
+      "node": "tests.v17.test_trust_bootstrap_mutations.TestP05_ExactPythonRuntimeHashPin::test_missing_expected_hash_rejected",
+      "status": "passed",
+      "file": null,
+      "time": "0.145"
+    },
+    {
+      "node": "tests.v17.test_trust_bootstrap_mutations.TestP06_RejectPathSelectedInterpreter::test_no_sys_executable_fallback",
+      "status": "passed",
+      "file": null,
+      "time": "0.236"
+    },
+    {
+      "node": "tests.v17.test_trust_bootstrap_mutations.TestP06_RejectPathSelectedInterpreter::test_pinned_exe_is_used",
+      "status": "passed",
+      "file": null,
+      "time": "0.139"
+    },
+    {
+      "node": "tests.v17.test_trust_bootstrap_mutations.TestP07_LauncherHashVerification::test_python_launcher_hash_mismatch_rejected",
+      "status": "passed",
+      "file": null,
+      "time": "39.430"
+    },
+    {
+      "node": "tests.v17.test_trust_bootstrap_mutations.TestP07_LauncherHashVerification::test_ps_launcher_hash_mismatch_rejected",
+      "status": "passed",
+      "file": null,
+      "time": "36.880"
+    },
+    {
+      "node": "tests.v17.test_trust_bootstrap_mutations.TestP11_ImportShadowingProtection::test_import_shadowing_detected",
+      "status": "passed",
+      "file": null,
+      "time": "36.551"
+    },
+    {
+      "node": "tests.v17.test_trust_bootstrap_mutations.TestP11_ImportShadowingProtection::test_no_import_shadowing_with_clean_root",
+      "status": "passed",
+      "file": null,
+      "time": "39.456"
+    }
+  ]
+}

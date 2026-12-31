@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="1" time="1.094" timestamp="2026-12-30T21:50:45.384388+03:00" hostname="DESKTOP-CSDV6UO"><testcase classname="tests.v17.test_trust_bootstrap_mutations.TestP03_RejectSelfSignedRootTrust" name="test_self_signed_root_trust_rejected" time="0.779"><failure message="Failed: DID NOT RAISE BootstrapTrustError">self = &lt;tests.v17.test_trust_bootstrap_mutations.TestP03_RejectSelfSignedRootTrust object at 0x000001D847433B30&gt;
+trust_tree = {'anchor_dir': 'C:\\Users\\HYBRID_Research\\AppData\\Local\\Temp\\pytest-of-HYBRID_Research\\pytest-582\\test_self_sig...trap', 'anchor_priv': &lt;cryptography.hazmat.bindings._rust.openssl.rsa.RSAPrivateKey object at 0x000001D847433A90&gt;, ...}
+
+    def test_self_signed_root_trust_rejected(self, trust_tree):
+        """Control: a root trust that signs itself is rejected because
+        its signature cannot verify against the anchor key."""
+        tt = trust_tree
+        root_path = os.path.join(tt["root_dir"], "root_trust.json")
+        self_signed = _make_self_signed_root_trust(tt["root_priv"])
+        _write_json(root_path, self_signed)
+        try:
+            anchor = trust_bootstrap.load_trust_anchor(
+                tt["anchor_dir"],
+                expected_anchor_fingerprint=tt["anchor_fingerprint"],
+            )
+&gt;           with pytest.raises(BootstrapTrustError):
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           Failed: DID NOT RAISE BootstrapTrustError
+
+tests\v17\test_trust_bootstrap_mutations.py:352: Failed</failure></testcase></testsuite></testsuites>

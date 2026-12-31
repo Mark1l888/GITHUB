@@ -1,0 +1,36 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.10, pytest-9.2.0, pluggy-1.7.0 -- C:\Program Files\Python312\python.exe
+rootdir: D:\ft_userdata\F03_POST_AUDIT_EVIDENCE_REMEDIATION_V3_2026-12-30\disposable_executions\P-03_mutant
+configfile: pytest.ini
+plugins: platformdirs-4.14.8
+collecting ... collected 1 item
+
+tests/v17/test_trust_bootstrap_mutations.py::TestP03_RejectSelfSignedRootTrust::test_self_signed_root_trust_rejected FAILED [100%]
+
+================================== FAILURES ===================================
+___ TestP03_RejectSelfSignedRootTrust.test_self_signed_root_trust_rejected ____
+
+self = <tests.v17.test_trust_bootstrap_mutations.TestP03_RejectSelfSignedRootTrust object at 0x000001D847433B30>
+trust_tree = {'anchor_dir': 'C:\\Users\\HYBRID_Research\\AppData\\Local\\Temp\\pytest-of-HYBRID_Research\\pytest-582\\test_self_sig...trap', 'anchor_priv': <cryptography.hazmat.bindings._rust.openssl.rsa.RSAPrivateKey object at 0x000001D847433A90>, ...}
+
+    def test_self_signed_root_trust_rejected(self, trust_tree):
+        """Control: a root trust that signs itself is rejected because
+        its signature cannot verify against the anchor key."""
+        tt = trust_tree
+        root_path = os.path.join(tt["root_dir"], "root_trust.json")
+        self_signed = _make_self_signed_root_trust(tt["root_priv"])
+        _write_json(root_path, self_signed)
+        try:
+            anchor = trust_bootstrap.load_trust_anchor(
+                tt["anchor_dir"],
+                expected_anchor_fingerprint=tt["anchor_fingerprint"],
+            )
+>           with pytest.raises(BootstrapTrustError):
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           Failed: DID NOT RAISE BootstrapTrustError
+
+tests\v17\test_trust_bootstrap_mutations.py:352: Failed
+- generated xml file: D:\ft_userdata\F03_POST_AUDIT_EVIDENCE_REMEDIATION_V3_2026-12-30\disposable_executions\P-03_mutant\junit_result.xml -
+=========================== short test summary info ===========================
+FAILED tests/v17/test_trust_bootstrap_mutations.py::TestP03_RejectSelfSignedRootTrust::test_self_signed_root_trust_rejected
+============================== 1 failed in 1.17s ==============================
