@@ -1,0 +1,42 @@
+{
+  "package_directory": "F03_POST_AUDIT_EVIDENCE_V3_1_3_1_RECONCILIATION_CORRECTION_2026-12-31",
+  "target_commit": "pending",
+  "repository": "Mark1l888/GITHUB",
+  "branch": "main",
+  "pre_publication_head": "e3ebb2fd58b2cee7b72afee62697a1fdc30cde47",
+  "generated": "2026-12-31",
+  "version": "1.0.0",
+  "hash_algorithm": "SHA-256",
+  "files": {
+    "F03_POST_AUDIT_EVIDENCE_V3_1_3_1_RECONCILIATION_CORRECTION_2026-12-31/README.md": {
+      "size_bytes": 3665,
+      "sha256": "b485540f144689679a06dd530dd8553bafbe24f2d6b620131884c9396bb8ca99",
+      "git_blob_sha": null
+    },
+    "F03_POST_AUDIT_EVIDENCE_V3_1_3_1_RECONCILIATION_CORRECTION_2026-12-31/V3_1_3_1_RECONCILIATION_CORRECTION_REPORT.md": {
+      "size_bytes": 10582,
+      "sha256": "b82a3db4a67e5c8362d59235dfb0a1447059672fd2ba2cb500407ee0f7fdb4cf",
+      "git_blob_sha": null
+    },
+    "F03_POST_AUDIT_EVIDENCE_V3_1_3_1_RECONCILIATION_CORRECTION_2026-12-31/V3_1_3_1_CORRECTION_FINDINGS.md": {
+      "size_bytes": 8015,
+      "sha256": "c09317ebf942633ec45f39cf61a075c172a9f729a9047da5fc4b60c3c05ccd77",
+      "git_blob_sha": null
+    },
+    "F03_POST_AUDIT_EVIDENCE_V3_1_3_1_RECONCILIATION_CORRECTION_2026-12-31/fetchback_verify_immutable_commit_v2.py": {
+      "size_bytes": 31765,
+      "sha256": "5e68767646c55d0d95dae0a04ea5aa2de97c3bc9d215befc03298b2015abe6f4",
+      "git_blob_sha": null
+    },
+    "F03_POST_AUDIT_EVIDENCE_V3_1_3_1_RECONCILIATION_CORRECTION_2026-12-31/test_fetchback_immutable_commit_v2.py": {
+      "size_bytes": 25217,
+      "sha256": "6e50298c33ab81dc0edc3e57f1558b1b103d1ded5b63566e7fb9f189bd2085ba",
+      "git_blob_sha": null
+    },
+    "F03_POST_AUDIT_EVIDENCE_V3_1_3_1_RECONCILIATION_CORRECTION_2026-12-31/V3_1_3_1_CORRECTED_EXTERNAL_INVENTORY.json": {
+      "size_bytes": 1903,
+      "sha256": "9def0020de59c360588b4df0ddd5ea56aa5d576ab74e75d3d28151aa166c9256",
+      "git_blob_sha": null
+    }
+  }
+}
