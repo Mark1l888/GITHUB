@@ -1,0 +1,20 @@
+SHA-256 Manifest for AC11_SOURCE_OF_TRUTH_RECONCILIATION_2027-01-01
+Errata directory: HYBRID AC-11 V7 source-of-truth reconciliation + validation bundle errata
+Total files: 9
+Total bytes: 58949
+
+SHA-256                                                                 Size  Path
+==============================================================================  ==========  ========================================
+2408e4069017a818ba800435ff7198538e8c7e03c2dfd1540762f0a680e48508       23121  FINAL_SOURCE_OF_TRUTH_RECONCILIATION.md
+18b8f2a49754266d97c3e5a9bffcdae9f57b25a7e17f1f53d50434b51bd3ffd5        3208  RC2_CANDIDATE_COMPARISON.csv
+10ea77520f3524a41a2598b1131fa016e2228838e8d5c9990299ede71c2de3ae        5621  SOURCE_FILE_HASH_RECONCILIATION.csv
+4696e135a9836bc8beb604d3f1962bf5a38caf5606f81e3b98d0034b3e0a39e4        1869  GATE_SOURCE_IDENTITY.csv
+60d5b43224bc379588420c76e26c65060f55caba1d799385c8bd7ded8884961e        3389  OWNER_DECISION_SOURCE_MAP.csv
+8bd911d833d8472a77f9d6582e06839a831b9a67ab7a91175476bf0d4258fe6c        4474  STATISTICAL_BLOCKERS.csv
+2789bc3058d4869988168e0046d596e16b3b814b38d45014233519abab434dd9        6343  VALIDATION_BUNDLE_ERRATA.md
+a5f2f6f6386dd0e6b348fc5083cfa8e52a6c1a9f247e32286c9f016f300f1155        3429  REMEDIATION_ACTION_MATRIX.csv
+b8ac3feeac359a4f9ecd046fa1cdd68daeabe160125c465b151e00039d7d2c37        7495  TEST_RESULTS.txt
+
+Design: this manifest excludes itself and its detached sidecar
+(MANIFEST-SHA256.txt.sha256) from its payload entries. The detached
+sidecar identifies this manifest. Line endings: LF only.

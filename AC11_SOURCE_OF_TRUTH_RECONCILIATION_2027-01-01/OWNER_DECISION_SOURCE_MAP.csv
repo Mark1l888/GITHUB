@@ -1,0 +1,18 @@
+Decision,Status (preserved from controlling sources),Controlling GitHub path,Commit,Git blob SHA,Full SHA-256,Size bytes,Copy nature,Conflicts with other copies
+D1 — Canonical code (RC2 designation),DONE — RC2 designated,01_PREREGISTRATION/AC11_OWNER_DECISIONS_LOG.md,974f318e30ab97d70ef60326244c350f025ba5ac,337bae45428ce7e3ca09e20cca56c5bc576d2aaf,3A4198EB2AA2A2EB3A401471476BA48859F74AF0F0B2FFB265BB4855EE191C26,29120,Controlling owner log (also byte-identical duplicate at 04_GOVERNANCE/AC11_OWNER_DECISIONS_LOG.md),None between the two copies (byte-identical)
+D2 — Preregistration v1.4.0-AC11,In progress,same as above,same,same,same,same,Controlling owner log,None
+D7 — SHA-256 code manifest + preregistration hash,In progress,same as above,same,same,same,same,Controlling owner log,None
+D8 — Confirmatory authorization (conditional),DONE — conditional,same as above,same,same,same,same,Controlling owner log,None
+D9 — Independent critic signoff,PENDING (not APPROVED),same as above,same,same,same,same,Controlling owner log,None
+OD-8 — DQ1 authority and scope,Approved (scope-limited),F03_POST_AUDIT_EVIDENCE_REMEDIATION_V3_1_3_1_2026-12-31/regression/v32_clean_extract/AC11_OWNER_DECISIONS_ADDENDUM_2026-12-21_REV2.md,974f318e30ab97d70ef60326244c350f025ba5ac,9e80b78ce69517db30a6e070678f8074c4bc661f,50c4b87fc021e5d52da4361430cc8d5e12983e7e119ad30b9dad42433d2990e0,17386,Addendum REV2 (nested; also identical copies under immutable_source_references/V3_2_Candidate_Extracted/ in other package versions),None among the six nested copies (all blob 9e80b78c…)
+OD-9 — Beta duplication/equivalence class,Taken,same as above,same,same,same,same,Addendum REV2,None
+OD-10 — Remove ambiguous "family"; DGP-wide claim,Option A taken,same as above,same,same,same,same,Addendum REV2,None
+OD-11 — Multiplicity specification,NOT FROZEN,same as above,same,same,same,same,Addendum REV2,None
+OD-12 — Delta and power status,UNRESOLVED,same as above,same,same,same,same,Addendum REV2,None
+OD-13 — Canonical source-lineage recommendation,Recommendation only; no source altered; not finalized,same as above,same,same,same,same,Addendum REV2,None
+OD-14 — DQ2 successor status,DRAFT successor, NOT APPROVED,same as above,same,same,same,same,Addendum REV2,None
+OD-15 — No fabricated approvals/attestations,Taken; state unchanged (PAUSED/STOP/BLOCK/NOT ALLOW/PENDING/NOT PROVISIONED),same as above,same,same,same,same,Addendum REV2,None
+DQ-1 — DQ1 manifest existence & integrity,RECORDED (scope-limited),same as above,same,same,same,same,Addendum REV2,None
+DQ-2 through DQ-5,OPEN / UNRESOLVED,same as above,same,same,same,same,Addendum REV2,None
+Controlling log completeness conflict,CONFLICTED,n/a,n/a,n/a,n/a,n/a,n/a,Addendum REV2 claims Entry DQ-1 appended to controlling log with pre-append SHA-256 0E07655EE85DA379D23FA65527E914F1E13C0DB9115AC1EE49DD1746A27B073F and post-append 0BDA9F27F4060B9189D33A03B55F014C50DD2D5D6429DB0197561952DF182844; current committed log SHA-256 is 3A4198EB2AA2A2EB3A401471476BA48859F74AF0F0B2FFB265BB4855EE191C26 (matches neither) and contains no DQ-1 or OD-8…OD-15 entries (git grep: none)
+Root-level addendum path,DOES NOT EXIST,AC11_OWNER_DECISIONS_ADDENDUM_2026-12-21_REV2.md,n/a,n/a,n/a,n/a,n/a,Confirmed absent from git ls-tree; report's claim "exists in workspace root but not in GitHub" corrected: nested copy exists in GitHub

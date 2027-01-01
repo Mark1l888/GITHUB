@@ -1,0 +1,88 @@
+TEST RESULTS — AC11 Source-of-Truth Reconciliation (read-only verification)
+Date: 2027-01-01
+Repository: https://github.com/Mark1l888/GITHUB, branch main, commit 974f318e30ab97d70ef60326244c350f025ba5ac
+Mode: EXPLORATORY_ONLY — read-only; no confirmatory computation, no Gate invocation, no Holdout access, no production changes, no source modifications.
+Method: every hash computed from exact committed blob bytes (`git cat-file blob <sha>`), never from working-tree files. Full SHA-256, never truncated.
+
+TASK A — SOURCE IDENTITY AND HASH RECONCILIATION
+
+Test A.1 — Fresh clone HEAD verification
+  Command: git ls-remote https://github.com/Mark1l888/GITHUB refs/heads/main ; git clone ; git rev-parse HEAD
+  Expected: 974f318e30ab97d70ef60326244c350f025ba5ac
+  Actual:   974f318e30ab97d70ef60326244c350f025ba5ac
+  Result:   PASS
+
+Test A.2 — Nine source files: blob SHA, size, SHA-256 of committed bytes, LF/CRLF variants
+  Command (per file): git rev-parse HEAD:<path> ; git cat-file -s <blob> ; git cat-file blob <blob> > raw.bin ; Get-FileHash raw.bin -Algorithm SHA256
+  Result:   PASS — all 13 target files reproduced; full hashes recorded in SOURCE_FILE_HASH_RECONCILIATION.csv
+  vs root manifest (_manifest_hash e86c052e…): 9/9 MATCH at committed-byte level
+  vs D1-designated RC2 manifest (_manifest_hash 28913cf6…): 4/8 content mismatches (ac11_runner_common.py, run_ac11_confirmatory.py, run_ac11_confirmatory_parallel.py, stats_ac_ci.py); 4 match; hypothesis_registry.py not covered by RC2 manifest
+  All committed blobs LF-only; CRLF variants differ (line-ending diagnostics only)
+
+Test A.3 — Manifest comparison
+  Root AC11_SOURCE_MANIFEST_SHA256.json == 05_SEEDS_AND_MANIFESTS/SHA256_MANIFEST.json == D10 SHA256_MANIFEST_RC3_921.json == SHA256_MANIFEST_RC3_932.json (blob f886d19f…, content SHA-256 188f7b579bd1582185186448a397e5a110e5efe94996fdefc8efca1a30e968cd)
+  D10 AC11_SOURCE_MANIFEST_SHA256_RC2_837.json == SHA256_MANIFEST_RC2_code_835.json == rc2_canonical_code/SHA256_MANIFEST.json (_manifest_hash 28913cf6…; rc2 manifest blob 0aefbcf6…, content SHA-256 1161912e93a1e11161e434c78e516e124dd3e7b4ace64c71a61f05479fee133a)
+  Result:   PASS — manifests belong to two distinct candidates; root manifest matches root tree; RC2 manifest matches rc2_canonical_code package
+
+Test A.4 — Canonical RC2 identity (D1)
+  D1 designates AC11_AUTONOMOUS_RELEASE_v1.3.0-AC11-rc2-fixed\code\; in-repo realization AC11_PASS_RECOVERY_AUDIT_PACKAGE/D_code_technical/rc2_canonical_code/ matches 8/8 vs 28913cf6 manifest
+  D1-claimed RC2 ZIP SHA-256 80b6f12bc2204202155b5e56508284ee1c7c02598795a47dc65806b031ecea8c: scan of all 135 zips in commit — NO MATCH
+  Result:   PARTIALLY VERIFIED — RC2 code+manifest verified; RC2 ZIP archive identity not re-verifiable from current commit
+
+Test A.5 — Gate source identity
+  02_SOURCE_CODE/gate/experiment_gate.py and 04_GOVERNANCE/experiment_gate.py: byte-identical (blob 7361ea9d…, SHA-256 84312022f25be588b9927ad76bcce95a8c93ae0a391eeab0746908619ea61cfd, 54,218 B)
+  Runner imports research_platform/experiment_engine/experiment_gate.py by path-dependent relative path; target ABSENT from committed tree; tests reference 02_SOURCE_CODE/gate/experiment_gate.py (different path)
+  experiment_gate.py unmanifested in all source manifests (OD-13)
+  Result:   NOT VERIFIED as operative — gate cannot be loaded from committed sources as committed
+
+TASK B — STATISTICAL IMPLEMENTATION BLOCKERS (static inspection only; no confirmatory computation)
+
+Test B.1 — HAC Inf SE defect
+  Command: inspect stats_ac.py hac_confidence_intervals, validity mask `valid = (~np.isnan(se)) & (se > 0)` (rc2_canonical_code/stats_ac.py lines 1371–1399, mask line 1383; identical bytes in root tree)
+  Result:   DEFECT PRESENT — +Inf SE passes mask (Inf > 0); infinite bounds computed; per OD-13 such intervals counted as valid/covered. Required: NaN/±Inf SE → invalid; non-finite lo/hi → non-covered/invalid. Not implemented in this task.
+
+Test B.2 — stop_invalid_fraction_max wiring
+  Command: inspect ac11_runner_common.py quality_validate_results signature (RC2 line 367–368; root line 424); search for enforcement call sites
+  Result:   NOT WIRED — parameter defaults None; zero enforcement call sites
+
+Test B.3 — Multiplicity
+  Result:   NOT FROZEN (OD-11, owner-reserved); symbolic procedure in v1.5.0 DRAFT only
+
+Test B.4 — Delta and global power
+  Result:   UNRESOLVED (OD-12, owner-reserved); no validated delta or global power
+
+TASK C — OWNER DECISION SOURCES
+
+Test C.1 — Owner log copies
+  01_PREREGISTRATION/AC11_OWNER_DECISIONS_LOG.md and 04_GOVERNANCE/AC11_OWNER_DECISIONS_LOG.md: byte-identical (blob 337bae45…, SHA-256 3A4198EB2AA2A2EB3A401471476BA48859F74AF0F0B2FFB265BB4855EE191C26, 29,120 B); D2 In progress, D7 In progress, D9 PENDING per governance table
+  Result:   PASS (copies identical; statuses preserved)
+
+Test C.2 — Addendum REV2
+  Nested path F03_POST_AUDIT_EVIDENCE_REMEDIATION_V3_1_3_1_2026-12-31/regression/v32_clean_extract/AC11_OWNER_DECISIONS_ADDENDUM_2026-12-21_REV2.md: blob 9e80b78c…, size 17,386 B, SHA-256 50c4b87fc021e5d52da4361430cc8d5e12983e7e119ad30b9dad42433d2990e0; root-level path absent; six nested copies byte-identical
+  Conflict: addendum claims DQ-1 appended to controlling log (pre 0E07655E…, post 0BDA9F27…) — current committed log matches neither and contains no DQ-1/OD-8…OD-15 entries
+  Result:   PARTIALLY VERIFIED — addendum located and hashed; controlling-log append not reflected in current commit (CONFLICTED)
+
+Test C.3 — F03_OWNER_DECISION_REQUIRED.md at V3_1_3_1 path
+  Result:   EXISTS — blob 301705885e…, size 4,632 B, SHA-256 2b63c28a729862b8022e529f4d4a85486191349c29d761c457c847b0972e9f80; published inventory row (truncated hash 2B63C28A…, size 8,254) does not match actual bytes
+
+TASK D — VALIDATION BUNDLE METADATA (read-only audit; published files unmodified)
+
+Test D.1 — Option B ZIP
+  Command: git cat-file blob HEAD:AC11_FULL_READINESS_VALIDATION_2027-01-01/F03_FM02_OPTION_B_EVIDENCE_V4_2027-01-01.zip ; Get-FileHash
+  Expected: AF264F2149D02646E9A4B2DFE9B83509BE0D362FC1B03994E8020019A99FA32A, 388,536 B
+  Actual:   blob 70052f4f…, SHA-256 AF264F2149D02646E9A4B2DFE9B83509BE0D362FC1B03994E8020019A99FA32A, 388,536 B
+  Result:   PASS — byte-identical to verified SHA
+
+Test D.2 — Bundle manifest entries verified from fresh fetch-back
+  Result:   DEFECTS FOUND — see VALIDATION_BUNDLE_ERRATA.md (stale manifest self-entry 1,351 B vs actual 1,771 B / ef2a3802…; sidecar records 1,790 B; sidecar entry wrong 96 B / 733221b7… vs actual 95 B / c9969c33…; README and blockers hashes swapped; zip.sha256 inventory row repeats ZIP hash with size 89 vs actual 122 B / 829b9ec0…; F03_OWNER_DECISION_REQUIRED.md row truncated hash + size 8,254 vs actual 4,632 B / 2b63c28a…)
+
+Test D.3 — Report Section 1 HEAD staleness
+  Report claims HEAD 89f9fd0e…; current origin/main 974f318e…
+  Result:   DOCUMENTED — report based on previous publication parent, not current HEAD
+
+TASK E — ERRATA MANIFEST (this directory)
+
+Test E.1 — Corrected MANIFEST-SHA256.txt: 9 payload entries (manifest + detached sidecar excluded), recalculated totals, every entry re-verified from fresh git cat-file blob fetch-back
+  Result:   PASS — see MANIFEST-SHA256.txt and .sha256 sidecar in this directory
+
+No confirmatory execution was performed. D9 is NOT APPROVED. AC-11 CONFIRMATORY STATUS: NOT AUTHORIZED.
