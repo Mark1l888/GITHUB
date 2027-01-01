@@ -1,0 +1,76 @@
+======================================================================
+HYBRID AC-11 V7 / F-F03-01 — TARGET-SNAPSHOT FETCH-BACK LOG
+Final verified snapshot: commit 317e1f36eadb0143a82166757a022014b7940b3c
+======================================================================
+
+Repository: Mark1l888/GITHUB
+Branch: main
+Target commit: 317e1f36eadb0143a82166757a022014b7940b3c
+Direct parent: 7a1cbfd72912fcb3f092b92d2ede2783b38f0fcf
+Package directory: F03_POST_PUBLICATION_FETCHBACK_VERIFICATION_V6_CORRECTED_2027-01-01/
+
+=== Fetch Manifest and Sidecar ===
+Manifest URL: https://raw.githubusercontent.com/Mark1l888/GITHUB/317e1f36eadb0143a82166757a022014b7940b3c/F03_POST_PUBLICATION_FETCHBACK_VERIFICATION_V6_CORRECTED_2027-01-01/V3_1_3_1_VERIFIER_REMEDIATION_MANIFEST.json
+Manifest size: 1896 bytes
+Manifest SHA-256: 84791c3337e58e60111cd953131e2f89185020e4bd6d5307035d59851d287c9c
+Manifest Git blob SHA-1: e59d7a37997b82167e6c8a16776db5fe43a2c129
+Sidecar URL: https://raw.githubusercontent.com/Mark1l888/GITHUB/317e1f36eadb0143a82166757a022014b7940b3c/F03_POST_PUBLICATION_FETCHBACK_VERIFICATION_V6_CORRECTED_2027-01-01/V3_1_3_1_VERIFIER_REMEDIATION_MANIFEST.json.sha256
+Sidecar size: 111 bytes
+Sidecar Git blob SHA-1: 6ae4c4c2df71b2331c594686066ebd6059a2a097
+Sidecar content hash field: 84791c3337e58e60111cd953131e2f89185020e4bd6d5307035d59851d287c9c
+
+=== Sidecar SHA-256 Verification ===
+  PASS: Sidecar hash matches SHA-256 of manifest bytes
+
+=== Parse Manifest ===
+Manifest lists 12 files (including .gitignore)
+
+=== Per-File Fetch-Back Verification (12/12) ===
+  OK: .gitattributes                        (size=71,    sha256=4c590fd4..., git_sha=17e692c3...)
+  OK: .gitignore                            (size=25,    sha256=ac2de72f..., git_sha=3bbe7b6f...)
+  OK: README.md                             (size=5747,  sha256=3fdf916c..., git_sha=3d087458...)
+  OK: V6_FETCHBACK_CORRECTION_FINDINGS.md   (size=5450,  sha256=c2ca2735..., git_sha=ed990a6f...)
+  OK: V6_FETCHBACK_CORRECTION_REPORT.md     (size=6842,  sha256=74c27f71..., git_sha=57ac7b51...)
+  OK: corrected_fetchback_log.txt           (size=10758, sha256=64206671..., git_sha=c6e54410...)
+  OK: post_publication_fetchback_log.txt    (size=2907,  sha256=772d37d8..., git_sha=a0dcab28...)
+  OK: test_results.txt                      (size=4905,  sha256=ebf06d52..., git_sha=ecaae708...)
+  OK: test_stderr.txt                       (size=146,   sha256=5cb36947..., git_sha=edb0eeec...)
+  OK: test_stdout.txt                       (size=3574,  sha256=06b90e3a..., git_sha=f3eac818...)
+  OK: test_verify_v6_publication_corrected.py (size=20080, sha256=020a3a82..., git_sha=3b5e4351...)
+  OK: verify_v6_publication_corrected.py    (size=24263, sha256=2f3a5ccc..., git_sha=30daf295...)
+
+Verified 12/12 payload files
+
+=== Manifest and Sidecar Self-Verification ===
+  Manifest size:        1896 (PASS)
+  Manifest SHA-256:     matches sidecar (PASS)
+  Manifest Git blob SHA-1: e59d7a37... matches tree entry (PASS)
+  Sidecar size:         111 (PASS)
+  Sidecar Git blob SHA-1: 6ae4c4c2... matches tree entry (PASS)
+  Sidecar == SHA-256 of manifest bytes: PASS
+
+=== Exact Package Tree ===
+  Total package files: 14 (12 payload + manifest + sidecar) (PASS)
+  .gitignore included in manifest: PASS
+  No missing payload, no missing control, no duplicates, no unexpected files: PASS
+
+=== Historical Preservation ===
+  V6 FAIL log fetchback_log.txt Git blob SHA-1:
+    44dad615025f59350b444646c04f1671d30c4cb7 — PRESERVED UNCHANGED (PASS)
+
+=== Stale Log Classification ===
+  post_publication_fetchback_log.txt:
+    SUPERSEDED — verifies an earlier 11-file snapshot at 7a1cbfd,
+    not the final 12-file snapshot at 317e1f3.
+    Discrepancy 1: 11-file result / old manifest metadata (1768 bytes)
+    does not cover the current 12-file manifest (1896 bytes).
+    Discrepancy 2: stated parent for 7a1cbfd (b4951ba) conflicts with
+    GitHub metadata (actual parent: af3917cb).
+
+=== Result ===
+  Failures: 0
+  Files verified: 12/12 payload + manifest + sidecar
+  Package tree: 14/14
+  Commit SHA: 317e1f36eadb0143a82166757a022014b7940b3c
+  Direct parent: 7a1cbfd72912fcb3f092b92d2ede2783b38f0fcf
+  RESULT: PASS

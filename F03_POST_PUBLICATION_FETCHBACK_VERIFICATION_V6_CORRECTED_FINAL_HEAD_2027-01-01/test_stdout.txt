@@ -1,0 +1,40 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.10, pytest-9.2.0, pluggy-1.7.0 -- C:\Program Files\Python312\python.exe
+cachedir: .pytest_cache
+rootdir: D:\ft_userdata
+plugins: anyio-4.14.1, platformdirs-4.14.8
+collecting ... collected 18 items
+
+F03_POST_PUBLICATION_FETCHBACK_VERIFICATION_V6_CORRECTED_FINAL_HEAD_2027-01-01/test_verify_final_head_snapshot.py::TestPureFunctions::test_git_blob_sha1_known_vector PASSED [  5%]
+F03_POST_PUBLICATION_FETCHBACK_VERIFICATION_V6_CORRECTED_FINAL_HEAD_2027-01-01/test_verify_final_head_snapshot.py::TestPureFunctions::test_git_blob_sha1_nonempty PASSED [ 11%]
+F03_POST_PUBLICATION_FETCHBACK_VERIFICATION_V6_CORRECTED_FINAL_HEAD_2027-01-01/test_verify_final_head_snapshot.py::TestPureFunctions::test_sha256_hex PASSED [ 16%]
+F03_POST_PUBLICATION_FETCHBACK_VERIFICATION_V6_CORRECTED_FINAL_HEAD_2027-01-01/test_verify_final_head_snapshot.py::TestPackageTree::test_control_file_git_blob_sha_mismatch PASSED [ 22%]
+F03_POST_PUBLICATION_FETCHBACK_VERIFICATION_V6_CORRECTED_FINAL_HEAD_2027-01-01/test_verify_final_head_snapshot.py::TestPackageTree::test_gitignore_present_in_manifest_and_tree PASSED [ 27%]
+F03_POST_PUBLICATION_FETCHBACK_VERIFICATION_V6_CORRECTED_FINAL_HEAD_2027-01-01/test_verify_final_head_snapshot.py::TestPackageTree::test_missing_manifest PASSED [ 33%]
+F03_POST_PUBLICATION_FETCHBACK_VERIFICATION_V6_CORRECTED_FINAL_HEAD_2027-01-01/test_verify_final_head_snapshot.py::TestPackageTree::test_missing_payload PASSED [ 38%]
+F03_POST_PUBLICATION_FETCHBACK_VERIFICATION_V6_CORRECTED_FINAL_HEAD_2027-01-01/test_verify_final_head_snapshot.py::TestPackageTree::test_missing_sidecar PASSED [ 44%]
+F03_POST_PUBLICATION_FETCHBACK_VERIFICATION_V6_CORRECTED_FINAL_HEAD_2027-01-01/test_verify_final_head_snapshot.py::TestPackageTree::test_payload_git_blob_sha_mismatch PASSED [ 50%]
+F03_POST_PUBLICATION_FETCHBACK_VERIFICATION_V6_CORRECTED_FINAL_HEAD_2027-01-01/test_verify_final_head_snapshot.py::TestPackageTree::test_payload_sha256_mismatch PASSED [ 55%]
+F03_POST_PUBLICATION_FETCHBACK_VERIFICATION_V6_CORRECTED_FINAL_HEAD_2027-01-01/test_verify_final_head_snapshot.py::TestPackageTree::test_root_package_gitattributes_collision PASSED [ 61%]
+F03_POST_PUBLICATION_FETCHBACK_VERIFICATION_V6_CORRECTED_FINAL_HEAD_2027-01-01/test_verify_final_head_snapshot.py::TestPackageTree::test_root_package_readme_collision PASSED [ 66%]
+F03_POST_PUBLICATION_FETCHBACK_VERIFICATION_V6_CORRECTED_FINAL_HEAD_2027-01-01/test_verify_final_head_snapshot.py::TestPackageTree::test_unexpected_extra_payload PASSED [ 72%]
+F03_POST_PUBLICATION_FETCHBACK_VERIFICATION_V6_CORRECTED_FINAL_HEAD_2027-01-01/test_verify_final_head_snapshot.py::TestPackageTree::test_valid_12_payload_2_control_package PASSED [ 77%]
+F03_POST_PUBLICATION_FETCHBACK_VERIFICATION_V6_CORRECTED_FINAL_HEAD_2027-01-01/test_verify_final_head_snapshot.py::TestPackageTree::test_wrong_manifest_sidecar_hash PASSED [ 83%]
+F03_POST_PUBLICATION_FETCHBACK_VERIFICATION_V6_CORRECTED_FINAL_HEAD_2027-01-01/test_verify_final_head_snapshot.py::TestCommitMetadata::test_wrong_direct_parent_metadata PASSED [ 88%]
+F03_POST_PUBLICATION_FETCHBACK_VERIFICATION_V6_CORRECTED_FINAL_HEAD_2027-01-01/test_verify_final_head_snapshot.py::TestStaleLog::test_stale_11_file_log_not_proof_of_12_file_snapshot PASSED [ 94%]
+F03_POST_PUBLICATION_FETCHBACK_VERIFICATION_V6_CORRECTED_FINAL_HEAD_2027-01-01/test_verify_final_head_snapshot.py::TestLiveIntegration::test_live_target_commit_matches SKIPPED [100%]
+
+============================== warnings summary ===============================
+C:\Users\ADMINCHIK\AppData\Roaming\Python\Python312\site-packages\anyio\pytest_plugin.py:14
+  C:\Users\ADMINCHIK\AppData\Roaming\Python\Python312\site-packages\anyio\pytest_plugin.py:14: PytestRemovedIn10Warning: _pytest.python.CallSpec2 has been renamed to CallSpec.
+  The CallSpec2 alias will be removed in pytest 10.
+  Update imports to use CallSpec instead.
+  See https://docs.pytest.org/en/stable/deprecations.html#callspec2-renamed
+    from _pytest.python import CallSpec2
+
+C:\Program Files\Python312\Lib\site-packages\_pytest\cacheprovider.py:487
+  C:\Program Files\Python312\Lib\site-packages\_pytest\cacheprovider.py:487: PytestCacheWarning: could not create cache path D:\ft_userdata\.pytest_cache\v\cache\nodeids: [WinError 5] ╬Єърчрэю т фюёЄєях: 'D:\\ft_userdata\\.pytest_cache\\v\\cache'
+    config.cache.set("cache/nodeids", sorted(str(n) for n in self.cached_nodeids))
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+================== 17 passed, 1 skipped, 2 warnings in 1.53s ==================

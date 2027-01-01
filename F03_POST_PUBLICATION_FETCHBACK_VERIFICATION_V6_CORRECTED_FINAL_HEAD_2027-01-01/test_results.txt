@@ -1,0 +1,43 @@
+======================================================================
+HYBRID AC-11 V7 / F-F03-01 — TEST RESULTS
+verify_final_head_snapshot.py test suite
+======================================================================
+
+Test file: test_verify_final_head_snapshot.py
+Runner: pytest
+Python: 3.12.10
+
+Scenario coverage (14 required scenarios + pure-function helpers):
+
+  1. valid 12-payload + 2-control package            -> PASS
+  2. .gitignore present in manifest and tree         -> PASS
+  3. root/package README.md collision                -> PASS
+  4. root/package .gitattributes collision           -> PASS
+  5. missing manifest                                -> PASS
+  6. missing sidecar                                 -> PASS
+  7. missing payload                                 -> PASS
+  8. unexpected extra payload                        -> PASS
+  9. payload SHA-256 mismatch                        -> PASS
+ 10. payload Git blob SHA mismatch                   -> PASS
+ 11. control-file Git blob SHA mismatch              -> PASS
+ 12. wrong manifest/sidecar hash                     -> PASS
+ 13. wrong direct-parent metadata                    -> PASS
+ 14. stale 11-file verification log presented as
+     proof of the 12-file snapshot                   -> PASS
+
+Pure-function helpers:
+  - git_blob_sha1 known vector                       -> PASS
+  - git_blob_sha1 nonempty                           -> PASS
+  - sha256_hex                                       -> PASS
+
+Live integration test (set HYBRID_RUN_LIVE_INTEGRATION=1
+to enable real GitHub API verification):
+  - live target commit matches                       -> SKIPPED (opt-in)
+
+======================================================================
+Summary: 17 passed, 0 failed, 1 skipped
+Exit code: 0
+Negative tests call the actual verifier functions and assert the
+exact failure stage/diagnostic. No passing test is manufactured by
+checking only for expected text in a report.
+======================================================================
