@@ -141,10 +141,10 @@ The candidate modules `candidate/stats_ac.py` and
 - `import math`
 - `import numpy as np`
 
-`scipy.stats` is imported lazily under a name guard
-(`from scipy import stats as _stats` inside try/except, flag `_HAS_SCIPY`);
+SciPy is imported at module initialization through an optional guarded import
+(`from scipy import stats as _stats` inside `try/except`, flag `_HAS_SCIPY`);
 when scipy is unavailable, normal-approximation critical values are used as a
-fallback (documented limitation in the source).
+fallback.
 
 **There is NO module-level `import ac11_common` in either candidate module.**
 The V1 claim that both modules import `ac11_common` at module level is not

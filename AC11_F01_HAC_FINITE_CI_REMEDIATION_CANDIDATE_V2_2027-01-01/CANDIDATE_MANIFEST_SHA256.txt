@@ -4,18 +4,27 @@
 # Date: 2027-01-01
 # Format: SHA256  relative_path
 # Coverage: every package payload file exactly once, except this manifest file
-# itself (a manifest cannot contain its own SHA-256). The detached sidecar
-# CANDIDATE_MANIFEST_SHA256.txt.sha256 attests this manifest's bytes; the
-# sidecar file's authenticity is established by that attestation check.
+# itself (a manifest cannot contain its own SHA-256) and except the detached
+# sidecar CANDIDATE_MANIFEST_SHA256.txt.sha256, which is intentionally excluded
+# from the payload list to avoid a circular hash dependency. The sidecar
+# contains the SHA-256 digest of the manifest and is intended to support
+# verification of the manifest bytes when the digest is obtained from a trusted
+# source. The sidecar is not itself covered by the manifest and is not a
+# digital signature: it does not establish a signer identity and does not by
+# itself authenticate the manifest's author. The repository commit records the
+# manifest and sidecar as Git objects; the commit SHA identifies the relevant
+# repository commit/tree state, but does not by itself establish the human
+# identity of a signer or provide a cryptographic signature. No independent
+# signer authentication is claimed.
 
-B0B4EFEECA6712922BC09782B28B35F23130672854653BB02E778A90098C5B0F  README.md
-C18E5F6633B714957F1D773B8991252EAFCFAAD27A7FBF367F9D79A82CDF8A68  F01_ROOT_CAUSE_AND_REMEDIATION.md
-290AA75409DE3EA5C4585D9699A1E8A8272EC69D0637470B0887EFB91D9759D0  F01_REMEDIATION.diff
+88BBA707CBB483029A0610F90C713948BD6BECAB90431C6B9D998AE56437B95A  README.md
+0537938918C15C4E8CC32F8032E11658479B56A31AEC480E33EDC4A4616B8A8B  F01_ROOT_CAUSE_AND_REMEDIATION.md
+F8978C672CB4ECE20544B3119545DD0C773099D1FE7E943FC0782C01F95EC9CB  F01_REMEDIATION.diff
 5EBB629AB118436517AF9FB7B1BDB0F162CB19A12F022FA32D2D01E7CC33270A  F02_NORMATIVE_THRESHOLD_RECONCILIATION.md
 F7A4E09DCDAA1DCF09FFA7BC02B8AF735DF89292589D79EA36BE8BF974638835  candidate/stats_ac.py
 931C702EA9CBD0158C7FC894645B1F8F7AFADCF23BC69C01651C0F86764F7246  candidate/stats_ac_ci.py
 F04913420CF597217C52A53ECAB2780C296D9304D3E9CDD827A0FCFB1EC1DACE  candidate/rc2_baseline_stats_ac.py
 C2840C370518109C43D58E69A2AC214D32C8469E58C9DBD9AE82C8C0E6C2436E  candidate/rc2_baseline_stats_ac_ci.py
 2C481B339C45F4C5C243E15751EAACBEDC2F067792815F2FF9E2F07BCBD5EECA  tests/test_f01_hac_finite_ci.py
-1564BC7C224DAEADCC8F584E6D70949201633F2512D3FC4574796DD69D75C72B  SOURCE_BASELINE_IDENTITIES.csv
-13A6BD60250C565514BD716E8432B5D1A5B0E886A9F928FE37A8C66949C2392D  TEST_EXECUTION_REPORT.md
+37E42024855700447B78549E17970FAE01A6764540704AFB9506ECAF627B42E5  SOURCE_BASELINE_IDENTITIES.csv
+24F153AF97E98A0F76C7C6AB94E61D01A9A4687B04C6EA15D39F6C44D1A24E4D  TEST_EXECUTION_REPORT.md

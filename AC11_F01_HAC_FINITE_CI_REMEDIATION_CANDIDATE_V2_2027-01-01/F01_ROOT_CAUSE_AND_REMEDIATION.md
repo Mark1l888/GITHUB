@@ -167,16 +167,22 @@ The explicit mask can no longer override the finite-bound contract.
 
 ---
 
-## 5. Critical regression property (verified by tests)
+## 5. Critical regression property — test written; runtime execution pending
 
-For a single replication with finite `beta=0.5` and `SE=+Inf`:
+For a single replication with finite `beta=0.5` and `SE=+Inf`, the regression
+property is implemented in test `test_hac_ci_from_stats_to_coverage_chain_se_pos_inf`
+(see `tests/test_f01_hac_finite_ci.py`). The values below are the behavior
+asserted by that test; they are expected values, not observed runtime results,
+because the test suite has not been executed (no working Python interpreter in
+this environment; see TEST_EXECUTION_REPORT.md).
 
-| Quantity | Expected |
-|----------|----------|
+| Quantity | Expected (asserted by written test) |
+|----------|-------------------------------------|
 | valid count | 0 |
 | covered count | 0 |
 | invalid count | 1 |
 | coverage | 0.0 |
 | Interval reported as successful coverage event? | No |
 
-This holds at all three confidence levels (90/95/99).
+This holds at all three confidence levels (90/95/99) in the written test.
+Runtime execution and observed results: pending.

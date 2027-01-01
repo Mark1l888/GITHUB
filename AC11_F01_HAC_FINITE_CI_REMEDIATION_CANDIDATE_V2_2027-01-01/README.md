@@ -141,7 +141,8 @@ D. **Complete SHA-256 manifest**: every package payload file hashed exactly
 
 E. **Dependency and test-report accuracy**: actual module-level imports of the
    candidate source are `from __future__ import annotations`, `import math`,
-   `import numpy as np`, plus a lazy guarded `from scipy import stats as _stats`;
+   `import numpy as np`, plus SciPy imported at module initialization through an
+   optional guarded import (`from scipy import stats as _stats` inside `try/except`);
    no `ac11_common` module-level import exists, so the unsupported dependency
    claim was removed. TEST_EXECUTION_REPORT distinguishes tests written,
    statically inspected, actually executed, and not executed.

@@ -6,7 +6,7 @@ candidate/rc2_baseline_stats_ac_ci.py,d312ea43c93aea8ae66245c4734394ade0998f58,C
 tests/test_f01_hac_finite_ci.py,,,,2C481B339C45F4C5C243E15751EAACBEDC2F067792815F2FF9E2F07BCBD5EECA
 README.md,,,,B0B4EFEECA6712922BC09782B28B35F23130672854653BB02E778A90098C5B0F
 F01_ROOT_CAUSE_AND_REMEDIATION.md,,,,C18E5F6633B714957F1D773B8991252EAFCFAAD27A7FBF367F9D79A82CDF8A68
-F01_REMEDIATION.diff,,,,290AA75409DE3EA5C4585D9699A1E8A8272EC69D0637470B0887EFB91D9759D0
+F01_REMEDIATION.diff,,,,F8978C672CB4ECE20544B3119545DD0C773099D1FE7E943FC0782C01F95EC9CB
 F02_NORMATIVE_THRESHOLD_RECONCILIATION.md,,,,5EBB629AB118436517AF9FB7B1BDB0F162CB19A12F022FA32D2D01E7CC33270A
 TEST_EXECUTION_REPORT.md,,,,13A6BD60250C565514BD716E8432B5D1A5B0E886A9F928FE37A8C66949C2392D
 
@@ -15,4 +15,4 @@ Notes:
 - sha256_original_source_bytes: SHA-256 of the original RC2 baseline bytes (for baseline-origin files).
 - sha256_candidate_source_bytes: SHA-256 of the V2 candidate bytes (for the two remediated candidate modules).
 - sha256_payload_file: SHA-256 of the file as shipped in this package (for docs, tests, reports, diff, and baseline reference copies).
-- The manifest file CANDIDATE_MANIFEST_SHA256.txt, its sidecar CANDIDATE_MANIFEST_SHA256.txt.sha256, and this CSV are covered by the package manifest + detached sidecar (a manifest cannot list its own hash).
+- `SOURCE_BASELINE_IDENTITIES.csv` is included as a payload entry in `CANDIDATE_MANIFEST_SHA256.txt`; its digest is therefore covered by the manifest. The sidecar stores the digest of the manifest and is intentionally excluded from the manifest payload list to avoid circular hashing. The Git commit tree records the CSV, manifest, and sidecar as repository objects. No digital signature or signer identity is asserted.
