@@ -1,0 +1,104 @@
+======================================================================
+HYBRID AC-11 V7 / F-F03-01 V3.1.3.1 V6 PUBLICATION VERIFY (CORRECTED F-06)
+======================================================================
+Commit SHA: d15daeac2692f976568b5ef6acba88cb7c3070f7
+Repository: Mark1l888/GITHUB
+Package directory: F03_POST_AUDIT_EVIDENCE_V3_1_3_1_VERIFIER_REMEDIATION_V6_2027-01-01
+Manifest: F03_POST_AUDIT_EVIDENCE_V3_1_3_1_VERIFIER_REMEDIATION_V6_2027-01-01/V3_1_3_1_VERIFIER_REMEDIATION_MANIFEST.json
+Sidecar: F03_POST_AUDIT_EVIDENCE_V3_1_3_1_VERIFIER_REMEDIATION_V6_2027-01-01/V3_1_3_1_VERIFIER_REMEDIATION_MANIFEST.json.sha256
+Read-only: no repository writes, no production changes, no credentials
+
+=== 1. Commit Metadata ===
+  INFO [stage1_commit]: Resolved commit: d15daeac2692f976568b5ef6acba88cb7c3070f7
+  INFO [stage1_commit]: Parent SHA: e5eb9d0958491baed80872384e1470a891ae1124
+  INFO [stage1_commit]: Tree SHA: 2688091e05f7df4b01931f59d78a08c4ed25580e
+  PASS [stage1_commit]: Commit SHA matches requested d15daeac2692f976568b5ef6acba88cb7c3070f7
+
+=== 2. Current Main Branch Tip ===
+  INFO [stage2_main_tip]: Current main HEAD: b4951ba774a2eb9a512d156fc749fcfcd631e016
+  PASS [stage2_main_tip]: Fetched current main tip: b4951ba774a2eb9a512d156fc749fcfcd631e016
+
+=== 3. Recursive Tree ===
+  INFO [stage3_tree]: Tree truncated: False
+  INFO [stage3_tree]: Total tree entries: 4384
+  PASS [stage3_tree]: Recursive tree complete (truncated=false)
+
+=== 4. V6 Package Directory Tree (F03_POST_AUDIT_EVIDENCE_V3_1_3_1_VERIFIER_REMEDIATION_V6_2027-01-01/) ===
+  INFO [stage4_package_tree]: Package directory entries: 17
+  INFO [stage4_package_tree]:   F03_POST_AUDIT_EVIDENCE_V3_1_3_1_VERIFIER_REMEDIATION_V6_2027-01-01/.gitattributes (blob, sha=1293fad8e6694bf8e035991b33e8eeef7c5c6a72)
+  INFO [stage4_package_tree]:   F03_POST_AUDIT_EVIDENCE_V3_1_3_1_VERIFIER_REMEDIATION_V6_2027-01-01/README.md (blob, sha=667388006c19a352e5719095b8ee36a4bbafc063)
+  INFO [stage4_package_tree]:   F03_POST_AUDIT_EVIDENCE_V3_1_3_1_VERIFIER_REMEDIATION_V6_2027-01-01/V3_1_3_1_EXPECTED_INVENTORY_C17.json (blob, sha=2ef7c8b957acd8d532e24393a39c94d78d848274)
+  INFO [stage4_package_tree]:   F03_POST_AUDIT_EVIDENCE_V3_1_3_1_VERIFIER_REMEDIATION_V6_2027-01-01/V3_1_3_1_EXPECTED_INVENTORY_V2_PACKAGE.json (blob, sha=5c5ac62daad849fd07d7c0afae61d8adc5c7443b)
+  INFO [stage4_package_tree]:   F03_POST_AUDIT_EVIDENCE_V3_1_3_1_VERIFIER_REMEDIATION_V6_2027-01-01/V3_1_3_1_VERIFIER_REMEDIATION_MANIFEST.json (blob, sha=81557918efe62241216812de1de07ac6e837d88d)
+  INFO [stage4_package_tree]:   F03_POST_AUDIT_EVIDENCE_V3_1_3_1_VERIFIER_REMEDIATION_V6_2027-01-01/V3_1_3_1_VERIFIER_REMEDIATION_MANIFEST.json.sha256 (blob, sha=bb33a85ee14b49976509a5622253837d5be1517e)
+  INFO [stage4_package_tree]:   F03_POST_AUDIT_EVIDENCE_V3_1_3_1_VERIFIER_REMEDIATION_V6_2027-01-01/V6_FINDINGS.md (blob, sha=2bd5ab953e080b034488d9ff56a04333fec62c36)
+  INFO [stage4_package_tree]:   F03_POST_AUDIT_EVIDENCE_V3_1_3_1_VERIFIER_REMEDIATION_V6_2027-01-01/V6_REMEDIATION_REPORT.md (blob, sha=7996b83e3c1403ab8520eb0ab2071e6b6cadb4b3)
+  INFO [stage4_package_tree]:   F03_POST_AUDIT_EVIDENCE_V3_1_3_1_VERIFIER_REMEDIATION_V6_2027-01-01/e2e_a_v6.log (blob, sha=dc8d58872fca30cb70a7476d7f9adfdbe91f6632)
+  INFO [stage4_package_tree]:   F03_POST_AUDIT_EVIDENCE_V3_1_3_1_VERIFIER_REMEDIATION_V6_2027-01-01/e2e_b_v6.log (blob, sha=410e32f33825ec6cb2031984d22c8795759f4c8e)
+  INFO [stage4_package_tree]:   F03_POST_AUDIT_EVIDENCE_V3_1_3_1_VERIFIER_REMEDIATION_V6_2027-01-01/fetchback_verify_immutable_commit_v6.py (blob, sha=6c4d3fe5b6f4982a565ca2178bea09bca3f75d7f)
+  INFO [stage4_package_tree]:   F03_POST_AUDIT_EVIDENCE_V3_1_3_1_VERIFIER_REMEDIATION_V6_2027-01-01/mutation_results_v6.txt (blob, sha=616d892b515f5e2a9583c6d338d26262c5173407)
+  INFO [stage4_package_tree]:   F03_POST_AUDIT_EVIDENCE_V3_1_3_1_VERIFIER_REMEDIATION_V6_2027-01-01/test_fetchback_immutable_commit_v6.py (blob, sha=a4e9e02327f5bd1a29940a17f5ba9366863ead3c)
+  INFO [stage4_package_tree]:   F03_POST_AUDIT_EVIDENCE_V3_1_3_1_VERIFIER_REMEDIATION_V6_2027-01-01/test_results_v6.xml (blob, sha=2da24b6621aee287889556b859513cadad42f86d)
+  INFO [stage4_package_tree]:   F03_POST_AUDIT_EVIDENCE_V3_1_3_1_VERIFIER_REMEDIATION_V6_2027-01-01/test_stderr_v6.txt (blob, sha=e69de29bb2d1d6434b8b29ae775ad8c2e48c5391)
+  INFO [stage4_package_tree]:   F03_POST_AUDIT_EVIDENCE_V3_1_3_1_VERIFIER_REMEDIATION_V6_2027-01-01/test_stdout_v6.txt (blob, sha=7b221f6c43a69e39ceb052438002f7cc7ef1f1c0)
+  INFO [stage4_package_tree]:   F03_POST_AUDIT_EVIDENCE_V3_1_3_1_VERIFIER_REMEDIATION_V6_2027-01-01/verify_v6_publication.py (blob, sha=349bf4f90d13bf3acc522ecea21a7c24b54cebbe)
+
+=== 5. Fetch Manifest and Sidecar ===
+  INFO [stage5_fetch_controls]: Manifest URL: https://raw.githubusercontent.com/Mark1l888/GITHUB/d15daeac2692f976568b5ef6acba88cb7c3070f7/F03_POST_AUDIT_EVIDENCE_V3_1_3_1_VERIFIER_REMEDIATION_V6_2027-01-01/V3_1_3_1_VERIFIER_REMEDIATION_MANIFEST.json
+  INFO [stage5_fetch_controls]: Manifest size: 2324 bytes
+  INFO [stage5_fetch_controls]: Manifest SHA-256: b437ceaaadb3e02d61b7ad7dcf6e924b7cade86d45fbc2b445f09d869efac2c8
+  INFO [stage5_fetch_controls]: Manifest Git blob SHA-1: 81557918efe62241216812de1de07ac6e837d88d
+  PASS [stage5_fetch_controls]: Manifest fetched via immutable raw URL
+  INFO [stage5_fetch_controls]: Sidecar URL: https://raw.githubusercontent.com/Mark1l888/GITHUB/d15daeac2692f976568b5ef6acba88cb7c3070f7/F03_POST_AUDIT_EVIDENCE_V3_1_3_1_VERIFIER_REMEDIATION_V6_2027-01-01/V3_1_3_1_VERIFIER_REMEDIATION_MANIFEST.json.sha256
+  INFO [stage5_fetch_controls]: Sidecar size: 110 bytes
+  INFO [stage5_fetch_controls]: Sidecar SHA-256: 544f5d37e1399fdf3751bd7995515bed785356c17ff00d5dfd62d3281203e7d0
+  INFO [stage5_fetch_controls]: Sidecar Git blob SHA-1: bb33a85ee14b49976509a5622253837d5be1517e
+  INFO [stage5_fetch_controls]: Sidecar content hash field: b437ceaaadb3e02d61b7ad7dcf6e924b7cade86d45fbc2b445f09d869efac2c8
+  PASS [stage5_fetch_controls]: Sidecar fetched via immutable raw URL
+
+=== 6. Sidecar SHA-256 Verification ===
+  PASS [stage6_sidecar_hash]: Sidecar hash matches SHA-256 of manifest bytes
+
+=== 7. Manifest Parse and Control-File Separation ===
+  INFO [stage7_manifest_parse]: Manifest lists 15 payload files
+  INFO [stage7_manifest_parse]: GitHub tree has 17 files under F03_POST_AUDIT_EVIDENCE_V3_1_3_1_VERIFIER_REMEDIATION_V6_2027-01-01/
+  INFO [stage7_manifest_parse]: Expected tree paths (payload + 2 controls): 17
+  PASS [stage7_manifest_parse]: Package tree path set exactly equals payload + 2 control files
+  PASS [stage7_manifest_parse]: Manifest payload path set equals tree payload paths (controls excluded)
+
+=== 8. Manifest and Sidecar vs Git Tree ===
+  PASS [stage8_controls_vs_tree]: Manifest Git blob SHA-1 matches tree: 81557918efe62241216812de1de07ac6e837d88d
+  PASS [stage8_controls_vs_tree]: Manifest size matches tree: 2324 bytes
+  PASS [stage8_controls_vs_tree]: Sidecar Git blob SHA-1 matches tree: bb33a85ee14b49976509a5622253837d5be1517e
+  PASS [stage8_controls_vs_tree]: Sidecar size matches tree: 110 bytes
+
+=== 9. Per-File Payload Verification (SHA-256, size, Git blob SHA-1) ===
+  PASS [stage9_payload]:   OK: .gitattributes (size=82, sha256=7ce9e764f155c0d795634ebde17fe66e41d4fc654a885ad0d878ae7626115d14, git_sha=1293fad8e6694bf8e035991b33e8eeef7c5c6a72)
+  PASS [stage9_payload]:   OK: README.md (size=5358, sha256=5aa3b2be569b595457338a5a44f89bd6622909ec428d98bdef57796e59d8472e, git_sha=667388006c19a352e5719095b8ee36a4bbafc063)
+  PASS [stage9_payload]:   OK: V3_1_3_1_EXPECTED_INVENTORY_C17.json (size=155532, sha256=14478eee366d57cbfdda1134c9eccaa9c5aa5cab739aaea3bed8687a7cc1bf81, git_sha=2ef7c8b957acd8d532e24393a39c94d78d848274)
+  PASS [stage9_payload]:   OK: V3_1_3_1_EXPECTED_INVENTORY_V2_PACKAGE.json (size=3151, sha256=4ec3533c7ccd5640bbe6933a0bdadb28270661b7fd93a1c2288aa9b3a4bc57c3, git_sha=5c5ac62daad849fd07d7c0afae61d8adc5c7443b)
+  PASS [stage9_payload]:   OK: V6_FINDINGS.md (size=11423, sha256=73ec4f48024873102cfa66e5dde2d5fda4312b8d587d0e7c1d6d331fc2ae7c5f, git_sha=2bd5ab953e080b034488d9ff56a04333fec62c36)
+  PASS [stage9_payload]:   OK: V6_REMEDIATION_REPORT.md (size=10150, sha256=6244b822505951f70155336bce7b5b331270fcbef490b9bf166ee63cf08103ad, git_sha=7996b83e3c1403ab8520eb0ab2071e6b6cadb4b3)
+  PASS [stage9_payload]:   OK: e2e_a_v6.log (size=130949, sha256=c61a743e9836931c7f87eb7ec8b8e7504c068f5ec46d7189c785050227e76ea8, git_sha=dc8d58872fca30cb70a7476d7f9adfdbe91f6632)
+  PASS [stage9_payload]:   OK: e2e_b_v6.log (size=8458, sha256=01b0f4be1ffd85ff3d33432724c813af4484fac1ca9477f48daa71aeef7b8ae6, git_sha=410e32f33825ec6cb2031984d22c8795759f4c8e)
+  PASS [stage9_payload]:   OK: fetchback_verify_immutable_commit_v6.py (size=84151, sha256=124a63c066774a005aebad6a7b65140bced3b2cdf417a26338028a632da5f502, git_sha=6c4d3fe5b6f4982a565ca2178bea09bca3f75d7f)
+  PASS [stage9_payload]:   OK: mutation_results_v6.txt (size=4182, sha256=5687a2a79e730e4d73812ea08d8d4763cd89bc3079eaec1488580e29ce50ede2, git_sha=616d892b515f5e2a9583c6d338d26262c5173407)
+  PASS [stage9_payload]:   OK: test_fetchback_immutable_commit_v6.py (size=73674, sha256=60b76e50392f1f6410c904949894a190844b031e5e8093c6f6fc71140e46667c, git_sha=a4e9e02327f5bd1a29940a17f5ba9366863ead3c)
+  PASS [stage9_payload]:   OK: test_results_v6.xml (size=12159, sha256=2a79b8505fdfebc75dcd6a51bdd56c3fce1896b65aadf711d734402838c51d6d, git_sha=2da24b6621aee287889556b859513cadad42f86d)
+  PASS [stage9_payload]:   OK: test_stderr_v6.txt (size=0, sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855, git_sha=e69de29bb2d1d6434b8b29ae775ad8c2e48c5391)
+  PASS [stage9_payload]:   OK: test_stdout_v6.txt (size=2634, sha256=2d12b5cd5111a602ed7765d9c3b9b1a75f91e37403b33bd71bbf0568848c6934, git_sha=7b221f6c43a69e39ceb052438002f7cc7ef1f1c0)
+  PASS [stage9_payload]:   OK: verify_v6_publication.py (size=16979, sha256=1f60311b883d3e835e31ca0607ea861ab65ad1807eff639c11c2eb7edab43531, git_sha=349bf4f90d13bf3acc522ecea21a7c24b54cebbe)
+  INFO [stage9_payload]: Verified 15/15 payload files
+
+=== 10. Historical Artifact Preservation (V5/V4 unchanged) ===
+  PASS [stage10_preservation]: Historical path preserved: F03_POST_AUDIT_EVIDENCE_V3_1_3_1_VERIFIER_REMEDIATION_V5_2026-12-31/
+  PASS [stage10_preservation]: Historical path preserved: F03_POST_AUDIT_EVIDENCE_REMEDIATION_V3_1_3_1_2026-12-31/
+  PASS [stage10_preservation]: Historical path preserved: F03_POST_AUDIT_EVIDENCE_V3_1_3_1_RECONCILIATION_CORRECTION_2026-12-31/
+
+=== 11. Result ===
+  Failures: 0
+  Payload files verified: 15/15
+  Parent SHA: e5eb9d0958491baed80872384e1470a891ae1124
+  Tree SHA: 2688091e05f7df4b01931f59d78a08c4ed25580e
+  Current main HEAD: b4951ba774a2eb9a512d156fc749fcfcd631e016
+  RESULT: PASS

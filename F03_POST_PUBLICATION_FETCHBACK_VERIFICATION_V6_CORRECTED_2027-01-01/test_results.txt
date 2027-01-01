@@ -1,0 +1,45 @@
+﻿test_01_valid_package_passes (__main__.TestV6CorrectedVerifier.test_01_valid_package_passes)
+Positive control: Valid V6 package, 15 payload + 2 controls: PASS. ... ok
+test_02_package_local_readme_selected_over_root (__main__.TestV6CorrectedVerifier.test_02_package_local_readme_selected_over_root)
+P-01: Package-local README.md (blob 66738800...) must be selected, ... ok
+test_03_package_local_gitattributes_selected_over_root (__main__.TestV6CorrectedVerifier.test_03_package_local_gitattributes_selected_over_root)
+P-01: Package-local .gitattributes (blob 1293fad8...) must be selected, ... ok
+test_04_manifest_and_sidecar_excluded_but_checked (__main__.TestV6CorrectedVerifier.test_04_manifest_and_sidecar_excluded_but_checked)
+P-02: Manifest and sidecar excluded from payload manifest but independently checked: PASS. ... ok
+test_05_missing_manifest_fails (__main__.TestV6CorrectedVerifier.test_05_missing_manifest_fails)
+Missing manifest: FAIL. ... ok
+test_06_missing_sidecar_fails (__main__.TestV6CorrectedVerifier.test_06_missing_sidecar_fails)
+Missing sidecar: FAIL. ... ok
+test_07_missing_payload_path_fails (__main__.TestV6CorrectedVerifier.test_07_missing_payload_path_fails)
+Missing payload path: FAIL. ... ok
+test_08_extra_unexpected_package_file_fails (__main__.TestV6CorrectedVerifier.test_08_extra_unexpected_package_file_fails)
+Extra unexpected package file: FAIL. ... ok
+test_09_manifest_sha_mismatch_fails (__main__.TestV6CorrectedVerifier.test_09_manifest_sha_mismatch_fails)
+Manifest SHA-256 mismatch: FAIL. ... ok
+test_10_sidecar_sha_mismatch_fails (__main__.TestV6CorrectedVerifier.test_10_sidecar_sha_mismatch_fails)
+Sidecar SHA-256 mismatch: FAIL. ... ok
+test_11_manifest_git_blob_sha_mismatch_fails (__main__.TestV6CorrectedVerifier.test_11_manifest_git_blob_sha_mismatch_fails)
+Manifest Git blob SHA-1 mismatch: FAIL. ... ok
+test_12_sidecar_git_blob_sha_mismatch_fails (__main__.TestV6CorrectedVerifier.test_12_sidecar_git_blob_sha_mismatch_fails)
+Sidecar Git blob SHA-1 mismatch: FAIL. ... ok
+test_13_wrong_file_size_fails (__main__.TestV6CorrectedVerifier.test_13_wrong_file_size_fails)
+Wrong file size: FAIL. ... ok
+test_14_wrong_git_blob_sha_for_payload_fails (__main__.TestV6CorrectedVerifier.test_14_wrong_git_blob_sha_for_payload_fails)
+Wrong Git blob SHA for a payload file: FAIL. ... ok
+test_15_malformed_manifest_fails (__main__.TestV6CorrectedVerifier.test_15_malformed_manifest_fails)
+Malformed manifest: FAIL. ... ok
+test_16_duplicate_paths_invalid_records_fail (__main__.TestV6CorrectedVerifier.test_16_duplicate_paths_invalid_records_fail)
+Duplicate paths/invalid records: FAIL. ... ok
+test_full_package_path_already_prefixed (__main__.TestV6CorrectedVerifier.test_full_package_path_already_prefixed) ... ok
+test_full_package_path_relative (__main__.TestV6CorrectedVerifier.test_full_package_path_relative) ... ok
+test_git_blob_sha1_format (__main__.TestV6CorrectedVerifier.test_git_blob_sha1_format) ... ok
+test_live_github_verification_passes (__main__.TestV6CorrectedVerifier.test_live_github_verification_passes)
+End-to-end integration test: run the corrected verifier against ... ok
+test_sha256_bytes_deterministic (__main__.TestV6CorrectedVerifier.test_sha256_bytes_deterministic) ... ok
+test_validate_full_sha_rejects_invalid (__main__.TestV6CorrectedVerifier.test_validate_full_sha_rejects_invalid) ... ok
+test_validate_full_sha_rejects_short (__main__.TestV6CorrectedVerifier.test_validate_full_sha_rejects_short) ... ok
+
+----------------------------------------------------------------------
+Ran 23 tests in 7.002s
+
+OK

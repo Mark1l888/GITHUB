@@ -1,0 +1,2 @@
+﻿  FAIL [usage]: --commit-sha is not a valid 40-char hex SHA: 'not-a-sha'
+  FAIL [usage]: --commit-sha is not a valid 40-char hex SHA: 'abc123'
