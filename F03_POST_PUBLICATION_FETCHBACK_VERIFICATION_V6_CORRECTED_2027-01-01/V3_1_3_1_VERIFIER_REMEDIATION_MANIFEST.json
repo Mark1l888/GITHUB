@@ -25,16 +25,16 @@
       "sha256": "642066716e22ca5ac9b009b237d49392a756a1576e191e0253b65623974bab29"
     },
     "test_results.txt": {
-      "size": 3619,
-      "sha256": "e1cc8f2bd71c816e4317d1e1c1d5542397d6ae797b024248dd5b3c79b8a246ae"
+      "size": 3574,
+      "sha256": "06b90e3a1ee2fdb5c10f5fc0349e36f03c8cf409f54b0f0b294be3dd724cadf3"
     },
     "test_stderr.txt": {
-      "size": 148,
-      "sha256": "3b6958b740286086fcdfa0dd5048e332b65dd6f48f5ab812b4f52704ac5e990e"
+      "size": 146,
+      "sha256": "5cb3694774711215cb08281837c33c62e3a8db290b2dcf3479ea65450016ef61"
     },
     "test_stdout.txt": {
-      "size": 3619,
-      "sha256": "e1cc8f2bd71c816e4317d1e1c1d5542397d6ae797b024248dd5b3c79b8a246ae"
+      "size": 3574,
+      "sha256": "06b90e3a1ee2fdb5c10f5fc0349e36f03c8cf409f54b0f0b294be3dd724cadf3"
     },
     "test_verify_v6_publication_corrected.py": {
       "size": 16401,
