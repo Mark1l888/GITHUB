@@ -1,0 +1,359 @@
+test_live_full_verification (test_verify_final_head_snapshot_v2.TestLiveIntegration.test_live_full_verification) ... skipped 'Live GitHub integration skipped (set HYBRID_RUN_LIVE_INTEGRATION=1 to enable).'
+test_git_blob_sha1_known_vector (test_verify_final_head_snapshot_v2.TestPureFunctions.test_git_blob_sha1_known_vector) ... ok
+test_git_blob_sha1_nonempty (test_verify_final_head_snapshot_v2.TestPureFunctions.test_git_blob_sha1_nonempty) ... ok
+test_parse_stale_log (test_verify_final_head_snapshot_v2.TestPureFunctions.test_parse_stale_log) ... ok
+test_parse_stale_log_missing_fields (test_verify_final_head_snapshot_v2.TestPureFunctions.test_parse_stale_log_missing_fields) ... ok
+test_sha256_hex (test_verify_final_head_snapshot_v2.TestPureFunctions.test_sha256_hex) ... ok
+test_changed_old_manifest (test_verify_final_head_snapshot_v2.TestStaleLog.test_changed_old_manifest)
+14: old manifest has 10 entries -> not SUPERSEDED. ... 
+=== F-02. Stale-log classification (evidence-based) ===
+[PASS] stale_fetch: stale log fetched, 951 bytes
+[PASS] stale_decode: stale log decoded as UTF-8
+[PASS] stale_parse_commit: stated commit = 7a1cbfd72912fcb3f092b92d2ede2783b38f0fcf
+[PASS] stale_parse_manifest_url: manifest URL = https://raw.githubusercontent.com/Mark1l888/GITHUB/7a1cbfd72912fcb3f092b92d2ede2783b38f0fcf/F03_POST_PUBLICATION_FETCHBACK_VERIFICATION_V6_CORRECTED_2027-01-01/V3_1_3_1_VERIFIER_REMEDIATION_MANIFEST.json
+[PASS] stale_parse_manifest_size: stated manifest size = 1768 bytes
+[PASS] stale_parse_file_count: stated file count = 11
+[PASS] stale_parse_parent: stated parent = b4951ba774a2eb9a512d156fc749fcfcd631e016
+[PASS] stale_stated_commit_is_old: stated commit == 7a1cbfd72912fcb3f092b92d2ede2783b38f0fcf: True
+[PASS] stale_stated_manifest_size: stated manifest size == 1768: True
+[PASS] stale_stated_file_count: stated file count == 11: True
+[PASS] stale_stated_parent: stated parent == b4951ba774a2eb9a512d156fc749fcfcd631e016: True
+[PASS] stale_fetch_old_manifest: old manifest fetched: 2000 bytes, sha256=aa8a60834b58ff135538b5c215bd22d12c1af074273ac74ce5506618f7d74fb6
+[FAIL] stale_old_manifest_actual_size: old manifest actual size=2000 (expected 1768)
+[PASS] stale_parse_old_manifest: old manifest parsed: 10 payload entries
+[FAIL] stale_old_manifest_actual_count: old manifest actual payload count=10 (expected 11)
+[PASS] stale_fetch_old_commit: old commit 7a1cbfd72912fcb3f092b92d2ede2783b38f0fcf actual parent = af3917cbb4fa161cd138fa8ac9fcb0b1097fa281
+[PASS] stale_parent_mismatch: actual parent=af3917cbb4fa161cd138fa8ac9fcb0b1097fa281 != stated parent=b4951ba774a2eb9a512d156fc749fcfcd631e016: True
+[PASS] stale_actual_parent_confirmed: actual parent == af3917cbb4fa161cd138fa8ac9fcb0b1097fa281: True
+[PASS] stale_fetch_target_manifest: target manifest fetched: 1896 bytes
+[PASS] stale_target_manifest_actual_size: target manifest actual size=1896 (expected 1896)
+[PASS] stale_parse_target_manifest: target manifest parsed: 12 payload entries
+[PASS] stale_target_manifest_actual_count: target manifest actual payload count=12 (expected 12)
+[PASS] stale_target_gitignore_present: .gitignore present in target manifest: True
+[FAIL] stale_classification: classification = UNVERIFIED
+ok
+test_changed_target_manifest (test_verify_final_head_snapshot_v2.TestStaleLog.test_changed_target_manifest)
+15: target manifest has 11 entries (no .gitignore) -> not SUPERSEDED. ... 
+=== F-02. Stale-log classification (evidence-based) ===
+[PASS] stale_fetch: stale log fetched, 951 bytes
+[PASS] stale_decode: stale log decoded as UTF-8
+[PASS] stale_parse_commit: stated commit = 7a1cbfd72912fcb3f092b92d2ede2783b38f0fcf
+[PASS] stale_parse_manifest_url: manifest URL = https://raw.githubusercontent.com/Mark1l888/GITHUB/7a1cbfd72912fcb3f092b92d2ede2783b38f0fcf/F03_POST_PUBLICATION_FETCHBACK_VERIFICATION_V6_CORRECTED_2027-01-01/V3_1_3_1_VERIFIER_REMEDIATION_MANIFEST.json
+[PASS] stale_parse_manifest_size: stated manifest size = 1768 bytes
+[PASS] stale_parse_file_count: stated file count = 11
+[PASS] stale_parse_parent: stated parent = b4951ba774a2eb9a512d156fc749fcfcd631e016
+[PASS] stale_stated_commit_is_old: stated commit == 7a1cbfd72912fcb3f092b92d2ede2783b38f0fcf: True
+[PASS] stale_stated_manifest_size: stated manifest size == 1768: True
+[PASS] stale_stated_file_count: stated file count == 11: True
+[PASS] stale_stated_parent: stated parent == b4951ba774a2eb9a512d156fc749fcfcd631e016: True
+[PASS] stale_fetch_old_manifest: old manifest fetched: 1768 bytes, sha256=47407bba8db4da0ad19068babbfb75122857fc230d930f2c4bc60aa131527bae
+[PASS] stale_old_manifest_actual_size: old manifest actual size=1768 (expected 1768)
+[PASS] stale_parse_old_manifest: old manifest parsed: 11 payload entries
+[PASS] stale_old_manifest_actual_count: old manifest actual payload count=11 (expected 11)
+[PASS] stale_fetch_old_commit: old commit 7a1cbfd72912fcb3f092b92d2ede2783b38f0fcf actual parent = af3917cbb4fa161cd138fa8ac9fcb0b1097fa281
+[PASS] stale_parent_mismatch: actual parent=af3917cbb4fa161cd138fa8ac9fcb0b1097fa281 != stated parent=b4951ba774a2eb9a512d156fc749fcfcd631e016: True
+[PASS] stale_actual_parent_confirmed: actual parent == af3917cbb4fa161cd138fa8ac9fcb0b1097fa281: True
+[PASS] stale_fetch_target_manifest: target manifest fetched: 1768 bytes
+[FAIL] stale_target_manifest_actual_size: target manifest actual size=1768 (expected 1896)
+[PASS] stale_parse_target_manifest: target manifest parsed: 11 payload entries
+[FAIL] stale_target_manifest_actual_count: target manifest actual payload count=11 (expected 12)
+[FAIL] stale_target_gitignore_present: .gitignore present in target manifest: True
+[FAIL] stale_classification: classification = UNVERIFIED
+ok
+test_correct_superseded_only_when_all_facts_verified (test_verify_final_head_snapshot_v2.TestStaleLog.test_correct_superseded_only_when_all_facts_verified)
+10: SUPERSEDED requires every condition; flip any one -> not SUPERSEDED. ... 
+=== F-02. Stale-log classification (evidence-based) ===
+[PASS] stale_fetch: stale log fetched, 951 bytes
+[PASS] stale_decode: stale log decoded as UTF-8
+[PASS] stale_parse_commit: stated commit = 7a1cbfd72912fcb3f092b92d2ede2783b38f0fcf
+[PASS] stale_parse_manifest_url: manifest URL = https://raw.githubusercontent.com/Mark1l888/GITHUB/7a1cbfd72912fcb3f092b92d2ede2783b38f0fcf/F03_POST_PUBLICATION_FETCHBACK_VERIFICATION_V6_CORRECTED_2027-01-01/V3_1_3_1_VERIFIER_REMEDIATION_MANIFEST.json
+[PASS] stale_parse_manifest_size: stated manifest size = 1768 bytes
+[PASS] stale_parse_file_count: stated file count = 11
+[PASS] stale_parse_parent: stated parent = b4951ba774a2eb9a512d156fc749fcfcd631e016
+[PASS] stale_stated_commit_is_old: stated commit == 7a1cbfd72912fcb3f092b92d2ede2783b38f0fcf: True
+[PASS] stale_stated_manifest_size: stated manifest size == 1768: True
+[PASS] stale_stated_file_count: stated file count == 11: True
+[PASS] stale_stated_parent: stated parent == b4951ba774a2eb9a512d156fc749fcfcd631e016: True
+[PASS] stale_fetch_old_manifest: old manifest fetched: 1768 bytes, sha256=47407bba8db4da0ad19068babbfb75122857fc230d930f2c4bc60aa131527bae
+[PASS] stale_old_manifest_actual_size: old manifest actual size=1768 (expected 1768)
+[PASS] stale_parse_old_manifest: old manifest parsed: 11 payload entries
+[PASS] stale_old_manifest_actual_count: old manifest actual payload count=11 (expected 11)
+[PASS] stale_fetch_old_commit: old commit 7a1cbfd72912fcb3f092b92d2ede2783b38f0fcf actual parent = af3917cbb4fa161cd138fa8ac9fcb0b1097fa281
+[PASS] stale_parent_mismatch: actual parent=af3917cbb4fa161cd138fa8ac9fcb0b1097fa281 != stated parent=b4951ba774a2eb9a512d156fc749fcfcd631e016: True
+[PASS] stale_actual_parent_confirmed: actual parent == af3917cbb4fa161cd138fa8ac9fcb0b1097fa281: True
+[PASS] stale_fetch_target_manifest: target manifest fetched: 1896 bytes
+[PASS] stale_target_manifest_actual_size: target manifest actual size=1896 (expected 1896)
+[PASS] stale_parse_target_manifest: target manifest parsed: 12 payload entries
+[PASS] stale_target_manifest_actual_count: target manifest actual payload count=12 (expected 12)
+[PASS] stale_target_gitignore_present: .gitignore present in target manifest: True
+[PASS] stale_classification: classification = SUPERSEDED
+ok
+test_exact_old_snapshot_and_parent_mismatch (test_verify_final_head_snapshot_v2.TestStaleLog.test_exact_old_snapshot_and_parent_mismatch)
+8 + 9: 11-file/1768-byte old snapshot, actual parent mismatch, ... 
+=== F-02. Stale-log classification (evidence-based) ===
+[PASS] stale_fetch: stale log fetched, 951 bytes
+[PASS] stale_decode: stale log decoded as UTF-8
+[PASS] stale_parse_commit: stated commit = 7a1cbfd72912fcb3f092b92d2ede2783b38f0fcf
+[PASS] stale_parse_manifest_url: manifest URL = https://raw.githubusercontent.com/Mark1l888/GITHUB/7a1cbfd72912fcb3f092b92d2ede2783b38f0fcf/F03_POST_PUBLICATION_FETCHBACK_VERIFICATION_V6_CORRECTED_2027-01-01/V3_1_3_1_VERIFIER_REMEDIATION_MANIFEST.json
+[PASS] stale_parse_manifest_size: stated manifest size = 1768 bytes
+[PASS] stale_parse_file_count: stated file count = 11
+[PASS] stale_parse_parent: stated parent = b4951ba774a2eb9a512d156fc749fcfcd631e016
+[PASS] stale_stated_commit_is_old: stated commit == 7a1cbfd72912fcb3f092b92d2ede2783b38f0fcf: True
+[PASS] stale_stated_manifest_size: stated manifest size == 1768: True
+[PASS] stale_stated_file_count: stated file count == 11: True
+[PASS] stale_stated_parent: stated parent == b4951ba774a2eb9a512d156fc749fcfcd631e016: True
+[PASS] stale_fetch_old_manifest: old manifest fetched: 1768 bytes, sha256=47407bba8db4da0ad19068babbfb75122857fc230d930f2c4bc60aa131527bae
+[PASS] stale_old_manifest_actual_size: old manifest actual size=1768 (expected 1768)
+[PASS] stale_parse_old_manifest: old manifest parsed: 11 payload entries
+[PASS] stale_old_manifest_actual_count: old manifest actual payload count=11 (expected 11)
+[PASS] stale_fetch_old_commit: old commit 7a1cbfd72912fcb3f092b92d2ede2783b38f0fcf actual parent = af3917cbb4fa161cd138fa8ac9fcb0b1097fa281
+[PASS] stale_parent_mismatch: actual parent=af3917cbb4fa161cd138fa8ac9fcb0b1097fa281 != stated parent=b4951ba774a2eb9a512d156fc749fcfcd631e016: True
+[PASS] stale_actual_parent_confirmed: actual parent == af3917cbb4fa161cd138fa8ac9fcb0b1097fa281: True
+[PASS] stale_fetch_target_manifest: target manifest fetched: 1896 bytes
+[PASS] stale_target_manifest_actual_size: target manifest actual size=1896 (expected 1896)
+[PASS] stale_parse_target_manifest: target manifest parsed: 12 payload entries
+[PASS] stale_target_manifest_actual_count: target manifest actual payload count=12 (expected 12)
+[PASS] stale_target_gitignore_present: .gitignore present in target manifest: True
+[PASS] stale_classification: classification = SUPERSEDED
+ok
+test_incorrect_old_manifest_size (test_verify_final_head_snapshot_v2.TestStaleLog.test_incorrect_old_manifest_size)
+12: actual old manifest byte size wrong -> not SUPERSEDED. ... 
+=== F-02. Stale-log classification (evidence-based) ===
+[PASS] stale_fetch: stale log fetched, 951 bytes
+[PASS] stale_decode: stale log decoded as UTF-8
+[PASS] stale_parse_commit: stated commit = 7a1cbfd72912fcb3f092b92d2ede2783b38f0fcf
+[PASS] stale_parse_manifest_url: manifest URL = https://raw.githubusercontent.com/Mark1l888/GITHUB/7a1cbfd72912fcb3f092b92d2ede2783b38f0fcf/F03_POST_PUBLICATION_FETCHBACK_VERIFICATION_V6_CORRECTED_2027-01-01/V3_1_3_1_VERIFIER_REMEDIATION_MANIFEST.json
+[PASS] stale_parse_manifest_size: stated manifest size = 1768 bytes
+[PASS] stale_parse_file_count: stated file count = 11
+[PASS] stale_parse_parent: stated parent = b4951ba774a2eb9a512d156fc749fcfcd631e016
+[PASS] stale_stated_commit_is_old: stated commit == 7a1cbfd72912fcb3f092b92d2ede2783b38f0fcf: True
+[PASS] stale_stated_manifest_size: stated manifest size == 1768: True
+[PASS] stale_stated_file_count: stated file count == 11: True
+[PASS] stale_stated_parent: stated parent == b4951ba774a2eb9a512d156fc749fcfcd631e016: True
+[PASS] stale_fetch_old_manifest: old manifest fetched: 1769 bytes, sha256=3766d3d3316890277f19ea569616ae8db582be2a1050a03f29116f9464d8be57
+[FAIL] stale_old_manifest_actual_size: old manifest actual size=1769 (expected 1768)
+[PASS] stale_parse_old_manifest: old manifest parsed: 11 payload entries
+[PASS] stale_old_manifest_actual_count: old manifest actual payload count=11 (expected 11)
+[PASS] stale_fetch_old_commit: old commit 7a1cbfd72912fcb3f092b92d2ede2783b38f0fcf actual parent = af3917cbb4fa161cd138fa8ac9fcb0b1097fa281
+[PASS] stale_parent_mismatch: actual parent=af3917cbb4fa161cd138fa8ac9fcb0b1097fa281 != stated parent=b4951ba774a2eb9a512d156fc749fcfcd631e016: True
+[PASS] stale_actual_parent_confirmed: actual parent == af3917cbb4fa161cd138fa8ac9fcb0b1097fa281: True
+[PASS] stale_fetch_target_manifest: target manifest fetched: 1896 bytes
+[PASS] stale_target_manifest_actual_size: target manifest actual size=1896 (expected 1896)
+[PASS] stale_parse_target_manifest: target manifest parsed: 12 payload entries
+[PASS] stale_target_manifest_actual_count: target manifest actual payload count=12 (expected 12)
+[PASS] stale_target_gitignore_present: .gitignore present in target manifest: True
+[FAIL] stale_classification: classification = UNVERIFIED
+ok
+test_incorrect_stale_file_count (test_verify_final_head_snapshot_v2.TestStaleLog.test_incorrect_stale_file_count)
+11: stale log lists wrong file count -> not SUPERSEDED. ... 
+=== F-02. Stale-log classification (evidence-based) ===
+[PASS] stale_fetch: stale log fetched, 951 bytes
+[PASS] stale_decode: stale log decoded as UTF-8
+[PASS] stale_parse_commit: stated commit = 7a1cbfd72912fcb3f092b92d2ede2783b38f0fcf
+[PASS] stale_parse_manifest_url: manifest URL = https://raw.githubusercontent.com/Mark1l888/GITHUB/7a1cbfd72912fcb3f092b92d2ede2783b38f0fcf/F03_POST_PUBLICATION_FETCHBACK_VERIFICATION_V6_CORRECTED_2027-01-01/V3_1_3_1_VERIFIER_REMEDIATION_MANIFEST.json
+[PASS] stale_parse_manifest_size: stated manifest size = 1768 bytes
+[PASS] stale_parse_file_count: stated file count = 12
+[PASS] stale_parse_parent: stated parent = b4951ba774a2eb9a512d156fc749fcfcd631e016
+[PASS] stale_stated_commit_is_old: stated commit == 7a1cbfd72912fcb3f092b92d2ede2783b38f0fcf: True
+[PASS] stale_stated_manifest_size: stated manifest size == 1768: True
+[FAIL] stale_stated_file_count: stated file count == 11: False
+[PASS] stale_stated_parent: stated parent == b4951ba774a2eb9a512d156fc749fcfcd631e016: True
+[PASS] stale_fetch_old_manifest: old manifest fetched: 1768 bytes, sha256=47407bba8db4da0ad19068babbfb75122857fc230d930f2c4bc60aa131527bae
+[PASS] stale_old_manifest_actual_size: old manifest actual size=1768 (expected 1768)
+[PASS] stale_parse_old_manifest: old manifest parsed: 11 payload entries
+[PASS] stale_old_manifest_actual_count: old manifest actual payload count=11 (expected 11)
+[PASS] stale_fetch_old_commit: old commit 7a1cbfd72912fcb3f092b92d2ede2783b38f0fcf actual parent = af3917cbb4fa161cd138fa8ac9fcb0b1097fa281
+[PASS] stale_parent_mismatch: actual parent=af3917cbb4fa161cd138fa8ac9fcb0b1097fa281 != stated parent=b4951ba774a2eb9a512d156fc749fcfcd631e016: True
+[PASS] stale_actual_parent_confirmed: actual parent == af3917cbb4fa161cd138fa8ac9fcb0b1097fa281: True
+[PASS] stale_fetch_target_manifest: target manifest fetched: 1896 bytes
+[PASS] stale_target_manifest_actual_size: target manifest actual size=1896 (expected 1896)
+[PASS] stale_parse_target_manifest: target manifest parsed: 12 payload entries
+[PASS] stale_target_manifest_actual_count: target manifest actual payload count=12 (expected 12)
+[PASS] stale_target_gitignore_present: .gitignore present in target manifest: True
+[FAIL] stale_classification: classification = UNVERIFIED
+ok
+test_incorrect_stated_parent (test_verify_final_head_snapshot_v2.TestStaleLog.test_incorrect_stated_parent)
+13: stale log states wrong parent -> not SUPERSEDED. ... 
+=== F-02. Stale-log classification (evidence-based) ===
+[PASS] stale_fetch: stale log fetched, 951 bytes
+[PASS] stale_decode: stale log decoded as UTF-8
+[PASS] stale_parse_commit: stated commit = 7a1cbfd72912fcb3f092b92d2ede2783b38f0fcf
+[PASS] stale_parse_manifest_url: manifest URL = https://raw.githubusercontent.com/Mark1l888/GITHUB/7a1cbfd72912fcb3f092b92d2ede2783b38f0fcf/F03_POST_PUBLICATION_FETCHBACK_VERIFICATION_V6_CORRECTED_2027-01-01/V3_1_3_1_VERIFIER_REMEDIATION_MANIFEST.json
+[PASS] stale_parse_manifest_size: stated manifest size = 1768 bytes
+[PASS] stale_parse_file_count: stated file count = 11
+[PASS] stale_parse_parent: stated parent = aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+[PASS] stale_stated_commit_is_old: stated commit == 7a1cbfd72912fcb3f092b92d2ede2783b38f0fcf: True
+[PASS] stale_stated_manifest_size: stated manifest size == 1768: True
+[PASS] stale_stated_file_count: stated file count == 11: True
+[FAIL] stale_stated_parent: stated parent == b4951ba774a2eb9a512d156fc749fcfcd631e016: False
+[PASS] stale_fetch_old_manifest: old manifest fetched: 1768 bytes, sha256=47407bba8db4da0ad19068babbfb75122857fc230d930f2c4bc60aa131527bae
+[PASS] stale_old_manifest_actual_size: old manifest actual size=1768 (expected 1768)
+[PASS] stale_parse_old_manifest: old manifest parsed: 11 payload entries
+[PASS] stale_old_manifest_actual_count: old manifest actual payload count=11 (expected 11)
+[PASS] stale_fetch_old_commit: old commit 7a1cbfd72912fcb3f092b92d2ede2783b38f0fcf actual parent = af3917cbb4fa161cd138fa8ac9fcb0b1097fa281
+[PASS] stale_parent_mismatch: actual parent=af3917cbb4fa161cd138fa8ac9fcb0b1097fa281 != stated parent=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa: True
+[PASS] stale_actual_parent_confirmed: actual parent == af3917cbb4fa161cd138fa8ac9fcb0b1097fa281: True
+[PASS] stale_fetch_target_manifest: target manifest fetched: 1896 bytes
+[PASS] stale_target_manifest_actual_size: target manifest actual size=1896 (expected 1896)
+[PASS] stale_parse_target_manifest: target manifest parsed: 12 payload entries
+[PASS] stale_target_manifest_actual_count: target manifest actual payload count=12 (expected 12)
+[PASS] stale_target_gitignore_present: .gitignore present in target manifest: True
+[FAIL] stale_classification: classification = UNVERIFIED
+ok
+test_malformed_manifest (test_verify_final_head_snapshot_v2.TestStaleLog.test_malformed_manifest)
+16: malformed old manifest JSON -> FAIL. ... 
+=== F-02. Stale-log classification (evidence-based) ===
+[PASS] stale_fetch: stale log fetched, 951 bytes
+[PASS] stale_decode: stale log decoded as UTF-8
+[PASS] stale_parse_commit: stated commit = 7a1cbfd72912fcb3f092b92d2ede2783b38f0fcf
+[PASS] stale_parse_manifest_url: manifest URL = https://raw.githubusercontent.com/Mark1l888/GITHUB/7a1cbfd72912fcb3f092b92d2ede2783b38f0fcf/F03_POST_PUBLICATION_FETCHBACK_VERIFICATION_V6_CORRECTED_2027-01-01/V3_1_3_1_VERIFIER_REMEDIATION_MANIFEST.json
+[PASS] stale_parse_manifest_size: stated manifest size = 1768 bytes
+[PASS] stale_parse_file_count: stated file count = 11
+[PASS] stale_parse_parent: stated parent = b4951ba774a2eb9a512d156fc749fcfcd631e016
+[PASS] stale_stated_commit_is_old: stated commit == 7a1cbfd72912fcb3f092b92d2ede2783b38f0fcf: True
+[PASS] stale_stated_manifest_size: stated manifest size == 1768: True
+[PASS] stale_stated_file_count: stated file count == 11: True
+[PASS] stale_stated_parent: stated parent == b4951ba774a2eb9a512d156fc749fcfcd631e016: True
+[PASS] stale_fetch_old_manifest: old manifest fetched: 18 bytes, sha256=1f5d1b95055bfd430be7a273587a130f0f73c439d2cfd127ce047065de48aa41
+[FAIL] stale_old_manifest_actual_size: old manifest actual size=18 (expected 1768)
+[FAIL] stale_parse_old_manifest: old manifest parse failed: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)
+ok
+test_missing_github_commit_metadata (test_verify_final_head_snapshot_v2.TestStaleLog.test_missing_github_commit_metadata)
+17: old commit metadata unavailable -> FAIL. ... 
+=== F-02. Stale-log classification (evidence-based) ===
+[PASS] stale_fetch: stale log fetched, 951 bytes
+[PASS] stale_decode: stale log decoded as UTF-8
+[PASS] stale_parse_commit: stated commit = 7a1cbfd72912fcb3f092b92d2ede2783b38f0fcf
+[PASS] stale_parse_manifest_url: manifest URL = https://raw.githubusercontent.com/Mark1l888/GITHUB/7a1cbfd72912fcb3f092b92d2ede2783b38f0fcf/F03_POST_PUBLICATION_FETCHBACK_VERIFICATION_V6_CORRECTED_2027-01-01/V3_1_3_1_VERIFIER_REMEDIATION_MANIFEST.json
+[PASS] stale_parse_manifest_size: stated manifest size = 1768 bytes
+[PASS] stale_parse_file_count: stated file count = 11
+[PASS] stale_parse_parent: stated parent = b4951ba774a2eb9a512d156fc749fcfcd631e016
+[PASS] stale_stated_commit_is_old: stated commit == 7a1cbfd72912fcb3f092b92d2ede2783b38f0fcf: True
+[PASS] stale_stated_manifest_size: stated manifest size == 1768: True
+[PASS] stale_stated_file_count: stated file count == 11: True
+[PASS] stale_stated_parent: stated parent == b4951ba774a2eb9a512d156fc749fcfcd631e016: True
+[PASS] stale_fetch_old_manifest: old manifest fetched: 1768 bytes, sha256=47407bba8db4da0ad19068babbfb75122857fc230d930f2c4bc60aa131527bae
+[PASS] stale_old_manifest_actual_size: old manifest actual size=1768 (expected 1768)
+[PASS] stale_parse_old_manifest: old manifest parsed: 11 payload entries
+[PASS] stale_old_manifest_actual_count: old manifest actual payload count=11 (expected 11)
+[FAIL] stale_fetch_old_commit: old commit metadata fetch failed: GitHub unavailable
+ok
+test_network_failure_or_rate_limit (test_verify_final_head_snapshot_v2.TestStaleLog.test_network_failure_or_rate_limit)
+18: stale log fetch fails -> FAIL. ... 
+=== F-02. Stale-log classification (evidence-based) ===
+[FAIL] stale_fetch: stale log fetch failed: <urlopen error rate limited>
+ok
+test_returns_unverified_when_sources_available_but_contradictory (test_verify_final_head_snapshot_v2.TestStaleLog.test_returns_unverified_when_sources_available_but_contradictory)
+Contradictory facts with all sources available -> UNVERIFIED, not FAIL. ... 
+=== F-02. Stale-log classification (evidence-based) ===
+[PASS] stale_fetch: stale log fetched, 951 bytes
+[PASS] stale_decode: stale log decoded as UTF-8
+[PASS] stale_parse_commit: stated commit = 7a1cbfd72912fcb3f092b92d2ede2783b38f0fcf
+[PASS] stale_parse_manifest_url: manifest URL = https://raw.githubusercontent.com/Mark1l888/GITHUB/7a1cbfd72912fcb3f092b92d2ede2783b38f0fcf/F03_POST_PUBLICATION_FETCHBACK_VERIFICATION_V6_CORRECTED_2027-01-01/V3_1_3_1_VERIFIER_REMEDIATION_MANIFEST.json
+[PASS] stale_parse_manifest_size: stated manifest size = 1768 bytes
+[PASS] stale_parse_file_count: stated file count = 99
+[PASS] stale_parse_parent: stated parent = b4951ba774a2eb9a512d156fc749fcfcd631e016
+[PASS] stale_stated_commit_is_old: stated commit == 7a1cbfd72912fcb3f092b92d2ede2783b38f0fcf: True
+[PASS] stale_stated_manifest_size: stated manifest size == 1768: True
+[FAIL] stale_stated_file_count: stated file count == 11: False
+[PASS] stale_stated_parent: stated parent == b4951ba774a2eb9a512d156fc749fcfcd631e016: True
+[PASS] stale_fetch_old_manifest: old manifest fetched: 1768 bytes, sha256=47407bba8db4da0ad19068babbfb75122857fc230d930f2c4bc60aa131527bae
+[PASS] stale_old_manifest_actual_size: old manifest actual size=1768 (expected 1768)
+[PASS] stale_parse_old_manifest: old manifest parsed: 11 payload entries
+[PASS] stale_old_manifest_actual_count: old manifest actual payload count=11 (expected 11)
+[PASS] stale_fetch_old_commit: old commit 7a1cbfd72912fcb3f092b92d2ede2783b38f0fcf actual parent = af3917cbb4fa161cd138fa8ac9fcb0b1097fa281
+[PASS] stale_parent_mismatch: actual parent=af3917cbb4fa161cd138fa8ac9fcb0b1097fa281 != stated parent=b4951ba774a2eb9a512d156fc749fcfcd631e016: True
+[PASS] stale_actual_parent_confirmed: actual parent == af3917cbb4fa161cd138fa8ac9fcb0b1097fa281: True
+[PASS] stale_fetch_target_manifest: target manifest fetched: 1896 bytes
+[PASS] stale_target_manifest_actual_size: target manifest actual size=1896 (expected 1896)
+[PASS] stale_parse_target_manifest: target manifest parsed: 12 payload entries
+[PASS] stale_target_manifest_actual_count: target manifest actual payload count=12 (expected 12)
+[PASS] stale_target_gitignore_present: .gitignore present in target manifest: True
+[FAIL] stale_classification: classification = UNVERIFIED
+ok
+test_correct_commit_metadata_with_correct_tree_sha (test_verify_final_head_snapshot_v2.TestTreeIdentity.test_correct_commit_metadata_with_correct_tree_sha)
+1: correct commit metadata + matching tree -> all PASS. ... 
+=== F-01. Git tree object identity ===
+[PASS] resolve_target_commit: commit SHA=317e1f36eadb0143a82166757a022014b7940b3c (expected 317e1f36eadb0143a82166757a022014b7940b3c)
+[PASS] commit_sha_not_used_as_tree_key: tree SHA (58638bdd969e041aad1adc5e45ce11ad4b32d120) differs from commit SHA (317e1f36eadb0143a82166757a022014b7940b3c)
+[PASS] commit_tree_sha_present: commit.commit.tree.sha = 58638bdd969e041aad1adc5e45ce11ad4b32d120
+[PASS] commit_tree_sha_valid: commit.commit.tree.sha well-formed 40-hex: True
+[PASS] returned_tree_sha_matches_commit_tree_sha: returned tree SHA=58638bdd969e041aad1adc5e45ce11ad4b32d120 commit.commit.tree.sha=58638bdd969e041aad1adc5e45ce11ad4b32d120
+[PASS] tree_truncated_false: truncated = False (must be False)
+[PASS] root_tree_sha_recorded: root-tree SHA = 58638bdd969e041aad1adc5e45ce11ad4b32d120
+[PASS] tree_entry_count_recorded: recursive entries = 4402
+ok
+test_incorrect_returned_tree_sha_fails (test_verify_final_head_snapshot_v2.TestTreeIdentity.test_incorrect_returned_tree_sha_fails)
+4: tree response SHA != commit.tree.sha -> FAIL. ... 
+=== F-01. Git tree object identity ===
+[PASS] resolve_target_commit: commit SHA=317e1f36eadb0143a82166757a022014b7940b3c (expected 317e1f36eadb0143a82166757a022014b7940b3c)
+[PASS] commit_sha_not_used_as_tree_key: tree SHA (58638bdd969e041aad1adc5e45ce11ad4b32d120) differs from commit SHA (317e1f36eadb0143a82166757a022014b7940b3c)
+[PASS] commit_tree_sha_present: commit.commit.tree.sha = 58638bdd969e041aad1adc5e45ce11ad4b32d120
+[PASS] commit_tree_sha_valid: commit.commit.tree.sha well-formed 40-hex: True
+[FAIL] returned_tree_sha_matches_commit_tree_sha: returned tree SHA=0000000000000000000000000000000000000000 commit.commit.tree.sha=58638bdd969e041aad1adc5e45ce11ad4b32d120
+[PASS] tree_truncated_false: truncated = False (must be False)
+[PASS] root_tree_sha_recorded: root-tree SHA = 58638bdd969e041aad1adc5e45ce11ad4b32d120
+[PASS] tree_entry_count_recorded: recursive entries = 4402
+ok
+test_missing_commit_tree_metadata_fails (test_verify_final_head_snapshot_v2.TestTreeIdentity.test_missing_commit_tree_metadata_fails)
+5: commit.commit.tree missing -> fail closed, no tree fetch. ... 
+=== F-01. Git tree object identity ===
+[PASS] resolve_target_commit: commit SHA=317e1f36eadb0143a82166757a022014b7940b3c (expected 317e1f36eadb0143a82166757a022014b7940b3c)
+[FAIL] commit_sha_not_used_as_tree_key: tree SHA (None) differs from commit SHA (317e1f36eadb0143a82166757a022014b7940b3c)
+[FAIL] commit_tree_sha_present: commit.commit.tree.sha = None
+[FAIL] commit_tree_sha_valid: commit.commit.tree.sha well-formed 40-hex: False
+[FAIL] tree_fetch_skipped: commit.commit.tree.sha missing or malformed; failing closed
+ok
+test_passing_commit_sha_as_tree_sha_is_rejected (test_verify_final_head_snapshot_v2.TestTreeIdentity.test_passing_commit_sha_as_tree_sha_is_rejected)
+6: the tree lookup uses commit.tree.sha (58638bdd...), never the ... 
+=== F-01. Git tree object identity ===
+[PASS] resolve_target_commit: commit SHA=317e1f36eadb0143a82166757a022014b7940b3c (expected 317e1f36eadb0143a82166757a022014b7940b3c)
+[PASS] commit_sha_not_used_as_tree_key: tree SHA (58638bdd969e041aad1adc5e45ce11ad4b32d120) differs from commit SHA (317e1f36eadb0143a82166757a022014b7940b3c)
+[PASS] commit_tree_sha_present: commit.commit.tree.sha = 58638bdd969e041aad1adc5e45ce11ad4b32d120
+[PASS] commit_tree_sha_valid: commit.commit.tree.sha well-formed 40-hex: True
+[PASS] returned_tree_sha_matches_commit_tree_sha: returned tree SHA=58638bdd969e041aad1adc5e45ce11ad4b32d120 commit.commit.tree.sha=58638bdd969e041aad1adc5e45ce11ad4b32d120
+[PASS] tree_truncated_false: truncated = False (must be False)
+[PASS] root_tree_sha_recorded: root-tree SHA = 58638bdd969e041aad1adc5e45ce11ad4b32d120
+[PASS] tree_entry_count_recorded: recursive entries = 4402
+ok
+test_returned_tree_sha_matches_commit_metadata (test_verify_final_head_snapshot_v2.TestTreeIdentity.test_returned_tree_sha_matches_commit_metadata)
+3: returned tree SHA == commit.commit.tree.sha. ... 
+=== F-01. Git tree object identity ===
+[PASS] resolve_target_commit: commit SHA=317e1f36eadb0143a82166757a022014b7940b3c (expected 317e1f36eadb0143a82166757a022014b7940b3c)
+[PASS] commit_sha_not_used_as_tree_key: tree SHA (58638bdd969e041aad1adc5e45ce11ad4b32d120) differs from commit SHA (317e1f36eadb0143a82166757a022014b7940b3c)
+[PASS] commit_tree_sha_present: commit.commit.tree.sha = 58638bdd969e041aad1adc5e45ce11ad4b32d120
+[PASS] commit_tree_sha_valid: commit.commit.tree.sha well-formed 40-hex: True
+[PASS] returned_tree_sha_matches_commit_tree_sha: returned tree SHA=58638bdd969e041aad1adc5e45ce11ad4b32d120 commit.commit.tree.sha=58638bdd969e041aad1adc5e45ce11ad4b32d120
+[PASS] tree_truncated_false: truncated = False (must be False)
+[PASS] root_tree_sha_recorded: root-tree SHA = 58638bdd969e041aad1adc5e45ce11ad4b32d120
+[PASS] tree_entry_count_recorded: recursive entries = 4402
+ok
+test_truncated_true_fails (test_verify_final_head_snapshot_v2.TestTreeIdentity.test_truncated_true_fails)
+7: truncated=true -> FAIL. ... 
+=== F-01. Git tree object identity ===
+[PASS] resolve_target_commit: commit SHA=317e1f36eadb0143a82166757a022014b7940b3c (expected 317e1f36eadb0143a82166757a022014b7940b3c)
+[PASS] commit_sha_not_used_as_tree_key: tree SHA (58638bdd969e041aad1adc5e45ce11ad4b32d120) differs from commit SHA (317e1f36eadb0143a82166757a022014b7940b3c)
+[PASS] commit_tree_sha_present: commit.commit.tree.sha = 58638bdd969e041aad1adc5e45ce11ad4b32d120
+[PASS] commit_tree_sha_valid: commit.commit.tree.sha well-formed 40-hex: True
+[PASS] returned_tree_sha_matches_commit_tree_sha: returned tree SHA=58638bdd969e041aad1adc5e45ce11ad4b32d120 commit.commit.tree.sha=58638bdd969e041aad1adc5e45ce11ad4b32d120
+[FAIL] tree_truncated_false: truncated = True (must be False)
+[PASS] root_tree_sha_recorded: root-tree SHA = 58638bdd969e041aad1adc5e45ce11ad4b32d120
+[PASS] tree_entry_count_recorded: recursive entries = 4402
+ok
+test_verifier_fetches_tree_using_commit_tree_sha (test_verify_final_head_snapshot_v2.TestTreeIdentity.test_verifier_fetches_tree_using_commit_tree_sha)
+2: tree is fetched via commit.commit.tree.sha, never via TARGET_COMMIT. ... 
+=== F-01. Git tree object identity ===
+[PASS] resolve_target_commit: commit SHA=317e1f36eadb0143a82166757a022014b7940b3c (expected 317e1f36eadb0143a82166757a022014b7940b3c)
+[PASS] commit_sha_not_used_as_tree_key: tree SHA (58638bdd969e041aad1adc5e45ce11ad4b32d120) differs from commit SHA (317e1f36eadb0143a82166757a022014b7940b3c)
+[PASS] commit_tree_sha_present: commit.commit.tree.sha = 58638bdd969e041aad1adc5e45ce11ad4b32d120
+[PASS] commit_tree_sha_valid: commit.commit.tree.sha well-formed 40-hex: True
+[PASS] returned_tree_sha_matches_commit_tree_sha: returned tree SHA=58638bdd969e041aad1adc5e45ce11ad4b32d120 commit.commit.tree.sha=58638bdd969e041aad1adc5e45ce11ad4b32d120
+[PASS] tree_truncated_false: truncated = False (must be False)
+[PASS] root_tree_sha_recorded: root-tree SHA = 58638bdd969e041aad1adc5e45ce11ad4b32d120
+[PASS] tree_entry_count_recorded: recursive entries = 4402
+ok
+
+----------------------------------------------------------------------
+Ran 24 tests in 0.110s
+
+OK (skipped=1)

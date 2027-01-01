@@ -1,0 +1,9 @@
+test suite results
+==================
+passed: 24
+failed: 0
+skipped: 1
+errors: 0
+total: 24
+live integration: skipped (opt-in via HYBRID_RUN_LIVE_INTEGRATION=1)
+warnings: 0

@@ -1,0 +1,44 @@
+{
+  "package": "F03_FINAL_HEAD_TREE_AND_STALE_LOG_VERIFICATION_V2_2027-01-01",
+  "version": "1.0.0",
+  "hash_algorithm": "SHA-256",
+  "total_files": 9,
+  "files": {
+    "README.md": {
+      "size": 4762,
+      "sha256": "2099cbc146b9732b819f5fc61240ca347f677d47f64ba5e5f838a8e4c2053671"
+    },
+    "TREE_ID_AND_STALE_LOG_CORRECTION_REPORT.md": {
+      "size": 5903,
+      "sha256": "f1d0779b8556eea133fb38c6e2a513800ce9d4b8d674d0964e3b420774b99420"
+    },
+    "TREE_ID_AND_STALE_LOG_FINDINGS.md": {
+      "size": 4334,
+      "sha256": "23ab5f1a7c7ea4e29969024318f7b9b0a89b3e0e11cc9b1cb503805b65b2ee1a"
+    },
+    "corrected_tree_and_stale_log_verification.txt": {
+      "size": 4094,
+      "sha256": "336c64a170bc3d4e48dc9a7052291513ebb89fef3cc99b2b4f74b18c99989c11"
+    },
+    "test_results.txt": {
+      "size": 171,
+      "sha256": "5e244960fd89f5653bd4651b7e5d1714ce865efba6849edee1e20a0ffab57a8c"
+    },
+    "test_stderr.txt": {
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "test_stdout.txt": {
+      "size": 31446,
+      "sha256": "5a0e8aeadbe5fcc6aed206696dcb5d0a1917cd35519d1d5a27ea40b39d804c4f"
+    },
+    "test_verify_final_head_snapshot_v2.py": {
+      "size": 22015,
+      "sha256": "2ed4116e0f146f90984478b98b02c74d818d4fef1c641a0e4613821729fb257f"
+    },
+    "verify_final_head_snapshot_v2.py": {
+      "size": 20506,
+      "sha256": "324b8f31a3d507f2789d8beb706b287503dba79d523754f710467e303d9e9c8f"
+    }
+  }
+}

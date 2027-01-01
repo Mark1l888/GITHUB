@@ -1,0 +1,53 @@
+Target commit: 317e1f36eadb0143a82166757a022014b7940b3c
+Old commit:    7a1cbfd72912fcb3f092b92d2ede2783b38f0fcf
+Repo:          Mark1l888/GITHUB
+
+=== F-01. Git tree object identity ===
+[PASS] resolve_target_commit: commit SHA=317e1f36eadb0143a82166757a022014b7940b3c (expected 317e1f36eadb0143a82166757a022014b7940b3c)
+[PASS] commit_sha_not_used_as_tree_key: tree SHA (58638bdd969e041aad1adc5e45ce11ad4b32d120) differs from commit SHA (317e1f36eadb0143a82166757a022014b7940b3c)
+[PASS] commit_tree_sha_present: commit.commit.tree.sha = 58638bdd969e041aad1adc5e45ce11ad4b32d120
+[PASS] commit_tree_sha_valid: commit.commit.tree.sha well-formed 40-hex: True
+[PASS] returned_tree_sha_matches_commit_tree_sha: returned tree SHA=58638bdd969e041aad1adc5e45ce11ad4b32d120 commit.commit.tree.sha=58638bdd969e041aad1adc5e45ce11ad4b32d120
+[PASS] tree_truncated_false: truncated = False (must be False)
+[PASS] root_tree_sha_recorded: root-tree SHA = 58638bdd969e041aad1adc5e45ce11ad4b32d120
+[PASS] tree_entry_count_recorded: recursive entries = 4402
+
+=== F-02. Stale-log classification (evidence-based) ===
+[PASS] stale_fetch: stale log fetched, 2907 bytes
+[PASS] stale_decode: stale log decoded as UTF-8
+[PASS] stale_parse_commit: stated commit = 7a1cbfd72912fcb3f092b92d2ede2783b38f0fcf
+[PASS] stale_parse_manifest_url: manifest URL = https://raw.githubusercontent.com/Mark1l888/GITHUB/7a1cbfd72912fcb3f092b92d2ede2783b38f0fcf/F03_POST_PUBLICATION_FETCHBACK_VERIFICATION_V6_CORRECTED_2027-01-01/V3_1_3_1_VERIFIER_REMEDIATION_MANIFEST.json
+[PASS] stale_parse_manifest_size: stated manifest size = 1768 bytes
+[PASS] stale_parse_file_count: stated file count = 11
+[PASS] stale_parse_parent: stated parent = b4951ba774a2eb9a512d156fc749fcfcd631e016
+[PASS] stale_stated_commit_is_old: stated commit == 7a1cbfd72912fcb3f092b92d2ede2783b38f0fcf: True
+[PASS] stale_stated_manifest_size: stated manifest size == 1768: True
+[PASS] stale_stated_file_count: stated file count == 11: True
+[PASS] stale_stated_parent: stated parent == b4951ba774a2eb9a512d156fc749fcfcd631e016: True
+[PASS] stale_fetch_old_manifest: old manifest fetched: 1768 bytes, sha256=a98e3689da7827f39003ac5b1c0588df4df0d27a5cfe91d8359423d0844505f8
+[PASS] stale_old_manifest_actual_size: old manifest actual size=1768 (expected 1768)
+[PASS] stale_parse_old_manifest: old manifest parsed: 11 payload entries
+[PASS] stale_old_manifest_actual_count: old manifest actual payload count=11 (expected 11)
+[PASS] stale_fetch_old_commit: old commit 7a1cbfd72912fcb3f092b92d2ede2783b38f0fcf actual parent = af3917cbb4fa161cd138fa8ac9fcb0b1097fa281
+[PASS] stale_parent_mismatch: actual parent=af3917cbb4fa161cd138fa8ac9fcb0b1097fa281 != stated parent=b4951ba774a2eb9a512d156fc749fcfcd631e016: True
+[PASS] stale_actual_parent_confirmed: actual parent == af3917cbb4fa161cd138fa8ac9fcb0b1097fa281: True
+[PASS] stale_fetch_target_manifest: target manifest fetched: 1896 bytes
+[PASS] stale_target_manifest_actual_size: target manifest actual size=1896 (expected 1896)
+[PASS] stale_parse_target_manifest: target manifest parsed: 12 payload entries
+[PASS] stale_target_manifest_actual_count: target manifest actual payload count=12 (expected 12)
+[PASS] stale_target_gitignore_present: .gitignore present in target manifest: True
+[PASS] stale_classification: classification = SUPERSEDED
+
+======================================================================
+VERIFICATION SUMMARY (V2)
+======================================================================
+Checks passed: 32/32
+Target commit: 317e1f36eadb0143a82166757a022014b7940b3c
+Root-tree SHA: 58638bdd969e041aad1adc5e45ce11ad4b32d120 (returned=58638bdd969e041aad1adc5e45ce11ad4b32d120, truncated=False, entries=4402)
+Stale-log classification: SUPERSEDED
+  old manifest: 1768 bytes / 11 entries (sha256=a98e3689da7827f39003ac5b1c0588df4df0d27a5cfe91d8359423d0844505f8)
+  7a1cbfd actual parent: af3917cbb4fa161cd138fa8ac9fcb0b1097fa281
+  target manifest: 1896 bytes / 12 entries (sha256=84791c3337e58e60111cd953131e2f89185020e4bd6d5307035d59851d287c9c)
+  target .gitignore: True
+
+All checks PASSED. Zero failures.
