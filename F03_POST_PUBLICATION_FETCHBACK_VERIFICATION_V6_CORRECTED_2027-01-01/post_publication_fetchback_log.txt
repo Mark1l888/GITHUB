@@ -1,22 +1,21 @@
-======================================================================
-HYBRID AC-11 V7 / F-F03-01 V6 CORRECTION PACKAGE — POST-PUBLICATION
+﻿======================================================================
+HYBRID AC-11 V7 / F-F03-01 V6 CORRECTION PACKAGE Ч POST-PUBLICATION
 FETCH-BACK VERIFICATION
 ======================================================================
-Commit SHA: fa8b35f74abf6eaaaef6738fbeb0be5053966780
+Commit SHA: 7a1cbfd72912fcb3f092b92d2ede2783b38f0fcf
 Repository: Mark1l888/GITHUB
 Package directory: F03_POST_PUBLICATION_FETCHBACK_VERIFICATION_V6_CORRECTED_2027-01-01
-Parent: b4951ba774a2eb9a512d156fc749fcfcd631e016
 
 === Fetch Manifest and Sidecar ===
-Manifest URL: https://raw.githubusercontent.com/Mark1l888/GITHUB/fa8b35f74abf6eaaaef6738fbeb0be5053966780/F03_POST_PUBLICATION_FETCHBACK_VERIFICATION_V6_CORRECTED_2027-01-01/V3_1_3_1_VERIFIER_REMEDIATION_MANIFEST.json
+Manifest URL: https://raw.githubusercontent.com/Mark1l888/GITHUB/7a1cbfd72912fcb3f092b92d2ede2783b38f0fcf/F03_POST_PUBLICATION_FETCHBACK_VERIFICATION_V6_CORRECTED_2027-01-01/V3_1_3_1_VERIFIER_REMEDIATION_MANIFEST.json
 Manifest size: 1768 bytes
-Manifest SHA-256: 90ea1c429500baea34565fa5e649ac7ce0b7e27d51ba9740b1c1c770b19fd2ce
-Manifest Git blob SHA-1: 2b3ee4b91e4f51767be4e21cd809a2872116d13e
-Sidecar URL: https://raw.githubusercontent.com/Mark1l888/GITHUB/fa8b35f74abf6eaaaef6738fbeb0be5053966780/F03_POST_PUBLICATION_FETCHBACK_VERIFICATION_V6_CORRECTED_2027-01-01/V3_1_3_1_VERIFIER_REMEDIATION_MANIFEST.json.sha256
+Manifest SHA-256: a98e3689da7827f39003ac5b1c0588df4df0d27a5cfe91d8359423d0844505f8
+Manifest Git blob SHA-1: 7a5b9c6ef6b86a550b39a3954844e9c6c2986162
+Sidecar URL: https://raw.githubusercontent.com/Mark1l888/GITHUB/7a1cbfd72912fcb3f092b92d2ede2783b38f0fcf/F03_POST_PUBLICATION_FETCHBACK_VERIFICATION_V6_CORRECTED_2027-01-01/V3_1_3_1_VERIFIER_REMEDIATION_MANIFEST.json.sha256
 Sidecar size: 111 bytes
-Sidecar SHA-256: 3eba67457d56ae2c502a992c0baa972ab5a975c66025735cb88d49411876a283
-Sidecar Git blob SHA-1: cbbfb646b64f7ed171d9695f4281e23e6639635a
-Sidecar content hash field: 90ea1c429500baea34565fa5e649ac7ce0b7e27d51ba9740b1c1c770b19fd2ce
+Sidecar SHA-256: d7e3dac8be06cea255503d23b7f9e3ce884e3c5f3fcc7a61e8956f3b1f412e16
+Sidecar Git blob SHA-1: 3f563545872b6455bbef745febb92ab063d162ef
+Sidecar content hash field: a98e3689da7827f39003ac5b1c0588df4df0d27a5cfe91d8359423d0844505f8
 
 === Sidecar SHA-256 Verification ===
   PASS: Sidecar hash matches SHA-256 of manifest bytes
@@ -30,22 +29,20 @@ Manifest lists 11 files
   OK: V6_FETCHBACK_CORRECTION_FINDINGS.md (size=5450, sha256=c2ca2735369c82ad..., git_sha=ed990a6f0673038f...)
   OK: V6_FETCHBACK_CORRECTION_REPORT.md (size=6842, sha256=74c27f7153627497..., git_sha=57ac7b5114b55d9a...)
   OK: corrected_fetchback_log.txt (size=10758, sha256=642066716e22ca5a..., git_sha=c6e54410a3fc07c5...)
-  OK: post_publication_fetchback_log.txt (size=3032, sha256=8761e3d79eac063f..., git_sha=86d8b4d50001017e...)
-  OK: test_results.txt (size=3574, sha256=06b90e3a1ee2fdb5..., git_sha=f3eac818087706da...)
+  OK: post_publication_fetchback_log.txt (size=3028, sha256=0ddb779b5522e583..., git_sha=4b97882b5a2d8579...)
+  OK: test_results.txt (size=4905, sha256=ebf06d52a7499056..., git_sha=ecaae708cafe97a4...)
   OK: test_stderr.txt (size=146, sha256=5cb3694774711215..., git_sha=edb0eeec5d33c5ff...)
   OK: test_stdout.txt (size=3574, sha256=06b90e3a1ee2fdb5..., git_sha=f3eac818087706da...)
-  OK: test_verify_v6_publication_corrected.py (size=16401, sha256=6f9fef39b9ea7781..., git_sha=13b897b65c871449...)
-  OK: verify_v6_publication_corrected.py (size=23368, sha256=4156f439f751825b..., git_sha=f69c4d3e8855fba7...)
+  OK: test_verify_v6_publication_corrected.py (size=20080, sha256=020a3a828e5db5e9..., git_sha=3b5e4351e94af9bb...)
+  OK: verify_v6_publication_corrected.py (size=24263, sha256=2f3a5ccc2982a17a..., git_sha=30daf295af3b0590...)
 
 Verified 11/11 files
 
 === Manifest and Sidecar Self-Verification ===
-  (Manifest and sidecar excluded from their own payload manifest;
-   independently verified above via immutable raw URLs)
 
 === Result ===
   Failures: 0
   Files verified: 11/11
-  Commit SHA: fa8b35f74abf6eaaaef6738fbeb0be5053966780
+  Commit SHA: 7a1cbfd72912fcb3f092b92d2ede2783b38f0fcf
   Parent: b4951ba774a2eb9a512d156fc749fcfcd631e016
   RESULT: PASS
