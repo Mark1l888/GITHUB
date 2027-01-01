@@ -2,7 +2,7 @@
   "package": "F03_POST_PUBLICATION_FETCHBACK_VERIFICATION_V6_CORRECTED_2027-01-01",
   "version": "1.0.0",
   "hash_algorithm": "SHA-256",
-  "total_files": 12,
+  "total_files": 10,
   "files": {
     ".gitattributes": {
       "size": 71,
@@ -11,14 +11,6 @@
     "README.md": {
       "size": 5747,
       "sha256": "3fdf916cf12b2f9337ab006fe0cacc48a9e38840cb68e6475ee80c6f1600de98"
-    },
-    "V3_1_3_1_VERIFIER_REMEDIATION_MANIFEST.json": {
-      "size": 1481,
-      "sha256": "21b6af5a3e300a1b6dca22d4561db2539d33e417cde28ac5a69ad1a5db0776ce"
-    },
-    "V3_1_3_1_VERIFIER_REMEDIATION_MANIFEST.json.sha256": {
-      "size": 111,
-      "sha256": "f11efe55b576193bce70e3ae1ea732637cca3a149975e83ef5b088974942b866"
     },
     "V6_FETCHBACK_CORRECTION_FINDINGS.md": {
       "size": 5450,
