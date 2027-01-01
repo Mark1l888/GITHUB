@@ -8,41 +8,9 @@
       "size": 82,
       "sha256": "7ce9e764f155c0d795634ebde17fe66e41d4fc654a885ad0d878ae7626115d14"
     },
-    "e2e_a_v6.log": {
-      "size": 131947,
-      "sha256": "788486520eba03ca48d4117d5973b001999cd56121c03d7dedf593f862abce12"
-    },
-    "e2e_b_v6.log": {
-      "size": 8578,
-      "sha256": "053dc34fb5b551eab14f2e804f3bd7d1441dbcbcb528368ef30e4617086a4b7f"
-    },
-    "fetchback_verify_immutable_commit_v6.py": {
-      "size": 84151,
-      "sha256": "124a63c066774a005aebad6a7b65140bced3b2cdf417a26338028a632da5f502"
-    },
-    "mutation_results_v6.txt": {
-      "size": 4182,
-      "sha256": "5687a2a79e730e4d73812ea08d8d4763cd89bc3079eaec1488580e29ce50ede2"
-    },
     "README.md": {
       "size": 5358,
       "sha256": "5aa3b2be569b595457338a5a44f89bd6622909ec428d98bdef57796e59d8472e"
-    },
-    "test_fetchback_immutable_commit_v6.py": {
-      "size": 73674,
-      "sha256": "60b76e50392f1f6410c904949894a190844b031e5e8093c6f6fc71140e46667c"
-    },
-    "test_results_v6.xml": {
-      "size": 12159,
-      "sha256": "2a79b8505fdfebc75dcd6a51bdd56c3fce1896b65aadf711d734402838c51d6d"
-    },
-    "test_stderr_v6.txt": {
-      "size": 0,
-      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-    },
-    "test_stdout_v6.txt": {
-      "size": 2634,
-      "sha256": "2d12b5cd5111a602ed7765d9c3b9b1a75f91e37403b33bd71bbf0568848c6934"
     },
     "V3_1_3_1_EXPECTED_INVENTORY_C17.json": {
       "size": 155532,
@@ -59,6 +27,38 @@
     "V6_REMEDIATION_REPORT.md": {
       "size": 10150,
       "sha256": "6244b822505951f70155336bce7b5b331270fcbef490b9bf166ee63cf08103ad"
+    },
+    "e2e_a_v6.log": {
+      "size": 130949,
+      "sha256": "c61a743e9836931c7f87eb7ec8b8e7504c068f5ec46d7189c785050227e76ea8"
+    },
+    "e2e_b_v6.log": {
+      "size": 8458,
+      "sha256": "01b0f4be1ffd85ff3d33432724c813af4484fac1ca9477f48daa71aeef7b8ae6"
+    },
+    "fetchback_verify_immutable_commit_v6.py": {
+      "size": 84151,
+      "sha256": "124a63c066774a005aebad6a7b65140bced3b2cdf417a26338028a632da5f502"
+    },
+    "mutation_results_v6.txt": {
+      "size": 4182,
+      "sha256": "5687a2a79e730e4d73812ea08d8d4763cd89bc3079eaec1488580e29ce50ede2"
+    },
+    "test_fetchback_immutable_commit_v6.py": {
+      "size": 73674,
+      "sha256": "60b76e50392f1f6410c904949894a190844b031e5e8093c6f6fc71140e46667c"
+    },
+    "test_results_v6.xml": {
+      "size": 12159,
+      "sha256": "2a79b8505fdfebc75dcd6a51bdd56c3fce1896b65aadf711d734402838c51d6d"
+    },
+    "test_stderr_v6.txt": {
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "test_stdout_v6.txt": {
+      "size": 2634,
+      "sha256": "2d12b5cd5111a602ed7765d9c3b9b1a75f91e37403b33bd71bbf0568848c6934"
     },
     "verify_v6_publication.py": {
       "size": 16979,
