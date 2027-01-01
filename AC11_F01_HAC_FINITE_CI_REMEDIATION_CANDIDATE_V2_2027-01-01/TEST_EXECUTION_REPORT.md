@@ -1,87 +1,169 @@
-# F-01 Regression Test Execution Report (V2)
+# F-01 Regression Test Execution Report (V2 audit remediation)
 
 **Candidate:** AC11_F01_HAC_FINITE_CI_REMEDIATION_CANDIDATE_V2_2027-01-01
 **Test file:** `tests/test_f01_hac_finite_ci.py`
-**Date:** 2027-01-01
+**Date:** 2027-01-02
 
 ---
 
-## Execution status: NOT EXECUTED — interpreter unavailable
+## Execution status: EXECUTED
 
-**Runtime verification result:** No working Python interpreter is available in
-this environment.
+**Runtime verification result:** All tests executed against a working Python
+interpreter. Results below are observed runtime results, not inferred from
+static review.
 
-- `D:\ft_userdata\.venv\Scripts\python.exe` references
-  `C:\Users\ADMINCHIK\AppData\Local\Programs\Python\Python312\python.exe`,
-  which does not exist (broken venv).
-- `C:\Users\ADMINCHIK\AppData\Local\Programs\Python\Python312\python3.exe`
-  exists as a file but fails to start: exit code -1073741515
-  (0xC0000135 STATUS_DLL_NOT_FOUND) — a broken Python installation, not a
-  usable interpreter. This is not used as evidence of Python execution.
-- No system `python` or `python3` on PATH that starts successfully.
-- No alternative Python interpreter found.
+---
 
-Per the task's runtime verification rules:
+## Runtime environment (verified)
 
-- Runtime tests are **NOT EXECUTED — interpreter unavailable**.
-- No claim is made that any test passed.
-- No PASS/FAIL is inferred from static review or from any IEEE-754 reasoning
-  trace.
-- The complete test suite is preserved for later execution against a working
-  interpreter with `numpy` and `pytest`.
-- Static review and exact reproduction instructions are provided below.
+- Interpreter: `C:\Program Files\Python312\python.exe` (Python 3.12.10),
+  launched via the Windows `py` launcher. (The AppData `python3.exe`
+  installation is broken and was not used.)
+- NumPy: 2.5.5
+- pytest: 9.2.0
+- SciPy: 1.18.1 (available; candidate modules use `scipy.stats.norm.ppf` for
+  normal critical values when present, falling back to documented values
+  otherwise)
+- Command (run from the package directory):
 
-Do not use Windows Store stubs or a broken virtual environment as evidence of
-Python execution.
+  `PYTHONDONTWRITEBYTECODE=1 py -3.12 -B -m pytest tests/test_f01_hac_finite_ci.py -v`
+
+- Path-independence check (run from a different current working directory,
+  absolute path to the test file): same result collected and passed.
+- Result: **28 passed, 0 failed, 0 errors** (27 `test_*` function definitions;
+  one parametrized into two cases).
+- Bytecode: `-B` and `PYTHONDONTWRITEBYTECODE=1`; no `__pycache__` or `.pyc`
+  files created in the source tree.
 
 ---
 
 ## Test-function count (mechanically determined)
 
 Every actual `test_*` function in `tests/test_f01_hac_finite_ci.py` was
-counted mechanically (pattern `^def test_`): **23 functions**.
+counted mechanically (pattern `^def test_`): **27 functions**.
 
 V1 documentation stated varying counts (V1 README: "15 cases"; V1
 TEST_EXECUTION_REPORT table: 19 rows); the V1 file actually contained 22
 `test_*` functions including a vacuous assertion and one genuinely redundant
-test. V2 agrees everywhere on **23**.
+test. V2 agreed everywhere on 23. This audit remediation adds four new test
+functions and renames test 17; the final count is 27.
 
-## Test inventory (all 23 functions, status = Written)
+---
 
-| # | Test function | Function under test | Required F-01 case? | Status |
-|---|---------------|---------------------|---------------------|--------|
-| 1 | test_finite_beta_finite_se_valid_interval | hac_ci_from_stats | Yes (1) | Written |
-| 2 | test_se_pos_inf_invalid | hac_ci_from_stats | Yes (2) | Written |
-| 3 | test_se_neg_inf_invalid | hac_ci_from_stats | Yes (3) | Written |
-| 4 | test_se_nan_invalid | hac_ci_from_stats | Yes (4) | Written |
-| 5 | test_se_zero_invalid | hac_ci_from_stats | Yes (5) | Written |
-| 6 | test_se_negative_finite_invalid | hac_ci_from_stats | Yes (6) | Written |
-| 7 | test_beta_inf_invalid | hac_ci_from_stats | Yes (7) | Written |
-| 8 | test_beta_nan_invalid | hac_ci_from_stats | Yes (8) | Written |
-| 9 | test_endpoint_overflow_invalid | hac_ci_from_stats | Yes (9) | Written |
-| 10 | test_coverage_explicit_mask_inf_bounds_still_invalid | _coverage_from_ci | Yes (10) | Written |
-| 11 | test_coverage_explicit_mask_nan_bounds_still_invalid | _coverage_from_ci | Yes (11) | Written |
-| 12 | test_lo_gt_hi_invalid | _coverage_from_ci | Yes (12) | Written |
-| 13 | test_finite_interval_containing_true_beta_covered | _coverage_from_ci | Yes (13) | Written |
-| 14 | test_finite_interval_not_containing_true_beta_noncovered | _coverage_from_ci | Yes (14) | Written |
-| 15 | test_invalid_interval_remains_in_denominator | _coverage_from_ci | Yes (15) | Written |
-| 16 | test_coverage_from_ci_non_finite_true_beta_rejected | _coverage_from_ci | Additional | Written |
-| 17 | test_critical_regression_coverage_from_ci_beta_point5_se_pos_inf | _coverage_from_ci | Regression property | Written |
-| 18 | test_se_pos_inf_all_conf_levels_invalid | hac_ci_from_stats | Regression property | Written |
-| 19 | test_hac_ci_from_stats_to_coverage_chain_se_pos_inf | hac_ci_from_stats + _coverage_from_ci | End-to-end regression | Written |
-| 20 | test_hac_confidence_intervals_se_pos_inf_invalid | hac_confidence_intervals | Additional | Written |
-| 21 | test_hac_confidence_intervals_finite_valid | hac_confidence_intervals | Additional | Written |
-| 22 | test_coverage_from_ci_explicit_true_mask_inf_bounds | _coverage_from_ci | Additional | Written |
-| 23 | test_imports_from_candidate_modules | Import guard | Additional | Written |
+## Test inventory (all 27 functions, status = Executed)
 
-All tests test all three confidence levels (90/95/99) where relevant.
+| # | Test function | Function under test | Required F-01 case? | Confidence levels | Status |
+|---|---------------|---------------------|---------------------|-------------------|--------|
+| 1 | test_finite_beta_finite_se_valid_interval | hac_ci_from_stats | Yes (1) | 95% only | Executed |
+| 2 | test_se_pos_inf_invalid | hac_ci_from_stats | Yes (2) | 95% only | Executed |
+| 3 | test_se_neg_inf_invalid | hac_ci_from_stats | Yes (3) | 95% only | Executed |
+| 4 | test_se_nan_invalid | hac_ci_from_stats | Yes (4) | 95% only | Executed |
+| 5 | test_se_zero_invalid | hac_ci_from_stats | Yes (5) | 95% only | Executed |
+| 6 | test_se_negative_finite_invalid | hac_ci_from_stats | Yes (6) | 95% only | Executed |
+| 7 | test_beta_inf_invalid | hac_ci_from_stats | Yes (7) | 95% only | Executed |
+| 8 | test_beta_nan_invalid | hac_ci_from_stats | Yes (8) | 95% only | Executed |
+| 9 | test_endpoint_overflow_invalid | hac_ci_from_stats | Yes (9) | 95% only | Executed |
+| 10 | test_hac_confidence_intervals_endpoint_overflow_invalid | hac_confidence_intervals | Additional | 95% only | Executed |
+| 11 | test_coverage_explicit_mask_inf_bounds_still_invalid | _coverage_from_ci | Yes (10) | n/a (no conf-level param) | Executed |
+| 12 | test_coverage_explicit_mask_nan_bounds_still_invalid | _coverage_from_ci | Yes (11) | n/a | Executed |
+| 13 | test_lo_gt_hi_invalid | _coverage_from_ci | Yes (12) | n/a | Executed |
+| 14 | test_lo_gt_hi_explicit_true_mask_invalid | _coverage_from_ci | Additional | n/a | Executed |
+| 15 | test_finite_interval_containing_true_beta_covered | _coverage_from_ci | Yes (13) | n/a | Executed |
+| 16 | test_finite_interval_not_containing_true_beta_noncovered | _coverage_from_ci | Yes (14) | n/a | Executed |
+| 17 | test_invalid_interval_remains_in_denominator | _coverage_from_ci | Yes (15) | n/a | Executed |
+| 18 | test_coverage_from_ci_non_finite_true_beta_rejected | _coverage_from_ci | Additional | n/a | Executed |
+| 19 | test_nonfinite_interval_rejected_without_explicit_mask | _coverage_from_ci | Control / non-regression | n/a | Executed |
+| 20 | test_se_pos_inf_all_conf_levels_invalid | hac_ci_from_stats | Regression property | 90/95/99 | Executed |
+| 21 | test_hac_ci_from_stats_to_coverage_chain_se_pos_inf | hac_ci_from_stats + _coverage_from_ci | End-to-end regression | 90/95/99 | Executed |
+| 22 | test_hac_confidence_intervals_se_pos_inf_invalid | hac_confidence_intervals | Additional | 95% only | Executed |
+| 23 | test_hac_confidence_intervals_finite_valid | hac_confidence_intervals | Additional | 90/95/99 | Executed |
+| 24 | test_coverage_from_ci_explicit_true_mask_inf_bounds | _coverage_from_ci | Additional | n/a | Executed |
+| 25 | test_coverage_explicit_mask_one_sided_inf_bounds_invalid | _coverage_from_ci | Additional | n/a | Executed (parametrized: 2 cases) |
+| 26 | test_optional_no_scipy_normal_critical_value_fallback | hac_ci_from_stats + hac_confidence_intervals | Additional | 90/95/99 | Executed |
+| 27 | test_imports_from_candidate_modules | Import guard | Additional | n/a | Executed |
+
+---
+
+## Confidence-level coverage (exact)
+
+The suite contains a mixture; not every test exercises all three confidence
+levels.
+
+Tests limited to 95%:
+test_finite_beta_finite_se_valid_interval, test_se_pos_inf_invalid,
+test_se_neg_inf_invalid, test_se_nan_invalid, test_se_zero_invalid,
+test_se_negative_finite_invalid, test_beta_inf_invalid, test_beta_nan_invalid,
+test_endpoint_overflow_invalid,
+test_hac_confidence_intervals_endpoint_overflow_invalid,
+test_hac_confidence_intervals_se_pos_inf_invalid.
+
+Direct `_coverage_from_ci()` tests (do not accept a confidence-level parameter):
+test_coverage_explicit_mask_inf_bounds_still_invalid,
+test_coverage_explicit_mask_nan_bounds_still_invalid, test_lo_gt_hi_invalid,
+test_lo_gt_hi_explicit_true_mask_invalid, test_finite_interval_containing_true_beta_covered,
+test_finite_interval_not_containing_true_beta_noncovered,
+test_invalid_interval_remains_in_denominator,
+test_coverage_from_ci_non_finite_true_beta_rejected,
+test_nonfinite_interval_rejected_without_explicit_mask,
+test_coverage_from_ci_explicit_true_mask_inf_bounds,
+test_coverage_explicit_mask_one_sided_inf_bounds_invalid.
+
+Tests that explicitly iterate over 90/95/99:
+test_se_pos_inf_all_conf_levels_invalid,
+test_hac_ci_from_stats_to_coverage_chain_se_pos_inf,
+test_hac_confidence_intervals_finite_valid,
+test_optional_no_scipy_normal_critical_value_fallback.
+
+Import guard (no confidence level): test_imports_from_candidate_modules.
+
+---
+
+## Explicit-mask test classification
+
+Tests that pass an explicitly true supplied `valid_mask`:
+- test_coverage_explicit_mask_inf_bounds_still_invalid
+- test_coverage_explicit_mask_nan_bounds_still_invalid
+- test_lo_gt_hi_explicit_true_mask_invalid
+- test_coverage_from_ci_explicit_true_mask_inf_bounds
+- test_coverage_explicit_mask_one_sided_inf_bounds_invalid (parametrized)
+
+Tests that pass `valid_mask=None`:
+- test_lo_gt_hi_invalid, test_finite_interval_containing_true_beta_covered,
+  test_finite_interval_not_containing_true_beta_noncovered,
+  test_invalid_interval_remains_in_denominator,
+  test_coverage_from_ci_non_finite_true_beta_rejected,
+  test_nonfinite_interval_rejected_without_explicit_mask
+
+Tests that exercise the end-to-end chain:
+- test_hac_ci_from_stats_to_coverage_chain_se_pos_inf
+
+Note: test 19
+(`test_nonfinite_interval_rejected_without_explicit_mask`, formerly test 17)
+passes `valid_mask=None`; it is not an explicit-mask test and does not
+independently catch the original F-01 explicit-mask bypass.
+
+---
+
+## `hac_confidence_intervals()` test descriptions
+
+- Test 22 `test_hac_confidence_intervals_se_pos_inf_invalid` tests the
+  `SE=+Inf` case through `hac_confidence_intervals()`.
+- Test 23 `test_hac_confidence_intervals_finite_valid` tests an ordinary finite
+  standard error with valid bounds at 90/95/99.
+- New test 10 `test_hac_confidence_intervals_endpoint_overflow_invalid` tests
+  the separate `hac_confidence_intervals()` helper with finite beta/SE whose
+  computed endpoints overflow (invalid; both endpoints non-finite).
+
+---
 
 ## Execution classification
 
-- Tests written: 23
-- Tests statically inspected: 23
-- Tests actually executed: 0 (no working interpreter)
-- Tests not executed: 23
+- Tests written: 27
+- Tests statically inspected: 27
+- Tests actually executed: 27 (28 invocations including the parametrized case)
+- Tests not executed: 0
+
+---
 
 ## Corrections vs V1 test report
 
@@ -101,80 +183,86 @@ All tests test all three confidence levels (90/95/99) where relevant.
    calls `hac_ci_from_stats(beta=[0.5], se=[+Inf])`, passes the actual `lo`,
    `hi`, and `valid` outputs into `_coverage_from_ci()`, and verifies
    valid=0, covered=0, invalid=1, total=1, coverage=0.0 at 90/95/99.
-6. The independent test where a caller explicitly supplies `valid_mask=True`
-   with infinite bounds is retained (`test_coverage_explicit_mask_inf_bounds_still_invalid`,
+6. The independent tests where a caller explicitly supplies `valid_mask=True`
+   with infinite bounds are retained
+   (`test_coverage_explicit_mask_inf_bounds_still_invalid`,
    `test_coverage_explicit_mask_nan_bounds_still_invalid`,
-   `test_coverage_from_ci_explicit_true_mask_inf_bounds`); it must still be
+   `test_coverage_from_ci_explicit_true_mask_inf_bounds`); they must still be
    rejected.
 7. All 15 required F-01 test cases are preserved.
+8. Test 17 renamed from
+   `test_critical_regression_coverage_from_ci_beta_point5_se_pos_inf` to
+   `test_nonfinite_interval_rejected_without_explicit_mask` and reclassified as
+   a control/non-regression test (it passes `valid_mask=None`).
+9. Test count corrected from 23 to 27.
+10. Test 1 now resolves the normal critical value from the implementation's
+    active mode (`ci_mod._HAS_SCIPY`): the SciPy normal quantile when SciPy is
+    available, the fallback 1.96 otherwise.
+11. Test 9 strengthened to assert that both endpoints are non-finite (replacing
+    a chained `or` that passed when only one endpoint was non-finite).
+12. New test `test_hac_confidence_intervals_endpoint_overflow_invalid` covers
+    endpoint overflow in the separate `hac_confidence_intervals()` helper.
+13. New test `test_lo_gt_hi_explicit_true_mask_invalid` covers `lo > hi` with
+    an explicitly true mask.
+14. New test `test_coverage_explicit_mask_one_sided_inf_bounds_invalid`
+    (parametrized) covers both one-sided infinite-boundary orientations with an
+    explicitly true mask.
+15. New test `test_optional_no_scipy_normal_critical_value_fallback` covers the
+    documented no-SciPy normal-critical-value fallback.
+16. Test path resolution derived from `__file__` (independent of the process
+    current working directory); import guard checks the exact resolved
+    candidate directory for both modules.
 
-## Expected results (when executed)
+---
+
+## Expected results (confirmed by execution)
 
 For the critical regression case (beta=0.5, SE=+Inf), chained end-to-end:
 
-| Quantity | Expected value |
-|----------|----------------|
-| valid count | 0 |
-| covered count | 0 |
-| invalid count | 1 |
-| total count | 1 |
-| coverage | 0.0 |
+| Quantity | Expected value | Observed |
+|----------|----------------|----------|
+| valid count | 0 | 0 |
+| covered count | 0 | 0 |
+| invalid count | 1 | 1 |
+| total count | 1 | 1 |
+| coverage | 0.0 | 0.0 |
 
-Holds at all three confidence levels (90/95/99).
+Holds at all three confidence levels (90/95/99). All 27 test functions passed
+(28 invocations including the parametrized case).
 
-For the mixed case (one valid [0.3, 0.7] covering 0.5 + one invalid [-Inf, +Inf]):
-
-| Quantity | Expected value |
-|----------|----------------|
-| total | 2 |
-| valid | 1 |
-| invalid | 1 |
-| covered | 1 |
-| coverage | 0.5 |
-
-## Actual imports and dependencies (verified against source)
-
-The candidate modules `candidate/stats_ac.py` and
-`candidate/stats_ac_ci.py` import at module level:
-
-- `from __future__ import annotations`
-- `import math`
-- `import numpy as np`
-
-SciPy is imported at module initialization through an optional guarded import
-(`from scipy import stats as _stats` inside `try/except`, flag `_HAS_SCIPY`);
-when scipy is unavailable, normal-approximation critical values are used as a
-fallback.
-
-**There is NO module-level `import ac11_common` in either candidate module.**
-The V1 claim that both modules import `ac11_common` at module level is not
-supported by the source and has been removed from this report.
+---
 
 ## Static review summary
 
 The test file was reviewed statically for correctness:
 
 1. All 15 required F-01 test cases are present.
-2. Critical regression property tested end-to-end at all three confidence
-   levels (test 19).
+2. End-to-end regression behavior is asserted by written test 21
+   (`test_hac_ci_from_stats_to_coverage_chain_se_pos_inf`) at all three
+   confidence levels (90/95/99). This report distinguishes: test source
+   exists; test assertions were statically inspected; runtime execution was
+   performed; runtime result is 28 passed / 0 failed.
 3. `_coverage_from_ci()` tested independently with explicitly true supplied
-   validity masks and infinite bounds (tests 10, 11, 17, 22).
-4. `hac_confidence_intervals()` from stats_ac.py tested with the same SE=+Inf
-   case (tests 20, 21), confirming the duplicated API fix.
-5. No DGP functions, bootstrap methods, seeds, runners, or production
-   services are used — only synthetic values and numpy.
+   validity masks and infinite bounds (see explicit-mask classification above);
+   test 19 passes `valid_mask=None` and is not counted as an explicit-mask
+   test.
+4. `hac_confidence_intervals()` from stats_ac.py tested with SE=+Inf (test 22),
+   finite valid bounds (test 23), and endpoint overflow (new test 10).
+5. No DGP functions, bootstrap methods, seeds, runners, or production services
+   are used — only synthetic values and numpy.
 6. Tests are deterministic — no randomness, no timestamps, no external data.
 7. The import guard asserts the candidate copies (not the RC2 canonical code)
-   are under test.
+   are under test, checking the exact resolved candidate directory.
+
+---
 
 ## Exact reproduction instructions
 
 ### Prerequisites
 
 1. A working Python 3.12 interpreter with `numpy` and `pytest` installed.
-   The environment above has no working interpreter; this step is blocked
-   until one is available. Do not substitute the broken venv or a Windows
-   Store stub.
+   SciPy is optional: the candidate modules fall back to documented normal
+   critical values when SciPy is absent; the test suite does not require it.
 2. The candidate directory must be accessible:
    ```
    D:\ft_userdata\<publish-location>\AC11_F01_HAC_FINITE_CI_REMEDIATION_CANDIDATE_V2_2027-01-01\
@@ -182,25 +270,34 @@ The test file was reviewed statically for correctness:
 
 ### Run command (when a working interpreter exists)
 
-From the candidate directory:
+From the package directory:
 
 ```powershell
 Set-Item -Path env:PYTHONDONTWRITEBYTECODE -Value "1"
-python -B -m pytest tests/test_f01_hac_finite_ci.py -v
+py -3.12 -B -m pytest tests/test_f01_hac_finite_ci.py -v
 ```
+
+Path independence: the test file resolves `candidate/` from `__file__`, so the
+suite can be collected and executed from any current working directory by
+passing the absolute path to the test file.
 
 ### Verification checklist after execution
 
-- [ ] All 23 test functions collected and executed.
+- [ ] All 27 test functions collected (28 invocations including the parametrized case).
 - [ ] Zero failures, zero errors.
 - [ ] Tests pass at all three confidence levels (90/95/99) where relevant.
 - [ ] No `__pycache__` or `.pyc` files created in the source tree
   (enforced by `-B` and `PYTHONDONTWRITEBYTECODE=1`).
 - [ ] Temporary outputs kept outside the repository.
 
+---
+
 ## Notes
 
 - The test file adds `candidate/` to `sys.path` before importing, ensuring the
-  candidate copies are tested (not the RC2 canonical code).
-- No bytecode/cache directories should be created in the source tree when run
-  with `python -B` and `PYTHONDONTWRITEBYTECODE=1`.
+  candidate copies are tested (not the RC2 canonical code). The path is derived
+  from the test file location
+  (`Path(__file__).resolve().parent.parent / "candidate"`), so the suite is
+  independent of the process current working directory.
+- SciPy availability is detected at runtime from each candidate module's
+  `_HAS_SCIPY` flag; no installation is required.

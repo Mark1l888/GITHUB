@@ -3,7 +3,13 @@
 **Defect ID:** F-01 — HAC finite-CI validity bypass
 **Baseline commit:** `d2ab82175bac9b627cfbc2919ad9b48f469b6ea0` (RC2 canonical code)
 **Candidate:** AC11_F01_HAC_FINITE_CI_REMEDIATION_CANDIDATE_V2_2027-01-01
-**Branch:** `ac11-f01-hac-finite-ci-candidate-v2-20270101`
+**Branch:** `ac11-f01-hac-finite-ci-candidate-v2-20270101` (implementation-origin
+V2 branch at `f9c9a1e8bd30e5d95765cd2fda2221322468e934`; not the current
+package revision)
+**Package base:** `ac11-f01-hac-finite-ci-v2-integrity-fix-20270102` at
+`0989cc079af22ff97563332a2ead3783b16857f9`
+**Audit-remediation branch:** `ac11-f01-hac-finite-ci-v2-audit-remediation-20270102`,
+created from `0989cc079af22ff97563332a2ead3783b16857f9`
 **Affected files:** `stats_ac_ci.py`, `stats_ac.py`
 
 **V2 note:** The accompanying `F01_REMEDIATION.diff` was regenerated directly

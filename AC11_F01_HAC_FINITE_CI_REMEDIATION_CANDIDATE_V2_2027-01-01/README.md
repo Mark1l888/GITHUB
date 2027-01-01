@@ -3,9 +3,17 @@
 **Candidate directory:** `AC11_F01_HAC_FINITE_CI_REMEDIATION_CANDIDATE_V2_2027-01-01/`
 **Baseline commit:** `d2ab82175bac9b627cfbc2919ad9b48f469b6ea0` (RC2 canonical code)
 **Repository:** https://github.com/Mark1l888/GITHUB
-**Candidate branch:** `ac11-f01-hac-finite-ci-candidate-v2-20270101`
+**Implementation-origin branch:** `ac11-f01-hac-finite-ci-candidate-v2-20270101` at
+`f9c9a1e8bd30e5d95765cd2fda2221322468e934` (V2 implementation origin;
+preserved as provenance, not the current package revision)
 **V1 branch retained unchanged:** `ac11-f01-hac-finite-ci-candidate-20270101` at
 `38460ee0b34bc0310a157172d93e2eb8d126f577`
+**Previous integrity-correction package base:** branch
+`ac11-f01-hac-finite-ci-v2-integrity-fix-20270102` at
+`0989cc079af22ff97563332a2ead3783b16857f9`
+**Current audit-remediation branch:** `ac11-f01-hac-finite-ci-v2-audit-remediation-20270102`,
+created from `0989cc079af22ff97563332a2ead3783b16857f9` (final commit SHA recorded
+in the remediation report after publication)
 **Date:** 2027-01-01
 
 ---
@@ -92,7 +100,7 @@ The coverage function itself is now defensive:
 | `candidate/stats_ac_ci.py` | Corrected candidate copy of stats_ac_ci.py |
 | `candidate/rc2_baseline_stats_ac.py` | Original RC2 reference copy of stats_ac.py (byte-identical to baseline blob) |
 | `candidate/rc2_baseline_stats_ac_ci.py` | Original RC2 reference copy of stats_ac_ci.py (byte-identical to baseline blob) |
-| `tests/test_f01_hac_finite_ci.py` | Isolated synthetic regression tests (23 `test_*` functions: 15 required F-01 cases + 8 additional regression/guard/import cases) |
+| `tests/test_f01_hac_finite_ci.py` | Isolated synthetic regression tests (27 `test_*` functions: 15 required F-01 cases + 12 additional regression/guard/import/fallback cases) |
 | `F02_NORMATIVE_THRESHOLD_RECONCILIATION.md` | F-02 clarification note (no implementation) |
 | `SOURCE_BASELINE_IDENTITIES.csv` | Original Git blob identities and SHA-256 hashes |
 | `CANDIDATE_MANIFEST_SHA256.txt` | SHA-256 manifest of all candidate package payload files |
@@ -186,10 +194,21 @@ passed.
 
 ## GitHub publication
 
-Published on branch `ac11-f01-hac-finite-ci-candidate-v2-20270101` rooted at
-commit `d2ab82175bac9b627cfbc2919ad9b48f469b6ea0`. Contains only new candidate
-directory additions; no pre-existing files modified. V1 branch and commit
-retain unchanged.
+Implementation origin: V2 candidate branch `ac11-f01-hac-finite-ci-candidate-v2-20270101`
+at commit `f9c9a1e8bd30e5d95765cd2fda2221322468e934`, rooted at baseline commit
+`d2ab82175bac9b627cfbc2919ad9b48f469b6ea0`. Contains only new candidate
+directory additions; no pre-existing files modified. V1 branch and commit retain
+unchanged.
+
+Current package revision: this audit-remediation package is published on branch
+`ac11-f01-hac-finite-ci-v2-audit-remediation-20270102`, created from commit
+`0989cc079af22ff97563332a2ead3783b16857f9` (the previous
+integrity-correction package base). The resulting commit SHA is recorded in the
+final remediation report after publication; it is not known before the commit
+exists.
+
+The implementation-origin V2 branch is preserved explicitly as provenance and is
+not relabelled or removed.
 
 ---
 
