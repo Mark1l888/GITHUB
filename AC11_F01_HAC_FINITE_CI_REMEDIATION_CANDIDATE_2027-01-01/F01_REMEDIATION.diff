@@ -1,0 +1,82 @@
+diff --git a/AC11_PASS_RECOVERY_AUDIT_PACKAGE/D_code_technical/rc2_canonical_code/stats_ac_ci.py b/AC11_PASS_RECOVERY_AUDIT_PACKAGE/D_code_technical/rc2_canonical_code/stats_ac_ci.py
+--- a/AC11_PASS_RECOVERY_AUDIT_PACKAGE/D_code_technical/rc2_canonical_code/stats_ac_ci.py
++++ b/AC11_PASS_RECOVERY_AUDIT_PACKAGE/D_code_technical/rc2_canonical_code/stats_ac_ci.py
+@@ -149,12 +149,22 @@ def _coverage_from_ci(ci_lo, ci_hi, true_beta, valid_mask=None):
+     else:
+         true_beta = np.asarray(true_beta, dtype=float)
+ 
+-    if valid_mask is None:
+-        # NaN or Inf bounds are invalid; lo<=hi required.
+-        valid_mask = (
+-            np.isfinite(ci_lo) & np.isfinite(ci_hi) & (ci_lo <= ci_hi)
+-        )
++    # Mandatory interval validity: finite bounds, lo <= hi, finite true beta.
++    # This is applied even when a caller-supplied valid_mask is passed, so
++    # that upstream defects (e.g. se=+Inf passing a naive se > 0 check)
++    # cannot silently produce a covering [-Inf, +Inf] interval.
++    bounds_valid = (
++        np.isfinite(ci_lo) & np.isfinite(ci_hi) & (ci_lo <= ci_hi) & np.isfinite(true_beta)
++    )
++
++    if valid_mask is None:
++        valid_mask = bounds_valid
++    else:
++        # A caller-supplied mask must never override the finite-bound contract.
++        valid_mask = np.asarray(valid_mask, dtype=bool) & bounds_valid
+ 
+     invalid_mask = ~valid_mask
+     covered = valid_mask & (ci_lo <= true_beta) & (true_beta <= ci_hi)
+@@ -648,13 +658,23 @@ def hac_ci_from_stats(beta, se, conf_levels=(0.90, 0.95, 0.99), df=None,
+                 {0.90: 1.645, 0.95: 1.96, 0.99: 2.576}.get(conf, 1.96)
+         valid = (~np.isnan(se)) & (se > 0)
+         lo = np.full(beta.shape, np.nan)
+         hi = np.full(beta.shape, np.nan)
+         lo[valid] = beta[valid] - crit * se[valid]
+         hi[valid] = beta[valid] + crit * se[valid]
+-        result[f"{int(conf * 100)}%"] = {"lo": lo, "hi": hi, "crit": crit, "valid": valid}
++        # Re-validate: finite bounds and lo <= hi (catches overflow from
++        # beta +/- crit*se even when se is finite but extreme).
++        bounds_valid = (
++            np.isfinite(lo) & np.isfinite(hi) & (lo <= hi)
++        )
++        valid = base_valid & bounds_valid
++        result[f"{int(conf * 100)}%"] = {"lo": lo, "hi": hi, "crit": crit, "valid": valid}
+     return result
+ 
+ 
+ # ---------------------------------------------------------------------------
+ # 7. Studentized bootstrap-t CI helpers (v1.1.1-AC11)
+diff --git a/AC11_PASS_RECOVERY_AUDIT_PACKAGE/D_code_technical/rc2_canonical_code/stats_ac.py b/AC11_PASS_RECOVERY_AUDIT_PACKAGE/D_code_technical/rc2_canonical_code/stats_ac.py
+--- a/AC11_PASS_RECOVERY_AUDIT_PACKAGE/D_code_technical/rc2_canonical_code/stats_ac.py
++++ b/AC11_PASS_RECOVERY_AUDIT_PACKAGE/D_code_technical/rc2_canonical_code/stats_ac.py
+@@ -1381,13 +1381,23 @@ def hac_confidence_intervals(beta, se, conf_levels=(0.90, 0.95, 0.99), df=None,
+                 {0.90: 1.645, 0.95: 1.96, 0.99: 2.576}.get(conf, 1.96)
+         valid = (~np.isnan(se)) & (se > 0)
+         lo = np.full(beta.shape, np.nan)
+         hi = np.full(beta.shape, np.nan)
+         lo[valid] = beta[valid] - crit * se[valid]
+         hi[valid] = beta[valid] + crit * se[valid]
+-        result[f"{int(conf * 100)}%"] = {
+-            "lo": lo, "hi": hi, "crit": crit, "valid": valid,
+-        }
++        # Base validity: finite beta, finite positive se, finite crit.
++        # se=+Inf is NOT valid (passes ~isnan & >0 but overflows bounds).
++        base_valid = np.isfinite(beta) & np.isfinite(se) & (se > 0) & np.isfinite(crit)
++        lo = np.full(beta.shape, np.nan)
++        hi = np.full(beta.shape, np.nan)
++        lo[base_valid] = beta[base_valid] - crit * se[base_valid]
++        hi[base_valid] = beta[base_valid] + crit * se[base_valid]
++        # Re-validate: finite bounds and lo <= hi (catches overflow from
++        # beta +/- crit*se even when se is finite but extreme).
++        bounds_valid = (
++            np.isfinite(lo) & np.isfinite(hi) & (lo <= hi)
++        )
++        valid = base_valid & bounds_valid
++        result[f"{int(conf * 100)}%"] = {
++            "lo": lo, "hi": hi, "crit": crit, "valid": valid,
++        }
+     return result
+ 
+ 
+ # ---------------------------------------------------------------------------
+ # 7b. Bootstrap/wild-bootstrap confidence intervals (percentile method)
