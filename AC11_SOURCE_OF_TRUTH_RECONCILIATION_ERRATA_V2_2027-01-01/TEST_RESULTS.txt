@@ -1,0 +1,98 @@
+HYBRID AC-11 V7 Source-of-Truth Reconciliation Errata V2 — Test Results
+=======================================================================
+Starting commit: 0069bc1880060b7ec99aec1022639dd70a82084a (origin/main, verified)
+Repository: Mark1l888/GITHUB, branch: main
+All hashes computed from exact committed Git blob bytes via `git cat-file blob`.
+SHA-256 implementation verified against NIST test vector SHA-256("abc") =
+ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad.
+Content extraction independently confirmed by `git hash-object --stdin`
+reproducing each git blob SHA.
+
+CORRECTION A — Owner Decision Log hash and size
+-------------------------------------------------
+Path 01_PREREGISTRATION/AC11_OWNER_DECISIONS_LOG.md:
+  git blob SHA: 337bae45428ce7e3ca09e20cca56c5bc576d2aaf
+  byte size: 14354 (git cat-file -s confirmed)
+  full SHA-256: ba3b96bab0520d3e0b05d5f5ccffe9e4487f5ccf2583e8df795994c41b4e9595
+  newline format: LF (CR=0, LF=205)
+Path 04_GOVERNANCE/AC11_OWNER_DECISIONS_LOG.md:
+  same git blob 337bae45428ce7e3ca09e20cca56c5bc576d2aaf; same size and SHA-256
+Previous report recorded (incorrect): SHA-256 3A4198EB2AA2A2EB3A401471476BA48859F74AF0F0B2FFB265BB4855EE191C26, size 29120.
+  The 29120-byte / 3A4198EB... value resulted from a PowerShell text-mode
+  redirection of `git cat-file blob` (corrupted extraction); corrected to
+  14354 bytes / ba3b96bab0520d3e0b05d5f5ccffe9e4487f5ccf2583e8df795994c41b4e9595.
+  SHA-256 independently confirmed by certutil -hashfile and .NET System.Security.Cryptography.
+TEST RESULT: PASSED — corrected hash and size recorded.
+
+CORRECTION B — RC3 manifest line-endings and byte identity
+-----------------------------------------------------------
+RC3_921 (SHA256_MANIFEST_RC3_921.json):
+  git blob SHA: f886d19f390a9e58b06a2e389692a35723983c9d
+  byte size: 921
+  full SHA-256: 188f7b579bd1582185186448a397e5a110e5efe94996fdefc8efca1a30e968cd
+  newline format: LF
+RC3_932 (SHA256_MANIFEST_RC3_932.json):
+  git blob SHA: c26eec44d719ed1e82d052963bdfa93e531315ce
+  byte size: 932
+  full SHA-256: da703af188ed7611755b69d6609a3dc75d6ff34d4b5b051fac67addd3e2e1b62
+  newline format: CRLF
+Root manifest 05_SEEDS_AND_MANIFESTS/AC11_SOURCE_MANIFEST_SHA256.json:
+  git blob SHA: f886d19f390a9e58b06a2e389692a35723983c9d (same as RC3_921)
+  byte size: 921; full SHA-256: 188f7b579bd1582185186448a397e5a110e5efe94996fdefc8efca1a30e968cd
+  newline format: LF
+Verdicts:
+  - RC3_921 and root manifest are BYTE-IDENTICAL (same git blob).
+  - RC3_932 is a CRLF variant; different git blob identity, different byte size (932 vs 921), different full SHA-256. NOT byte-identical to RC3_921.
+  - JSON key/value content semantically equivalent after LF normalization (normalized texts equal).
+  - Previous blanket claim "all examined repository blobs are LF-only" is INCORRECT: RC3_932 is CRLF.
+TEST RESULT: PASSED.
+
+CORRECTION C — Gate import path scope
+--------------------------------------
+RC2 runner: AC11_PASS_RECOVERY_AUDIT_PACKAGE/D_code_technical/rc2_canonical_code/run_ac11_confirmatory.py (VERIFIED EXISTS)
+Runner import-path calculation (lines 81-84): abspath(__file__) + three ".." parents = repository root; join "research_platform/experiment_engine/experiment_gate.py".
+Computed repo-root Gate import target: research_platform/experiment_engine/experiment_gate.py
+Exact repo-root target at commit 0069bc1880060b7ec99aec1022639dd70a82084a: ABSENT (git cat-file -e: fatal: path does not exist)
+research_platform package at repository root: ABSENT -> fallback package import cannot resolve.
+Nested historical Gate copy: AC11_FINAL_REVIEW_2026-12-19/source/research_platform/experiment_engine/experiment_gate.py EXISTS but is NOT at the computed repo-root import target.
+Gate copies: 02_SOURCE_CODE/gate/experiment_gate.py and 04_GOVERNANCE/experiment_gate.py both resolve to git blob 7361ea9d5da197e2e112d01523f0f5faa3fed5d3 -> BYTE-IDENTICAL.
+Gate in RC2 eight-module source manifest: NOT included (UNMANIFESTED, per OD-13).
+TEST RESULT: PASSED — verdict: the committed RC2 runner's expected repo-root Gate import target is absent; a historical nested copy exists but does not satisfy that relative path.
+
+CORRECTION D — Reproducible RC2 ZIP archive scan
+------------------------------------------------
+Enumerated every .zip blob in commit 0069bc1880060b7ec99aec1022639dd70a82084a: 135 entries.
+Computed full SHA-256 from git cat-file blob bytes (binary-safe) for all 135.
+D1-designated RC2 ZIP SHA-256: 80b6f12bc2204202155b5e56508284ee1c7c02598795a47dc65806b031ecea8c
+Comparison result: NO zip blob matches the D1 hash.
+Independent spot-check: AC11_C06_SANDWICH_CORRECTION_PACKAGE.zip (blob ac30ef5b...) hashed with certutil -hashfile = 285df2e0d9597093a08a6f0549d8c9524e0df2d59efb8d42d09025e144fd02e9, matching the batch computation.
+Conclusion label: NOT LOCATED IN STARTING COMMIT (absence proven only within this commit; not proof the original archive never existed outside this repository).
+TEST RESULT: PASSED — complete CSV RC2_ARCHIVE_SCAN_135.csv produced (135 entries, 0 matches).
+
+CORRECTION E — Owner decision conflict remains unresolved
+----------------------------------------------------------
+Controlling log 01_PREREGISTRATION/AC11_OWNER_DECISIONS_LOG.md and duplicate
+04_GOVERNANCE/AC11_OWNER_DECISIONS_LOG.md are identical (same blob 337bae45...);
+both contain D1-D9 and no DQ-1 or OD-8...OD-15 entries.
+Addendum REV2 (F03_POST_AUDIT_EVIDENCE_REMEDIATION_V3_1_3_1_2026-12-31/
+regression/v32_clean_extract/AC11_OWNER_DECISIONS_ADDENDUM_2026-12-21_REV2.md):
+contains OD-8 through OD-15 and DQ-1 through DQ-5; claims Entry DQ-1 was appended
+to the controlling log with stated post-append identity.
+Current committed controlling log does NOT contain DQ-1 and does not match the
+addendum's claimed post-append identity.
+TEST RESULT: CONFIRMED — owner-decision provenance remains CONFLICTED.
+
+FINAL STATUS
+------------
+D1 RC2 manifest identity: eight source modules match 8/8.
+Root 02_SOURCE_CODE/ identity: nine files match its own root manifest 9/9 (root code not interchangeable with D1 RC2).
+D1 RC2 ZIP archive identity: NOT LOCATED IN STARTING COMMIT.
+Gate import target: absent at exact repository-relative path.
+HAC Inf SE defect: PRESENT in RC2.
+stop_invalid_fraction_max: NOT WIRED in RC2.
+Multiplicity: NOT FROZEN.
+Delta/global power: UNRESOLVED.
+Owner decision log/addendum conflict: CONFLICTED.
+F-M02 owner acceptance: PENDING.
+D9: PENDING / NOT APPROVED.
+AC-11 CONFIRMATORY STATUS: NOT AUTHORIZED

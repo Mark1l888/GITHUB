@@ -1,0 +1,13 @@
+item,detail,finding
+RC2 canonical runner path,AC11_PASS_RECOVERY_AUDIT_PACKAGE/D_code_technical/rc2_canonical_code/run_ac11_confirmatory.py,VERIFIED_EXISTS
+Runner import-path calculation,os.path.abspath(__file__) -> three ".." parents -> repository root, then join "research_platform/experiment_engine/experiment_gate.py",VERIFIED
+Computed repo-root Gate import target,research_platform/experiment_engine/experiment_gate.py,ABSENT_FROM_COMMITTED_TREE
+Runner _GATE_MODULE_PATH source lines,run_ac11_confirmatory.py lines 81-84,VERIFIED
+Exact repo-root target exists at 0069bc1880060b7ec99aec1022639dd70a82084a,research_platform/experiment_engine/experiment_gate.py,NO (fatal: path does not exist)
+research_platform package at repository root,research_platform/,NO (fatal: path does not exist) -> fallback package import cannot resolve
+Nested historical Gate copy,AC11_FINAL_REVIEW_2026-12-19/source/research_platform/experiment_engine/experiment_gate.py,EXISTS but NOT at the computed repo-root import target
+Gate copy 02_SOURCE_CODE/gate/experiment_gate.py,git blob 7361ea9d5da197e2e112d01523f0f5faa3fed5d3,BYTE-IDENTICAL to 04_GOVERNANCE copy
+Gate copy 04_GOVERNANCE/experiment_gate.py,git blob 7361ea9d5da197e2e112d01523f0f5faa3fed5d3,BYTE-IDENTICAL to 02_SOURCE_CODE/gate copy
+Gate in RC2 eight-module source manifest,code/SHA256_MANIFEST.json,NO - UNMANIFESTED (per OD-13)
+Existing tests Gate path,06_TESTS/test_manifest_gate.py lines 150-153 and 175-178 reference research_platform/experiment_engine/experiment_gate.py via the same ../.. computation,POINTS TO THE SAME ABSENT REPO-ROOT RELATIVE PATH
+Corrected verdict,The committed RC2 runner's expected repo-root Gate import target is absent; a historical nested copy exists but does not satisfy that relative path,CONFIRMED
