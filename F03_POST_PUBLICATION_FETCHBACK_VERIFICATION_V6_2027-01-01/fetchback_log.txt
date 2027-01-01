@@ -1,0 +1,99 @@
+=== 1. Resolve Commit ===
+Requested: d15daeac2692f976568b5ef6acba88cb7c3070f7
+Resolved:  d15daeac2692f976568b5ef6acba88cb7c3070f7
+Parent SHA: e5eb9d0958491baed80872384e1470a891ae1124
+Tree SHA: 2688091e05f7df4b01931f59d78a08c4ed25580e
+
+=== 2. Recursive Tree ===
+Truncated: False
+Total entries: 4384
+
+=== 3. Package Directory Tree (F03_POST_AUDIT_EVIDENCE_V3_1_3_1_VERIFIER_REMEDIATION_V6_2027-01-01/) ===
+Package entries: 17
+  F03_POST_AUDIT_EVIDENCE_V3_1_3_1_VERIFIER_REMEDIATION_V6_2027-01-01/.gitattributes (blob, sha=1293fad8e6694bf8e035991b33e8eeef7c5c6a72)
+  F03_POST_AUDIT_EVIDENCE_V3_1_3_1_VERIFIER_REMEDIATION_V6_2027-01-01/README.md (blob, sha=667388006c19a352e5719095b8ee36a4bbafc063)
+  F03_POST_AUDIT_EVIDENCE_V3_1_3_1_VERIFIER_REMEDIATION_V6_2027-01-01/V3_1_3_1_EXPECTED_INVENTORY_C17.json (blob, sha=2ef7c8b957acd8d532e24393a39c94d78d848274)
+  F03_POST_AUDIT_EVIDENCE_V3_1_3_1_VERIFIER_REMEDIATION_V6_2027-01-01/V3_1_3_1_EXPECTED_INVENTORY_V2_PACKAGE.json (blob, sha=5c5ac62daad849fd07d7c0afae61d8adc5c7443b)
+  F03_POST_AUDIT_EVIDENCE_V3_1_3_1_VERIFIER_REMEDIATION_V6_2027-01-01/V3_1_3_1_VERIFIER_REMEDIATION_MANIFEST.json (blob, sha=81557918efe62241216812de1de07ac6e837d88d)
+  F03_POST_AUDIT_EVIDENCE_V3_1_3_1_VERIFIER_REMEDIATION_V6_2027-01-01/V3_1_3_1_VERIFIER_REMEDIATION_MANIFEST.json.sha256 (blob, sha=bb33a85ee14b49976509a5622253837d5be1517e)
+  F03_POST_AUDIT_EVIDENCE_V3_1_3_1_VERIFIER_REMEDIATION_V6_2027-01-01/V6_FINDINGS.md (blob, sha=2bd5ab953e080b034488d9ff56a04333fec62c36)
+  F03_POST_AUDIT_EVIDENCE_V3_1_3_1_VERIFIER_REMEDIATION_V6_2027-01-01/V6_REMEDIATION_REPORT.md (blob, sha=7996b83e3c1403ab8520eb0ab2071e6b6cadb4b3)
+  F03_POST_AUDIT_EVIDENCE_V3_1_3_1_VERIFIER_REMEDIATION_V6_2027-01-01/e2e_a_v6.log (blob, sha=dc8d58872fca30cb70a7476d7f9adfdbe91f6632)
+  F03_POST_AUDIT_EVIDENCE_V3_1_3_1_VERIFIER_REMEDIATION_V6_2027-01-01/e2e_b_v6.log (blob, sha=410e32f33825ec6cb2031984d22c8795759f4c8e)
+  F03_POST_AUDIT_EVIDENCE_V3_1_3_1_VERIFIER_REMEDIATION_V6_2027-01-01/fetchback_verify_immutable_commit_v6.py (blob, sha=6c4d3fe5b6f4982a565ca2178bea09bca3f75d7f)
+  F03_POST_AUDIT_EVIDENCE_V3_1_3_1_VERIFIER_REMEDIATION_V6_2027-01-01/mutation_results_v6.txt (blob, sha=616d892b515f5e2a9583c6d338d26262c5173407)
+  F03_POST_AUDIT_EVIDENCE_V3_1_3_1_VERIFIER_REMEDIATION_V6_2027-01-01/test_fetchback_immutable_commit_v6.py (blob, sha=a4e9e02327f5bd1a29940a17f5ba9366863ead3c)
+  F03_POST_AUDIT_EVIDENCE_V3_1_3_1_VERIFIER_REMEDIATION_V6_2027-01-01/test_results_v6.xml (blob, sha=2da24b6621aee287889556b859513cadad42f86d)
+  F03_POST_AUDIT_EVIDENCE_V3_1_3_1_VERIFIER_REMEDIATION_V6_2027-01-01/test_stderr_v6.txt (blob, sha=e69de29bb2d1d6434b8b29ae775ad8c2e48c5391)
+  F03_POST_AUDIT_EVIDENCE_V3_1_3_1_VERIFIER_REMEDIATION_V6_2027-01-01/test_stdout_v6.txt (blob, sha=7b221f6c43a69e39ceb052438002f7cc7ef1f1c0)
+  F03_POST_AUDIT_EVIDENCE_V3_1_3_1_VERIFIER_REMEDIATION_V6_2027-01-01/verify_v6_publication.py (blob, sha=349bf4f90d13bf3acc522ecea21a7c24b54cebbe)
+
+=== 4. Fetch Manifest and Sidecar ===
+Manifest URL: https://raw.githubusercontent.com/Mark1l888/GITHUB/d15daeac2692f976568b5ef6acba88cb7c3070f7/F03_POST_AUDIT_EVIDENCE_V3_1_3_1_VERIFIER_REMEDIATION_V6_2027-01-01/V3_1_3_1_VERIFIER_REMEDIATION_MANIFEST.json
+Sidecar URL:  https://raw.githubusercontent.com/Mark1l888/GITHUB/d15daeac2692f976568b5ef6acba88cb7c3070f7/F03_POST_AUDIT_EVIDENCE_V3_1_3_1_VERIFIER_REMEDIATION_V6_2027-01-01/V3_1_3_1_VERIFIER_REMEDIATION_MANIFEST.json.sha256
+Manifest size: 2324
+Manifest SHA-256: b437ceaaadb3e02d61b7ad7dcf6e924b7cade86d45fbc2b445f09d869efac2c8
+Manifest Git blob SHA-1: 81557918efe62241216812de1de07ac6e837d88d
+Sidecar size: 110
+Sidecar SHA-256: 544f5d37e1399fdf3751bd7995515bed785356c17ff00d5dfd62d3281203e7d0
+Sidecar Git blob SHA-1: bb33a85ee14b49976509a5622253837d5be1517e
+Sidecar hash field: b437ceaaadb3e02d61b7ad7dcf6e924b7cade86d45fbc2b445f09d869efac2c8
+
+=== 5. Sidecar SHA-256 Verification ===
+Sidecar hash matches manifest SHA-256
+
+=== 6. Manifest vs GitHub Tree ===
+Manifest files: 15
+Tree package files: 17
+  FAIL: In tree but missing from manifest: ['V3_1_3_1_VERIFIER_REMEDIATION_MANIFEST.json', 'V3_1_3_1_VERIFIER_REMEDIATION_MANIFEST.json.sha256']
+  Tree has V3_1_3_1_EXPECTED_INVENTORY_C17.json: sha=2ef7c8b957acd8d532e24393a39c94d78d848274
+  Tree has test_stdout_v6.txt: sha=7b221f6c43a69e39ceb052438002f7cc7ef1f1c0
+  Tree has fetchback_verify_immutable_commit_v6.py: sha=6c4d3fe5b6f4982a565ca2178bea09bca3f75d7f
+  Tree has V6_REMEDIATION_REPORT.md: sha=7996b83e3c1403ab8520eb0ab2071e6b6cadb4b3
+  Tree has test_fetchback_immutable_commit_v6.py: sha=a4e9e02327f5bd1a29940a17f5ba9366863ead3c
+  Tree has mutation_results_v6.txt: sha=616d892b515f5e2a9583c6d338d26262c5173407
+  Tree has e2e_b_v6.log: sha=410e32f33825ec6cb2031984d22c8795759f4c8e
+  Tree has test_results_v6.xml: sha=2da24b6621aee287889556b859513cadad42f86d
+  Tree has verify_v6_publication.py: sha=349bf4f90d13bf3acc522ecea21a7c24b54cebbe
+  Tree has e2e_a_v6.log: sha=dc8d58872fca30cb70a7476d7f9adfdbe91f6632
+  Tree has .gitattributes: sha=1293fad8e6694bf8e035991b33e8eeef7c5c6a72
+  Tree has V3_1_3_1_EXPECTED_INVENTORY_V2_PACKAGE.json: sha=5c5ac62daad849fd07d7c0afae61d8adc5c7443b
+  Tree has test_stderr_v6.txt: sha=e69de29bb2d1d6434b8b29ae775ad8c2e48c5391
+  Tree has V6_FINDINGS.md: sha=2bd5ab953e080b034488d9ff56a04333fec62c36
+  Tree has README.md: sha=667388006c19a352e5719095b8ee36a4bbafc063
+
+=== 7. Per-File Fetch-Back Verification ===
+  FAIL: Git SHA-1 mismatch .gitattributes: tree dfe0770424b2a19faf507a501ebfc23be8f54e7b != actual 1293fad8e6694bf8e035991b33e8eeef7c5c6a72
+  FAIL: Git SHA-1 mismatch README.md: tree b4180444a5bc0c848c0ff0f170d3ff182d52a4ef != actual 667388006c19a352e5719095b8ee36a4bbafc063
+  OK: V3_1_3_1_EXPECTED_INVENTORY_C17.json (155532 bytes, sha256=14478eee366d57cb...)
+  OK: V3_1_3_1_EXPECTED_INVENTORY_V2_PACKAGE.json (3151 bytes, sha256=4ec3533c7ccd5640...)
+  OK: V6_FINDINGS.md (11423 bytes, sha256=73ec4f4802487310...)
+  OK: V6_REMEDIATION_REPORT.md (10150 bytes, sha256=6244b822505951f7...)
+  OK: e2e_a_v6.log (130949 bytes, sha256=c61a743e9836931c...)
+  OK: e2e_b_v6.log (8458 bytes, sha256=01b0f4be1ffd85ff...)
+  OK: fetchback_verify_immutable_commit_v6.py (84151 bytes, sha256=124a63c066774a00...)
+  OK: mutation_results_v6.txt (4182 bytes, sha256=5687a2a79e730e4d...)
+  OK: test_fetchback_immutable_commit_v6.py (73674 bytes, sha256=60b76e50392f1f64...)
+  OK: test_results_v6.xml (12159 bytes, sha256=2a79b8505fdfebc7...)
+  OK: test_stderr_v6.txt (0 bytes, sha256=e3b0c44298fc1c14...)
+  OK: test_stdout_v6.txt (2634 bytes, sha256=2d12b5cd5111a602...)
+  OK: verify_v6_publication.py (16979 bytes, sha256=1f60311b883d3e83...)
+
+Verified: 13/15 files
+
+=== 8. Historical Preservation ===
+  PRESERVED: F03_POST_AUDIT_EVIDENCE_V3_1_3_1_VERIFIER_REMEDIATION_V5_2026-12-31/
+  PRESERVED: F03_POST_AUDIT_EVIDENCE_REMEDIATION_V3_1_3_1_2026-12-31/
+  PRESERVED: F03_POST_AUDIT_EVIDENCE_V3_1_3_1_RECONCILIATION_CORRECTION_2026-12-31/
+
+=== 9. Baseline vs Final HEAD ===
+Baseline (V5 HEAD): 4f329d4f07e28eead71a137251b25e084803cf9b
+Final HEAD: d15daeac2692f976568b5ef6acba88cb7c3070f7
+Parent of final: e5eb9d0958491baed80872384e1470a891ae1124
+Parent is V6 package commit: additive-only addendum confirmed
+
+=== RESULT ===
+FETCH-BACK VERIFICATION: FAIL (3 failures)
+  - In tree but missing from manifest: ['V3_1_3_1_VERIFIER_REMEDIATION_MANIFEST.json', 'V3_1_3_1_VERIFIER_REMEDIATION_MANIFEST.json.sha256']
+  - Git SHA-1 mismatch .gitattributes: tree dfe0770424b2a19faf507a501ebfc23be8f54e7b != actual 1293fad8e6694bf8e035991b33e8eeef7c5c6a72
+  - Git SHA-1 mismatch README.md: tree b4180444a5bc0c848c0ff0f170d3ff182d52a4ef != actual 667388006c19a352e5719095b8ee36a4bbafc063
