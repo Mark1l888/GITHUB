@@ -1,0 +1,52 @@
+======================================================================
+HYBRID AC-11 V7 / F-F03-01 V6 CORRECTION PACKAGE — POST-PUBLICATION
+FETCH-BACK VERIFICATION
+======================================================================
+Commit SHA: 46ec0c7b85dc31402322df4d114fa51de2d14675
+Repository: Mark1l888/GITHUB
+Package directory: F03_POST_PUBLICATION_FETCHBACK_VERIFICATION_V6_CORRECTED_2027-01-01
+Parent: 24e1ad0fb9108df09f9d12aafdd872ffa0203c99
+Grandparent: 50d8ab5a27f56e19dfa429a34592dc111a115aee
+Great-grandparent: b4951ba774a2eb9a512d156fc749fcfcd631e016
+
+=== Fetch Manifest and Sidecar ===
+Manifest URL: https://raw.githubusercontent.com/Mark1l888/GITHUB/46ec0c7b85dc31402322df4d114fa51de2d14675/F03_POST_PUBLICATION_FETCHBACK_VERIFICATION_V6_CORRECTED_2027-01-01/V3_1_3_1_VERIFIER_REMEDIATION_MANIFEST.json
+Manifest size: 1614 bytes
+Manifest SHA-256: d0c790212cecfc0a406755c901136454f8f71808fbb8c005592020b308218202
+Manifest Git blob SHA-1: 2009359b9d5672869ad2dfbdc29f0a205825aa36
+Sidecar URL: https://raw.githubusercontent.com/Mark1l888/GITHUB/46ec0c7b85dc31402322df4d114fa51de2d14675/F03_POST_PUBLICATION_FETCHBACK_VERIFICATION_V6_CORRECTED_2027-01-01/V3_1_3_1_VERIFIER_REMEDIATION_MANIFEST.json.sha256
+Sidecar size: 111 bytes
+Sidecar SHA-256: c9e7d00dc19e38b280208e68c8b936e48e26ac987c6429769297db5a1ec6ebd3
+Sidecar Git blob SHA-1: 57b1ce303c1f2d965145d14deceda0c62676cbdc
+Sidecar content hash field: d0c790212cecfc0a406755c901136454f8f71808fbb8c005592020b308218202
+
+=== Sidecar SHA-256 Verification ===
+  PASS: Sidecar hash matches SHA-256 of manifest bytes
+
+=== Parse Manifest ===
+Manifest lists 10 files
+
+=== Per-File Fetch-Back Verification ===
+  OK: .gitattributes (size=71, sha256=4c590fd4fd0960c5..., git_sha=17e692c37b20740e...)
+  OK: README.md (size=5747, sha256=3fdf916cf12b2f93..., git_sha=3d08745880786a4c...)
+  OK: V6_FETCHBACK_CORRECTION_FINDINGS.md (size=5450, sha256=c2ca2735369c82ad..., git_sha=ed990a6f0673038f...)
+  OK: V6_FETCHBACK_CORRECTION_REPORT.md (size=6842, sha256=74c27f7153627497..., git_sha=57ac7b5114b55d9a...)
+  OK: corrected_fetchback_log.txt (size=10758, sha256=642066716e22ca5a..., git_sha=c6e54410a3fc07c5...)
+  OK: test_results.txt (size=3574, sha256=06b90e3a1ee2fdb5..., git_sha=f3eac818087706da...)
+  OK: test_stderr.txt (size=146, sha256=5cb3694774711215..., git_sha=edb0eeec5d33c5ff...)
+  OK: test_stdout.txt (size=3574, sha256=06b90e3a1ee2fdb5..., git_sha=f3eac818087706da...)
+  OK: test_verify_v6_publication_corrected.py (size=16401, sha256=6f9fef39b9ea7781..., git_sha=13b897b65c871449...)
+  OK: verify_v6_publication_corrected.py (size=23368, sha256=4156f439f751825b..., git_sha=f69c4d3e8855fba7...)
+
+Verified 10/10 files
+
+=== Manifest and Sidecar Self-Verification ===
+  (Manifest and sidecar excluded from their own payload manifest;
+   independently verified above via immutable raw URLs)
+
+=== Result ===
+  Failures: 0
+  Files verified: 10/10
+  Commit SHA: 46ec0c7b85dc31402322df4d114fa51de2d14675
+  Parent: 24e1ad0fb9108df09f9d12aafdd872ffa0203c99
+  RESULT: PASS

@@ -2,7 +2,7 @@
   "package": "F03_POST_PUBLICATION_FETCHBACK_VERIFICATION_V6_CORRECTED_2027-01-01",
   "version": "1.0.0",
   "hash_algorithm": "SHA-256",
-  "total_files": 10,
+  "total_files": 11,
   "files": {
     ".gitattributes": {
       "size": 71,
@@ -23,6 +23,10 @@
     "corrected_fetchback_log.txt": {
       "size": 10758,
       "sha256": "642066716e22ca5ac9b009b237d49392a756a1576e191e0253b65623974bab29"
+    },
+    "post_publication_fetchback_log.txt": {
+      "size": 3032,
+      "sha256": "8761e3d79eac063f6109b577e09ba76fee746e76274c54f42f219764e30d904e"
     },
     "test_results.txt": {
       "size": 3574,
