@@ -1,0 +1,120 @@
+﻿======================================================================
+HYBRID AC-11 V7 / F-F03-01 V3.1.3.1 IMMUTABLE COMMIT FETCH-BACK V6
+======================================================================
+Target commit: 3c1eda5717ea10deeb07b60baac09635eab08327
+Repository: Mark1l888/GITHUB
+Package directory: F03_POST_AUDIT_EVIDENCE_V3_1_3_1_RECONCILIATION_CORRECTION_2026-12-31
+Allow partial: False
+Enforce ZIP count: True
+
+=== 1. Target Commit Verification ===
+  INFO: Resolved commit: 3c1eda5717ea10deeb07b60baac09635eab08327
+  INFO: Tree SHA: 1ff9b83d022ce675069005e524ea2b16a17c254b
+  INFO: Parents: ['e3ebb2fd58b2cee7b72afee62697a1fdc30cde47']
+  PASS: Target commit resolved exactly: 3c1eda5717ea10deeb07b60baac09635eab08327
+  PASS: Parent matches --expected-parent: e3ebb2fd58b2cee7b72afee62697a1fdc30cde47
+
+=== 2. Main Descends From Target Commit ===
+  INFO: Current main: 4f329d4f07e28eead71a137251b25e084803cf9b
+  PASS: Current main (4f329d4f07e28eead71a137251b25e084803cf9b) descends from target commit 3c1eda5717ea10deeb07b60baac09635eab08327
+
+=== 3. Expected Inventory ===
+  INFO: Loaded expected inventory from V3_1_3_1_EXPECTED_INVENTORY_V2_PACKAGE.json
+  PASS: Inventory metadata bound to target commit, package dir, and repository
+  INFO: Expected files in inventory: 8
+  INFO: Expected trees in inventory: 0
+
+=== 4. Recursive Package Inventory at 3c1eda5717ea10deeb07b60baac09635eab08327 ===
+  INFO: Recursive tree entries (whole repo): 4324
+  INFO: Tree 'truncated' field: False
+  PASS: Recursive tree is complete (truncated == false)
+  INFO: Package-directory entries under 'F03_POST_AUDIT_EVIDENCE_V3_1_3_1_RECONCILIATION_CORRECTION_2026-12-31/': 8 blobs + 0 trees + 0 commits + 0 unknown
+  INFO: Blob entries under package dir: 8
+  INFO: Tree (subdirectory) entries under package dir: 0
+
+=== 5. Inventory Comparison Against Expected ===
+  PASS: Complete tree inventory matches expected (paths, SHAs, types)
+  PASS: Complete blob + tree inventory matches expected (paths, sizes, blob SHAs, tree paths, tree SHAs, tree types)
+
+=== 6. Git Blob Verification (ZIP and sidecar via Git Data API) ===
+  WARN: No ZIP file found in package inventory
+  WARN: No sidecar file found in package inventory
+
+=== 7. Per-File Raw Fetch-Back (SHA-256, size, Git blob SHA-1) ===
+  INFO: Raw fetch: F03_POST_AUDIT_EVIDENCE_V3_1_3_1_RECONCILIATION_CORRECTION_2026-12-31/README.md
+  INFO:   size=3665 sha256=b485540f144689679a06dd530dd8553bafbe24f2d6b620131884c9396bb8ca99 git_blob_sha1=a75c20757708e39740988909f370c5a476c4bf1e
+  INFO: Raw fetch: F03_POST_AUDIT_EVIDENCE_V3_1_3_1_RECONCILIATION_CORRECTION_2026-12-31/V3_1_3_1_CORRECTED_ARTIFACT_MANIFEST.json
+  INFO:   size=1807 sha256=1908082949344aa6ecbbb7acc8b2973d5ac987a1f49714f268cfacd62eadcb73 git_blob_sha1=4e6a80d22eba8cdbcabc688208c5ab6d902cee65
+  INFO: Raw fetch: F03_POST_AUDIT_EVIDENCE_V3_1_3_1_RECONCILIATION_CORRECTION_2026-12-31/V3_1_3_1_CORRECTED_ARTIFACT_MANIFEST.json.sha256
+  INFO:   size=108 sha256=23b2f4a0db5e4c394a43fe8496a3a131a0e0555775d42d601f32f7c0cdc1c751 git_blob_sha1=ca5ad09f524436d271308a9613471b55d30ba1fe
+  INFO: Raw fetch: F03_POST_AUDIT_EVIDENCE_V3_1_3_1_RECONCILIATION_CORRECTION_2026-12-31/V3_1_3_1_CORRECTED_EXTERNAL_INVENTORY.json
+  INFO:   size=1903 sha256=ac69f6ae44f3c4cfad42a70ac54c2c16ef3f3da9f07d0ce8937e7c1ccb7c244f git_blob_sha1=4808f8c8c7f703c78bfd68f83a6f445d0e720d93
+  INFO: Raw fetch: F03_POST_AUDIT_EVIDENCE_V3_1_3_1_RECONCILIATION_CORRECTION_2026-12-31/V3_1_3_1_CORRECTION_FINDINGS.md
+  INFO:   size=8015 sha256=c09317ebf942633ec45f39cf61a075c172a9f729a9047da5fc4b60c3c05ccd77 git_blob_sha1=79e036edc0891c366b47dc9d71ec6af67b206eba
+  INFO: Raw fetch: F03_POST_AUDIT_EVIDENCE_V3_1_3_1_RECONCILIATION_CORRECTION_2026-12-31/V3_1_3_1_RECONCILIATION_CORRECTION_REPORT.md
+  INFO:   size=10582 sha256=b82a3db4a67e5c8362d59235dfb0a1447059672fd2ba2cb500407ee0f7fdb4cf git_blob_sha1=ac1ff466e7ce56116e6019260964d96f6b88d991
+  INFO: Raw fetch: F03_POST_AUDIT_EVIDENCE_V3_1_3_1_RECONCILIATION_CORRECTION_2026-12-31/fetchback_verify_immutable_commit_v2.py
+  INFO:   size=31765 sha256=5e68767646c55d0d95dae0a04ea5aa2de97c3bc9d215befc03298b2015abe6f4 git_blob_sha1=acabcacb37b0aae7f03185e62e51798c696757b3
+  INFO: Raw fetch: F03_POST_AUDIT_EVIDENCE_V3_1_3_1_RECONCILIATION_CORRECTION_2026-12-31/test_fetchback_immutable_commit_v2.py
+  INFO:   size=25217 sha256=6e50298c33ab81dc0edc3e57f1558b1b103d1ded5b63566e7fb9f189bd2085ba git_blob_sha1=b2116a47225ea622d3cd75cf8da7a425e94b3b33
+  PASS: All 8 manifest-listed files fetched and verified (SHA-256, size, Git blob SHA-1)
+  INFO: Manifest/sidecar pair: F03_POST_AUDIT_EVIDENCE_V3_1_3_1_RECONCILIATION_CORRECTION_2026-12-31/V3_1_3_1_CORRECTED_ARTIFACT_MANIFEST.json + F03_POST_AUDIT_EVIDENCE_V3_1_3_1_RECONCILIATION_CORRECTION_2026-12-31/V3_1_3_1_CORRECTED_ARTIFACT_MANIFEST.json.sha256
+  PASS: Sidecar matches SHA-256 of manifest bytes: 1908082949344aa6ecbbb7acc8b2973d5ac987a1f49714f268cfacd62eadcb73 (F03_POST_AUDIT_EVIDENCE_V3_1_3_1_RECONCILIATION_CORRECTION_2026-12-31/V3_1_3_1_CORRECTED_ARTIFACT_MANIFEST.json)
+  PASS: Manifest contents match the other 6 package files (F03_POST_AUDIT_EVIDENCE_V3_1_3_1_RECONCILIATION_CORRECTION_2026-12-31/V3_1_3_1_CORRECTED_ARTIFACT_MANIFEST.json)
+  PASS: Manifest sha256/size matches expected inventory for all non-manifest files (F03_POST_AUDIT_EVIDENCE_V3_1_3_1_RECONCILIATION_CORRECTION_2026-12-31/V3_1_3_1_CORRECTED_ARTIFACT_MANIFEST.json)
+
+=== 8. ZIP Central Directory Verification (uncompressed payload) ===
+  WARN: No ZIP file found in package inventory (D2-style package); ZIP checks NOT APPLICABLE
+
+=== 10. Result Determination (explicit stage completion) ===
+  Has failures: False
+  Has valid inventory: True
+  Applicable stages: {'target_commit': True, 'parent': True, 'main_ancestry': True, 'recursive_tree': True, 'blob_inventory': True, 'tree_inventory': True, 'raw_files': True, 'git_blob_sha1': True, 'zip_checks': 'NOT APPLICABLE', 'manifest_sidecar': True}
+  Expected inventory: 8 files + 0 trees
+  Inventory match: True
+  Final result: VERIFIED
+
+======================================================================
+RESULT: VERIFIED
+  Failures: 0
+
+Warnings (3):
+  - No ZIP file found in package inventory
+  - No sidecar file found in package inventory
+  - No ZIP file found in package inventory (D2-style package); ZIP checks NOT APPLICABLE
+
+Infos (29):
+  - Resolved commit: 3c1eda5717ea10deeb07b60baac09635eab08327
+  - Tree SHA: 1ff9b83d022ce675069005e524ea2b16a17c254b
+  - Parents: ['e3ebb2fd58b2cee7b72afee62697a1fdc30cde47']
+  - Current main: 4f329d4f07e28eead71a137251b25e084803cf9b
+  - Loaded expected inventory from V3_1_3_1_EXPECTED_INVENTORY_V2_PACKAGE.json
+  - Expected files in inventory: 8
+  - Expected trees in inventory: 0
+  - Recursive tree entries (whole repo): 4324
+  - Tree 'truncated' field: False
+  - Package-directory entries under 'F03_POST_AUDIT_EVIDENCE_V3_1_3_1_RECONCILIATION_CORRECTION_2026-12-31/': 8 blobs + 0 trees + 0 commits + 0 unknown
+  - Blob entries under package dir: 8
+  - Tree (subdirectory) entries under package dir: 0
+  - Raw fetch: F03_POST_AUDIT_EVIDENCE_V3_1_3_1_RECONCILIATION_CORRECTION_2026-12-31/README.md
+  -   size=3665 sha256=b485540f144689679a06dd530dd8553bafbe24f2d6b620131884c9396bb8ca99 git_blob_sha1=a75c20757708e39740988909f370c5a476c4bf1e
+  - Raw fetch: F03_POST_AUDIT_EVIDENCE_V3_1_3_1_RECONCILIATION_CORRECTION_2026-12-31/V3_1_3_1_CORRECTED_ARTIFACT_MANIFEST.json
+  -   size=1807 sha256=1908082949344aa6ecbbb7acc8b2973d5ac987a1f49714f268cfacd62eadcb73 git_blob_sha1=4e6a80d22eba8cdbcabc688208c5ab6d902cee65
+  - Raw fetch: F03_POST_AUDIT_EVIDENCE_V3_1_3_1_RECONCILIATION_CORRECTION_2026-12-31/V3_1_3_1_CORRECTED_ARTIFACT_MANIFEST.json.sha256
+  -   size=108 sha256=23b2f4a0db5e4c394a43fe8496a3a131a0e0555775d42d601f32f7c0cdc1c751 git_blob_sha1=ca5ad09f524436d271308a9613471b55d30ba1fe
+  - Raw fetch: F03_POST_AUDIT_EVIDENCE_V3_1_3_1_RECONCILIATION_CORRECTION_2026-12-31/V3_1_3_1_CORRECTED_EXTERNAL_INVENTORY.json
+  -   size=1903 sha256=ac69f6ae44f3c4cfad42a70ac54c2c16ef3f3da9f07d0ce8937e7c1ccb7c244f git_blob_sha1=4808f8c8c7f703c78bfd68f83a6f445d0e720d93
+  ... (9 more)
+
+Explicit stage flags (R-15):
+  target_commit: True
+  parent: True
+  main_ancestry: True
+  recursive_tree: True
+  blob_inventory: True
+  tree_inventory: True
+  raw_files: True
+  git_blob_sha1: True
+  zip_checks: NOT APPLICABLE
+  manifest_sidecar: True
+======================================================================

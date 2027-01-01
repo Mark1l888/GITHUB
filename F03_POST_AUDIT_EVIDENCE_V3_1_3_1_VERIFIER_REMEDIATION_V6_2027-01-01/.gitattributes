@@ -1,0 +1,2 @@
+# V6 evidence package: preserve exact bytes, no line-ending normalization
+* -text
