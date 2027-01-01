@@ -154,20 +154,23 @@ network failure / rate-limit tests remain fail-closed (FAIL).
 
 - New directory:
   `F03_FINAL_HEAD_TREE_AND_STALE_LOG_VERIFICATION_V2_FINAL_AUDIT_2027-01-01/`
-- Publication commit: recorded below after publication
-- Actual direct parent: recorded below after publication
+- Publication commit (initial): `68efab92d4b845f1992a9d6d5c2f48583965ecd3`
+- Actual direct parent: `56d3a79b5a4ec8604269cf577d614d0fcade6145`
 - Additive publication chain:
   `56d3a79b5a4ec8604269cf577d614d0fcade6145` (initial main HEAD)
-  -> `<publication commit>` (V2 final audit package)
+  -> `68efab92d4b845f1992a9d6d5c2f48583965ecd3` (V2 final audit package)
   No force-push/reset/rebase/amend; no existing repository paths modified.
 - Manifest covers exactly 8 payload files; excludes manifest and sidecar.
 - Manifest generated from exact bytes committed (LF line endings).
 
 ## Post-publication verification
 
-- Publication commit SHA: <FILLED AFTER PUBLICATION>
-- Actual direct parent: <FILLED AFTER PUBLICATION>
-- Post-publication fetch-back: <FILLED AFTER PUBLICATION>
+- Publication commit SHA: `68efab92d4b845f1992a9d6d5c2f48583965ecd3`
+- Actual direct parent: `56d3a79b5a4ec8604269cf577d614d0fcade6145`
+- Post-publication fetch-back: 78/78 checks passed, zero failures
+  (commit metadata, direct parent, recursive tree, 8 payload file sizes/SHA-256/Git blob SHA-1,
+   manifest structure and entries, sidecar format and digest — all independently verified
+   by fetching back from immutable URLs pinned to `68efab92d4b845f1992a9d6d5c2f48583965ecd3`)
 
 ## Governance (unchanged)
 
