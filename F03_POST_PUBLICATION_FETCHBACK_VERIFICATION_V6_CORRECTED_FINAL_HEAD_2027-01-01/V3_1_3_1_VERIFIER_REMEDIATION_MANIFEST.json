@@ -29,8 +29,8 @@
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     "test_stdout.txt": {
-      "size": 4709,
-      "sha256": "6cd9c2d0e6a63a2fd54f5eda7134fd519de3108b5f82da20e3648442f22cae0f"
+      "size": 4669,
+      "sha256": "a5914a010e2db79858d979e0b8b64b20d8d598aa623b3d98edaee23181421445"
     },
     "test_verify_final_head_snapshot.py": {
       "size": 16623,
