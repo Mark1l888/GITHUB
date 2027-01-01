@@ -111,10 +111,16 @@ independently demonstrated.
 
 - New directory:
   `F03_FINAL_HEAD_TREE_AND_STALE_LOG_VERIFICATION_V2_2027-01-01/`
-- Published commit and actual parent: recorded after publication in this report's
-  publication section (see GitHub links below).
+- Publication commit: `eefc45560dc678e430ebe5493826feb030a3246b`
+- Actual direct parent: `de22d52853dae43d88fa3ada12610f1465d3ea4d`
+  (additive-only push; no force-push/reset/rebase/amend; no existing paths modified)
+- Recursive tree at publication commit: `341a35c7fd675a1bbc3e63d6b0814efdd6d8c2af`
 - Manifest covers exactly 9 payload files; excludes manifest and sidecar.
 - Manifest generated from the exact bytes committed (LF line endings).
+- Post-publication fetch-back: all 11 files re-fetched from immutable URLs pinned
+  to `eefc45560dc678e430ebe5493826feb030a3246b`; byte size, SHA-256, Git blob
+  SHA-1, tree-entry SHA/size, manifest, and sidecar all independently verified
+  (68/68 checks passed, zero failures).
 
 ## Governance (unchanged)
 
