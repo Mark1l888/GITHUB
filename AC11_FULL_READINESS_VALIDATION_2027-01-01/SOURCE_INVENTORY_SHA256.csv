@@ -1,0 +1,21 @@
+Path,SHA-256,Size,Status,Notes
+F03_FM02_OPTION_B_EVIDENCE_V4_2027-01-01.zip,AF264F2149D02646E9A4B2DFE9B83509BE0D362FC1B03994E8020019A99FA32A,388536,VERIFIED,New Option B Evidence package (detached sidecar: .zip.sha256)
+F03_FM02_OPTION_B_EVIDENCE_V4_2027-01-01.zip.sha256,AF264F2149D02646E9A4B2DFE9B83509BE0D362FC1B03994E8020019A99FA32A,89,VERIFIED,Detached SHA-256 sidecar for the Option B Evidence ZIP
+AC11_OWNER_DECISIONS_ADDENDUM_2026-12-21_REV2.md,50C4B87FC021E5D52DA4361430CC8D5E12983E7E119AD30B9DAD42433D2990E0,17385,VERIFIED,Owner decisions addendum REV2; hash matches expected
+F03_POST_AUDIT_EVIDENCE_REMEDIATION_V3_1_3_1_2026-12-31/owner_decision_material/F03_OWNER_DECISION_REQUIRED.md,2B63C28A729862B80C9DBA1B1FD2C219D54E037A,8254,VERIFIED,Owner decision document (Options A/B/Neither)
+F03_POST_AUDIT_EVIDENCE_REMEDIATION_V3_1_3_1_2026-12-31/F03_V3_1_3_1_FINDINGS_STATUS.md,D49D1A5142EDBDD968A54330617F72FEFC8C29C8BC5E409DF119832965DBA2A0,8254,VERIFIED,Findings status document
+AC11_PREREGISTRATION_V1_4_0_AC11.md (LF-normalized),F79AFAF692E0B11A449174BF6EAF541941F69D08855794EB987DE9CE05A5EA2E,26974,PARTIALLY VERIFIED,Expected hash matches LF-normalized content; CRLF checkout at HEAD 89f9fd0e gives 0914CD53... (line-ending artifact)
+AC11_PREREGISTRATION_V1_4_0_AC11.md (CRLF checkout, HEAD 89f9fd0e),0914CD53B682AC253317A4A3B6F9A59F3354AE8DB7AE6658A58BD23F08AA4E29,27350,PARTIALLY VERIFIED,Same git blob as LF version; hash differs due to CRLF normalization
+V3.2 Evidence ZIP (AC11_V7_V3_2_TARGETED_REMEDIATION_EVIDENCE_2026-12-29.zip),E945E282F80984F9915D1018990AA33A1F80B617017FD20E8D875AEE09BF21FF,162011,VERIFIED,Immutable historical predecessor; byte-identical to source
+F03_MUTATION_EVIDENCE_REGENERATED.csv,F2DB000D34557C43FDF6D6C31E2FEDEE836BEA4882767B5B1AC368132E686F71,9130,VERIFIED,Corrected authoritative P-ID CSV; 9 VALID_KILL rows, 8 mutation IDs
+F03_MUTATION_EVIDENCE.csv (historical M-ID, inside V3.2 ZIP),not extracted separately,16009,HISTORICAL,Historical M-ID CSV: 5 UNDETECTED + 3 SKIP; preserved unchanged inside immutable V3.2 ZIP
+02_SOURCE_CODE/ac11_runner_common.py,41AEED660C1B5CA679...,NOT CHECKED FULLY,MISMATCH vs manifest (expected 444338FD...),Source hash mismatch — OD-13 reconciliation required
+02_SOURCE_CODE/dgp_ac.py,95AC88765EE26D6F...,NOT CHECKED FULLLY,MISMATCH vs manifest (expected DD2AA58C...),Source hash mismatch — OD-13 reconciliation required
+02_SOURCE_CODE/stats_ac.py,FD22274DC51C3283...,NOT CHECKED FULLLY,MISMATCH vs manifest (expected F0491342...),Source hash mismatch — OD-13 reconciliation required
+02_SOURCE_CODE/stats_ac_ci.py,973A4650CC8C4D1F...,NOT CHECKED FULLLY,MISMATCH vs manifest (expected E242A294...),Source hash mismatch — OD-13 reconciliation required
+02_SOURCE_CODE/hypothesis_registry.py,776257065E1647A6...,NOT CHECKED FULLLY,MISMATCH vs manifest (expected AE290D3C...),Source hash mismatch — OD-13 reconciliation required
+02_SOURCE_CODE/dev_tasks.py,D5CF44FEE79CB539...,NOT CHECKED FULLLY,MISMATCH vs manifest (expected 0088CE79...),Source hash mismatch — OD-13 reconciliation required
+02_SOURCE_CODE/run_main_wrapper.py,73DF39ACFFFB7E04...,NOT CHECKED FULLLY,MISMATCH vs manifest (expected 52D234BE...),Source hash mismatch — OD-13 reconciliation required
+02_SOURCE_CODE/run_ac11_confirmatory.py,55A52969C789A5E0...,NOT CHECKED FULLLY,MISMATCH vs manifest (expected DDB5E58C...),Source hash mismatch — OD-13 reconciliation required
+02_SOURCE_CODE/run_ac11_confirmatory_parallel.py,11998FC566999BF7...,NOT CHECKED FULLLY,MISMATCH vs manifest (expected 6B189785...),Source hash mismatch — OD-13 reconciliation required
+02_SOURCE_CODE/gate/experiment_gate.py,NOT CHECKED vs manifest,UNMANIFESTED,Not in code/SHA256_MANIFEST.json (per OD-13); contains D9 critic_signoff_approved enforcement

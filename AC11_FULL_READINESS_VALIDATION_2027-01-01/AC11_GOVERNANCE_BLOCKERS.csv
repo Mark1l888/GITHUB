@@ -1,0 +1,14 @@
+Blocker ID,Description,Normative source,Current state,Required for confirmatory,Can be resolved by this task,Resolution needed
+G-01,D9 independent critic signoff not APPROVED,01_PREREGISTRATION/AC11_OWNER_DECISIONS_LOG.md Entry D9; experiment_gate.py,PENDING (not APPROVED); no critic_id; no independent APPROVED review; R3 verdict D9_NOT_APPROVED_FOR_AC11,APPROVED critic signoff with critic_id,No,Requires genuinely independent external critic to review primary data, code, formulas, protocol, and evidence
+G-02,STOP = ACTIVE,user_data/autonomous_stop.txt,STOP file contains "STOP",STOP not ACTIVE,No,autonomous_stop.txt must not be STOP (requires owner action)
+G-03,Research Status = PAUSED,Governance invariants; OD-15,PAUSED,Lifted from PAUSED,No,Owner/governance action required
+G-04,can_run_confirmatory = NOT ALLOW,Governance invariants; OD-15,NOT ALLOW,ALLOW,No,Authorized governance action required
+G-05,owner_approval = false,Governance invariants,false,true,No,Owner approval required
+G-06,VALID_LOCK NOT PROVISIONED,OD-13/OD-15,VALID_LOCK NOT PROVISIONED; no trust anchors, keys, or signatures,VALID_LOCK created and signed,No,Trust-root provisioning required (not authorized in this task)
+G-07,Source code hash mismatches,AC11_SOURCE_MANIFEST_SHA256.json,All 9 source files in 02_SOURCE_CODE/ have hash mismatches vs manifest,Code hashes match manifest,No,Source manifest reconciliation required (OD-13)
+G-08,experiment_gate.py UNMANIFESTED,OD-13,experiment_gate.py not in code/SHA256_MANIFEST.json; exists in gate/ subdirectory,experiment_gate.py in source manifest with verified hash,No,Add to source manifest or explicitly de-manifest
+G-09,Multiplicity specification NOT FROZEN,OD-11,Multiplicity NOT FROZEN until witness universe pinned with exact implementation hashes and DQ2 successor membership list approved,Multiplicity specification frozen,No,Candidate-method universe pinning and DQ2 approval required
+G-10,Delta and global power UNRESOLVED,OD-12,No validated delta; no 90% global power claim; critical values not established,Delta and global power established,No,Separate non-confirmatory simulation study required
+G-11,HAC Inf SE defect,OD-13,hac_confidence_intervals accepts Inf SE (infinite bounds counted as valid/covered),NaN SE → invalid; ±Inf SE → invalid; non-finite lo/hi → non-covered/invalid,No,Canonical source fix + tests required before pinning
+G-12,stop_invalid_fraction_max unwired,OD-13,Not confirmed wired into runtime,Wired into runtime + test,No,Runtime wiring + test required
+G-13,Preregistration hash checkout discrepancy,Expected SHA-256 f79afaf6...; fresh clone CRLF checkout gives 0914cd53...,LF-normalized content matches expected hash; CRLF checkout differs due to autocrlf,Hash match expected value,No,Use consistent line-ending normalization; document checkout artifact

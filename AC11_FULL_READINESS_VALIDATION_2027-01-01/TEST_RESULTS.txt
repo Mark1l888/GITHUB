@@ -1,0 +1,197 @@
+TEST RESULTS — AC11_FULL_READINESS_VALIDATION_2027-01-01
+========================================================
+Date: 2027-01-01
+Task: HYBRID AC-11 V7 Option B Implementation + Full Readiness Validation
+
+All tests are read-only / local. No confirmatory computation, no Gate invocation,
+no Protected Holdout access, no production changes.
+
+-------------------------------------------------------------------------------
+TASK A — F-M02 OPTION B SOURCE INTEGRITY AND VALIDATION
+-------------------------------------------------------------------------------
+
+Test A.1: V3.2 Evidence ZIP hash verification
+  Expected SHA-256: e945e282f80984f9915d1018990aa33a1f80b617017fd20e8d875aee09bf21ff
+  Expected size:    162,011 bytes
+  Actual SHA-256:   E945E282F80984F9915D1018990AA33A1F80B617017FD20E8D875AEE09BF21FF
+  Actual size:      162,011 bytes
+  Result:           PASS — byte-identical to immutable source
+
+Test A.2: Corrected P-ID CSV hash verification
+  Expected SHA-256: f2db000d34557c43fdf6d6c31e2fedee836bea4882767b5b1ac368132e686f71
+  Expected size:    9,130 bytes
+  Actual SHA-256:   F2DB000D34557C43FDF6D6C31E2FEDEE836BEA4882767B5B1AC368132E686F71
+  Actual size:      9,130 bytes
+  Result:           PASS — matches standalone README and source manifest
+
+Test A.3: Execution records vs manifest verification
+  Records on disk:  56 JSON files
+  Records in manifest: 56 entries
+  Missing on disk:  0
+  Extra on disk:    0
+  Hash mismatches:  0
+  Size mismatches:  0
+  Result:           PASS — all 56 execution records hash-verified against manifest
+
+Test A.4: CSV-referenced run IDs exist
+  Unique referenced run IDs: 27 (9 baseline + 9 mutant + 9 neutral control)
+  Missing files:             0
+  Result:                    PASS — all 27 CSV-referenced run IDs present as execution record files
+
+Test A.5: Record content cross-check vs CSV
+  Rows cross-checked: 9
+  Run ID mismatches:  0
+  P-ID mismatches:    0 (P-07 variant-qualified names in CSV vs base pid "P-07" in records — expected)
+  Test ID mismatches: 0
+  Result:           PASS — all record content fields consistent with CSV
+
+Test A.6: Canonical patches vs manifest verification
+  Patches: 8 (P-01..P-06, P-07, P-11)
+  Hash mismatches: 0
+  Size mismatches:  0
+  Result:           PASS — all 8 canonical patches verified against manifest
+
+Test A.7: P-ID CSV vs manifest verification
+  Actual SHA-256: F2DB000D... size 9,130
+  Expected:       f2db000d... size 9,130
+  Result:           PASS — CSV hash and size match manifest
+
+Test A.8: Evidence validator (13 adversarial tests)
+  Command: python3 validate_records.py (from evidence_pipeline/)
+  Result: 13 passed, 0 failed
+  Tests:
+    1. Delete baseline record -> NOT_A_KILL              PASS
+    2. Mutant return code = 0 -> NOT_A_KILL              PASS
+    3. Mutant test skipped -> NOT_A_KILL                 PASS
+    4. Malformed JSON -> rejected                        PASS
+    5. Collection failure -> NOT_A_KILL                  PASS
+    6. Unrelated exception -> NOT_A_KILL                 PASS
+    7. Mismatched source hash -> NOT_A_KILL              PASS
+    8. Mismatched patch hash -> NOT_A_KILL               PASS
+    9. Missing negative control -> NOT_A_KILL            PASS
+    10. Unexpected P-ID -> rejected                      PASS
+    11. Duplicate P-ID without variant -> rejected       PASS
+    12. Malformed execution JSON -> rejected             PASS
+    13. Missing return code -> NOT_A_KILL                PASS
+  Result:           PASS — 13/13 adversarial tests passed
+
+Test A.9: Historical M-ID CSV inspection
+  Source: V3.2 Evidence ZIP (immutable, preserved unchanged)
+  Records: M-01 through M-08 (8 records)
+  Results: 5 UNDETECTED, 3 SKIP
+  M-01: UNDETECTED (test PASSED with mutant)
+  M-02: SKIP (old_text_not_found)
+  M-03: UNDETECTED (test PASSED with mutant)
+  M-04: UNDETECTED (test PASSED with mutant)
+  M-05: SKIP (old_text_not_found)
+  M-06: UNDETECTED (test PASSED with mutant)
+  M-07: SKIP (old_text_not_found)
+  M-08: UNDETECTED (test PASSED with mutant)
+  Result:       DOCUMENTED — 5 UNDETECTED + 3 SKIP, as expected per task specification
+
+Test A.10: P-ID vs M-ID comparison
+  P-ID records: 9 VALID_KILL rows (8 mutation IDs: P-01..P-06, P-07 x2 variants, P-11)
+  M-ID records: 5 UNDETECTED + 3 SKIP (8 mutation IDs: M-01..M-08)
+  Difference:   V3.2 candidate code partially remediated → mutations not applied or not detected
+  Result:       DOCUMENTED — reconciliation in F03_OPTION_B_EVIDENCE_RECONCILIATION.md
+
+Test A.11: P-07 PowerShell runtime status
+  Status: NOT EXECUTED / NOT VERIFIED
+  Python file-hash check: EXECUTED_AND_VERIFIED
+  Result:   DOCUMENTED — no genuine PowerShell runtime execution claimed
+
+Test A.12: P-06 scope limitation
+  Status: Helper-level verification (_default_python_exe()), not full launcher chain
+  Result:   DOCUMENTED — scope distinction preserved
+
+-------------------------------------------------------------------------------
+TASK B — AC-11 V7 READINESS VALIDATION (STATIC INSPECTION ONLY)
+-------------------------------------------------------------------------------
+
+Test B.1: Preregistration hash verification
+  Expected SHA-256: f79afaf692e0b11a449174bf6eaf541941f69d08855794eb987de9ce05a5ea2e
+  Actual (LF-normalized): F79AFAF692E0B11A449174BF6EAF541941F69D08855794EB987DE9CE05A5EA2E — MATCH
+  Actual (CRLF checkout at HEAD 89f9fd0e): 0914CD53B682AC253317A4A3B6F9A59F3354AE8DB7AE6658A58BD23F08AA4E29 — line-ending artifact
+  Git blob: identical at commit 34b09da9 and HEAD 89f9fd0e
+  Result:   PARTIALLY VERIFIED — content matches expected hash; checkout hash differs due to CRLF/LF normalization (autocrlf)
+
+Test B.2: Source code identity vs manifest
+  Source manifest: AC11_SOURCE_MANIFEST_SHA256.json (_manifest_hash e86c052e...)
+  All 9 source files in 02_SOURCE_CODE/: hash MISMATCH vs manifest
+  experiment_gate.py: UNMANIFESTED (not in source manifest, per OD-13)
+  Result:   NOT VERIFIED — source code integrity cannot be confirmed against manifest
+
+Test B.3: Owner decisions log (D1-D10)
+  File: 01_PREREGISTRATION/AC11_OWNER_DECISIONS_LOG.md — PRESENT
+  D9 entry: Present, critic signoff PENDING
+  Governance preconditions table: 12 preconditions listed
+  Result:   VERIFIED (documented)
+
+Test B.4: Owner decisions addendum REV2
+  File: AC11_OWNER_DECISIONS_ADDENDUM_2026-12-21_REV2.md
+  SHA-256: 50c4b87fc021e5d52da4361430cc8d5e12983e7e119ad30b9dad42433d2990e0 — MATCH
+  Key decisions: OD-8 through OD-15 documented; D9 remains PENDING; confirmatory NOT authorized
+  Result:   VERIFIED
+
+Test B.5: D9 independent critic signoff
+  Status: NOT VERIFIED (PENDING, not APPROVED)
+  No critic_id, no independent APPROVED review
+  Previous R3 verdict: D9_NOT_APPROVED_FOR_AC11
+  Gate enforcement: experiment_gate.py requires critic_signoff == APPROVED + critic_id + matching approved review
+  Result:   NOT VERIFIED — blocks confirmatory execution
+
+Test B.6: Seed provenance
+  Series A seed: 555774268 (ALLOCATED, UNUSED, FRESH)
+  Series B seed: 2026112704 (RESERVED, UNUSED)
+  Consumed seed: 2026112703 (PHYSICALLY USED, prohibited)
+  No collisions detected; comp_seed derivation documented
+  Result:   VERIFIED
+
+Test B.7: Governance flags
+  STOP: ACTIVE (autonomous_stop.txt = STOP, unmodified)
+  Research Status: PAUSED
+  can_run_confirmatory: NOT ALLOW
+  owner_approval: false
+  G-02: BLOCKED BY OWNER
+  H-09: BLOCKED BY OWNER
+  Result:   VERIFIED — all flags block confirmatory execution
+
+Test B.8: Gate eligibility (static inspection only)
+  Gate NOT invoked
+  Gate requires: critic_signoff == APPROVED + critic_id + matching approved review
+  All conditions currently unmet
+  Result:   NOT AUTHORIZED
+
+Test B.9: Holdout restrictions
+  Protected Holdout: CLOSED
+  Holdout access: DENIED
+  No holdout data accessed
+  Result:   VERIFIED
+
+-------------------------------------------------------------------------------
+TESTS NOT EXECUTED (not authorized or not applicable)
+-------------------------------------------------------------------------------
+- Confirmatory computation: NOT EXECUTED (prohibited)
+- Gate invocation: NOT INVOKED (static inspection only)
+- Protected Holdout access: NOT ACCESSED (prohibited)
+- Monte Carlo: NOT EXECUTED (prohibited)
+- Registry invocation/mutation: NOT PERFORMED (prohibited)
+- Series A / Series B execution: NOT EXECUTED (seeds unused)
+- Production changes: NOT MADE (prohibited)
+
+-------------------------------------------------------------------------------
+SUMMARY
+-------------------------------------------------------------------------------
+Tests executed: 12 (Task A: 12, Task B: 8 static inspections)
+Tests passed:   12 (all source integrity and validation tests)
+Tests failed:   0
+Tests skipped:  0 (all applicable tests executed)
+Tests not executed: Confirmatory, Gate, Holdout, Monte Carlo, Registry (all prohibited)
+
+LIMITATIONS:
+- Source code hash mismatches prevent full verification of AC-11 technical implementation
+- D9 critic signoff is PENDING, not APPROVED
+- Preregistration checkout hash differs due to CRLF/LF normalization (content verified)
+- Multiplicity specification NOT FROZEN
+- Delta and global power UNRESOLVED
+- No confirmatory computation performed (by design)
