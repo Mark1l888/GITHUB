@@ -1,4 +1,4 @@
-# HYBRID AC-11 F-01 HAC Finite-CI Remediation Candidate — SHA-256 Manifest (V2)
+# HYBRID AC-11 F-01 HAC Finite-CI Remediation Candidate â€” SHA-256 Manifest (V2)
 # Baseline commit: d2ab82175bac9b627cfbc2919ad9b48f469b6ea0 (RC2 canonical code)
 # Implementation-origin branch: ac11-f01-hac-finite-ci-candidate-v2-20270101 at f9c9a1e8bd30e5d95765cd2fda2221322468e934
 # Package base: ac11-f01-hac-finite-ci-v2-integrity-fix-20270102 at 0989cc079af22ff97563332a2ead3783b16857f9
