@@ -135,6 +135,83 @@ def full_package_path(package_dir: str, rel_path: str) -> str:
     return f"{package_dir}/{rel_path}"
 
 
+# ------------------------------------------------------------------
+# Testable core verification functions
+# ------------------------------------------------------------------
+
+def check_tree_path_set(tree_rel_paths, manifest_paths, control_paths):
+    """
+    P-02: Verify tree path set equals manifest payload paths + control files.
+
+    Returns a list of failure strings (empty if all checks pass).
+    """
+    failures = []
+    expected_tree_rel = manifest_paths | control_paths
+
+    missing_from_tree = expected_tree_rel - tree_rel_paths
+    extra_in_tree = tree_rel_paths - expected_tree_rel
+    if missing_from_tree:
+        failures.append(f"Expected paths missing from tree: {sorted(missing_from_tree)}")
+    if extra_in_tree:
+        failures.append(f"Extra unexpected files in tree: {sorted(extra_in_tree)}")
+
+    tree_payload_rel = tree_rel_paths - control_paths
+    missing_from_manifest = tree_payload_rel - manifest_paths
+    extra_in_manifest = manifest_paths - tree_payload_rel
+    if missing_from_manifest:
+        failures.append(f"Payload files in tree but missing from manifest: {sorted(missing_from_manifest)}")
+    if extra_in_manifest:
+        failures.append(f"Files in manifest but not in tree payload set: {sorted(extra_in_manifest)}")
+
+    return failures
+
+
+def verify_control_file_vs_tree(tree_entry, full_path, actual_git_sha, actual_size):
+    """
+    Verify a control file (manifest or sidecar) against its Git tree entry (P-01 exact path).
+
+    Returns a list of failure strings (empty if all checks pass).
+    """
+    failures = []
+    if tree_entry is None:
+        failures.append(f"Path {full_path} not found in GitHub tree (P-01: no root-path fallback)")
+        return failures
+    if tree_entry.get("sha") and actual_git_sha.lower() != tree_entry["sha"].lower():
+        failures.append(f"Git blob SHA-1 vs tree mismatch {full_path}: tree {tree_entry['sha']} != actual {actual_git_sha}")
+    if tree_entry.get("size") is not None and actual_size != tree_entry["size"]:
+        failures.append(f"Size vs tree mismatch {full_path}: tree {tree_entry['size']} != actual {actual_size}")
+    return failures
+
+
+def verify_payload_file(tree_entry, full_path, exp_entry, actual_size, actual_sha256, actual_git_sha):
+    """
+    Verify a payload file against its manifest entry and Git tree entry (P-01 exact path).
+
+    Returns a list of failure strings (empty if all checks pass).
+    """
+    failures = []
+    exp_size = exp_entry.get("size")
+    exp_sha256 = exp_entry.get("sha256")
+    exp_git_sha = exp_entry.get("git_blob_sha") or exp_entry.get("git_sha")
+
+    if exp_size is not None and actual_size != exp_size:
+        failures.append(f"Size mismatch {full_path}: manifest {exp_size} != actual {actual_size}")
+    if exp_sha256 is not None and actual_sha256 != exp_sha256:
+        failures.append(f"SHA-256 mismatch {full_path}: manifest {exp_sha256} != actual {actual_sha256}")
+    if exp_git_sha is not None and actual_git_sha.lower() != exp_git_sha.lower():
+        failures.append(f"Git blob SHA-1 mismatch {full_path}: manifest {exp_git_sha} != actual {actual_git_sha}")
+
+    if tree_entry is None:
+        failures.append(f"Path {full_path} not found in GitHub tree (P-01: no root-path fallback)")
+    else:
+        if tree_entry.get("sha") and actual_git_sha.lower() != tree_entry["sha"].lower():
+            failures.append(f"Git blob SHA-1 vs tree mismatch {full_path}: tree {tree_entry['sha']} != actual {actual_git_sha}")
+        if tree_entry.get("size") is not None and actual_size != tree_entry["size"]:
+            failures.append(f"Size vs tree mismatch {full_path}: tree {tree_entry['size']} != actual {actual_size}")
+
+    return failures
+
+
 def main():
     ap = argparse.ArgumentParser(
         description="V6 publication integrity verifier (corrected F-06), read-only")
@@ -343,25 +420,12 @@ def main():
     info_msg(f"GitHub tree has {len(tree_rel_paths)} files under {package_dir}/", stage)
     info_msg(f"Expected tree paths (payload + 2 controls): {len(expected_tree_rel)}", stage)
 
-    # Check: actual tree path set exactly equals expected_tree_paths (relative).
-    missing_from_tree = expected_tree_rel - tree_rel_paths
-    extra_in_tree = tree_rel_paths - expected_tree_rel
-    if missing_from_tree:
-        fail(f"Expected paths missing from tree: {sorted(missing_from_tree)}", stage)
-    if extra_in_tree:
-        fail(f"Extra unexpected files in tree: {sorted(extra_in_tree)}", stage)
-    if not missing_from_tree and not extra_in_tree:
+    # P-02 check: actual tree path set exactly equals expected_tree_paths (relative).
+    path_set_failures = check_tree_path_set(tree_rel_paths, manifest_paths, control_paths)
+    for f in path_set_failures:
+        fail(f, stage)
+    if not path_set_failures:
         pass_msg("Package tree path set exactly equals payload + 2 control files", stage)
-
-    # Check: manifest payload path set equals all package blob paths except the two control files.
-    tree_payload_rel = tree_rel_paths - control_paths
-    missing_from_manifest = tree_payload_rel - manifest_paths
-    extra_in_manifest = manifest_paths - tree_payload_rel
-    if missing_from_manifest:
-        fail(f"Payload files in tree but missing from manifest: {sorted(missing_from_manifest)}", stage)
-    if extra_in_manifest:
-        fail(f"Files in manifest but not in tree payload set: {sorted(extra_in_manifest)}", stage)
-    if not missing_from_manifest and not extra_in_manifest:
         pass_msg("Manifest payload path set equals tree payload paths (controls excluded)", stage)
 
     # ------------------------------------------------------------------
@@ -373,32 +437,26 @@ def main():
     # Manifest: look up ONLY the exact package path.
     manifest_full_path = manifest_path  # already package_dir/manifest_filename
     manifest_tree_entry = tree_lookup.get(manifest_full_path)
-    if manifest_tree_entry is None:
-        fail(f"Manifest path {manifest_full_path} not found in GitHub tree", stage)
-    else:
-        if manifest_tree_entry.get("sha") and manifest_git_sha.lower() != manifest_tree_entry["sha"].lower():
-            fail(f"Manifest Git blob SHA-1 vs tree mismatch: tree {manifest_tree_entry['sha']} != actual {manifest_git_sha}", stage)
-        else:
-            pass_msg(f"Manifest Git blob SHA-1 matches tree: {manifest_git_sha}", stage)
-        if manifest_tree_entry.get("size") is not None and manifest_tree_entry["size"] != manifest_size:
-            fail(f"Manifest size vs tree mismatch: tree {manifest_tree_entry['size']} != actual {manifest_size}", stage)
-        else:
-            pass_msg(f"Manifest size matches tree: {manifest_size} bytes", stage)
+    control_failures = verify_control_file_vs_tree(
+        manifest_tree_entry, manifest_full_path, manifest_git_sha, manifest_size
+    )
+    for f in control_failures:
+        fail(f, stage)
+    if not control_failures:
+        pass_msg(f"Manifest Git blob SHA-1 matches tree: {manifest_git_sha}", stage)
+        pass_msg(f"Manifest size matches tree: {manifest_size} bytes", stage)
 
     # Sidecar: look up ONLY the exact package path.
     sidecar_full_path = sidecar_path  # already package_dir/sidecar_filename
     sidecar_tree_entry = tree_lookup.get(sidecar_full_path)
-    if sidecar_tree_entry is None:
-        fail(f"Sidecar path {sidecar_full_path} not found in GitHub tree", stage)
-    else:
-        if sidecar_tree_entry.get("sha") and sidecar_git_sha.lower() != sidecar_tree_entry["sha"].lower():
-            fail(f"Sidecar Git blob SHA-1 vs tree mismatch: tree {sidecar_tree_entry['sha']} != actual {sidecar_git_sha}", stage)
-        else:
-            pass_msg(f"Sidecar Git blob SHA-1 matches tree: {sidecar_git_sha}", stage)
-        if sidecar_tree_entry.get("size") is not None and sidecar_tree_entry["size"] != sidecar_size:
-            fail(f"Sidecar size vs tree mismatch: tree {sidecar_tree_entry['size']} != actual {sidecar_size}", stage)
-        else:
-            pass_msg(f"Sidecar size matches tree: {sidecar_size} bytes", stage)
+    control_failures = verify_control_file_vs_tree(
+        sidecar_tree_entry, sidecar_full_path, sidecar_git_sha, sidecar_size
+    )
+    for f in control_failures:
+        fail(f, stage)
+    if not control_failures:
+        pass_msg(f"Sidecar Git blob SHA-1 matches tree: {sidecar_git_sha}", stage)
+        pass_msg(f"Sidecar size matches tree: {sidecar_size} bytes", stage)
 
     # ------------------------------------------------------------------
     # Stage 9: Per-file payload verification (P-01 fix: exact package path)
@@ -426,28 +484,12 @@ def main():
             actual_git_sha = git_blob_sha1(data)
 
             ok = True
-            if exp_size is not None and actual_size != exp_size:
-                fail(f"Size mismatch {rel_path}: manifest {exp_size} != actual {actual_size}", stage)
+            payload_failures = verify_payload_file(
+                tree_entry, full_path, exp_entry, actual_size, actual_sha256, actual_git_sha
+            )
+            for f in payload_failures:
+                fail(f, stage)
                 ok = False
-            if exp_sha256 is not None and actual_sha256 != exp_sha256:
-                fail(f"SHA-256 mismatch {rel_path}: manifest {exp_sha256} != actual {actual_sha256}", stage)
-                ok = False
-            if exp_git_sha is not None and actual_git_sha.lower() != exp_git_sha.lower():
-                fail(f"Git blob SHA-1 mismatch {rel_path}: manifest {exp_git_sha} != actual {actual_git_sha}", stage)
-                ok = False
-
-            # Compare with GitHub tree using ONLY the exact package path.
-            tree_entry = tree_lookup.get(full_path)
-            if tree_entry is None:
-                fail(f"Path {full_path} not found in GitHub tree (P-01: no root-path fallback)", stage)
-                ok = False
-            else:
-                if tree_entry.get("sha") and actual_git_sha.lower() != tree_entry["sha"].lower():
-                    fail(f"Git blob SHA-1 vs tree mismatch {rel_path}: tree {tree_entry['sha']} != actual {actual_git_sha}", stage)
-                    ok = False
-                if tree_entry.get("size") is not None and actual_size != tree_entry["size"]:
-                    fail(f"Size vs tree mismatch {rel_path}: tree {tree_entry['size']} != actual {actual_size}", stage)
-                    ok = False
 
             if ok:
                 verified_count += 1

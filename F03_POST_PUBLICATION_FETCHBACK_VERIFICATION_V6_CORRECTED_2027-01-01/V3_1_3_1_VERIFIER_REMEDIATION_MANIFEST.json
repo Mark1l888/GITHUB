@@ -25,12 +25,12 @@
       "sha256": "642066716e22ca5ac9b009b237d49392a756a1576e191e0253b65623974bab29"
     },
     "post_publication_fetchback_log.txt": {
-      "size": 3032,
-      "sha256": "8761e3d79eac063f6109b577e09ba76fee746e76274c54f42f219764e30d904e"
+      "size": 3028,
+      "sha256": "0ddb779b5522e5832b13288a3f0cf1db6efa25182b80e0cffaf827a8554c1ee6"
     },
     "test_results.txt": {
-      "size": 3574,
-      "sha256": "06b90e3a1ee2fdb5c10f5fc0349e36f03c8cf409f54b0f0b294be3dd724cadf3"
+      "size": 4905,
+      "sha256": "ebf06d52a7499056b5e041c5b34174ff9071b83516b90b6d2e8bdd59f0dabc05"
     },
     "test_stderr.txt": {
       "size": 146,
@@ -41,12 +41,12 @@
       "sha256": "06b90e3a1ee2fdb5c10f5fc0349e36f03c8cf409f54b0f0b294be3dd724cadf3"
     },
     "test_verify_v6_publication_corrected.py": {
-      "size": 16401,
-      "sha256": "6f9fef39b9ea778140319c07f81c0b59f27ba5693836805aad3a1b03c21b277b"
+      "size": 20080,
+      "sha256": "020a3a828e5db5e937664b94543258771214e63813477852528edef483bd0542"
     },
     "verify_v6_publication_corrected.py": {
-      "size": 23368,
-      "sha256": "4156f439f751825b7490393276e95a048b853c131cf9127b9d34a587e8d99732"
+      "size": 24263,
+      "sha256": "2f3a5ccc2982a17a705806754a55feab049aae52695b2899bb5120584ac8a55d"
     }
   }
 }
