@@ -14,7 +14,14 @@ preserved as provenance, not the current package revision)
 **Current audit-remediation branch:** `ac11-f01-hac-finite-ci-v2-audit-remediation-20270102`,
 created from `0989cc079af22ff97563332a2ead3783b16857f9` (final commit SHA recorded
 in the remediation report after publication)
-**Date:** 2027-01-01
+**Current starting commit:** `ad080e3ce068d563360307c25447b3f0fd65c713` (branch
+`ac11-f01-hac-finite-ci-v2-audit-remediation-20270102`; verified as the working
+tree HEAD at the start of this task)
+**Final documentation-closure commit:** created on branch
+`ac11-f01-hac-finite-ci-runtime-evidence-closure-20270102` by this task; its
+SHA is recorded in `AC11_F01_RUNTIME_EVIDENCE_CLOSURE_REPORT.md` after commit
+creation (this document cannot self-reference its own commit SHA).
+**Date:** 2027-01-02
 
 ---
 
@@ -175,20 +182,36 @@ E. **Dependency and test-report accuracy**: actual module-level imports of the
 
 ## Test status
 
-No working Python interpreter is available in this environment:
+Runtime tests were **executed and reproduced** in this environment on
+2027-01-02 using the working system interpreter (the project `.venv` is broken
+and was not used):
 
-- `D:\ft_userdata\.venv\Scripts\python.exe` references
-  `C:\Users\ADMINCHIK\AppData\Local\Programs\Python\Python312\python.exe`,
-  which does not exist (broken venv).
-- `C:\Users\ADMINCHIK\AppData\Local\Programs\Python\Python312\python3.exe`
-  exists but fails to start (STATUS_DLL_NOT_FOUND, exit 0xC0000135) — a
-  broken Python installation, not a usable interpreter.
-- No alternative Python interpreter found.
+- Interpreter: `C:\Program Files\Python312\python.exe` (Python 3.12.10),
+  launched via the Windows `py` launcher (`py -3.12`).
+- NumPy: 2.5.5; pytest: 9.2.0; SciPy: 1.18.1.
+- Result: **28 passed, 0 failed, 0 errors** (27 `test_*` function definitions;
+  one parametrized into two cases).
+- No `__pycache__` or `.pyc` files created in the source tree
+  (enforced by `-B` and `PYTHONDONTWRITEBYTECODE=1`).
 
-Runtime tests are marked `NOT EXECUTED — interpreter unavailable`. See
-`TEST_EXECUTION_REPORT.md` for the static review, the written/inspected/executed
-breakdown, and exact reproduction instructions. No claim is made that any test
-passed.
+Two execution locations were verified:
+
+| Run | Working directory | Command | Evidence log | Result |
+|-----|-------------------|---------|--------------|--------|
+| Run A | `...REMEDIATION_CANDIDATE_V2_2027-01-01\` (package directory) | `PYTHONDONTWRITEBYTECODE=1 py -3.12 -B -m pytest tests/test_f01_hac_finite_ci.py -v` | `evidence/runtime_run_package_cwd.txt` | 28 passed, 0 failed, 0 errors, exit 0 |
+| Run B | `D:\ft_userdata\` (external CWD, absolute test-file path) | `PYTHONDONTWRITEBYTECODE=1 py -3.12 -B -m pytest D:\ft_userdata\GITHUB\AC11_F01_HAC_FINITE_CI_REMEDIATION_CANDIDATE_V2_2027-01-01\tests\test_f01_hac_finite_ci.py -v` | `evidence/runtime_run_external_cwd.txt` | 28 passed, 0 failed, 0 errors, exit 0 |
+
+The suite is independent of the process current working directory: `candidate/`
+is resolved from `__file__` in the test file, so Run B demonstrates path
+independence from outside the package directory.
+
+See `TEST_EXECUTION_REPORT.md` for the full command/output capture, exit codes,
+environment versions, and the distinction between the historical reported
+execution and this current verified reproduction.
+
+The historical V1 claim ("NOT EXECUTED — interpreter unavailable") referred to
+the broken AppData/venv interpreter situation; it is superseded by this
+verified runtime execution using `C:\Program Files\Python312\python.exe`.
 
 ---
 
@@ -203,9 +226,11 @@ unchanged.
 Current package revision: this audit-remediation package is published on branch
 `ac11-f01-hac-finite-ci-v2-audit-remediation-20270102`, created from commit
 `0989cc079af22ff97563332a2ead3783b16857f9` (the previous
-integrity-correction package base). The resulting commit SHA is recorded in the
-final remediation report after publication; it is not known before the commit
-exists.
+integrity-correction package base). The runtime-evidence-closure work was
+branched from the current starting commit `ad080e3ce068d563360307c25447b3f0fd65c713`
+onto branch `ac11-f01-hac-finite-ci-runtime-evidence-closure-20270102`. The
+resulting documentation-closure commit SHA is recorded in
+`AC11_F01_RUNTIME_EVIDENCE_CLOSURE_REPORT.md` after publication.
 
 The implementation-origin V2 branch is preserved explicitly as provenance and is
 not relabelled or removed.
@@ -215,6 +240,8 @@ not relabelled or removed.
 ## Final status
 
 `F-01 V2 CANDIDATE PUBLISHED — NOT YET OWNER-APPROVED OR CANONICAL.`
-`F-01 RUNTIME TESTS: NOT EXECUTED` (no working interpreter).
+`F-01 RUNTIME TESTS: EXECUTED AND REPRODUCED` (28 passed, 0 failed, 0 errors;
+Python 3.12.10 / NumPy 2.5.5 / pytest 9.2.0 / SciPy 1.18.1 at
+`C:\Program Files\Python312\python.exe`; evidence logs in `evidence/`).
 `F-02 IMPLEMENTATION REMAINS PENDING OWNER SEMANTIC CLARIFICATION.`
 `AC-11 CONFIRMATORY EXECUTION REMAINS NOT AUTHORIZED.`

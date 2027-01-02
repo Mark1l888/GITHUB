@@ -6,34 +6,76 @@
 
 ---
 
-## Execution status: EXECUTED
+## Execution status: EXECUTED — current verified reproduction
 
 **Runtime verification result:** All tests executed against a working Python
-interpreter. Results below are observed runtime results, not inferred from
-static review.
+interpreter and reproduced in two locations. Results below are observed runtime
+results captured from the current execution (see Run A and Run B), not inferred
+from static review.
+
+The historical V1 report stated the suite was `NOT EXECUTED — interpreter
+unavailable` because the AppData/venv Python installation was broken. That
+historical claim is now superseded: this report documents the current verified
+reproduction using `C:\Program Files\Python312\python.exe` (Python 3.12.10).
+The historical report and the current reproduction now agree: 28 passed,
+0 failed, 0 errors.
 
 ---
 
-## Runtime environment (verified)
+## Runtime environment (verified by execution)
 
 - Interpreter: `C:\Program Files\Python312\python.exe` (Python 3.12.10),
   launched via the Windows `py` launcher. (The AppData `python3.exe`
-  installation is broken and was not used.)
+  installation is broken and was not used; the project `.venv` is broken and
+  was not used.)
 - NumPy: 2.5.5
 - pytest: 9.2.0
 - SciPy: 1.18.1 (available; candidate modules use `scipy.stats.norm.ppf` for
   normal critical values when present, falling back to documented values
   otherwise)
-- Command (run from the package directory):
+
+---
+
+## Run A — package directory
+
+- Exact working directory:
+  `D:\ft_userdata\GITHUB\AC11_F01_HAC_FINITE_CI_REMEDIATION_CANDIDATE_V2_2027-01-01\`
+- Exact command:
 
   `PYTHONDONTWRITEBYTECODE=1 py -3.12 -B -m pytest tests/test_f01_hac_finite_ci.py -v`
 
-- Path-independence check (run from a different current working directory,
-  absolute path to the test file): same result collected and passed.
-- Result: **28 passed, 0 failed, 0 errors** (27 `test_*` function definitions;
-  one parametrized into two cases).
-- Bytecode: `-B` and `PYTHONDONTWRITEBYTECODE=1`; no `__pycache__` or `.pyc`
-  files created in the source tree.
+- Interpreter executable: `C:\Program Files\Python312\python.exe`
+- Python version: 3.12.10
+- NumPy version: 2.5.5
+- pytest version: 9.2.0
+- SciPy version: 1.18.1
+- Collected test count: 28
+- Passed/failed/error counts: 28 passed, 0 failed, 0 errors
+- Process exit code: 0
+- Evidence log: `evidence/runtime_run_package_cwd.txt` (command, CWD,
+  environment versions, complete output, exit code)
+
+---
+
+## Run B — different working directory (path independence)
+
+- Exact second working directory: `D:\ft_userdata\`
+- Exact command:
+
+  `PYTHONDONTWRITEBYTECODE=1 py -3.12 -B -m pytest D:\ft_userdata\GITHUB\AC11_F01_HAC_FINITE_CI_REMEDIATION_CANDIDATE_V2_2027-01-01\tests\test_f01_hac_finite_ci.py -v`
+
+- Absolute test-file path used:
+  `D:\ft_userdata\GITHUB\AC11_F01_HAC_FINITE_CI_REMEDIATION_CANDIDATE_V2_2027-01-01\tests\test_f01_hac_finite_ci.py`
+- Collected test count: 28
+- Passed/failed/error counts: 28 passed, 0 failed, 0 errors
+- Process exit code: 0
+- Evidence log: `evidence/runtime_run_external_cwd.txt` (command, CWD,
+  environment versions, complete output, exit code)
+
+Run B executes pytest against the absolute test-file path from a CWD outside
+the package directory, demonstrating path independence: the test file resolves
+`candidate/` from `__file__`, so the suite is independent of the process
+current working directory.
 
 ---
 
