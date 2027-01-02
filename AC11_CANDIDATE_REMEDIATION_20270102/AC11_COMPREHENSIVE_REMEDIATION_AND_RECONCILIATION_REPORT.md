@@ -60,7 +60,9 @@ Work performed:
 - Corrected P-01/P-02/P-03 documentation defects via an additive metadata
   correction report (P-02 confirmed: two F-01 evidence logs are UTF-16 LE with
   BOM, so the "all 15 UTF-8" claim is inaccurate).
-- Wrote 43 deterministic tests (AUD-08/09/10, F-02/F-05/F-06), all passing
+- Wrote 53 deterministic tests (AUD-08/09/10 including the new AUD-08
+  production-path integration tests that call the actual candidate regression
+  functions, plus F-02/F-05/F-06), all passing
   (Python 3.12.10, pytest 9.2.0, NumPy 2.5.5, SciPy 1.18.1). No runner, Monte
   Carlo, Gate, Registry, HoldoutGuard, or confirmatory execution.
 - Built the master issue register, source tree identity matrix, owner-decision
@@ -105,7 +107,7 @@ tree; the claim "publication not performed" in its text is stale).
 | File | RC2 canonical (D1) | Root `02_SOURCE_CODE/` | F-01 candidate | Remediation candidate |
 |------|--------------------|------------------------|----------------|-----------------------|
 | `stats_ac.py` | blob `cdcf5795`, SHA-256 `F0491342...` (defective baseline) | identical blob `cdcf5795`, `F0491342...` | blob `19ec3e51`, `F7A4E09D...` (Fix B only; AUD-08 masks untouched) | copy + AUD-08/AUD-09 fix, `D14995CC...` |
-| `stats_ac_ci.py` | blob `d312ea43`, `C2840C37...` (defective baseline) | blob `95ed1e24`, `973A4650...` (RC3 staging variant; CI guarded) | blob `f9bdc586`, `931C702E...` (Fix A+C) | copy + AUD-10 shape contract, `5C5C9826...` |
+| `stats_ac_ci.py` | blob `d312ea43`, `C2840C37...` (defective baseline) | blob `95ed1e24`, `973A4650...` (RC3 staging variant; CI guarded) | blob `f9bdc586`, `931C702E...` (Fix A+C) | copy + AUD-10 shape contract, `89AF3B28...` |
 
 Verified discrepancies:
 - Root `stats_ac_ci.py` actual byte SHA-256 = `973A4650...`; the prior targeted audit report claimed `E242A294...`. This is a stale-digest discrepancy (documented, not silently corrected in history).
@@ -176,7 +178,13 @@ t=0/p=1.
 **Tests:** `tests/test_aud08_non_finite_se.py` — 12 cases, all passing:
 finite/+/-Inf/NaN variance; zero/negative SE preserved; rejection mask excludes
 +/-Inf/NaN t (incl. 2-D); `hac_confidence_intervals` rejects +/-Inf/NaN/zero/
-negative SE.
+negative SE. Plus `tests/test_aud08_production_path.py` — 10 production-path
+integration cases, all calling the actual candidate functions
+(`newey_west_regression`, `hc_robust_regression`, `hac_prewhiten_regression`)
+with a monkeypatched `_safe_se_from_var` returning `+Inf`, plus direct
+`rejection_mask_from_t` cases: beta stays finite; invalid SE yields `t_stat` =
+NaN and `p_val` = NaN; no `t = 0, p = 1`; valid finite-SE coefficients retain
+expected behavior. AUD-08 total: 22 cases, all passing.
 
 **Acceptance:** No invalid SE may become a valid t=0/p=1 non-rejection. VERIFIED
 by test (in `hac_confidence_intervals`, `+Inf SE` → `valid=False`, `lo`/`hi`
@@ -393,7 +401,10 @@ P-01/P-02/P-03 corrected via the ADDITIVE `F01_METADATA_CORRECTION_REPORT.md`
 
 Other documents inspected: no stale branch/commit claims introduced in this
 program's deliverables; manifests distinguish git blob SHA-1 from file SHA-256;
-encoding claims are accurate (no UTF-16 among this program's payloads).
+one candidate payload (`AC11_RUNTIME_EVIDENCE/test_execution_full_out.txt`) is
+UTF-16 LE with a BOM and is preserved byte-for-byte, with a UTF-8 readability
+derivative (`test_execution_full_out.utf8.txt`) included and labelled as a
+decoded copy; the manifest records both encodings.
 
 ---
 
@@ -412,14 +423,15 @@ modified.
 See `AC11_TEST_EXECUTION_REPORT.md` and
 `AC11_RUNTIME_EVIDENCE/test_execution_full_out.txt`.
 
-**Summary:** 43 tests collected, 43 passed, 0 failed, 0 errors, 0 skipped,
+**Summary:** 53 tests collected, 53 passed, 0 failed, 0 errors, 0 skipped,
 exit code 0. Python 3.12.10, pytest 9.2.0, NumPy 2.5.5, SciPy 1.18.1 via the
 Windows `py` launcher. Run from `D:\ft_userdata\GITHUB`; external-CWD
 (path-independence) behavior verified by `__file__`-based imports.
 
-**Coverage:** AUD-08 (12), AUD-09 (9), AUD-10 (11), F-02 (4), F-05 (3), F-06
-(5). No mutation testing was performed (no actual mutations applied), so no
-mutation claims are made.
+**Coverage:** AUD-08 (22: 12 unit/mask cases in test_aud08_non_finite_se.py plus
+10 production-path integration cases in test_aud08_production_path.py),
+AUD-09 (9), AUD-10 (11), F-02 (4), F-05 (3), F-06 (5). No mutation testing was
+performed (no actual mutations applied), so no mutation claims are made.
 
 **Critical regression:** The AUD-08 tests fail against the OLD defective
 behavior (`+Inf SE` → t=0/p=1 non-rejection; `+Inf t` counted as rejection),
@@ -435,11 +447,12 @@ pytest output: command, CWD, interpreter, dependency versions, collected count,
 passed/failed/error counts, exit code).
 
 Recorded per Section 15F: exact interpreter, dependency versions, commands,
-working directories, test collection count (43), pass/fail/error/skip counts
-(43/0/0/0), warnings (1 pytest deprecation, unrelated), exit code (0).
-
-Runtime logs preserve original captured output; added metadata is in this
-report and the test execution report (separate from captured output); no
+working directories, test collection count, pass/fail/error/skip counts,
+warnings, exit code. The preserved runtime log
+`AC11_RUNTIME_EVIDENCE/test_execution_full_out.txt` is the baseline artifact
+from the prior 43-test run (UTF-16 LE with BOM, preserved byte-for-byte); the
+current corrected suite comprises 53 tests (53 passed, 0 failed, 0 errors, 0
+skipped, exit code 0) as documented in `AC11_TEST_EXECUTION_REPORT.md`. No
 original stdout was edited.
 
 **Not produced (by constraint):** AC-11 runner output, Monte Carlo output,
@@ -479,7 +492,7 @@ Key self-review checks performed:
 - Verified canonical trees (`02_SOURCE_CODE/`, RC2 canonical) are unmodified.
 - Verified no governance file touched; no confirmatory seed printed.
 - Verified manifest and sidecar consistency (SHA-256 matches).
-- Verified test count (43) matches actual collection and all pass.
+- Verified test count (53) matches actual collection and all pass.
 
 ---
 
@@ -604,11 +617,14 @@ Fetch-back verification (all performed, all passed):
    remote HEAD = `81b043664f910262f629b87e28c47f158406413b` == intended final commit.
 2. Final commit parent chain verified: `81b0436^ = 20fa8437` (base commit).
 3. Every changed file fetched from GitHub and compared to local contents:
-   all 20 files blob-identical (local blob SHA-1 == remote blob SHA-1).
+   all 20 files blob-identical (local blob SHA-1 == remote blob SHA-1;
+   the 81b0436 publication contained 18 payloads + manifest + sidecar = 20 files).
 4. SHA-256 calculated from correct authoritative bytes; manifest
    `AC11_MANIFEST_SHA256.txt` and sidecar `AC11_MANIFEST_SHA256.txt.sha256`
-   verified (sidecar SHA-256 == manifest file bytes; all 17 payload hashes
-   match actual file bytes).
+   verified (sidecar SHA-256 == manifest file bytes; all 20 payload hashes
+   match actual file bytes in the current corrected package on branch
+   `ac11-final-evidence-aud08-verification-closure-20270102`; the initial
+   `81b0436` publication enumerated 18 payloads).
 5. Protected F-01 files were NOT changed: the branch diff vs `20fa8437` adds
    only the 20 files under `AC11_CANDIDATE_REMEDIATION_20270102/`; no F-01
    candidate file was modified (candidate/stats_ac.py `F7A4E09D...`,
@@ -624,6 +640,32 @@ Direct GitHub links:
 - Branch: https://github.com/Mark1l888/GITHUB/tree/ac11-comprehensive-remediation-reconciliation-20270102
 - Commit: https://github.com/Mark1l888/GITHUB/commit/81b043664f910262f629b87e28c47f158406413b
 - Compare (base → candidate): https://github.com/Mark1l888/GITHUB/compare/20fa8437...81b043664f910262f629b87e28c47f158406413b
+
+Publication history (commit relationship):
+- `81b043664f910262f629b87e28c47f158406413b` (branch
+  `ac11-comprehensive-remediation-reconciliation-20270102`, parent `20fa8437`):
+  the INITIAL publication of the comprehensive remediation candidate, which
+  introduced the `AC11_CANDIDATE_REMEDIATION_20270102/` package with 18
+  payload files (manifest enumerated 18; manifest + sidecar = 20 files).
+- `404c092bba594b35688e53d1b6b12c91ed1988db` (parent `81b0436`): the LATER
+  metadata-correction commit
+  ("docs: record completed GitHub publication and fetch-back evidence in
+  Section 26"). It added this Section 26 documentation recording the completed
+  81b0436 publication and its fetch-back verification; it did NOT change the
+  payload set or any source file. This is the commit the present corrective
+  pass branches from.
+- Current corrective pass: branch
+  `ac11-final-evidence-aud08-verification-closure-20270102` created from
+  `404c092`; it corrects the manifest count (18 -> 20 payloads after adding the
+  AUD-08 production-path tests and the UTF-8 runtime-log derivative), fixes the
+  manifest encoding note, strengthens AUD-08 production-path tests, revises the
+  self-review, and limits F-05 claims. Publication of this branch and its
+  fetch-back verification are completed below in Section 26.6 (Phase 16).
+
+Relationship: `81b0436` published the remediation candidate; `404c092`
+corrected the publication record (metadata/documentation only, no payload or
+source change). Neither commit is rewritten, rebased, or amended here; the new
+branch extends `404c092` with this corrective package.
 
 No publication/fetch-back step failed; success is claimed with the blob-identity
 evidence above.

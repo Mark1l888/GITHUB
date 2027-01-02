@@ -37,11 +37,11 @@ into `sys.path` for the candidate and canonical-read-only modules respectively).
 ## 3. Results (verbatim from pytest)
 
 ```
-========================= 43 passed, 1 warning in 3.40s =========================
+========================= 53 passed, 1 warning in 3.58s =========================
 ```
 
-- Collected: 43
-- Passed: 43
+- Collected: 53
+- Passed: 53
 - Failed: 0
 - Errors: 0
 - Skipped: 0
@@ -56,12 +56,13 @@ test).
 | Test file | Cases | Status |
 |-----------|-------|--------|
 | `tests/test_aud08_non_finite_se.py` | 12 | PASSED |
+| `tests/test_aud08_production_path.py` | 10 | PASSED |
 | `tests/test_aud09_infinite_bounds.py` | 9 | PASSED |
 | `tests/test_aud10_shape_broadcasting.py` | 11 | PASSED |
 | `tests/test_f02_quality_validation.py` | 4 | PASSED |
 | `tests/test_f05_gate_import_identity.py` | 3 | PASSED |
 | `tests/test_f06_seed_policy.py` | 5 | PASSED |
-| **Total** | **43** | **PASSED** |
+| **Total** | **53** | **PASSED** |
 
 Full captured output: `AC11_RUNTIME_EVIDENCE/test_execution_full_out.txt`.
 
@@ -94,4 +95,4 @@ No test depends on the current working directory.
 - Source under test: `source/stats_ac.py` (SHA-256
   `D14995CC010555C6D1BBE167CF077D609FD085342C52022926E42AB4C6D490FD`) and
   `source/stats_ac_ci.py` (SHA-256
-  `5C5C9826CF57672FD44299BFE006BED3E766E791E9A1EA2A9DFD6F51B67FBC98`).
+  `89AF3B28E2D901C8A44B6A14C6E080527DD02470B20DD7D7D76E4E87A97A9206`).

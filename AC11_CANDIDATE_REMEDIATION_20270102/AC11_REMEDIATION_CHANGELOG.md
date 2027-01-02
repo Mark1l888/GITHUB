@@ -127,14 +127,19 @@ true_beta mismatch raises; denominator = ci size; empty arrays.
 
 ## Change C-5 — Tests added
 
-**Files:** `tests/test_aud08_non_finite_se.py`, `test_aud09_infinite_bounds.py`,
-`test_aud10_shape_broadcasting.py`, `test_f02_quality_validation.py`,
-`test_f05_gate_import_identity.py`, `test_f06_seed_policy.py`
+**Files:** `tests/test_aud08_non_finite_se.py`, `test_aud08_production_path.py`
+(new), `test_aud09_infinite_bounds.py`, `test_aud10_shape_broadcasting.py`,
+`test_f02_quality_validation.py`, `test_f05_gate_import_identity.py`,
+`test_f06_seed_policy.py`
 
-43 deterministic tests, all passing (Python 3.12.10, pytest 9.2.0, numpy 2.5.5,
+53 deterministic tests, all passing (Python 3.12.10, pytest 9.2.0, numpy 2.5.5,
 scipy 1.18.1 via the `py` launcher). No runner, DGP, seed, Monte Carlo,
 calibration, power simulation, Experiment Gate, Registry, HoldoutGuard, or
-confirmatory execution. Confirmatory seed values are not printed.
+confirmatory execution. Confirmatory seed values are not printed. The 10 new
+production-path cases in `test_aud08_production_path.py` call the actual
+candidate regression functions (`newey_west_regression`, `hc_robust_regression`,
+`hac_prewhiten_regression`) with a monkeypatched `_safe_se_from_var` returning
+`+Inf`, and assert `t_stat`/`p_val` = NaN with no `t = 0, p = 1`.
 
 ---
 
@@ -153,6 +158,35 @@ confirmatory execution. Confirmatory seed values are not printed.
   D9, F-M02 V4, STOP/Research Status).
 - `AC11_REMAINING_BLOCKERS.md`: 6 blockers (B-1..B-6); overall verdict
   TECHNICAL REMEDIATION COMPLETE — OWNER DECISIONS PENDING.
+
+## Change C-7 — Final evidence integrity and AUD-08 verification closure (this pass)
+
+**Branch:** `ac11-final-evidence-aud08-verification-closure-20270102` created
+from `404c092bba594b35688e53d1b6b12c91ed1988db` (parent `81b0436`).
+
+**What changed:**
+- Manifest `AC11_MANIFEST_SHA256.txt` + sidecar recalculated: payload count
+  corrected from the stale 16/17 claims to the actual 20 payloads (all 20
+  SHA-256 hashes recomputed from raw bytes and verified); encoding note
+  corrected (one UTF-16 LE payload with BOM + one UTF-8 readability derivative;
+  both added to the manifest).
+- New payloads: `tests/test_aud08_production_path.py` and
+  `AC11_RUNTIME_EVIDENCE/test_execution_full_out.utf8.txt` (decoded copy of
+  the UTF-16 LE runtime log, labelled as a readability derivative; original
+  preserved byte-for-byte).
+- Stale hashes corrected in the master report, self-review and test execution
+  report (notably `stats_ac_ci.py` = `89AF3B28...`, not the stale
+  `5C5C9826...`).
+- Master report, self-review (relabeled as INTERNAL, not independent),
+  test execution report and issue register updated for the current counts
+  (53 tests, 20 payloads), actual encodings, corrected publication history
+  (`81b0436` initial publication -> `404c092` metadata correction -> current
+  corrective branch), and F-05 scope limitation.
+- AUD-08 production-path integration tests added (10 cases, all passing).
+
+**Governance:** No governance flag changed. No confirmatory execution. No
+production configuration changes. No orders or exchange API activity. STOP
+files untouched. Canonical trees unmodified (AUD-11 owner decision pending).
 
 ---
 
