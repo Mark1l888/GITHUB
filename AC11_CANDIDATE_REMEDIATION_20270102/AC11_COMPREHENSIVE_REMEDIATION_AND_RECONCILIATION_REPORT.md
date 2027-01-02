@@ -667,6 +667,45 @@ corrected the publication record (metadata/documentation only, no payload or
 source change). Neither commit is rewritten, rebased, or amended here; the new
 branch extends `404c092` with this corrective package.
 
+## 26.6 This corrective pass: publication and fetch-back verification
+
+Branch: `ac11-final-evidence-aud08-verification-closure-20270102`
+Commit: `32098b701e34c82414afb5022bd2395863973653`
+Parent: `404c092bba594b35688e53d1b6b12c91ed1988db`
+This branch extends `404c092` (which itself extends `81b0436`, the initial
+publication) with the corrective package described in this report.
+
+Fetch-back verification (performed after push to origin):
+1. `git fetch origin ac11-final-evidence-aud08-verification-closure-20270102`
+   — remote HEAD = `32098b7...` == intended final commit == local HEAD.
+2. Parent chain verified: `32098b7^ = 404c092`, `404c092^ = 81b0436`,
+   `81b0436^ = 20fa8437`, `20fa8437^ = c37545c3` (reviewed F-01 HEAD).
+3. Every changed file fetched from GitHub and compared to local contents:
+   all 10 files blob-identical (local git blob SHA-1 == remote git blob SHA-1).
+4. SHA-256 recomputed from actual raw bytes; manifest
+   `AC11_MANIFEST_SHA256.txt` and sidecar `AC11_MANIFEST_SHA256.txt.sha256`
+   verified (sidecar SHA-256 == manifest file bytes; all 20 payload hashes
+   match actual file bytes).
+5. Protected F-01 files were NOT changed: the branch diff vs `404c092` adds
+   only the 10 files under `AC11_CANDIDATE_REMEDIATION_20270102/`; no F-01
+   candidate file, no canonical source file, no governance file was modified.
+6. Governance/source-of-truth files untouched (STOP files, preregistration,
+   owner decision logs).
+7. This report identifies the actual final published commit
+   (`32098b7...`) and branch
+   (`ac11-final-evidence-aud08-verification-closure-20270102`).
+8. All verification results recorded; direct GitHub links supplied.
+
+Direct GitHub links:
+- Branch:
+  https://github.com/Mark1l888/GITHUB/tree/ac11-final-evidence-aud08-verification-closure-20270102
+- Commit:
+  https://github.com/Mark1l888/GITHUB/commit/32098b701e34c82414afb5022bd2395863973653
+- Compare (404c092 -> corrective commit):
+  https://github.com/Mark1l888/GITHUB/compare/404c092bba594b35688e53d1b6b12c91ed1988db...32098b701e34c82414afb5022bd2395863973653
+- Compare (base 20fa8437 -> corrective commit):
+  https://github.com/Mark1l888/GITHUB/compare/20fa8437ab31ce3802bd14a85f09f2a779d724dd...32098b701e34c82414afb5022bd2395863973653
+
 No publication/fetch-back step failed; success is claimed with the blob-identity
 evidence above.
 
