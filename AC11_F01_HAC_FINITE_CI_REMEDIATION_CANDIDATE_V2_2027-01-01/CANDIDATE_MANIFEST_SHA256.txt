@@ -1,8 +1,10 @@
 # HYBRID AC-11 F-01 HAC Finite-CI Remediation Candidate — SHA-256 Manifest (V2)
-# Baseline commit: d2ab82175bac9b627cfbc2919ad9b48f469b6ea0 (RC2 canonical code)
-# Implementation-origin branch: ac11-f01-hac-finite-ci-candidate-v2-20270101 at f9c9a1e8bd30e5d95765cd2fda2221322468e934
-# Package base: ac11-f01-hac-finite-ci-v2-integrity-fix-20270102 at 0989cc079af22ff97563332a2ead3783b16857f9
-# Current audit-remediation branch: ac11-f01-hac-finite-ci-v2-audit-remediation-20270102 (based on 0989cc079af22ff97563332a2ead3783b16857f9)
+# Baseline commit: d2ab82175bac9b627cfbc2919ad9b48f469b6ea0 (RC2 canonical code) [ORIGINAL BASELINE]
+# Implementation-origin commit: f9c9a1e8bd30e5d95765cd2fda2221322468e934 (branch ac11-f01-hac-finite-ci-candidate-v2-20270101) [ORIGINAL IMPLEMENTATION-ORIGIN; historical provenance, not the current package revision]
+# Integrity-correction commit: 0989cc079af22ff97563332a2ead3783b16857f9 [previous package integrity correction; historical provenance, not the current package revision]
+# Audit-remediation starting commit: ad080e3ce068d563360307c25447b3f0fd65c713 (branch ac11-f01-hac-finite-ci-v2-audit-remediation-20270102) [historical provenance, not the current package revision]
+# Current runtime-evidence branch: ac11-f01-hac-finite-ci-runtime-evidence-closure-20270102 (tip before this correction: 6cc11d4b626e047be58a08708b56fb10c2fa1efe)
+# Current package revision: the exact final commit created by this correction. Self-reference limitation: a manifest cannot contain the SHA of the Git commit that contains that same manifest; the exact final commit SHA is recorded in the final correction report (AC11_F01_FINAL_EVIDENCE_METADATA_CORRECTION_REPORT.md) and in the commit metadata, not in this manifest header.
 # Date: 2027-01-02
 # Format: SHA256  relative_path
 # Coverage: every package payload file exactly once, except this manifest file
@@ -19,7 +21,7 @@
 # identity of a signer or provide a cryptographic signature. No independent
 # signer authentication is claimed.
 
-A4BFF0BA45AD70F094A981417C7DDDEE874D67EE3A2D84655F477ADBC52C30AC  README.md
+00E4117BD77BA76CAD7621A0961FECF138658A1605F763DA2CA519F754C2D112  README.md
 7388081AEB9A2DEB2CF6DBEB301043F6881D577CDF5359F52DC24B6B54242732  F01_ROOT_CAUSE_AND_REMEDIATION.md
 F8978C672CB4ECE20544B3119545DD0C773099D1FE7E943FC0782C01F95EC9CB  F01_REMEDIATION.diff
 5EBB629AB118436517AF9FB7B1BDB0F162CB19A12F022FA32D2D01E7CC33270A  F02_NORMATIVE_THRESHOLD_RECONCILIATION.md
@@ -28,7 +30,7 @@ F7A4E09DCDAA1DCF09FFA7BC02B8AF735DF89292589D79EA36BE8BF974638835  candidate/stat
 F04913420CF597217C52A53ECAB2780C296D9304D3E9CDD827A0FCFB1EC1DACE  candidate/rc2_baseline_stats_ac.py
 C2840C370518109C43D58E69A2AC214D32C8469E58C9DBD9AE82C8C0E6C2436E  candidate/rc2_baseline_stats_ac_ci.py
 6C72AABF9BDC7BCB7579D81D3147F770B053E0A7E151EFF84B3313574BC982CB  tests/test_f01_hac_finite_ci.py
-9D98D9D4B822AF5FB7AEF0D13E647CFDEEAACDA6056BFF37423BB5DB91B87B83  SOURCE_BASELINE_IDENTITIES.csv
+5B15B551BE1148E76FA3E9F0A96DC936CCEE9427F902496350237D8D01F0BDBF  SOURCE_BASELINE_IDENTITIES.csv
 DE3CC1F9C6BDCE7CB647AD8450572D2E9D31F0D1D6C2134CFE240B8CA6D5A83C  TEST_EXECUTION_REPORT.md
-5A7B7228BBD05D0676C0E912F821EBBCC3C81000C1958C0BC9071482C3A13C55  evidence/runtime_run_package_cwd.txt
-755B65AA8C6D5F81AFE7889D0B94AD73F6875F6C5B998E68A22CD5467C052BE5  evidence/runtime_run_external_cwd.txt
+ADFFF0A76206547B481D5444857EA6FA6DB92126198DD2AE982ED08126B312BD  evidence/runtime_run_package_cwd.txt
+717DFE79130EBAE4A0F01BD3851AFA6946B0470CF9F30F7B8B80FF97D86F0940  evidence/runtime_run_external_cwd.txt

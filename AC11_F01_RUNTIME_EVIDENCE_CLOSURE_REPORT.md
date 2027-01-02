@@ -16,22 +16,37 @@
 - Package directory: `AC11_F01_HAC_FINITE_CI_REMEDIATION_CANDIDATE_V2_2027-01-01/`
 - Working tree verified at the exact starting HEAD before any changes; no pre-existing tracked files were modified outside the intended set.
 
-## 2. New branch and commit SHA
+## 2. Commit chain on branch ac11-f01-hac-finite-ci-runtime-evidence-closure-20270102
 
-- New branch: `ac11-f01-hac-finite-ci-runtime-evidence-closure-20270102`
-  - URL: https://github.com/Mark1l888/GITHUB/tree/ac11-f01-hac-finite-ci-runtime-evidence-closure-20270102
-- New commit: `bd6403d76cc457c92deda6f272d2734b8c285e21`
+The verified commit chain on this branch is:
+
+`ad080e3ce068d563360307c25447b3f0fd65c713` -> `bd6403d76cc457c92deda6f272d2734b8c285e21` -> `6cc11d4b626e047be58a08708b56fb10c2fa1efe`
+
+**Commit 1 — documentation and evidence reconciliation**
+- Commit: `bd6403d76cc457c92deda6f272d2734b8c285e21`
   - URL: https://github.com/Mark1l888/GITHUB/commit/bd6403d76cc457c92deda6f272d2734b8c285e21
+- Parent: `ad080e3ce068d563360307c25447b3f0fd65c713`
 - Commit message: "F-01 V2: reconcile runtime evidence and close documentation gap"
 - Files committed (7): README.md, TEST_EXECUTION_REPORT.md, SOURCE_BASELINE_IDENTITIES.csv,
   CANDIDATE_MANIFEST_SHA256.txt, CANDIDATE_MANIFEST_SHA256.txt.sha256,
   evidence/runtime_run_package_cwd.txt, evidence/runtime_run_external_cwd.txt
 
+**Commit 2 — closure report publication**
+- Commit: `6cc11d4b626e047be58a08708b56fb10c2fa1efe`
+  - URL: https://github.com/Mark1l888/GITHUB/commit/6cc11d4b626e047be58a08708b56fb10c2fa1efe
+- Parent: `bd6403d76cc457c92deda6f272d2734b8c285e21`
+- This commit adds `AC11_F01_RUNTIME_EVIDENCE_CLOSURE_REPORT.md` (this report).
+- The closure report file did NOT exist in Commit 1; it was added by Commit 2.
+
+**Current branch HEAD before this correction**
+- `6cc11d4b626e047be58a08708b56fb10c2fa1efe` (Commit 2) — the current branch tip is Commit 2, not Commit 1.
+
+Self-reference limitation: this report cannot contain the SHA of the commit that adds or modifies it, because that commit SHA does not exist until the commit is created. The exact commit SHA for any publication of this report is recorded in the commit metadata and in the separate final correction report, not in this report.
+
 ## 3. Parent SHA
 
-- `ad080e3ce068d563360307c25447b3f0fd65c713` — verified via `git rev-parse HEAD^` and via
-  fetch-back: `git rev-parse origin/ac11-f01-hac-finite-ci-runtime-evidence-closure-20270102^`
-  returned `ad080e3ce068d563360307c25447b3f0fd65c713`.
+- Commit 1 (`bd6403d76cc457c92deda6f272d2734b8c285e21`) has parent `ad080e3ce068d563360307c25447b3f0fd65c713` — verified via `git rev-parse bd6403d^` and via fetch-back: `git rev-parse origin/ac11-f01-hac-finite-ci-runtime-evidence-closure-20270102^` returned `bd6403d76cc457c92deda6f272d2734b8c285e21`.
+- Commit 2 (`6cc11d4b626e047be58a08708b56fb10c2fa1efe`) has parent `bd6403d76cc457c92deda6f272d2734b8c285e21` — verified via `git rev-parse 6cc11d4^` and via fetch-back: `git rev-parse origin/ac11-f01-hac-finite-ci-runtime-evidence-closure-20270102^^` returned `bd6403d76cc457c92deda6f272d2734b8c285e21`.
 
 ## 4. Interpreter investigation results
 
@@ -175,13 +190,17 @@ No test source was changed to make a run pass; the F-01 algorithm was not modifi
 
 ## 15. GitHub publication and fetch-back evidence
 
-- Branch pushed: `ac11-f01-hac-finite-ci-runtime-evidence-closure-20270102`
+- Branch: `ac11-f01-hac-finite-ci-runtime-evidence-closure-20270102`
   - URL: https://github.com/Mark1l888/GITHUB/tree/ac11-f01-hac-finite-ci-runtime-evidence-closure-20270102
-- Commit pushed: `bd6403d76cc457c92deda6f272d2734b8c285e21`
-  - URL: https://github.com/Mark1l888/GITHUB/commit/bd6403d76cc457c92deda6f272d2734b8c285e21
+- Commit chain published on this branch:
+  - Commit 1: `bd6403d76cc457c92deda6f272d2734b8c285e21` (documentation and evidence reconciliation)
+    URL: https://github.com/Mark1l888/GITHUB/commit/bd6403d76cc457c92deda6f272d2734b8c285e21
+  - Commit 2: `6cc11d4b626e047be58a08708b56fb10c2fa1efe` (closure report publication; adds this report)
+    URL: https://github.com/Mark1l888/GITHUB/commit/6cc11d4b626e047be58a08708b56fb10c2fa1efe
 - `git fetch origin` performed; fetch-back verification:
-  - `git rev-parse origin/ac11-f01-hac-finite-ci-runtime-evidence-closure-20270102` → `bd6403d76cc457c92deda6f272d2734b8c285e21` (matches local HEAD)
-  - `git rev-parse origin/ac11-f01-hac-finite-ci-runtime-evidence-closure-20270102^` → `ad080e3ce068d563360307c25447b3f0fd65c713` (matches expected starting HEAD)
+  - `git rev-parse origin/ac11-f01-hac-finite-ci-runtime-evidence-closure-20270102` → `6cc11d4b626e047be58a08708b56fb10c2fa1efe` (current branch HEAD = Commit 2, not Commit 1)
+  - `git rev-parse origin/ac11-f01-hac-finite-ci-runtime-evidence-closure-20270102^` → `bd6403d76cc457c92deda6f272d2734b8c285e21` (Commit 2 parent = Commit 1)
+  - `git rev-parse origin/ac11-f01-hac-finite-ci-runtime-evidence-closure-20270102^^` → `ad080e3ce068d563360307c25447b3f0fd65c713` (Commit 1 parent = starting HEAD)
 - Remote Git blobs vs local files: all 15 package files compared by blob SHA-1 (`git rev-parse <branch>:<path>` vs `git rev-parse HEAD:<path>`) — all match, confirming remote content is byte-identical to local.
 - Manifest and sidecar re-verified against published commit tree; sidecar digest equals manifest digest.
 - Existing branches were not modified; no reset, rebase, amend, or force-push; history not rewritten.

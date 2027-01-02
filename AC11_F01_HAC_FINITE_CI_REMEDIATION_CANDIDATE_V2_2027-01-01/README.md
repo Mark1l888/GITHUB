@@ -223,14 +223,17 @@ at commit `f9c9a1e8bd30e5d95765cd2fda2221322468e934`, rooted at baseline commit
 directory additions; no pre-existing files modified. V1 branch and commit retain
 unchanged.
 
-Current package revision: this audit-remediation package is published on branch
-`ac11-f01-hac-finite-ci-v2-audit-remediation-20270102`, created from commit
-`0989cc079af22ff97563332a2ead3783b16857f9` (the previous
-integrity-correction package base). The runtime-evidence-closure work was
-branched from the current starting commit `ad080e3ce068d563360307c25447b3f0fd65c713`
-onto branch `ac11-f01-hac-finite-ci-runtime-evidence-closure-20270102`. The
-resulting documentation-closure commit SHA is recorded in
-`AC11_F01_RUNTIME_EVIDENCE_CLOSURE_REPORT.md` after publication.
+Current package revision: the package line is rooted at the audit-remediation
+starting commit `ad080e3ce068d563360307c25447b3f0fd65c713`
+(branch `ac11-f01-hac-finite-ci-v2-audit-remediation-20270102`; this is
+historical provenance, not the current package revision). The runtime-evidence-closure
+work proceeded on branch `ac11-f01-hac-finite-ci-runtime-evidence-closure-20270102`
+from that starting commit. The documentation-closure commit
+`bd6403d76cc457c92deda6f272d2734b8c285e21` and the subsequent
+metadata-correction commit are recorded in
+`AC11_F01_RUNTIME_EVIDENCE_CLOSURE_REPORT.md` and in the final correction report.
+The implementation-origin V2 branch is preserved explicitly as provenance and is
+not relabelled or removed.
 
 The implementation-origin V2 branch is preserved explicitly as provenance and is
 not relabelled or removed.
