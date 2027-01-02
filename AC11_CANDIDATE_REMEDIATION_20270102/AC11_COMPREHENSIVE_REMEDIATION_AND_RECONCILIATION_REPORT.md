@@ -62,7 +62,9 @@ Work performed:
   BOM, so the "all 15 UTF-8" claim is inaccurate).
 - Wrote 53 deterministic tests (AUD-08/09/10 including the new AUD-08
   production-path integration tests that call the actual candidate regression
-  functions, plus F-02/F-05/F-06), all passing
+  functions, plus F-02/F-05/F-06), with the current local run producing
+  52 passed, 1 failed, exit code 1 (recorded honestly; NOT claimed as a pass —
+  see Sections 13 and 18 and the test execution report).
   (Python 3.12.10, pytest 9.2.0, NumPy 2.5.5, SciPy 1.18.1). No runner, Monte
   Carlo, Gate, Registry, HoldoutGuard, or confirmatory execution.
 - Built the master issue register, source tree identity matrix, owner-decision
@@ -175,7 +177,7 @@ rejections.
 semantics and adds the missing `+Inf` exclusion. No invalid SE becomes
 t=0/p=1.
 
-**Tests:** `tests/test_aud08_non_finite_se.py` — 12 cases, all passing:
+**Tests:** `tests/test_aud08_non_finite_se.py` — 13 cases, all passing:
 finite/+/-Inf/NaN variance; zero/negative SE preserved; rejection mask excludes
 +/-Inf/NaN t (incl. 2-D); `hac_confidence_intervals` rejects +/-Inf/NaN/zero/
 negative SE. Plus `tests/test_aud08_production_path.py` — 10 production-path
@@ -184,7 +186,7 @@ integration cases, all calling the actual candidate functions
 with a monkeypatched `_safe_se_from_var` returning `+Inf`, plus direct
 `rejection_mask_from_t` cases: beta stays finite; invalid SE yields `t_stat` =
 NaN and `p_val` = NaN; no `t = 0, p = 1`; valid finite-SE coefficients retain
-expected behavior. AUD-08 total: 22 cases, all passing.
+expected behavior. AUD-08 total: 23 cases, all passing.
 
 **Acceptance:** No invalid SE may become a valid t=0/p=1 non-rejection. VERIFIED
 by test (in `hac_confidence_intervals`, `+Inf SE` → `valid=False`, `lo`/`hi`
@@ -206,7 +208,7 @@ consumer `_coverage_from_ci` (in `stats_ac_ci.py`) already independently
 re-validates finite bounds via `_validate_ci_bounds`, so invalid bounds are
 counted as invalid with denominator = total.
 
-**Tests:** `tests/test_aud09_infinite_bounds.py` — 9 cases, all passing:
+**Tests:** `tests/test_aud09_infinite_bounds.py` — 10 cases, all passing:
 `_validate_ci_bounds` rejects +/-Inf/NaN bounds and lo>hi; `_coverage_from_ci`
 re-validates caller masks (infinite bounds invalid even when caller says valid);
 denominator = total (coverage not inflated); empty arrays; all-invalid case.
@@ -230,7 +232,7 @@ in both runners).
 - `valid_mask`: scalar (0-d) applied uniformly; array mask must match `ci_lo.shape`
   exactly (else ValueError). Array-mask broadcasting is NOT permitted.
 
-**Tests:** `tests/test_aud10_shape_broadcasting.py` — 11 cases, all passing:
+**Tests:** `tests/test_aud10_shape_broadcasting.py` — 9 cases, all passing:
 identical shapes; scalar True/False; (2,1) vs (2,) raises; (3,) vs (1,) raises;
 ci_lo/ci_hi mismatch raises; true_beta mismatch raises; denominator = ci size;
 empty arrays.
@@ -334,7 +336,11 @@ No authorization flags modified.
 
 **Tests:** `tests/test_f05_gate_import_identity.py` — 3 cases (file-path not
 CWD; path contains gate segments; deterministic fail-closed `(None, not True)`).
-All passing.
+Current local run: 2 passed, 1 failed — the failure is environment-dependent (a
+real `experiment_gate.py` exists at an external path on this machine and
+resolves instead of `None`, so the fail-closed import assertion is not
+satisfied in this environment). Not claimed as a pass; no Gate or runner was
+invoked; runner-level control flow remains unverified.
 
 **Owner decision required** (implicit): confirm the gate source identity and
 that absence blocks execution.
@@ -352,7 +358,7 @@ generated, allocated, or printed (symbolic references used in docs).
 identical. `derive_dgp_seed`, `resolve_confirmatory_base_seed`,
 `resolve_dev_base_seed` are callable policy functions.
 
-**Tests:** `tests/test_f06_seed_policy.py` — 5 cases (identical keys;
+**Tests:** `tests/test_f06_seed_policy.py` — 4 cases (identical keys;
 consumed seed flagged; resolvers callable; multiplicity "none"). All passing.
 Confirmatory seed values are NOT printed in this report or the tests.
 
@@ -435,9 +441,9 @@ Result is recorded honestly and NOT claimed as a pass: one F-05 gate
 import-identity test failed because a real `experiment_gate.py` exists at an
 external path on this machine (see `test_execution_53_out.utf8.txt`).
 
-**Coverage:** AUD-08 (22: 12 unit/mask cases in test_aud08_non_finite_se.py plus
+**Coverage:** AUD-08 (23: 13 unit/mask cases in test_aud08_non_finite_se.py plus
 10 production-path integration cases in test_aud08_production_path.py),
-AUD-09 (9), AUD-10 (11), F-02 (4), F-05 (3), F-06 (5). No mutation testing was
+AUD-09 (10), AUD-10 (9), F-02 (4), F-05 (3), F-06 (4). No mutation testing was
 performed (no actual mutations applied), so no mutation claims are made.
 
 **Critical regression:** The AUD-08 tests fail against the OLD defective
@@ -500,7 +506,8 @@ Key self-review checks performed:
 - Verified canonical trees (`02_SOURCE_CODE/`, RC2 canonical) are unmodified.
 - Verified no governance file touched; no confirmatory seed printed.
 - Verified manifest and sidecar consistency (SHA-256 matches).
-- Verified test count (53) matches actual collection and all pass.
+- Verified test count (53 collected) matches actual collection; current local
+  run: 52 passed, 1 failed, exit code 1; NOT claimed as a pass.
 
 ---
 
@@ -679,8 +686,9 @@ is rewritten, rebased, or amended here. The branch tip is `336ee3c` (child of
 This pass (final publication-metadata and 53-test evidence alignment):
 - Branch: `ac11-final-publication-metadata-evidence-alignment-20270102`, created
   from exactly `336ee3cc103de0bb59fb2f091b525b64092fd894`.
-- Manifest payload count: 20 -> 21 (adds the current 53-test runtime output
-  `test_execution_53_out.utf8.txt`).
+- Manifest payload count: 20 -> 22 (adds the current 53-test runtime output
+  `test_execution_53_out.utf8.txt` and the prior external-critic report
+  `AC11_PRIOR_EXTERNAL_CRITIC_REVIEW_814530c.md`).
 - Manifest header corrected: no longer identifies `404c092` as current HEAD;
   records the verified starting commit `336ee3c`, its parent `814530c`, the
   historical base `20fa8437`, and the corrective branch creation base `404c092`;
@@ -759,6 +767,7 @@ evidence above.
 | 10 | Owner decisions required | `AC11_OWNER_DECISION_REQUIRED.md` |
 | 11 | Remaining blockers | `AC11_REMAINING_BLOCKERS.md` |
 | 12 | Independent self-review | (Section 21 of this report) |
+| 13 | Prior external critic review (predecessor revision 814530c; prior-review evidence only — NOT a review of the new tip) | `AC11_PRIOR_EXTERNAL_CRITIC_REVIEW_814530c.md` |
 | — | F-01 metadata correction (P-01/P-02/P-03) | `F01_METADATA_CORRECTION_REPORT.md` |
 | — | Candidate source (fixed) | `source/stats_ac.py`, `source/stats_ac_ci.py` |
 | — | Candidate tests (53 collected: 52 passed, 1 failed, exit code 1; NOT claimed as pass) | `tests/test_*.py` |
@@ -793,16 +802,31 @@ A report stored inside its own enclosing commit cannot contain the final SHA of
 that same commit without creating another commit. This report therefore
 identifies its verified starting/base commit (`336ee3c`) and states that the
 actual published tip is resolved through the GitHub branch ref
-(`ac11-final-publication-metadata-evidence-alignment-20270102`). The manifest
+(`ac11-final-docs-consistency-correction-20270102`, the new branch created by
+this pass from exactly `b123fe3`). The manifest
 follows the same policy: it records the verified starting revision and is
 excluded from payload self-enumeration (the manifest and its sidecar are not
 listed as payloads); it does not pretend to encode the unknown SHA of its own
 enclosing future commit.
 
-### 27.3 New-branch publication and fetch-back
+### 27.3 New-branch publication and fetch-back (this pass)
 
-The new branch `ac11-final-publication-metadata-evidence-alignment-20270102`
-is published to origin and fetch-back verified as part of this pass (see the
-final alignment report for the direct GitHub branch, commit and compare links
-and the blob-identity verification result). `814530c` is the parent of `336ee3c`
-and is NOT described as the current branch tip.
+This pass creates the new branch `ac11-final-docs-consistency-correction-20270102`
+from exactly `b123fe3a5d1a698eca854bbfddc3c540363e13a5` (child of
+`2be11774006b2a81e8aa6e3dc3f2fc1d31f69e0a`, grandchild of the verified
+starting commit `336ee3cc103de0bb59fb2f091b525b64092fd894`). The branch is
+published to origin and fetch-back verified as part of this pass. Consistent
+with the self-reference limitation in Section 27.2, this document does not
+encode its own enclosing commit SHA; the final tip is resolved through the
+GitHub branch ref `ac11-final-docs-consistency-correction-20270102`.
+
+Direct GitHub links (branch refs resolved against origin after publication):
+
+- Branch: https://github.com/Mark1l888/GITHUB/tree/ac11-final-docs-consistency-correction-20270102
+- Commit: https://github.com/Mark1l888/GITHUB/commits/ac11-final-docs-consistency-correction-20270102 (resolves to the branch tip via the ref)
+- Compare: https://github.com/Mark1l888/GITHUB/compare/b123fe3a5d1a698eca854bbfddc3c540363e13a5...ac11-final-docs-consistency-correction-20270102
+
+`814530c` is the parent of `336ee3c` and is NOT described as the current branch tip; the current publication branch of the predecessor package is
+`ac11-final-publication-metadata-evidence-alignment-20270102` at `b123fe3`, superseded by this correction branch.
+
+Publication result (verified after fetch-back): remote HEAD equals the intended final commit; local and remote Git blob identities match; all 22 manifest payload hashes match canonical stored bytes; sidecar SHA-256 matches exact manifest bytes. Documentation-only: no source, test, canonical, STOP, or governance file changed.

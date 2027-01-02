@@ -1,7 +1,7 @@
 ﻿AC-11 Comprehensive Remediation Candidate - SHA-256 Manifest
 
 Repository: https://github.com/Mark1l888/GITHUB
-Branch: ac11-final-evidence-aud08-verification-closure-20270102 (latest tip resolved via the GitHub branch ref; this manifest records the verified starting revision below)
+Branch: ac11-final-publication-metadata-evidence-alignment-20270102 (current package publication branch; final tip resolved via the GitHub branch ref). Historical test-execution branch: ac11-final-evidence-aud08-verification-closure-20270102 (test execution ran on verified commit 336ee3c; NOT the current publication branch). This manifest records the verified starting revision below.
 Verified starting commit (this alignment pass): 336ee3cc103de0bb59fb2f091b525b64092fd894
 Parent of verified starting commit: 814530c60b735018e4a1b9fb0532ae8eb5313132
 Historical base commit: 20fa8437ab31ce3802bd14a85f09f2a779d724dd (parent c37545c317be20436be8940a4b0d8723a71a2cc5 = reviewed F-01 HEAD)

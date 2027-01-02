@@ -30,7 +30,7 @@ were installed or repaired.
 py -m pytest <candidate_dir>\tests\ -v
 ```
 
-Run from `D:\ft_userdata\GITHUB` with `AC11_CANDIDATE_REMEDIATION_20270102` as
+Run from `D:\ft_userdata\ac11_align_work\GITHUB` with `AC11_CANDIDATE_REMEDIATION_20270102` as
 the candidate directory (test modules insert `../source` and `../02_SOURCE_CODE`
 into `sys.path` for the candidate and canonical-read-only modules respectively).
 
@@ -66,13 +66,13 @@ test).
 
 | Test file | Cases | Status |
 |-----------|-------|--------|
-| `tests/test_aud08_non_finite_se.py` | 12 | PASSED |
+| `tests/test_aud08_non_finite_se.py` | 13 | PASSED |
 | `tests/test_aud08_production_path.py` | 10 | PASSED |
-| `tests/test_aud09_infinite_bounds.py` | 9 | PASSED |
-| `tests/test_aud10_shape_broadcasting.py` | 11 | PASSED |
+| `tests/test_aud09_infinite_bounds.py` | 10 | PASSED |
+| `tests/test_aud10_shape_broadcasting.py` | 9 | PASSED |
 | `tests/test_f02_quality_validation.py` | 4 | PASSED |
 | `tests/test_f05_gate_import_identity.py` | 3 | 2 PASSED / 1 FAILED |
-| `tests/test_f06_seed_policy.py` | 5 | PASSED |
+| `tests/test_f06_seed_policy.py` | 4 | PASSED |
 | **Total** | **53** | **52 PASSED / 1 FAILED** |
 
 Full captured output: `AC11_RUNTIME_EVIDENCE/test_execution_53_out.utf8.txt` (authoritative 53-test runtime output; UTF-8, no BOM).

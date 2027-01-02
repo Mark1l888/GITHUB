@@ -20,8 +20,9 @@ needed.
 **Linear ancestry (verified through Git):** `336ee3c <- 814530c <- 47b2097 <- fd06145 <- 32098b7 <- 404c092 <- 81b0436 <- 20fa8437 <- c37545c3`
 **Historical base commit:** `20fa8437ab31ce3802bd14a85f09f2a779d724dd` (parent `c37545c317be20436be8940a4b0d8723a71a2cc5` = reviewed F-01 HEAD)
 **Corrective branch creation base:** `404c092bba594b35688e53d1b6b12c91ed1988db` (metadata correction documenting the 81b0436 publication)
-**Current branch:** `ac11-final-evidence-aud08-verification-closure-20270102`
-(created from `336ee3c`)
+**Current publication branch:** `ac11-final-publication-metadata-evidence-alignment-20270102` (the branch this pass starts from; tip resolved via the GitHub branch ref).
+**Historical test-execution branch:** `ac11-final-evidence-aud08-verification-closure-20270102` (test execution ran on verified commit `336ee3c`; NOT the current publication branch).
+**This pass creates:** new branch `ac11-final-docs-consistency-correction-20270102` from exactly `336ee3c`'s child tip `b123fe3`, publication and fetch-back performed as part of this pass.
 
 ## Purpose
 
@@ -40,7 +41,7 @@ step.
 - Re-read every created/modified file in the candidate tree.
 - Recompute SHA-256 of all candidate source files and compare to the manifest.
 - Re-run the full test suite and compare to the reported counts.
-- Re-verify the git baseline (HEAD = `404c092`, parent chain above).
+- Re-verify the git baseline (verified starting commit `336ee3c`, parent chain above).
 - Cross-check claims in the master report against the actual files.
 - Inspect raw bytes of every payload for encoding (not decoded text only).
 
@@ -73,9 +74,11 @@ file, no preregistration, no owner decision log was touched.
 ## 3. Missing tests
 
 **Finding:** The accepted F-01 tests remain intact (28 cases). New tests were
-added for AUD-08 (22: 12 unit/mask cases in `test_aud08_non_finite_se.py` plus
+added for AUD-08 (23: 13 unit/mask cases in `test_aud08_non_finite_se.py` plus
 10 production-path integration cases in `test_aud08_production_path.py`),
-AUD-09 (9), AUD-10 (11), F-02 (4), F-05 (3), F-06 (5) = 53, all passing. No
+AUD-09 (10), AUD-10 (9), F-02 (4), F-05 (3), F-06 (4) = 53 collected; current
+local run: 52 passed, 1 failed, exit code 1 (environment-dependent F-05
+failure; NOT claimed as a pass). No test was removed.
 test was removed. F-03/F-04 tests are intentionally NOT added because their
 governing authority (multiplicity procedure, family size, power/delta policy)
 is not established — adding tests now would risk encoding an unapproved
@@ -90,9 +93,12 @@ procedure.
 **Finding:** The master report, changelog, issue register, identity matrix,
 owner-decision register and blockers record were checked for stale branch
 names, commit SHAs, payload counts, digest claims and encoding claims:
-- Manifest references base commit `20fa8437` / parent `c37545c3` (matches
-  actual baseline) and records current HEAD `404c092` on branch
-  `ac11-final-evidence-aud08-verification-closure-20270102`.
+- Manifest records verified starting commit `336ee3c`, its parent `814530c`,
+  historical base `20fa8437`, corrective branch creation base `404c092`, and
+  current publication branch `ac11-final-publication-metadata-evidence-alignment-20270102`
+  (tip resolved via the GitHub branch ref); the historical test-execution
+  branch `ac11-final-evidence-aud08-verification-closure-20270102` ran on
+  verified commit `336ee3c`. Current payload count: 22.
 - Identity matrix records actual byte SHA-256 values (recomputed) and notes
   the stale-digest discrepancy (audit claimed root `stats_ac_ci.py` =
   `E242A294`; actual `973A4650`) rather than repeating it.
@@ -104,7 +110,8 @@ names, commit SHAs, payload counts, digest claims and encoding claims:
   explicitly labelled as a decoded copy. The earlier claim "no UTF-16 file
   among this program's payloads" was INACCURATE and is corrected in the
   manifest encoding note.
-- Test count (53) matches actual collection.
+- Test count (53 collected) matches actual collection; current local run:
+  52 passed, 1 failed, exit code 1.
 
 **Self-review status:** VERIFIED (after correction).
 
@@ -140,9 +147,10 @@ decision). No file is mislabeled as RC2 or RC3 canonical.
 
 **Finding:** No PASS claim is made for AC-11 as a whole, for confirmatory
 readiness, or for F-01 canonical adoption. The verdict is
-"TECHNICAL REMEDIATION COMPLETE — OWNER DECISIONS PENDING". All 53 tests pass,
-but that is scoped to the candidate unit/integration tests; it is not claimed
-to validate the research. The report explicitly says the package is not
+"TECHNICAL REMEDIATION COMPLETE — OWNER DECISIONS PENDING". The current local
+run produced 52 passed, 1 failed, exit code 1 (the F-05 gate import-identity
+test is environment-dependent), scoped to the candidate unit/integration tests;
+it is not claimed as a pass and it is not claimed to validate the research. The report explicitly says the package is not
 production-ready and AC-11 is not authorized.
 
 **Self-review status:** VERIFIED.
@@ -227,7 +235,13 @@ regression paths.
 
 **Finding:** F-05 evidence is limited to static source inspection and a
 loader-level import-resolution test (`tests/test_f05_gate_import_identity.py`,
-3 cases, PASS): the gate loader uses `__file__`-based path resolution
+3 cases): in the latest local run, 2 cases passed and 1 case failed —
+`test_load_real_experiment_gate_is_deterministic_and_fail_closed` failed
+because a real `experiment_gate.py` exists at an external path on this machine
+and the loader resolves the real `ExperimentGate` class instead of returning
+`None`. The failure is environment-dependent, is recorded honestly, is NOT
+remediated and is NOT claimed as a pass. The gate loader uses `__file__`-based
+path resolution
 (CWD-independent), the path contains the expected Gate directory/file segments,
 and when the gate module is absent it returns `(None, <error_string>)` with
 `gate_class = None`, which blocks construction. The runner-level `if not
@@ -303,7 +317,7 @@ exclusively the owner decisions. GitHub publication status: the predecessor
 revision 336ee3c is already published on branch
 ac11-final-evidence-aud08-verification-closure-20270102; this pass creates a
 new child commit on branch
-ac11-final-publication-metadata-evidence-alignment-20270102 whose publication
-and fetch-back are performed as part of this pass. This self-review is INTERNAL
+ac11-final-docs-consistency-correction-20270102 whose publication and
+fetch-back are performed as part of this pass. This self-review is INTERNAL
 (same coordinator who performed the remediation) and should be followed by an
 external independent critic before any confirmatory authorization.

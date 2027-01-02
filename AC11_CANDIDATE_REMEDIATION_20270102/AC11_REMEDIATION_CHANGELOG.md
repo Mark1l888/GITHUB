@@ -132,7 +132,8 @@ true_beta mismatch raises; denominator = ci size; empty arrays.
 `test_f02_quality_validation.py`, `test_f05_gate_import_identity.py`,
 `test_f06_seed_policy.py`
 
-53 deterministic tests, all passing (Python 3.12.10, pytest 9.2.0, numpy 2.5.5,
+53 deterministic tests collected; current local run: 52 passed, 1 failed, exit
+code 1 (NOT claimed as a pass) (Python 3.12.10, pytest 9.2.0, numpy 2.5.5,
 scipy 1.18.1 via the `py` launcher). No runner, DGP, seed, Monte Carlo,
 calibration, power simulation, Experiment Gate, Registry, HoldoutGuard, or
 confirmatory execution. Confirmatory seed values are not printed. The 10 new
@@ -199,8 +200,9 @@ from exactly `336ee3cc103de0bb59fb2f091b525b64092fd894` (verified tip of
   identifies `404c092` as current HEAD; records verified starting commit `336ee3c`,
   its parent `814530c`, historical base `20fa8437`, corrective branch creation
   base `404c092`; states the final publication commit is the child of `336ee3c`
-  and is resolved via the GitHub branch ref). Payload count 20 -> 21; new payload
-  `AC11_RUNTIME_EVIDENCE/test_execution_53_out.utf8.txt` added
+  and is resolved via the GitHub branch ref). Payload count 20 -> 22; new payloads
+  `AC11_RUNTIME_EVIDENCE/test_execution_53_out.utf8.txt` and
+`AC11_PRIOR_EXTERNAL_CRITIC_REVIEW_814530c.md` added
   (SHA-256 `DB33528B9A8CB58644B2A63E58DAAEC4533760538481D215E3E25F7FDFB2D242`,
   12566 bytes, UTF-8 no BOM).
 - Internal self-review `AC11_INDEPENDENT_SELF_REVIEW.md`: provenance corrected
