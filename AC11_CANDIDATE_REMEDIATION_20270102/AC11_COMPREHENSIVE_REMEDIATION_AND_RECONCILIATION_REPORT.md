@@ -585,23 +585,49 @@ corrects the record rather than claiming the audit performed a publication it
 did not describe, and does not invent publication evidence beyond what `git
 ls-remote` and the commit tree confirm.
 
-### 26.3 Planned publication (this program)
-New branch `ac11-comprehensive-remediation-reconciliation-20270102` created from
-the exact verified starting commit `20fa8437` (not from an unverified moving
-branch), containing only this program's candidate deliverables (no entire
-repository copy, no historical package duplication). After push:
-1. `git fetch origin` the branch; verify remote HEAD == intended final commit.
-2. Verify the final commit parent chain (parent = `20fa8437`).
-3. Fetch every changed file from GitHub; compare local vs remote contents.
-4. Calculate SHA-256 from the correct authoritative bytes; verify manifest and
-   sidecar.
-5. Verify protected F-01 files were not unintentionally changed.
-6. Verify no governance/source-of-truth files were modified.
-7. Verify report commit/branch references match the actual published revision.
-8. Record every verification result and supply direct GitHub links.
+### 26.3 Completed publication (this program)
 
-If any publication/fetch-back step fails, the exact failure will be reported;
-no success is claimed without evidence.
+New branch `ac11-comprehensive-remediation-reconciliation-20270102` created
+from the exact verified starting commit `20fa8437` (not from an unverified
+moving branch), containing only this program's candidate deliverables (no
+entire repository copy, no historical package duplication).
+
+Published revision:
+- Commit: `81b043664f910262f629b87e28c47f158406413b`
+- Branch: `ac11-comprehensive-remediation-reconciliation-20270102`
+- Parent: `20fa8437ab31ce3802bd14a85f09f2a779d724dd` (verified == reviewed F-01 HEAD)
+- Remote tracking tip: `origin/ac11-comprehensive-remediation-reconciliation-20270102`
+  `= 81b043664f910262f629b87e28c47f158406413b` == local commit (fetch confirmed)
+
+Fetch-back verification (all performed, all passed):
+1. `git fetch origin ac11-comprehensive-remediation-reconciliation-20270102` —
+   remote HEAD = `81b043664f910262f629b87e28c47f158406413b` == intended final commit.
+2. Final commit parent chain verified: `81b0436^ = 20fa8437` (base commit).
+3. Every changed file fetched from GitHub and compared to local contents:
+   all 20 files blob-identical (local blob SHA-1 == remote blob SHA-1).
+4. SHA-256 calculated from correct authoritative bytes; manifest
+   `AC11_MANIFEST_SHA256.txt` and sidecar `AC11_MANIFEST_SHA256.txt.sha256`
+   verified (sidecar SHA-256 == manifest file bytes; all 17 payload hashes
+   match actual file bytes).
+5. Protected F-01 files were NOT changed: the branch diff vs `20fa8437` adds
+   only the 20 files under `AC11_CANDIDATE_REMEDIATION_20270102/`; no F-01
+   candidate file was modified (candidate/stats_ac.py `F7A4E09D...`,
+   candidate/stats_ac_ci.py `931C702E...`, tests/test_f01_hac_finite_ci.py
+   `6C72AABF...` unchanged).
+6. No governance/source-of-truth files were modified (STOP files, preregistration,
+   owner decision logs untouched).
+7. Report commit/branch references match the actual published revision
+   (commit `81b0436`, branch `ac11-comprehensive-remediation-reconciliation-20270102`).
+8. All verification results recorded below; direct GitHub links supplied.
+
+Direct GitHub links:
+- Branch: https://github.com/Mark1l888/GITHUB/tree/ac11-comprehensive-remediation-reconciliation-20270102
+- Commit: https://github.com/Mark1l888/GITHUB/commit/81b043664f910262f629b87e28c47f158406413b
+- Compare (base → candidate): https://github.com/Mark1l888/GITHUB/compare/20fa8437...81b043664f910262f629b87e28c47f158406413b
+
+No publication/fetch-back step failed; success is claimed with the blob-identity
+evidence above.
+
 
 ---
 
