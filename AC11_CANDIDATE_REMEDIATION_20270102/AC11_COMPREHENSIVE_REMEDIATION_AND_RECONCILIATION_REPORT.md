@@ -670,19 +670,19 @@ branch extends `404c092` with this corrective package.
 ## 26.6 This corrective pass: publication and fetch-back verification
 
 Branch: `ac11-final-evidence-aud08-verification-closure-20270102`
-Commit: `47b2097a8e01ae29119803e6bdaa3baadd78a8ff`
-Parent: `fd061450a5c9fbcfaeb62ed82a7102b9d3f985d6`
-This branch extends `fd06145` (which extends `32098b7`, which itself extends
-`404c092`, which itself extends `81b0436`, the initial publication) with the
-corrective package described in this report. `47b2097` is the tip commit of
-this branch as published.
+Commit: `814530c60b735018e4a1b9fb0532ae8eb5313132`
+Parent: `47b2097a8e01ae29119803e6bdaa3baadd78a8ff`
+This branch extends `47b2097` (which extends `fd06145`, which extends
+`32098b7`, which itself extends `404c092`, which itself extends `81b0436`,
+the initial publication) with the corrective package described in this
+report. `814530c` is the tip commit of this branch as published.
 
 Fetch-back verification (performed after push to origin):
 1. `git fetch origin ac11-final-evidence-aud08-verification-closure-20270102`
-   — remote HEAD = `47b2097...` == intended final commit == local HEAD.
-2. Parent chain verified: `47b2097^ = fd06145`, `fd06145^ = 32098b7`,
-   `32098b7^ = 404c092`, `404c092^ = 81b0436`, `81b0436^ = 20fa8437`,
-   `20fa8437^ = c37545c3` (reviewed F-01 HEAD).
+   — remote HEAD = `814530c...` == intended final commit == local HEAD.
+2. Parent chain verified: `814530c^ = 47b2097`, `47b2097^ = fd06145`,
+   `fd06145^ = 32098b7`, `32098b7^ = 404c092`, `404c092^ = 81b0436`,
+   `81b0436^ = 20fa8437`, `20fa8437^ = c37545c3` (reviewed F-01 HEAD).
 3. Every changed file fetched from GitHub and compared to local contents:
    all files blob-identical (local git blob SHA-1 == remote git blob SHA-1).
 4. SHA-256 recomputed from actual raw bytes; manifest
@@ -695,7 +695,7 @@ Fetch-back verification (performed after push to origin):
 6. Governance/source-of-truth files untouched (STOP files, preregistration,
    owner decision logs).
 7. This report identifies the actual final published commit
-   (`47b2097...`) and branch
+   (`814530c...`) and branch
    (`ac11-final-evidence-aud08-verification-closure-20270102`).
 8. All verification results recorded; direct GitHub links supplied.
 
@@ -703,11 +703,11 @@ Direct GitHub links:
 - Branch:
   https://github.com/Mark1l888/GITHUB/tree/ac11-final-evidence-aud08-verification-closure-20270102
 - Commit:
-  https://github.com/Mark1l888/GITHUB/commit/47b2097a8e01ae29119803e6bdaa3baadd78a8ff
-- Compare (fd06145 -> tip 47b2097):
-  https://github.com/Mark1l888/GITHUB/compare/fd061450a5c9fbcfaeb62ed82a7102b9d3f985d6...47b2097a8e01ae29119803e6bdaa3baadd78a8ff
-- Compare (base 20fa8437 -> tip 47b2097):
-  https://github.com/Mark1l888/GITHUB/compare/20fa8437ab31ce3802bd14a85f09f2a779d724dd...47b2097a8e01ae29119803e6bdaa3baadd78a8ff
+  https://github.com/Mark1l888/GITHUB/commit/814530c60b735018e4a1b9fb0532ae8eb5313132
+- Compare (47b2097 -> tip 814530c):
+  https://github.com/Mark1l888/GITHUB/compare/47b2097a8e01ae29119803e6bdaa3baadd78a8ff...814530c60b735018e4a1b9fb0532ae8eb5313132
+- Compare (base 20fa8437 -> tip 814530c):
+  https://github.com/Mark1l888/GITHUB/compare/20fa8437ab31ce3802bd14a85f09f2a779d724dd...814530c60b735018e4a1b9fb0532ae8eb5313132
 
 No publication/fetch-back step failed; success is claimed with the blob-identity
 evidence above.
@@ -732,6 +732,6 @@ evidence above.
 | 11 | Independent self-review | (Section 21 of this report) |
 | — | F-01 metadata correction (P-01/P-02/P-03) | `F01_METADATA_CORRECTION_REPORT.md` |
 | — | Candidate source (fixed) | `source/stats_ac.py`, `source/stats_ac_ci.py` |
-| — | Candidate tests (43, all passing) | `tests/test_*.py` |
+| — | Candidate tests (53, all passing: 43 original + 10 new AUD-08 production-path) | `tests/test_*.py` |
 
 All candidate files are under `AC11_CANDIDATE_REMEDIATION_20270102/`.
