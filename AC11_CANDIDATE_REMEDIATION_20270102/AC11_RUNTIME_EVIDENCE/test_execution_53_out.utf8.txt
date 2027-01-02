@@ -1,0 +1,157 @@
+HYBRID AC-11 — 53-Test Candidate Suite Runtime Output
+=====================================================
+Artifact: AC11_RUNTIME_EVIDENCE/test_execution_53_out.utf8.txt
+Package: AC11_CANDIDATE_REMEDIATION_20270102/
+Repository: https://github.com/Mark1l888/GITHUB
+Branch: ac11-final-evidence-aud08-verification-closure-20270102
+Verified starting commit: 336ee3cc103de0bb59fb2f091b525b64092fd894
+Date: 2027-01-02
+
+--------------------------------------------------------------------------------
+1. Command executed
+--------------------------------------------------------------------------------
+py -m pytest AC11_CANDIDATE_REMEDIATION_20270102\tests\ -v
+
+Run from D:\ft_userdata\ac11_align_work\GITHUB with candidate directory
+AC11_CANDIDATE_REMEDIATION_20270102. Test modules insert ../source and
+../02_SOURCE_CODE into sys.path for the candidate and canonical read-only
+modules respectively.
+
+--------------------------------------------------------------------------------
+2. Runtime environment
+--------------------------------------------------------------------------------
+Interpreter      : Python 3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025)
+                   C:\Program Files\Python312\python.exe (via Windows `py` launcher)
+Implementation   : CPython (MSC v.1943 64 bit AMD64)
+Platform         : win32
+pytest           : 9.2.0 (pluggy 1.7.0)
+plugins          : anyio-4.14.1, platformdirs-4.14.8
+NumPy            : 2.5.5
+SciPy            : 1.18.1
+Working directory: D:\ft_userdata\ac11_align_work\GITHUB
+Candidate tree   : AC11_CANDIDATE_REMEDIATION_20270102/ (non-canonical)
+Output encoding  : UTF-8 (no BOM)
+BOM present      : No
+
+--------------------------------------------------------------------------------
+3. Result (ACTUAL — NOT claimed as a pass)
+--------------------------------------------------------------------------------
+Collected : 53
+Passed    : 52
+Failed    : 1
+Errors    : 0
+Skipped   : 0
+Exit code : 1
+
+NOTICE: This suite run did NOT pass (exit code 1). One test failed:
+  FAILED AC11_CANDIDATE_REMEDIATION_20270102/tests/test_f05_gate_import_identity.py::test_load_real_experiment_gate_is_deterministic_and_fail_closed
+
+Root cause (recorded, not remediated): load_real_experiment_gate() resolves the
+real ac11_experiment_gate.ExperimentGate class because
+D:\ft_userdata\research_platform\experiment_engine\experiment_gate.py exists
+outside the cloned repo, instead of returning None as the fail-closed assertion
+expects. This makes the F-05 import-identity test environment-dependent. No code
+or test remediation is applied; this metadata/evidence alignment pass records the
+actual observed behavior. Previously published claims of "53 passed / exit 0" do
+not reproduce in this fresh clone from verified commit 336ee3c.
+
+--------------------------------------------------------------------------------
+4. Warning
+--------------------------------------------------------------------------------
+PytestRemovedIn10Warning: _pytest.python.CallSpec2 has been renamed to CallSpec
+(pytest plugin deprecation notice; unrelated to the code under test).
+  C:\Users\ADMINCHIK\AppData\Roaming\Python\Python312\site-packages\anyio\pytest_plugin.py:14
+
+--------------------------------------------------------------------------------
+5. Complete captured pytest output (verbatim)
+--------------------------------------------------------------------------------
+============================= test session starts ==============================
+platform win32 -- Python 3.12.10, pytest-9.2.0, pluggy-1.7.0 -- C:\Program Files\Python312\python.exe
+cachedir: .pytest_cache
+rootdir: D:\ft_userdata\ac11_align_work\GITHUB
+plugins: anyio-4.14.1, platformdirs-4.14.8
+collecting ... collected 53 items
+
+AC11_CANDIDATE_REMEDIATION_20270102/tests/test_aud08_non_finite_se.py::test_safe_se_from_var_finite_positive_variance PASSED [  1%]
+AC11_CANDIDATE_REMEDIATION_20270102/tests/test_aud08_non_finite_se.py::test_safe_se_from_var_plus_inf_variance_is_nan PASSED [  3%]
+AC11_CANDIDATE_REMEDIATION_20270102/tests/test_aud08_non_finite_se.py::test_safe_se_from_var_minus_inf_variance_is_nan PASSED [  5%]
+AC11_CANDIDATE_REMEDIATION_20270102/tests/test_aud08_non_finite_se.py::test_safe_se_from_var_nan_variance_is_nan PASSED [  7%]
+AC11_CANDIDATE_REMEDIATION_20270102/tests/test_aud08_non_finite_se.py::test_safe_se_from_var_zero_and_negative_semantics_preserved PASSED [  9%]
+AC11_CANDIDATE_REMEDIATION_20270102/tests/test_aud08_non_finite_se.py::test_rejection_mask_excludes_non_finite_t PASSED [ 11%]
+AC11_CANDIDATE_REMEDIATION_20270102/tests/test_aud08_non_finite_se.py::test_rejection_mask_2d_coef_index PASSED [ 13%]
+AC11_CANDIDATE_REMEDIATION_20270102/tests/test_aud08_non_finite_se.py::test_hac_confidence_intervals_plus_inf_se_is_invalid PASSED [ 15%]
+AC11_CANDIDATE_REMEDIATION_20270102/tests/test_aud08_non_finite_se.py::test_hac_confidence_intervals_minus_inf_se_is_invalid PASSED [ 16%]
+AC11_CANDIDATE_REMEDIATION_20270102/tests/test_aud08_non_finite_se.py::test_hac_confidence_intervals_nan_se_is_invalid PASSED [ 18%]
+AC11_CANDIDATE_REMEDIATION_20270102/tests/test_aud08_non_finite_se.py::test_hac_confidence_intervals_zero_se_excluded PASSED [ 20%]
+AC11_CANDIDATE_REMEDIATION_20270102/tests/test_aud08_non_finite_se.py::test_hac_confidence_intervals_negative_se_excluded PASSED [ 22%]
+AC11_CANDIDATE_REMEDIATION_20270102/tests/test_aud08_non_finite_se.py::test_t_stat_path_does_not_silently_accept_inf_se PASSED [ 24%]
+AC11_CANDIDATE_REMEDIATION_20270102/tests/test_aud08_production_path.py::test_newey_west_finite_se_path PASSED [ 26%]
+AC11_CANDIDATE_REMEDIATION_20270102/tests/test_aud08_production_path.py::test_newey_west_infinite_se_all_nan PASSED [ 28%]
+AC11_CANDIDATE_REMEDIATION_20270102/tests/test_aud08_production_path.py::test_newey_west_infinite_se_mixed PASSED [ 30%]
+AC11_CANDIDATE_REMEDIATION_20270102/tests/test_aud08_production_path.py::test_hc_robust_finite_se_path PASSED [ 32%]
+AC11_CANDIDATE_REMEDIATION_20270102/tests/test_aud08_production_path.py::test_hc_robust_infinite_se_all_nan PASSED [ 33%]
+AC11_CANDIDATE_REMEDIATION_20270102/tests/test_aud08_production_path.py::test_hc_robust_infinite_se_mixed PASSED [ 35%]
+AC11_CANDIDATE_REMEDIATION_20270102/tests/test_aud08_production_path.py::test_hac_prewhiten_finite_se_path PASSED [ 37%]
+AC11_CANDIDATE_REMEDIATION_20270102/tests/test_aud08_production_path.py::test_hac_prewhiten_infinite_se_all_nan PASSED [ 39%]
+AC11_CANDIDATE_REMEDIATION_20270102/tests/test_aud08_production_path.py::test_rejection_mask_from_t_finite_and_non_finite PASSED [ 41%]
+AC11_CANDIDATE_REMEDIATION_20270102/tests/test_aud08_production_path.py::test_rejection_mask_from_t_2d PASSED [ 43%]
+AC11_CANDIDATE_REMEDIATION_20270102/tests/test_aud09_infinite_bounds.py::test_validate_ci_bounds_rejects_plus_inf_lo PASSED [ 45%]
+AC11_CANDIDATE_REMEDIATION_20270102/tests/test_aud09_infinite_bounds.py::test_validate_ci_bounds_rejects_minus_inf_hi PASSED [ 47%]
+AC11_CANDIDATE_REMEDIATION_20270102/tests/test_aud09_infinite_bounds.py::test_validate_ci_bounds_rejects_nan_bounds PASSED [ 49%]
+AC11_CANDIDATE_REMEDIATION_20270102/tests/test_aud09_infinite_bounds.py::test_validate_ci_bounds_rejects_lo_gt_hi PASSED [ 50%]
+AC11_CANDIDATE_REMEDIATION_20270102/tests/test_aud09_infinite_bounds.py::test_coverage_from_ci_revalidates_inf_bounds_even_with_valid_mask PASSED [ 52%]
+AC11_CANDIDATE_REMEDIATION_20270102/tests/test_aud09_infinite_bounds.py::test_coverage_from_ci_nan_bounds_are_invalid PASSED [ 54%]
+AC11_CANDIDATE_REMEDIATION_20270102/tests/test_aud09_infinite_bounds.py::test_coverage_from_ci_denominator_is_total_not_n_valid PASSED [ 56%]
+AC11_CANDIDATE_REMEDIATION_20270102/tests/test_aud09_infinite_bounds.py::test_coverage_from_ci_empty_arrays PASSED [ 58%]
+AC11_CANDIDATE_REMEDIATION_20270102/tests/test_aud09_infinite_bounds.py::test_coverage_from_ci_finite_valid_interval_coverage PASSED [ 60%]
+AC11_CANDIDATE_REMEDIATION_20270102/tests/test_aud09_infinite_bounds.py::test_coverage_from_ci_invalid_bounds_not_covered PASSED [ 62%]
+AC11_CANDIDATE_REMEDIATION_20270102/tests/test_aud10_shape_broadcasting.py::test_identical_shapes_work PASSED [ 64%]
+AC11_CANDIDATE_REMEDIATION_20270102/tests/test_aud10_shape_broadcasting.py::test_scalar_mask_true_applied_uniformly PASSED [ 66%]
+AC11_CANDIDATE_REMEDIATION_20270102/tests/test_aud10_shape_broadcasting.py::test_scalar_mask_false_applied_uniformly PASSED [ 67%]
+AC11_CANDIDATE_REMEDIATION_20270102/tests/test_aud10_shape_broadcasting.py::test_valid_mask_shape_mismatch_raises PASSED [ 69%]
+AC11_CANDIDATE_REMEDIATION_20270102/tests/test_aud10_shape_broadcasting.py::test_valid_mask_3_vs_1_raises PASSED [ 71%]
+AC11_CANDIDATE_REMEDIATION_20270102/tests/test_aud10_shape_broadcasting.py::test_ci_lo_ci_hi_shape_mismatch_raises PASSED [ 73%]
+AC11_CANDIDATE_REMEDIATION_20270102/tests/test_aud10_shape_broadcasting.py::test_true_beta_shape_mismatch_raises PASSED [ 75%]
+AC11_CANDIDATE_REMEDIATION_20270102/tests/test_aud10_shape_broadcasting.py::test_denominator_is_ci_size_not_broadcast_size PASSED [ 77%]
+AC11_CANDIDATE_REMEDIATION_20270102/tests/test_aud10_shape_broadcasting.py::test_empty_arrays_no_crash PASSED [ 79%]
+AC11_CANDIDATE_REMEDIATION_20270102/tests/test_f02_quality_validation.py::test_quality_validate_results_signature_has_stop_invalid_fraction_max_none PASSED [ 81%]
+AC11_CANDIDATE_REMEDIATION_20270102/tests/test_f02_quality_validation.py::test_stop_invalid_fraction_max_is_not_referenced_in_function_body PASSED [ 83%]
+AC11_CANDIDATE_REMEDIATION_20270102/tests/test_f02_quality_validation.py::test_stop_invalid_fraction_max_behaviorally_unused PASSED [ 84%]
+AC11_CANDIDATE_REMEDIATION_20270102/tests/test_f02_quality_validation.py::test_quality_validate_results_rejects_non_finite_coverage PASSED [ 86%]
+AC11_CANDIDATE_REMEDIATION_20270102/tests/test_f05_gate_import_identity.py::test_load_real_experiment_gate_uses_file_path_not_cwd PASSED [ 88%]
+AC11_CANDIDATE_REMEDIATION_20270102/tests/test_f05_gate_import_identity.py::test_load_real_experiment_gate_path_contains_gate_segments PASSED [ 90%]
+AC11_CANDIDATE_REMEDIATION_20270102/tests/test_f05_gate_import_identity.py::test_load_real_experiment_gate_is_deterministic_and_fail_closed FAILED [ 92%]
+AC11_CANDIDATE_REMEDIATION_20270102/tests/test_f06_seed_policy.py::test_serial_and_parallel_declare_identical_seed_keys PASSED [ 94%]
+AC11_CANDIDATE_REMEDIATION_20270102/tests/test_f06_seed_policy.py::test_seed_values_not_reprinted_historical_context_only PASSED [ 96%]
+AC11_CANDIDATE_REMEDIATION_20270102/tests/test_f06_seed_policy.py::test_no_unauthorized_seed_can_be_resolved_for_confirmatory PASSED [ 98%]
+AC11_CANDIDATE_REMEDIATION_20270102/tests/test_f06_seed_policy.py::test_multiplicity_no_automatic_adjustment_without_frozen_authority PASSED [100%]
+
+=================================== FAILURES ===================================
+_______ test_load_real_experiment_gate_is_deterministic_and_fail_closed _______
+
+    def test_load_real_experiment_gate_is_deterministic_and_fail_closed():
+        gate_class, ok = ac11_runner_common.load_real_experiment_gate()
+        # In this research-staging clone the authoritative gate module path does not
+        # exist, so the loader must report failure (gate_class None, ok not True)
+        # Ч fail-closed, never a silently substituted module.
+>       assert gate_class is None
+E       AssertionError: assert <class 'ac11_experiment_gate.ExperimentGate'> is None
+
+AC11_CANDIDATE_REMEDIATION_20270102\tests\test_f05_gate_import_identity.py:38: AssertionError
+================================== warnings summary ===================================
+C:\Users\ADMINCHIK\AppData\Roaming\Python\Python312\site-packages\anyio\pytest_plugin.py:14
+  C:\Users\ADMINCHIK\AppData\Roaming\Python\Python312\site-packages\anyio\pytest_plugin.py:14: PytestRemovedIn10Warning: _pytest.python.CallSpec2 has been renamed to CallSpec
+  The CallSpec2 alias will be removed in pytest 10.
+  Update imports to use CallSpec instead.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+    from _pytest.python import CallSpec2
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+================= 1 failed, 52 passed, 1 warning in 4.60s ===================
+Exit code: 1
+
+--------------------------------------------------------------------------------
+6. Encoding statement
+--------------------------------------------------------------------------------
+This artifact is encoded in UTF-8 without a BOM. It records the actual raw
+bytes of the pytest run output; no line-ending normalization was applied.

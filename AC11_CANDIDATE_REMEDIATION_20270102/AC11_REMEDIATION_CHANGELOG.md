@@ -188,6 +188,43 @@ from `404c092bba594b35688e53d1b6b12c91ed1988db` (parent `81b0436`).
 production configuration changes. No orders or exchange API activity. STOP
 files untouched. Canonical trees unmodified (AUD-11 owner decision pending).
 
+## Change C-8 — Final publication metadata and 53-test evidence alignment (this pass)
+
+**Branch:** `ac11-final-publication-metadata-evidence-alignment-20270102`, created
+from exactly `336ee3cc103de0bb59fb2f091b525b64092fd894` (verified tip of
+`ac11-final-evidence-aud08-verification-closure-20270102`).
+
+**What changed:**
+- Manifest `AC11_MANIFEST_SHA256.txt` + sidecar: header corrected (no longer
+  identifies `404c092` as current HEAD; records verified starting commit `336ee3c`,
+  its parent `814530c`, historical base `20fa8437`, corrective branch creation
+  base `404c092`; states the final publication commit is the child of `336ee3c`
+  and is resolved via the GitHub branch ref). Payload count 20 -> 21; new payload
+  `AC11_RUNTIME_EVIDENCE/test_execution_53_out.utf8.txt` added
+  (SHA-256 `DB33528B9A8CB58644B2A63E58DAAEC4533760538481D215E3E25F7FDFB2D242`,
+  12566 bytes, UTF-8 no BOM).
+- Internal self-review `AC11_INDEPENDENT_SELF_REVIEW.md`: provenance corrected
+  (HEAD `336ee3c`, linear parent chain, branch created from `336ee3c`);
+  external-critic verdict of predecessor `814530c` (PARTIALLY VERIFIED, two doc
+  corrections applied in `336ee3c`) represented accurately.
+- Test execution report `AC11_TEST_EXECUTION_REPORT.md`: aligned to the actual
+  53-test runtime output artifact; distinguishes the 43-test historical log, its
+  UTF-8 derivative, and the new 53-test output; records the honest result
+  (52 passed, 1 failed, exit code 1; NOT claimed as a pass).
+- Master report `AC11_COMPREHENSIVE_REMEDIATION_AND_RECONCILIATION_REPORT.md`:
+  test results corrected (52 passed, 1 failed, exit code 1); publication history
+  corrected (`336ee3c` is the tip, `814530c` is its parent); chronology and
+  self-reference limitation documented (Section 27).
+- Encoding note updated: UTF-16 LE 43-test log preserved byte-for-byte; UTF-8
+  derivative and new 53-test output documented; no payload is UTF-16 other than
+  the historical log.
+
+**Governance:** No governance flag changed. No confirmatory execution. No
+production configuration changes. No orders or exchange API activity. STOP
+files untouched. Canonical trees unmodified (AUD-11 owner decision pending).
+Source/stats_ac.py and source/stats_ac_ci.py unchanged from the `336ee3c` base.
+F-01 candidate source files unchanged.
+
 ---
 
 ## Governance

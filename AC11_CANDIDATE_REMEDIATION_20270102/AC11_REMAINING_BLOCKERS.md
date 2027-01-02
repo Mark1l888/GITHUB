@@ -135,8 +135,10 @@ prerequisites).
   ambiguity, not a defect. Remediation lives in the explicitly non-canonical
   candidate branch `AC11_CANDIDATE_REMEDIATION_20270102/`.
 - F-01: preserved (accepted verdict B); not re-opened.
-- AUD-08/AUD-09/AUD-10: fixed in candidate; tested (53 tests passing, including
-  the new AUD-08 production-path integration tests).
+- AUD-08/AUD-09/AUD-10: fixed in candidate; their test cases all pass. Full
+  suite: 53 collected, 52 passed, 1 failed, exit code 1 (the single failure is
+  the environment-dependent F-05 gate import-identity test; NOT claimed as a
+  pass — see test_execution_53_out.utf8.txt).
 - Python interpreter: available via the Windows `py` launcher (Python 3.12.10,
   pytest 9.2.0, numpy 2.5.5, scipy 1.18.1); the broken project `.venv` and
   AppData `python3.exe` were not used or repaired.

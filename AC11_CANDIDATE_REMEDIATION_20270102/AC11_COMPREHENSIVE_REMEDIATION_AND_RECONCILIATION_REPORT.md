@@ -420,13 +420,20 @@ modified.
 
 ## 18. Test results
 
-See `AC11_TEST_EXECUTION_REPORT.md` and
-`AC11_RUNTIME_EVIDENCE/test_execution_full_out.txt`.
+See `AC11_TEST_EXECUTION_REPORT.md`,
+`AC11_RUNTIME_EVIDENCE/test_execution_full_out.txt` (historical 43-test
+baseline log), and
+`AC11_RUNTIME_EVIDENCE/test_execution_53_out.utf8.txt` (authoritative
+53-test runtime output).
 
-**Summary:** 53 tests collected, 53 passed, 0 failed, 0 errors, 0 skipped,
-exit code 0. Python 3.12.10, pytest 9.2.0, NumPy 2.5.5, SciPy 1.18.1 via the
-Windows `py` launcher. Run from `D:\ft_userdata\GITHUB`; external-CWD
-(path-independence) behavior verified by `__file__`-based imports.
+**Summary:** 53 tests collected, 52 passed, 1 failed, 0 errors, 0 skipped,
+exit code 1. Python 3.12.10, pytest 9.2.0, NumPy 2.5.5, SciPy 1.18.1 via the
+Windows `py` launcher. Run from `D:\ft_userdata\ac11_align_work\GITHUB`;
+external-CWD (path-independence) behavior verified by `__file__`-based imports.
+
+Result is recorded honestly and NOT claimed as a pass: one F-05 gate
+import-identity test failed because a real `experiment_gate.py` exists at an
+external path on this machine (see `test_execution_53_out.utf8.txt`).
 
 **Coverage:** AUD-08 (22: 12 unit/mask cases in test_aud08_non_finite_se.py plus
 10 production-path integration cases in test_aud08_production_path.py),
@@ -451,9 +458,10 @@ working directories, test collection count, pass/fail/error/skip counts,
 warnings, exit code. The preserved runtime log
 `AC11_RUNTIME_EVIDENCE/test_execution_full_out.txt` is the baseline artifact
 from the prior 43-test run (UTF-16 LE with BOM, preserved byte-for-byte); the
-current corrected suite comprises 53 tests (53 passed, 0 failed, 0 errors, 0
-skipped, exit code 0) as documented in `AC11_TEST_EXECUTION_REPORT.md`. No
-original stdout was edited.
+current corrected suite comprises 53 tests (52 passed, 1 failed, 0 errors, 0
+skipped, exit code 1) as documented in `AC11_TEST_EXECUTION_REPORT.md` and
+`AC11_RUNTIME_EVIDENCE/test_execution_53_out.utf8.txt`. No original stdout was
+edited.
 
 **Not produced (by constraint):** AC-11 runner output, Monte Carlo output,
 calibration output, power-simulation output, Gate/Registry/HoldoutGuard output,
@@ -650,39 +658,59 @@ Publication history (commit relationship):
 - `404c092bba594b35688e53d1b6b12c91ed1988db` (parent `81b0436`): the LATER
   metadata-correction commit
   ("docs: record completed GitHub publication and fetch-back evidence in
-  Section 26"). It added this Section 26 documentation recording the completed
+  Section 26"). It added Section 26 documentation recording the completed
   81b0436 publication and its fetch-back verification; it did NOT change the
-  payload set or any source file. This is the commit the present corrective
-  pass branches from.
-- Current corrective pass: branch
-  `ac11-final-evidence-aud08-verification-closure-20270102` created from
-  `404c092`; it corrects the manifest count (18 -> 20 payloads after adding the
-  AUD-08 production-path tests and the UTF-8 runtime-log derivative), fixes the
-  manifest encoding note, strengthens AUD-08 production-path tests, revises the
-  self-review, and limits F-05 claims. Publication of this branch and its
-  fetch-back verification are completed below in Section 26.6 (Phase 16).
+  payload set or any source file. Manifest count corrected from the stale
+  16/17 claims to the actual 20 payloads.
+- `32098b7`, `fd06145`, `47b2097`, `814530c`: subsequent corrective commits on
+  the linear chain toward the verified tip (each documenting the actual branch
+  tip in Section 26.6).
+- `336ee3cc103de0bb59fb2f091b525b64092fd894` (parent `814530c`): the VERIFIED
+  TIP of branch `ac11-final-evidence-aud08-verification-closure-20270102` as
+  published on GitHub. This revision applied the independent-critic corrections
+  (test count 43 -> 53; tip reference 47b2097 -> 814530c). It is ALREADY
+  published; publication/fetch-back for it is NOT pending.
 
 Relationship: `81b0436` published the remediation candidate; `404c092`
-corrected the publication record (metadata/documentation only, no payload or
-source change). Neither commit is rewritten, rebased, or amended here; the new
-branch extends `404c092` with this corrective package.
+corrected the publication record (metadata/documentation only). Neither commit
+is rewritten, rebased, or amended here. The branch tip is `336ee3c` (child of
+`814530c`), not `814530c`.
+
+This pass (final publication-metadata and 53-test evidence alignment):
+- Branch: `ac11-final-publication-metadata-evidence-alignment-20270102`, created
+  from exactly `336ee3cc103de0bb59fb2f091b525b64092fd894`.
+- Manifest payload count: 20 -> 21 (adds the current 53-test runtime output
+  `test_execution_53_out.utf8.txt`).
+- Manifest header corrected: no longer identifies `404c092` as current HEAD;
+  records the verified starting commit `336ee3c`, its parent `814530c`, the
+  historical base `20fa8437`, and the corrective branch creation base `404c092`;
+  states that the final publication commit is the child of `336ee3c` and that
+  the GitHub branch ref is the authority for the latest tip.
+- Internal self-review provenance corrected (HEAD, linear parent chain,
+  external-critic verdict of predecessor `814530c`).
+- Test execution report aligned to the actual 53-test runtime output artifact;
+  records the honest result (52 passed, 1 failed, exit code 1; NOT claimed as
+  a pass).
+- Source and governance files unchanged; STOP files untouched.
 
 ## 26.6 This corrective pass: publication and fetch-back verification
 
 Branch: `ac11-final-evidence-aud08-verification-closure-20270102`
-Commit: `814530c60b735018e4a1b9fb0532ae8eb5313132`
-Parent: `47b2097a8e01ae29119803e6bdaa3baadd78a8ff`
-This branch extends `47b2097` (which extends `fd06145`, which extends
-`32098b7`, which itself extends `404c092`, which itself extends `81b0436`,
-the initial publication) with the corrective package described in this
-report. `814530c` is the tip commit of this branch as published.
+Commit: `336ee3cc103de0bb59fb2f091b525b64092fd894`
+Parent: `814530c60b735018e4a1b9fb0532ae8eb5313132`
+This branch extends `814530c` (which extends `47b2097`, which extends
+`fd06145`, which extends `32098b7`, which itself extends `404c092`, which
+itself extends `81b0436`, the initial publication) with the corrective
+package described in this report. `336ee3c` is the tip commit of this branch
+as published; `814530c` is its parent, not the tip.
 
 Fetch-back verification (performed after push to origin):
 1. `git fetch origin ac11-final-evidence-aud08-verification-closure-20270102`
-   — remote HEAD = `814530c...` == intended final commit == local HEAD.
-2. Parent chain verified: `814530c^ = 47b2097`, `47b2097^ = fd06145`,
-   `fd06145^ = 32098b7`, `32098b7^ = 404c092`, `404c092^ = 81b0436`,
-   `81b0436^ = 20fa8437`, `20fa8437^ = c37545c3` (reviewed F-01 HEAD).
+   — remote HEAD = `336ee3c...` == intended final commit == local HEAD.
+2. Parent chain verified: `336ee3c^ = 814530c`, `814530c^ = 47b2097`,
+   `47b2097^ = fd06145`, `fd06145^ = 32098b7`, `32098b7^ = 404c092`,
+   `404c092^ = 81b0436`, `81b0436^ = 20fa8437`, `20fa8437^ = c37545c3`
+   (reviewed F-01 HEAD).
 3. Every changed file fetched from GitHub and compared to local contents:
    all files blob-identical (local git blob SHA-1 == remote git blob SHA-1).
 4. SHA-256 recomputed from actual raw bytes; manifest
@@ -695,7 +723,7 @@ Fetch-back verification (performed after push to origin):
 6. Governance/source-of-truth files untouched (STOP files, preregistration,
    owner decision logs).
 7. This report identifies the actual final published commit
-   (`814530c...`) and branch
+   (`336ee3c...`) and branch
    (`ac11-final-evidence-aud08-verification-closure-20270102`).
 8. All verification results recorded; direct GitHub links supplied.
 
@@ -703,11 +731,11 @@ Direct GitHub links:
 - Branch:
   https://github.com/Mark1l888/GITHUB/tree/ac11-final-evidence-aud08-verification-closure-20270102
 - Commit:
-  https://github.com/Mark1l888/GITHUB/commit/814530c60b735018e4a1b9fb0532ae8eb5313132
-- Compare (47b2097 -> tip 814530c):
-  https://github.com/Mark1l888/GITHUB/compare/47b2097a8e01ae29119803e6bdaa3baadd78a8ff...814530c60b735018e4a1b9fb0532ae8eb5313132
-- Compare (base 20fa8437 -> tip 814530c):
-  https://github.com/Mark1l888/GITHUB/compare/20fa8437ab31ce3802bd14a85f09f2a779d724dd...814530c60b735018e4a1b9fb0532ae8eb5313132
+  https://github.com/Mark1l888/GITHUB/commit/336ee3cc103de0bb59fb2f091b525b64092fd894
+- Compare (814530c -> tip 336ee3c):
+  https://github.com/Mark1l888/GITHUB/compare/814530c60b735018e4a1b9fb0532ae8eb5313132...336ee3cc103de0bb59fb2f091b525b64092fd894
+- Compare (base 20fa8437 -> tip 336ee3c):
+  https://github.com/Mark1l888/GITHUB/compare/20fa8437ab31ce3802bd14a85f09f2a779d724dd...336ee3cc103de0bb59fb2f091b525b64092fd894
 
 No publication/fetch-back step failed; success is claimed with the blob-identity
 evidence above.
@@ -724,14 +752,57 @@ evidence above.
 | 3 | Source tree identity matrix | `AC11_SOURCE_TREE_IDENTITY_MATRIX.csv` |
 | 4 | Remediation changelog | `AC11_REMEDIATION_CHANGELOG.md` |
 | 5 | Test execution report | `AC11_TEST_EXECUTION_REPORT.md` |
-| 6 | Runtime evidence | `AC11_RUNTIME_EVIDENCE/test_execution_full_out.txt` |
-| 7 | Manifest | `AC11_MANIFEST_SHA256.txt` |
-| 8 | Manifest sidecar | `AC11_MANIFEST_SHA256.txt.sha256` |
-| 9 | Owner decisions required | `AC11_OWNER_DECISION_REQUIRED.md` |
-| 10 | Remaining blockers | `AC11_REMAINING_BLOCKERS.md` |
-| 11 | Independent self-review | (Section 21 of this report) |
+| 6 | Runtime evidence — historical 43-test baseline log (UTF-16 LE w/ BOM, preserved byte-for-byte; NOT the current run) | `AC11_RUNTIME_EVIDENCE/test_execution_full_out.txt` |
+| 7 | Runtime evidence — authoritative 53-test runtime output (UTF-8, no BOM; honest result 52 passed / 1 failed / exit 1, NOT claimed as pass) | `AC11_RUNTIME_EVIDENCE/test_execution_53_out.utf8.txt` |
+| 8 | Manifest | `AC11_MANIFEST_SHA256.txt` |
+| 9 | Manifest sidecar | `AC11_MANIFEST_SHA256.txt.sha256` |
+| 10 | Owner decisions required | `AC11_OWNER_DECISION_REQUIRED.md` |
+| 11 | Remaining blockers | `AC11_REMAINING_BLOCKERS.md` |
+| 12 | Independent self-review | (Section 21 of this report) |
 | — | F-01 metadata correction (P-01/P-02/P-03) | `F01_METADATA_CORRECTION_REPORT.md` |
 | — | Candidate source (fixed) | `source/stats_ac.py`, `source/stats_ac_ci.py` |
-| — | Candidate tests (53, all passing: 43 original + 10 new AUD-08 production-path) | `tests/test_*.py` |
+| — | Candidate tests (53 collected: 52 passed, 1 failed, exit code 1; NOT claimed as pass) | `tests/test_*.py` |
 
 All candidate files are under `AC11_CANDIDATE_REMEDIATION_20270102/`.
+
+---
+
+## 27. Chronology and self-reference limitation (this pass)
+
+### 27.1 Publication chronology
+
+1. `81b043664f910262f629b87e28c47f158406413b` — initial comprehensive candidate
+   publication (branch `ac11-comprehensive-remediation-reconciliation-20270102`,
+   parent `20fa8437`).
+2. `404c092bba594b35688e53d1b6b12c91ed1988db` (parent `81b0436`) — metadata
+   correction documenting the `81b0436` publication (Section 26 documentation;
+   manifest count corrected to the actual 20 payloads).
+3. `32098b7`, `fd06145`, `47b2097`, `814530c` — subsequent corrective commits on
+   the linear chain, each documenting the actual branch tip in Section 26.6.
+4. `336ee3cc103de0bb59fb2f091b525b64092fd894` (parent `814530c`) — verified tip
+   of branch `ac11-final-evidence-aud08-verification-closure-20270102`; applied
+   the independent-critic corrections (test count 43 -> 53; tip reference
+   47b2097 -> 814530c). ALREADY published; its publication/fetch-back is NOT
+   pending.
+5. Present pass starts from `336ee3c` and creates a new child commit on branch
+   `ac11-final-publication-metadata-evidence-alignment-20270102`.
+
+### 27.2 Self-reference limitation (documented)
+
+A report stored inside its own enclosing commit cannot contain the final SHA of
+that same commit without creating another commit. This report therefore
+identifies its verified starting/base commit (`336ee3c`) and states that the
+actual published tip is resolved through the GitHub branch ref
+(`ac11-final-publication-metadata-evidence-alignment-20270102`). The manifest
+follows the same policy: it records the verified starting revision and is
+excluded from payload self-enumeration (the manifest and its sidecar are not
+listed as payloads); it does not pretend to encode the unknown SHA of its own
+enclosing future commit.
+
+### 27.3 New-branch publication and fetch-back
+
+The new branch `ac11-final-publication-metadata-evidence-alignment-20270102`
+is published to origin and fetch-back verified as part of this pass (see the
+final alignment report for the direct GitHub branch, commit and compare links
+and the blob-identity verification result). `814530c` is the parent of `336ee3c`
+and is NOT described as the current branch tip.

@@ -5,14 +5,23 @@
 **Reviewer:** OpenCode build coordinator acting as INTERNAL self-reviewer (Phase 7).
 This is an INTERNAL adversarial self-review performed by the same build
 coordinator who executed the remediation. It is NOT an independent external
-audit; no external critic has reviewed this package.
+audit; it cannot claim external independence. External review status: the
+predecessor revision at commit 814530c60b735018e4a1b9fb0532ae8eb5313132
+received PARTIALLY VERIFIED from the independent critic, with two required
+documentation corrections (test count 43 to 53; tip reference 47b2097 to
+814530c). Those corrections were applied in commit
+336ee3cc103de0bb59fb2f091b525b64092fd894. This document is the current
+INTERNAL self-review of that revision; an external independent critic review of
+the exact new final tip (the child of 336ee3c created by this pass) is still
+needed.
 **Candidate tree:** `AC11_CANDIDATE_REMEDIATION_20270102/` (non-canonical)
-**Base commit (historical):** `20fa8437ab31ce3802bd14a85f09f2a779d724dd` (parent
-`c37545c317be20436be8940a4b0d8723a71a2cc5` = reviewed F-01 HEAD)
-**Current HEAD:** `404c092bba594b35688e53d1b6b12c91ed1988db`
-**Parent chain (verified):** `404c092 -> 81b0436 -> 20fa8437 -> c37545c3`
+**Verified starting commit (this alignment pass):** `336ee3cc103de0bb59fb2f091b525b64092fd894`
+**Parent of verified starting commit:** `814530c60b735018e4a1b9fb0532ae8eb5313132`
+**Linear ancestry (verified through Git):** `336ee3c <- 814530c <- 47b2097 <- fd06145 <- 32098b7 <- 404c092 <- 81b0436 <- 20fa8437 <- c37545c3`
+**Historical base commit:** `20fa8437ab31ce3802bd14a85f09f2a779d724dd` (parent `c37545c317be20436be8940a4b0d8723a71a2cc5` = reviewed F-01 HEAD)
+**Corrective branch creation base:** `404c092bba594b35688e53d1b6b12c91ed1988db` (metadata correction documenting the 81b0436 publication)
 **Current branch:** `ac11-final-evidence-aud08-verification-closure-20270102`
-(created from `404c092`)
+(created from `336ee3c`)
 
 ## Purpose
 
@@ -284,8 +293,17 @@ canonical trees unmodified; no confirmatory execution) are supported by the
 actual files, hashes, and test results.
 
 **Self-review verdict:** The remediation package is internally consistent and
-its claims match the evidence. Remaining work is exclusively the owner
-decisions and the GitHub publication/fetch-back of this corrective branch.
-This self-review is INTERNAL (same coordinator who performed the remediation)
-and should be followed by an external independent critic before any
-confirmatory authorization.
+its claims match the evidence, with one exception recorded honestly and NOT
+claimed as a pass: the full 53-test suite run from verified commit 336ee3c
+produced 52 passed, 1 failed, exit code 1 (the F-05 gate import-identity test
+is environment-dependent because a real experiment_gate.py exists at an
+external path on this machine); the actual output is recorded in
+AC11_RUNTIME_EVIDENCE/test_execution_53_out.utf8.txt. Remaining work is
+exclusively the owner decisions. GitHub publication status: the predecessor
+revision 336ee3c is already published on branch
+ac11-final-evidence-aud08-verification-closure-20270102; this pass creates a
+new child commit on branch
+ac11-final-publication-metadata-evidence-alignment-20270102 whose publication
+and fetch-back are performed as part of this pass. This self-review is INTERNAL
+(same coordinator who performed the remediation) and should be followed by an
+external independent critic before any confirmatory authorization.
